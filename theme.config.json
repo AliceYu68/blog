@@ -140,6 +140,11 @@
           {
             "label": "Blog",
             "href": "https://blog.vectoree.ai"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "https://vectoree.ai/privacy",
+            "external": true
           }
         ]
       },

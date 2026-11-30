@@ -1,4 +1,6 @@
 ---
+import { isVectoreeMainHost } from '../../lib/seo';
+
 interface Props {
   href: string;
   variant?: 'primary' | 'secondary';
@@ -6,12 +8,17 @@ interface Props {
 
 const { href, variant = 'primary' } = Astro.props;
 const external = /^https?:\/\//i.test(href);
+const rel = external
+  ? isVectoreeMainHost(href)
+    ? 'noopener'
+    : 'noopener noreferrer'
+  : undefined;
 ---
 
 <a
   class:list={['vt-cta', variant === 'secondary' && 'vt-cta--secondary']}
   href={href}
-  rel={external ? 'noopener noreferrer' : undefined}
+  rel={rel}
   target={external ? '_blank' : undefined}
 >
   <slot />

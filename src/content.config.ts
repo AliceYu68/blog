@@ -39,6 +39,13 @@ const docs = defineCollection({
        * Omitted covers keep the newspaper icon on listing cards.
        */
       cover: z.string().optional(),
+      /** Optional raster OG image override (1200x630 PNG/JPG) in public/ or full https:// URL. */
+      ogImage: z.string().optional(),
+      /** Optional canonical URL override. */
+      canonical: z.string().optional(),
+      /** Optional publish / update dates for article metadata & sitemap lastmod. */
+      pubDate: z.union([z.string(), z.date()]).optional(),
+      updatedDate: z.union([z.string(), z.date()]).optional(),
     }),
   }),
 });
