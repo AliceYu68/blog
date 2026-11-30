@@ -1,0 +1,173 @@
+---
+title: "Claude Ship: Keep Merge Approval Off the Default Path"
+description: "Claude Ship can review pull requests, fix failing checks, and approve when your policy allows it. Keep that approval off the default path."
+cover: /covers/claude-ship-keep-approval-off-the-default-path.svg
+category: challenge
+tags:
+  - agents
+  - integration
+  - cli
+sidebar:
+  label: "Claude Ship Merge Approval"
+  order: 10
+nav:
+  "What did Anthropic ship on November 23?": "What did Anthropic ship?"
+  "Why is approval a different job from review and repair?": "Why is approval different?"
+  "What do Anthropic's own figures show?": "What do the figures show?"
+  "How should you turn it on without handing over the merge?": "How do you turn it on?"
+  "Where does Vectoree Deploy change the stakes?": "Where does Deploy change this?"
+  "When is automatic approval the right default?": "When is auto-approval right?"
+  "Which change would you still refuse to let an agent approve?": "Which change would you refuse?"
+faq:
+  - question: What is Claude Ship?
+    answer: Claude Ship is in beta on Claude Team and Enterprise plans for GitHub repositories. Anthropic announced it on 23 November 2026. It combines Code Review, which is generally available, with two beta agents, PR Steward and Claude Approvals.
+  - question: Can PR Steward merge a pull request?
+    answer: Anthropic's Claude Ship docs say PR Steward is designed not to approve or merge pull requests. It works on failing checks, merge conflicts, and review feedback, then comments after each push with what it changed and how to undo it.
+  - question: When can a change merge with nobody acting?
+    answer: The docs warn that if you use GitHub auto-merge or a merge queue with a policy that does not require a person's approval, a change can merge without anyone acting. The Claude Approvals check blocks a merge only where you make it required in GitHub, and normally not in observe mode.
+  - question: Does Vectoree approve GitHub pull requests?
+    answer: No. Vectoree Cloud 1.0.6, published 23 November 2026, can build a linked GitHub repository and publish a public URL when the deploy finishes. Vectoree does not review, approve, or merge pull requests, and it does not enforce a Claude Approvals policy.
+links:
+  - label: Why pin a playbook before it auto-updates?
+    href: /posts/skills-over-mcp-pin-the-playbook/
+  - label: How do you audit tools around a local model?
+    href: /posts/inkling-2-mini-local-agent-privacy/
+  - label: Where does Deploy sit after the agent builds?
+    href: /posts/ship-your-agent-with-vectoree/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+**Review and repair can run on every pull request. Approval is a different job.** On 23 November 2026 Anthropic put [Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) in beta. It can review a pull request, work on fixes, and approve a change when the policy in that repository allows it. That approval is useful under a policy you have written. It becomes dangerous as a default when GitHub auto-merge or a merge queue is already on and the policy does not require a person.
+
+The same calendar day, Vectoree Cloud 1.0.6 added app hosting from a linked GitHub repository. Publishing waits for a deploy after the commits are on GitHub. A merged change is then one documented command away from a public URL, which is a reason to decide merge authority on purpose.
+
+<CtaRow />
+
+## What did Anthropic ship on November 23?
+
+The [launch article](https://claude.com/resources/articles/introducing-claude-ship) says Claude Ship can review pull requests, fix them, and decide what is ready to merge from policies each team sets. Teams stay in control of where it runs and which changes need a person. The goal is to ship code as fast as teams write it. It is in beta on Claude Team and Enterprise plans, for repositories on GitHub.
+
+[@ClaudeDevs](https://x.com/ClaudeDevs/status/2124959436640858475) posted the launch at 20:13 UTC the same day: "Introducing Claude Ship (beta): Claude can review your pull requests, work on fixes, and approve the ones your team's policy allows. The goal is to help you ship code as fast as you can write it." On 30 November 2026 (morning, Asia/Shanghai) that public post showed 3,998,604 views, 26,705 likes, 1,616 reposts, 1,113 quotes, 696 replies, and 12,264 bookmarks. Those figures were read off the post. They are not product metrics Anthropic published.
+
+Ship is Code Review, already generally available, plus two agents in beta: PR Steward and Claude Approvals.
+
+Code Review reads a pull request against the codebase through multiple lenses. It collects findings, checks them adversarially, categorizes them, and posts them on the pull request. Each repository chooses Quick, Standard, or Deep.
+
+PR Steward tries to keep the pull request green. The [Claude Ship docs](https://code.claude.com/docs/en/claude-ship) say it is designed not to approve or merge. It steps in on failing CI, merge conflicts, and comments from Code Review, other review tools, or people on the team. After every push it comments with what it changed and how to undo it. A developer can comment `@claude` with an instruction, or `@claude stop` to have it step back.
+
+Claude Approvals applies a policy the team writes in the repository. Claude can approve a routine change when that policy allows it, or require a person for scenarios the team names. Anthropic compares it to a smarter CODEOWNERS file. The policy can consider Code Review findings, or the team's own classifiers written in natural language. For most customers, the launch article recommends observe-only mode first, and only later a branch-protection rule that requires the Approvals check.
+
+Developers get `/ship` in Claude Code. It is rolling out in Claude Code and the desktop app. When a change is ready, you run `/ship`. Claude pushes, opens the pull request, reviews the change, and works on feedback and failing checks. What can merge still depends on your permissions and the repository's branch rules. Running `/ship` counts as regular Claude Code usage.
+
+Admins work from Organization settings, then Claude Ship. Turning agents on takes an Owner role. Code Review and PR Steward are switched per repository. Claude Approvals starts when a connected repository has a policy file on its default branch, and an admin can turn it off. You choose the review level, when reviews run, and spend limits. Ship works with the branch protection and required checks you already have. The article says teams can start with one repository, set a monthly spend limit, and run the approval policy in observe mode until they trust it.
+
+Eligible Claude Enterprise organizations can claim at least $10,000 in Claude Ship credits, to use within 30 days of claiming. The claim deadline in the article is 15 January 2027. Terms apply.
+
+Ship is unavailable to organizations with Zero Data Retention, the HIPAA configuration, or customer-managed encryption keys.
+
+Billing in the article is token usage. Turning Ship on can add cost, depending on how many pull requests you cover, how large they are, which review level you pick, how often reviews run, and how much work PR Steward does. Admins can set spend limits for Code Review and PR Steward. Claude Approvals has no base charge. Classifiers in a policy are billed on the tokens they use, and a policy that uses Claude's review triggers a billed Code Review, including while you are still in observe mode. The docs add that each agent bills through the organization's usage credits, separately from the plan's included usage.
+
+## Why is approval a different job from review and repair?
+
+Code Review posts findings. PR Steward may push a fix and tell you how to undo it. Landing the change is a GitHub rule. The docs tell you to set that rule in branch protection, because Steward will not supply the approval.
+
+Claude Approvals is a check that reports who still has to approve. It blocks a merge only where you make that check required in GitHub, and normally not in observe mode. In observe mode the check shows what the policy would decide, Claude does not post an approval, and GitHub normally counts the check as passing. The file key is `mode: observe`. Delete that line, or leave `mode` out, and the [policy reference](https://code.claude.com/docs/en/approvals-policy) says the default is `enforce`. A file you copied without a mode line is already an enforcing policy.
+
+The [docs](https://code.claude.com/docs/en/claude-ship) and the [GitHub-rules page](https://code.claude.com/docs/en/approvals-github-rules) use the same warning: if you use GitHub auto-merge or a merge queue with a policy that does not require a person's approval, a change can merge without anyone acting.
+
+The GitHub-rules page lists the settings that allow it while Approvals is on. GitHub might not require the check. The policy might set `seats: 0`, or `seats: 1`, which the author can fill. A `from` list might admit bots. A machine user, meaning a user account a script or an agent drives, can count as a person. A `reuse` rule can keep seats filled after a new push. Files no rule covers can end in a neutral result that GitHub counts as passing. A condition that reads a classifier, in a rule's `if`, an override's `if`, or a `reuse`, can be steered by text in the pull request. A push straight to the default branch gets no check. Require pull requests there. Claude's own approving review can also satisfy a GitHub rule that only requires one approval.
+
+The launch article's story keeps a person in the chain. A product manager on the Claude Code team used Claude Tag and Ship on the Analytics API docs, after a customer misread which key could pull Pro and Team usage. Code Review found nothing blocking, a docs reviewer signed off, Claude Approvals passed, and the fix merged that evening. Keep the docs reviewer in the telling. Treat the same-evening merge as Anthropic's account of one docs fix on their own team.
+
+[Skills over MCP](/posts/skills-over-mcp-pin-the-playbook/) is the nearby habit: read the text that steers an agent before a consequential step applies on its own. Here that step is the merge.
+
+![From the docs, not a product screenshot. Code Review posts findings. PR Steward may push fixes and cannot approve or merge. Claude Approvals reads .claude/approvals.yml in observe or enforce mode. GitHub branch protection is the required-check path. Auto-merge or a merge queue can merge a change with nobody acting when the policy does not require a person.](/posts/claude-ship-keep-approval-off-the-default-path/01-review-fix-approve.svg)
+
+A green check is a report of the policy you wrote. [Inkling 2 Mini](/posts/inkling-2-mini-local-agent-privacy/) makes a similar split for privacy: where the model runs does not tell you what the surrounding tools are allowed to do. Where Code Review runs does not tell you who is allowed to merge.
+
+## What do Anthropic's own figures show?
+
+On the Claude Code team, where Claude's review is one layer of a broader process, merged pull requests more than doubled from June to September, and the share that was reverted fell by more than 40%. The launch article is the source. Those months describe Anthropic's own team. They are not an independent error rate, and they are not proof that an agent can replace a reviewer.
+
+Beside that result, the docs say Claude Ship uses AI and may miss bugs, security vulnerabilities, or other issues. Your settings and your GitHub branch rules determine what merges.
+
+The counter-argument is already in Anthropic's own writing. On that team, Claude writes most of the code, and the article says they wanted everything after the pull request to move at the same speed. Boris Cherny posted the same afternoon, at [20:21 UTC](https://x.com/bcherny/status/2124961485801836573): "A year ago we launched Opus 4.5, the first model to write 100% of my code. Shipping PRs hasn’t caught up, so today we’re launching Claude Ship in beta for Team and Enterprise. I use it all day every day and can’t imagine shipping without it." Agent-written volume can need an agent on the review path. A person rereading every line does not scale when an agent is the author of most of the diff.
+
+That case supports Code Review, and it supports a repair agent that comments on its own commits. The merge stays with the policy and the branch rules. Anthropic tells most customers to start in observe mode, then require the check in branch protection once the policy has earned trust. The doubled merge count happened inside a broader process. Auto-merge plus a one-seat rule the author can fill is the case the docs warn about.
+
+## How should you turn it on without handing over the merge?
+
+The [Claude Ship docs](https://code.claude.com/docs/en/claude-ship) say to turn on one agent at a time, in one repository, in this order.
+
+1. Set up Code Review.
+2. Set up PR Steward. For when it starts, begin with Manual (`@claude steward`). PR Steward has no spend limit of its own until you set one.
+3. Set up Claude Approvals. Start in observe mode, where the check reports what the policy would decide. Observe mode is billed.
+
+You need the Owner role under Organization settings, then Claude Ship, to turn the agents on.
+
+The policy file is `.claude/approvals.yml`, at the repository root, on the default branch. The [setup guide](https://code.claude.com/docs/en/approvals-setup) has you add it in a pull request of its own. Once the file is on the default branch, Approvals can start billing. Merge when Claude comments that it found the policy file in the change valid. Then open a second pull request that is not a draft, and look for a check title that starts with `(observe mode)`. The guide also notes `/claude-approvals` in Claude Code v2.1.331 or later, with feature-flag fetching, if you want Claude to draft the file. Read the draft before you merge it. A generated file with no `mode: observe` line is enforced.
+
+This is the starter the setup guide publishes for keeping two people on each change:
+
+```yaml
+# .claude/approvals.yml
+version: 1
+mode: observe
+rules:
+  - purpose: "A change takes two people."
+    paths: ["**"]
+    verdict: { claude: comments, seats: 2 }
+    advisory: [claude/code_review]
+  - purpose: "A change to the review rules takes two people."
+    paths: ["**/.claude/**"]
+    nested: inherit
+    verdict: { claude: comments, seats: 2 }
+```
+
+Once `.claude/approvals.yml` is on the default branch, in observe mode or enforced, automatic reviews normally stop where no matching rule names `claude/code_review`. The starter keeps them by listing that name under `advisory`. Add it on a rule that matches the files you still want reviewed. If you put `claude/code_review` in an `if` condition instead of under `advisory`, the setup guide says the policy can start a billed Code Review when a pull request opens and again on each push.
+
+The [GitHub-rules page](https://code.claude.com/docs/en/approvals-github-rules) shows a tighter seat when you want one person who is not an author: `claude: comments`, and `seats` as one count from `[humans, "!pr/authors"]`, still with `claude/code_review` under `advisory`. That snippet has no `mode` line. The policy reference defaults a missing mode to enforce, so add `mode: observe` if you are still watching. `humans` can include a machine user. To keep a bot out, the same page says to add its login to the list, as in `!acme-ci`.
+
+A second official starter lets Claude approve when Code Review passes. An override sets `claude: approves` and `seats: 1` when `claude/code_review = pass`. The author can be that one seat. Leave it until observe mode has shown you what `pass` means on your repository. Do not pair it with auto-merge.
+
+Enforcing has a prerequisite the setup guide states up front: two people with write access, because both starters require two people on a change under `.claude/`, and the policy file lives there. Switch only after the observe-mode titles match the decisions your reviewers would make. The guide's order is: delete `mode: observe` and merge that change; five minutes later, comment `@claude approvals rerun` on each open pull request whose title still says observe mode; require the Claude Approvals check on the default branch and on any other branch you listed, with the Claude app as the check's source; confirm a pull request that touches `.claude/` shows a waiting-on-human title and that GitHub lists the check as required. If you allow any source, GitHub accepts a check named Claude Approvals from somewhere else. The guide gives the Claude app id `1236702` for the API field that pins the source.
+
+Do not require that check and turn on auto-merge while the policy can still pass with no person. Observe mode makes this sharper, because the check normally counts as passing and does not block. The docs' remedy is a rule that asks for a person who is not an author on every path, plus the required check. On a merge queue, Approvals does not evaluate the commits the queue creates. It normally marks them passed, with the title Stamped for merge queue, except a pull request that was only observed. A pull request can also enter the queue while the check is still running. After you start enforcing, rerun Approvals on open pull requests before you queue them.
+
+Billing details from the same docs:
+
+- Observe mode is billed. A policy that names Claude's review spends Code Review tokens even while the check is only reporting.
+- If you turn usage credits off under Organization settings, then Usage, an agent that is still on keeps running and billing. For Approvals, billing can start and continue while usage credits are off. To stop the charges, turn the agent off. An Owner can block policy files for the whole organization.
+- Turn Approvals off before Code Review. A policy can start billed reviews where Code Review is off. PR Steward has no spend limit until you set one, and the Code Review spend row can show no limit until you edit it. Set both before the first week of traffic.
+
+## Where does Vectoree Deploy change the stakes?
+
+Vectoree Cloud [1.0.6](https://docs.vectoree.ai/changelog), published 23 November 2026, launched app hosting the same day as Claude Ship. Deploy builds and publishes from a linked GitHub repository and gives you a public URL when the deploy finishes. One project maps to one app. You push updates to the same repository and deploy again. The URL stays the same. The repository needs a Compose file or a root Dockerfile. You commit and push to GitHub before you deploy. That behavior is on the [changelog](https://docs.vectoree.ai/changelog), the [Deploy docs](https://docs.vectoree.ai/deploy), and the [product page](https://vectoree.ai/product/deploy).
+
+`deploy` runs when the directory is clean and the commits are on GitHub. A passing Approvals check does not call it. The product page also offers a prompt you can hand to a coding agent to build and publish. The distance from a merged commit to a public address is a command, including a command written for an agent. If an update fails, the docs say the previous address keeps serving. The pull request that produced the commit still depends on the policy and on GitHub.
+
+The same release opened Organization Pro and listed 10 new public models, including GPT-6.2 Astra and Claude Fable 5.2. Those are plan and catalog changes. Pull-request review stays in GitHub, under the policy file you commit.
+
+Vectoree does not list Claude Ship or read `.claude/approvals.yml`. Approval and the merge stay on GitHub. Write the policy in the repository and require the check there. Keep the project key on the machine that runs the CLI. Leave it out of prompts and out of the browser.
+
+<PostLink href="/posts/ship-your-agent-with-vectoree/">Where does Deploy sit once the agent has something to publish?</PostLink>
+
+## When is automatic approval the right default?
+
+A docs typo, on a path the policy already names, after you have watched observe mode, can be the routine change the launch article describes. Keep a person on files under `.claude/`, and on any path you are unwilling to automate. Auto-merge on the narrow path belongs in the policy as a sentence you wrote.
+
+A solo repository with no auto-merge and no merge queue is a smaller decision. You are the person who merges. `/ship` can open the pull request and work the checks. The branch rules still decide whether the button is yours. The setup guide's two-person prerequisite, before you enforce either starter, is a hint that a one-person repo should stay in observe mode or keep merging by hand.
+
+For a team, observe mode is the starting default Anthropic recommends. The check tells you what the policy would have done, and you pay for that report. Read a week of titles before you delete `mode: observe`. Turn auto-merge on only after the enforced policy requires a person on the paths where a wrong merge is expensive, and after GitHub requires the check. The starter that lets Claude approve on a passing review is a later edit, on a repository where you have seen what `pass` has meant.
+
+<CtaRow />
+
+## Which change would you still refuse to let an agent approve?
+
+Code Review on every pull request can be the right default. Approval on every pull request is a separate decision, and the docs already treat the policy file itself as a sensitive path. Anyone who can merge to the default branch can change that file. A machine user counts as a person when they do.
+
+I would still want a human on a schema migration and on the workflow that can publish the app. The policy file belongs with them, because editing it changes every later approval.
+
+Which class of change would you still refuse to let an agent approve, even with a green Code Review and a passing Approvals check? Post the path with [@VectoreeAI](https://x.com/VectoreeAI).
