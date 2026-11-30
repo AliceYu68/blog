@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080" role="img" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>How Code Review, PR Steward, Claude Approvals, and GitHub fit together</title>
+  <desc>From the docs, not a product screenshot. Code Review posts findings. PR Steward may push fixes and cannot approve or merge. Claude Approvals reads .claude/approvals.yml in observe or enforce mode. GitHub branch protection is the required-check path. Auto-merge or a merge queue can merge a change with nobody acting when the policy does not require a person.</desc>
+  <defs>
+    <marker id="flow-green" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L17,9 L1,17 Z" fill="#29755C"/>
+    </marker>
+    <marker id="flow-ink" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L17,9 L1,17 Z" fill="#172522"/>
+    </marker>
+    <marker id="flow-amber" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L17,9 L1,17 Z" fill="#BE7835"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1080" fill="#F6F3EA"/>
+  <text x="1560" y="52" fill="#BE7835" font-size="28" font-weight="800" letter-spacing="1.4" text-anchor="end">FROM THE DOCS</text>
+
+  <!-- Code Review -->
+  <rect x="48" y="96" width="340" height="430" rx="22" fill="#E7F3EC" stroke="#29755C" stroke-width="5"/>
+  <text x="76" y="168" fill="#29755C" font-size="26" font-weight="800" letter-spacing="1.2">1</text>
+  <text x="76" y="230" fill="#172522" font-size="36" font-weight="800">CODE</text>
+  <text x="76" y="276" fill="#172522" font-size="36" font-weight="800">REVIEW</text>
+  <text x="76" y="360" fill="#172522" font-size="28" font-weight="700">Posts findings</text>
+  <text x="76" y="408" fill="#172522" font-size="28" font-weight="700">on the pull</text>
+  <text x="76" y="456" fill="#172522" font-size="28" font-weight="700">request</text>
+
+  <path d="M388,310 H456" fill="none" stroke="#29755C" stroke-width="12" stroke-linecap="round" marker-end="url(#flow-green)"/>
+
+  <!-- PR Steward -->
+  <rect x="468" y="96" width="340" height="430" rx="22" fill="#E7F3EC" stroke="#29755C" stroke-width="5"/>
+  <text x="496" y="168" fill="#29755C" font-size="26" font-weight="800" letter-spacing="1.2">2</text>
+  <text x="496" y="230" fill="#172522" font-size="36" font-weight="800">PR</text>
+  <text x="496" y="276" fill="#172522" font-size="36" font-weight="800">STEWARD</text>
+  <text x="496" y="360" fill="#172522" font-size="28" font-weight="700">May push fixes</text>
+  <text x="496" y="420" fill="#BE7835" font-size="28" font-weight="800">Cannot approve</text>
+  <text x="496" y="464" fill="#BE7835" font-size="28" font-weight="800">or merge</text>
+
+  <path d="M808,310 H876" fill="none" stroke="#29755C" stroke-width="12" stroke-linecap="round" marker-end="url(#flow-green)"/>
+
+  <!-- Claude Approvals -->
+  <rect x="888" y="96" width="340" height="430" rx="22" fill="#FFFDF8" stroke="#172522" stroke-width="5"/>
+  <text x="916" y="168" fill="#172522" font-size="26" font-weight="800" letter-spacing="1.2">3</text>
+  <text x="916" y="230" fill="#172522" font-size="36" font-weight="800">CLAUDE</text>
+  <text x="916" y="276" fill="#172522" font-size="36" font-weight="800">APPROVALS</text>
+  <text x="916" y="352" fill="#172522" font-size="24" font-weight="700">Reads the policy</text>
+  <rect x="916" y="376" width="284" height="52" rx="10" fill="#172522"/>
+  <text x="1058" y="410" fill="#F6F3EA" font-size="20" font-weight="800" text-anchor="middle">.claude/approvals.yml</text>
+  <text x="916" y="470" fill="#172522" font-size="26" font-weight="700">observe or enforce</text>
+
+  <path d="M1228,250 H1296" fill="none" stroke="#172522" stroke-width="12" stroke-linecap="round" marker-end="url(#flow-ink)"/>
+  <path d="M1228,400 H1296" fill="none" stroke="#BE7835" stroke-width="12" stroke-linecap="round" marker-end="url(#flow-amber)"/>
+
+  <!-- GitHub outcomes -->
+  <rect x="1308" y="96" width="244" height="188" rx="18" fill="#E7F3EC" stroke="#29755C" stroke-width="5"/>
+  <text x="1332" y="168" fill="#172522" font-size="26" font-weight="800">BRANCH</text>
+  <text x="1332" y="206" fill="#172522" font-size="26" font-weight="800">PROTECTION</text>
+  <text x="1332" y="250" fill="#29755C" font-size="22" font-weight="700">Required check</text>
+
+  <rect x="1308" y="308" width="244" height="218" rx="18" fill="#F3E6D4" stroke="#BE7835" stroke-width="6"/>
+  <text x="1332" y="368" fill="#172522" font-size="26" font-weight="800">AUTO-MERGE</text>
+  <text x="1332" y="408" fill="#172522" font-size="26" font-weight="800">OR QUEUE</text>
+  <text x="1332" y="468" fill="#BE7835" font-size="22" font-weight="800">Nobody acting</text>
+  <text x="1332" y="498" fill="#BE7835" font-size="22" font-weight="800">if no person</text>
+
+  <!-- Footer warning, full width so it stays inside the frame -->
+  <rect x="48" y="580" width="1504" height="200" rx="20" fill="#FFFDF8" stroke="#172522" stroke-width="4"/>
+  <text x="80" y="660" fill="#172522" font-size="30" font-weight="800">Auto-merge or a merge queue can merge a change</text>
+  <text x="80" y="712" fill="#172522" font-size="30" font-weight="800">with nobody acting when the policy does not</text>
+  <text x="80" y="764" fill="#172522" font-size="30" font-weight="800">require a person.</text>
+
+  <path d="M48,860 H112" fill="none" stroke="#29755C" stroke-width="12" stroke-linecap="round"/>
+  <text x="128" y="870" fill="#172522" font-size="26" font-weight="700">Review and repair</text>
+  <path d="M460,860 H524" fill="none" stroke="#172522" stroke-width="12" stroke-linecap="round"/>
+  <text x="540" y="870" fill="#172522" font-size="26" font-weight="700">Policy check</text>
+  <rect x="820" y="844" width="64" height="28" rx="6" fill="#F3E6D4" stroke="#BE7835" stroke-width="4"/>
+  <text x="900" y="870" fill="#172522" font-size="26" font-weight="700">Merge with nobody acting</text>
+  <text x="48" y="960" fill="#6E6A62" font-size="24" font-weight="700">Layout is ours. Behavior is the Claude Ship docs. Not a screenshot.</text>
+  <text x="48" y="1024" fill="#6E6A62" font-size="24" font-weight="700">Vectoree Deploy is not on this path. It does not approve the pull request.</text>
+</svg>
