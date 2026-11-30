@@ -127,6 +127,9 @@ export function buildVectoreeAppUrl(href: string, contentTag: string): string {
   if (!isVectoreeMainHost(href)) return href;
   try {
     const parsed = new URL(href);
+    if (/^\/(privacy|terms)(\/|$)/i.test(parsed.pathname)) {
+      return href;
+    }
     if (!parsed.searchParams.has('utm_source')) {
       parsed.searchParams.set('utm_source', 'blog');
     }
