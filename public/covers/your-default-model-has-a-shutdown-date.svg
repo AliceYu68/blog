@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Your default model has a shutdown date</title>
+  <desc>Cover. December 2026 marks three shutdowns: 1 December retires listed image models on the API, 11 December retires GPT-5 and o3 on the API, and 23 December retires GPT-5.6 Sol from Chat and Sol and Terra from Work and Codex. The API copies of 5.6 have no listed shutdown date. Conceptual diagram, not a product screenshot.</desc>
+  <rect width="1600" height="900" fill="#F6F3EA"/>
+
+  <text x="80" y="108" fill="#29755C" font-size="30" font-weight="700" letter-spacing="3.8">DECEMBER 2026</text>
+  <text x="80" y="224" fill="#172522" font-size="76" font-weight="800" letter-spacing="-1.4">YOUR DEFAULT MODEL</text>
+  <text x="80" y="314" fill="#172522" font-size="76" font-weight="800" letter-spacing="-1.4">HAS A SHUTDOWN DATE</text>
+
+  <rect x="80" y="388" width="442" height="268" rx="22" fill="#29755C"/>
+  <text x="112" y="448" fill="#D7EBE2" font-size="22" font-weight="700" letter-spacing="2.2">API</text>
+  <text x="112" y="556" fill="#F6F3EA" font-size="96" font-weight="800">1</text>
+  <text x="184" y="556" fill="#F6F3EA" font-size="36" font-weight="800">DEC</text>
+  <text x="112" y="612" fill="#F6F3EA" font-size="28" font-weight="700">Image models</text>
+
+  <rect x="554" y="388" width="442" height="268" rx="22" fill="#172522"/>
+  <text x="586" y="448" fill="#29755C" font-size="22" font-weight="700" letter-spacing="2.2">API</text>
+  <text x="586" y="556" fill="#F6F3EA" font-size="96" font-weight="800">11</text>
+  <text x="708" y="556" fill="#F6F3EA" font-size="36" font-weight="800">DEC</text>
+  <text x="586" y="612" fill="#F6F3EA" font-size="28" font-weight="700">GPT-5 and o3</text>
+
+  <rect x="1028" y="388" width="492" height="268" rx="22" fill="#BE7835"/>
+  <text x="1060" y="448" fill="#F3E6D4" font-size="22" font-weight="700" letter-spacing="1.4">CHAT · WORK · CODEX</text>
+  <text x="1060" y="556" fill="#F6F3EA" font-size="96" font-weight="800">23</text>
+  <text x="1200" y="556" fill="#F6F3EA" font-size="36" font-weight="800">DEC</text>
+  <text x="1060" y="612" fill="#F6F3EA" font-size="28" font-weight="700">GPT-5.6 Sol and Terra</text>
+
+  <rect x="80" y="688" width="1440" height="132" rx="18" fill="#F3E6D4" stroke="#BE7835" stroke-width="6" stroke-dasharray="16 12"/>
+  <text x="112" y="746" fill="#172522" font-size="34" font-weight="800">API 5.6 HAS NO LISTED DATE</text>
+  <text x="112" y="790" fill="#172522" font-size="26" font-weight="700">gpt-5.6-sol and gpt-5.6-terra are not on this calendar</text>
+</svg>

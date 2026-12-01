@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" width="1600" height="1120" role="img" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Pin a slug beside its shutdown date and watch two lists</title>
+  <desc>A pinned slug sits next to a shutdown date and a GET /v1/models watch. A ChatGPT-signed-in Codex default points at the 23 December product-surface note. An API slug points at the deprecations table.</desc>
+  <defs>
+    <marker id="arrow-ink" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L17,9 L1,17 Z" fill="#172522"/>
+    </marker>
+    <marker id="arrow-warm" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L17,9 L1,17 Z" fill="#BE7835"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L17,9 L1,17 Z" fill="#29755C"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1120" fill="#F6F3EA"/>
+
+  <text x="72" y="68" fill="#29755C" font-size="26" font-weight="800" letter-spacing="2.8">PIN IT, THEN WATCH IT</text>
+
+  <!-- Pinned slug -->
+  <rect x="72" y="104" width="440" height="268" rx="22" fill="#F3E6D4" stroke="#172522" stroke-width="6"/>
+  <circle cx="440" cy="164" r="16" fill="#BE7835"/>
+  <rect x="432" y="176" width="16" height="34" rx="5" fill="#BE7835"/>
+  <text x="104" y="168" fill="#29755C" font-size="20" font-weight="800" letter-spacing="1.8">PINNED SLUG</text>
+  <text x="104" y="248" fill="#172522" font-size="56" font-weight="800">gpt-5</text>
+  <text x="104" y="312" fill="#172522" font-size="24" font-weight="700">The slug you graded</text>
+
+  <path d="M512,238 H556" fill="none" stroke="#172522" stroke-width="8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+
+  <!-- Shutdown date beside the pin -->
+  <rect x="572" y="104" width="440" height="268" rx="22" fill="#F3E6D4" stroke="#29755C" stroke-width="6"/>
+  <text x="604" y="168" fill="#29755C" font-size="20" font-weight="800" letter-spacing="1.8">SHUTDOWN DATE</text>
+  <text x="604" y="256" fill="#172522" font-size="64" font-weight="800">11 DEC</text>
+  <text x="604" y="316" fill="#172522" font-size="24" font-weight="700">Written next to the pin</text>
+
+  <path d="M1012,238 H1056" fill="none" stroke="#172522" stroke-width="8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+
+  <!-- GET /v1/models watch -->
+  <rect x="1072" y="104" width="456" height="268" rx="22" fill="#29755C"/>
+  <text x="1104" y="168" fill="#D7EBE2" font-size="20" font-weight="800" letter-spacing="1.8">WATCH</text>
+  <text x="1104" y="240" fill="#F6F3EA" font-size="40" font-weight="800">GET /v1/models</text>
+  <text x="1104" y="300" fill="#F6F3EA" font-size="24" font-weight="700">Read shutdown_date</text>
+
+  <text x="800" y="444" fill="#172522" font-size="22" font-weight="800" letter-spacing="1.6" text-anchor="middle">TWO DEFAULTS POINT AT TWO LISTS</text>
+
+  <!-- ChatGPT-signed-in Codex default -->
+  <rect x="72" y="488" width="680" height="176" rx="22" fill="#F3E6D4" stroke="#BE7835" stroke-width="6"/>
+  <text x="104" y="556" fill="#BE7835" font-size="22" font-weight="800" letter-spacing="1.4">CHATGPT-SIGNED-IN</text>
+  <text x="104" y="616" fill="#172522" font-size="40" font-weight="800">CODEX DEFAULT</text>
+
+  <path d="M412,664 V744" fill="none" stroke="#BE7835" stroke-width="8" stroke-linecap="round" marker-end="url(#arrow-warm)"/>
+
+  <rect x="72" y="756" width="680" height="248" rx="22" fill="#BE7835"/>
+  <text x="104" y="840" fill="#F6F3EA" font-size="48" font-weight="800">23 DECEMBER</text>
+  <text x="104" y="900" fill="#F6F3EA" font-size="30" font-weight="700">Product-surface note</text>
+  <text x="104" y="948" fill="#F3E6D4" font-size="26" font-weight="700">Chat, Work, and Codex</text>
+
+  <!-- API slug -->
+  <rect x="848" y="488" width="680" height="176" rx="22" fill="#F3E6D4" stroke="#29755C" stroke-width="6"/>
+  <text x="880" y="556" fill="#29755C" font-size="22" font-weight="800" letter-spacing="1.4">API CALL</text>
+  <text x="880" y="616" fill="#172522" font-size="40" font-weight="800">API SLUG</text>
+
+  <path d="M1188,664 V744" fill="none" stroke="#29755C" stroke-width="8" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+
+  <rect x="848" y="756" width="680" height="248" rx="22" fill="#29755C"/>
+  <text x="880" y="840" fill="#F6F3EA" font-size="44" font-weight="800">DEPRECATIONS</text>
+  <text x="880" y="896" fill="#F6F3EA" font-size="44" font-weight="800">TABLE</text>
+  <text x="880" y="952" fill="#D7EBE2" font-size="26" font-weight="700">Shutdown date, if one is listed</text>
+</svg>
