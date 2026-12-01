@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import { classifyPathname } from '../../lib/seo';
+
+const pathname = Astro.url.pathname;
+const normalizedPath =
+  pathname === '/' ? '/' : `/${pathname.replace(/^\/+|\/+$/g, '')}/`;
+const { page_type, post_slug } = classifyPathname(normalizedPath);
+
+const entries = await getCollection('docs');
+const matched = entries.find((entry) => {
+  const rawId = entry.id.replace(/\.(md|mdx)$/i, '');
+  const clean = rawId === 'index' ? '/' : `/${rawId.replace(/\/index$/, '')}/`;
+  return clean === normalizedPath;
+});
+
+const matchedData = matched?.data as { title?: string; category?: string; tags?: string[] } | undefined;
+
+const payload = {
+  site: 'blog' as const,
+  page_type,
+  post_slug,
+  post_title: matchedData?.title ?? 'Vectoree Blog',
+  post_category: matchedData?.category ?? '',
+  post_tags: matchedData?.tags ?? [],
+};
+---
+
+<script is:inline id="vt-analytics-meta" type="application/json" set:html={JSON.stringify(payload)} />
+<script>
+  import '../../scripts/analytics';
+</script>

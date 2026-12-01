@@ -20,6 +20,8 @@ export interface RelatedPost {
 
 export interface PostPage {
   id: string;
+  slug: string;
+  category?: string;
   title: string;
   description?: string;
   pageUrl: string;
@@ -115,8 +117,12 @@ export async function getPostPage(pathname: string, site?: URL): Promise<PostPag
 
   const pageUrl = site ? new URL(hrefFor(id), site).toString() : hrefFor(id);
 
+  const slug = id.replace(/^posts\//, '');
+
   return {
     id,
+    slug,
+    category: currentFields.category,
     title: currentFields.title,
     description: currentFields.description,
     pageUrl,

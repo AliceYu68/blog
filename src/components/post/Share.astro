@@ -1,22 +1,58 @@
 ---
+import { buildShareUrl } from '../../lib/seo';
+
 interface Props {
   title: string;
   url: string;
+  slug?: string;
+  category?: string;
 }
 
-const { title, url } = Astro.props;
-const shareText = `${title} ${url}`.trim();
+const { title, url, slug = '', category = '' } = Astro.props;
+const xUrl = buildShareUrl(url, 'x', slug);
+const linkedInUrl = buildShareUrl(url, 'linkedin', slug);
+const copyUrl = buildShareUrl(url, 'copy_link', slug);
+const shareText = `${title} ${xUrl}`.trim();
 const xHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
-const linkedInHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+const linkedInHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(linkedInUrl)}`;
 ---
 
 <section class="vt-share" aria-labelledby="vt-share-title">
   <h2 id="vt-share-title">Share this article</h2>
-  <p class="vt-share__note">If this was useful, pass it on. These links open the site’s own share page. No extra tracker.</p>
+  <p class="vt-share__note">If this was useful, pass it on.</p>
   <div class="vt-share__row">
-    <a href={xHref} rel="noopener noreferrer" target="_blank">Share on X</a>
-    <a href={linkedInHref} rel="noopener noreferrer" target="_blank">Share on LinkedIn</a>
-    <button data-vt-copy-link={url} type="button">Copy link</button>
+    <a
+      data-vt-share-category={category}
+      data-vt-share-channel="x"
+      data-vt-share-slug={slug}
+      data-vt-share-title={title}
+      href={xHref}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      Share on X
+    </a>
+    <a
+      data-vt-share-category={category}
+      data-vt-share-channel="linkedin"
+      data-vt-share-slug={slug}
+      data-vt-share-title={title}
+      href={linkedInHref}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      Share on LinkedIn
+    </a>
+    <button
+      data-vt-copy-link={copyUrl}
+      data-vt-share-category={category}
+      data-vt-share-channel="copy_link"
+      data-vt-share-slug={slug}
+      data-vt-share-title={title}
+      type="button"
+    >
+      Copy link
+    </button>
   </div>
 </section>
 
