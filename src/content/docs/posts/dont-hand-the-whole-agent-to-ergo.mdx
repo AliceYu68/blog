@@ -1,0 +1,170 @@
+---
+title: "Don't Hand the Whole Agent to Ergo Just Because the Weights Are Open"
+description: "Ergo-1.0 posts 74.2 on DeepSWE and 21.3 on Terminal-Bench Science. Keep the open-weights model on the steps those scores support, and escalate the rest."
+cover: /covers/dont-hand-the-whole-agent-to-ergo.svg
+category: challenge
+tags:
+  - models
+  - gateway
+  - agents
+sidebar:
+  label: "Ergo on the Steps It Earns"
+  order: 14
+nav:
+  "What did Amazon publish on 1 December?": "What did Amazon publish on 1 December?"
+  "Where does Ergo's own chart already split the work?": "Where does the chart split?"
+  "Why are open weights not a routing policy?": "What do open weights decide?"
+  "When is Ergo the right default anyway?": "When is Ergo the right default?"
+  "How do you try the split without rewriting the agent?": "How do you try the split?"
+  "Which steps are you handing to Ergo today?": "Which steps are you handing to Ergo?"
+faq:
+  - question: What is Amazon Ergo-1.0?
+    answer: An open-weights mixture-of-experts model for software engineering and agentic workflows, launched 1 December 2026. 1.1 trillion total parameters, 55 billion active per token, a 1 million token context window, and a 128K maximum output (131,072 tokens). Text in, text out. Knowledge cutoff May 2026. On Bedrock the lifecycle is Active, with at least 45 days of end-of-life notice.
+  - question: What does Bedrock charge for Ergo, including Turbo?
+    answer: Per million tokens, Global cross-Region Standard, Flex, and Batch are $1.00 input, $3.00 output, $0.03 cache read, and $1.25 cache write with a 30-minute TTL. US cross-Region is $1.10, $3.30, $0.033, and $1.375. Turbo mode is 2,200 output tokens per second on Trainium3SR, in limited preview. Amazon says Turbo pricing will be announced later.
+  - question: What does the open-weights license allow, and who owns a self-hosted deployment?
+    answer: The Amazon Ergo Open-Weights License is free of charge. You can run, fine-tune, modify, redistribute, and build Ergo into commercial products if you follow the acceptable use policy. Customers who fine-tune or self-host are responsible for evaluating and safeguarding that deployment, including runtime data and controls.
+  - question: Is Ergo already a Vectoree catalog slug?
+    answer: I could not verify that. On 2 December 2026 the CLI search required a project key, and I did not open the dashboard. Search the live catalog. If the search is empty, stay on vectoree/auto or another slug the search prints. Bedrock ids are amazon.ergo-1.0, us.amazon.ergo-1.0, and global.amazon.ergo-1.0.
+links:
+  - label: Which model should get which step?
+    href: /posts/which-model-gets-which-step/
+  - label: Why is a flagship default a tax?
+    href: /posts/flagship-models-are-a-tax/
+  - label: How do you call models through one gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+Amazon published [Ergo-1.0](https://www.aboutamazon.com/amazon-ergo) on 1 December 2026 as an open-weights model for software engineering and agentic workflows. On Bedrock, Global cross-Region inference is $1 per million input tokens and $3 per million output tokens. The launch post and the [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) say it serves over 400 output tokens per second on Trainium3. I read both pages, plus the [product](https://aws.amazon.com/products/ergo/) and [pricing](https://aws.amazon.com/products/ergo/pricing/) pages, on 2 December 2026, morning, Asia/Shanghai.
+
+The highlighted charts in that launch post already split the work. DeepSWE pass@1, Amazon's run: Ergo **74.2**, ranked #2 on that chart, with Kimi K3.1 Pro at 77.9, Opus 5.5 at 71.3, and GPT-6 Astra at 71.2. AutomationBench-AA, marked † for an independently run public leaderboard: Ergo **70.0**, also #2 on that chart, with Kimi at 73.3, Opus 5.5 at 69.5, and Astra at 68.5. Terminal-Bench Science 0.1 pass@1, Amazon's run: Ergo **21.3**, ranked #4 on that chart, with Astra at 67.9, Opus 5.5 at 61.2, and Kimi at 35.7.
+
+Pasting one new slug onto every step is the easy response to an open-weights model at $1 / $3. Put Ergo on the steps those rows support. Send the Science row, the long-horizon row, and the held-out judgments to another slug. Downloadable weights mean you can run the model. The config still has to name the step.
+
+<CtaRow />
+
+## What did Amazon publish on 1 December?
+
+Ergo is a mixture-of-experts transformer. Each token uses 55 billion of 1.1 trillion parameters. The context window is 1 million tokens. Maximum output is 128K tokens, which the model card writes as 131,072. Input and output are text. The knowledge cutoff is May 2026. Bedrock lists the lifecycle as Active and promises at least 45 days of notice before end of life.
+
+The launch post says Ergo ranks first among U.S. open-weights models on all seven coding benchmarks Amazon reports, and first or second among all open-weights models in that comparison. The [product page](https://aws.amazon.com/products/ergo/) names those seven: DeepSWE, FrontierSWE v2, Terminal-Bench 4.0, ProgramBench, and three held-out FMR-Bench rows (AI SWE, Ultra Long Horizon, Code Quality). It also says Ergo ranks first on four of the seven among all open-weights models compared. Terminal-Bench Science is filed under "Science and ML" in the full table. It is outside that seven.
+
+| | Global cross-Region | US cross-Region |
+| --- | --- | --- |
+| Input, per 1M tokens | $1.00 | $1.10 |
+| Output, per 1M tokens | $3.00 | $3.30 |
+| Cache read, per 1M tokens | $0.03 | $0.033 |
+| Cache write, 30-minute TTL | $1.25 | $1.375 |
+
+Standard, Flex, and Batch are the same rate on each profile. The launch post's "$1 input, $0.03 cached input, $3 output" line matches Global cross-Region. The cache-write and US rates are on the model card and the pricing page. The product page states output speed as 400 tokens per second. The launch post and the model card say over 400.
+
+Amazon calls that speed "more than twice as fast as comparable models" and the price "a fraction of the cost of models with similar capabilities." The comparison set is unnamed. On FMR-Bench AI SWE, Amazon names one pair: Ergo averages 14.3 minutes and $1.41 per task, against Kimi K3.1 Pro at 21.7 minutes and $1.58. Amazon summarizes that pair as 50% faster and about 10% lower cost. That measurement is theirs, on their held-out set.
+
+Turbo mode runs on Trainium3SR at 2,200 output tokens per second, in limited preview. Amazon says pricing will be announced later.
+
+Bedrock model ids are `amazon.ergo-1.0`, `us.amazon.ergo-1.0`, and `global.amazon.ergo-1.0`. The model card says Ergo is available through US Geo and Global cross-Region inference only. In-Region inference is not supported. If you need the request to stay inside one Region, these profiles do not offer that. The published US Geo table lists `us-east-2` as the destination for `us-east-1`, `us-east-2`, `us-west-1`, and `us-west-2`, and tells you to call `GetInferenceProfile` for the current routing.
+
+On Bedrock, Amazon says Ergo runs with zero data retention: prompts and outputs are not stored and are not used to train models. It runs on the Nitro System with zero operator access. Guardrails are optional. The model card says the weights are also on Hugging Face. Customers who fine-tune or self-host are responsible for evaluating and safeguarding that deployment, including runtime data and controls. A Bedrock call still sends the prompt to AWS. Hosting the weights yourself is a separate contract. [Inkling 2 Mini: Audit Your Tools Before Calling Your Agent Private](/posts/inkling-2-mini-local-agent-privacy/) is the tool audit for that local path.
+
+The license is the Amazon Ergo Open-Weights License, free of charge. You can run, fine-tune, modify, redistribute, and build Ergo into commercial products, as long as you follow the acceptable use policy. Amazon calls the release a fully open-weights model. The terms you can ship against are that license and its acceptable use policy.
+
+The model card lists Claude Code (through a LiteLLM proxy), Codex, Kiro, and OpenCode as compatible harnesses. Supported Bedrock features include streaming, implicit and explicit prompt caching, client-side tool use, server-side web search, structured outputs, system prompts, invocation logs, Guardrails, summarized reasoning, batch, and application inference profiles. Not supported: Knowledge Bases, intelligent prompt routing, count tokens, and watermarking.
+
+## Where does Ergo's own chart already split the work?
+
+Amazon labels unmarked cells as its own runs and † cells as independently run public leaderboards. FMR-Bench is Amazon's held-out work from its own businesses. Amazon says that training data was kept out. I did not re-run any of this.
+
+| Benchmark | Who scored the Ergo cell | Ergo | Kimi K3.1 Pro | Opus 5.5 | GPT-6 Astra |
+| --- | --- | --- | --- | --- | --- |
+| DeepSWE pass@1 | Amazon's run | 74.2 | 77.9 | 71.3 | 71.2 |
+| AutomationBench-AA | † public leaderboard | 70.0 | 73.3 | 69.5 | 68.5 |
+| Terminal-Bench Science 0.1 pass@1 | Amazon's run | 21.3 | 35.7 | 61.2 | 67.9 |
+| FMR-Bench AI SWE pass@1 | Amazon held-out | 65.4 | 58.6 | 85.3 | 80.8 |
+
+![Four Amazon benchmarks on one 0 to 100 scale. DeepSWE pass@1, Amazon's run: Ergo 74.2, Kimi K3.1 Pro 77.9, Opus 5.5 71.3, GPT-6 Astra 71.2. AutomationBench-AA, independent leaderboard: Ergo 70.0, Kimi 73.3, Opus 5.5 69.5, Astra 68.5. Terminal-Bench Science 0.1 pass@1, Amazon's run: Ergo 21.3, Kimi 35.7, Opus 5.5 61.2, Astra 67.9. FMR-Bench AI SWE pass@1, Amazon held-out: Ergo 65.4, Kimi 58.6, Opus 5.5 85.3, Astra 80.8.](/posts/dont-hand-the-whole-agent-to-ergo/01-benchmark-split.svg)
+
+On DeepSWE and AutomationBench-AA, Ergo sits with the models Amazon drew in the highlighted bars. On Terminal-Bench Science, Ergo is 21.3, Astra is 67.9, and Opus 5.5 is 61.2. Kimi, the open-weights leader on that highlighted chart, is 35.7. Ergo is behind Kimi on that row as well. Keep 21.3 next to any plan that would send every agent step to this model.
+
+The full table on the same page also lists Fable 5.2, which is not drawn in those three highlighted bar charts. Fable 5.2 is 75.2 on DeepSWE, 76.4 † on AutomationBench-AA, 70.2 on Terminal-Bench Science, and 78.7 on FMR-Bench AI SWE. Amazon's "#2" and "#4" labels are ranks among the models drawn in the highlighted charts. On the full table, Fable 5.2 scores above Ergo on all four of these rows.
+
+FMR-Bench AI SWE is the held-out set from Amazon's businesses. Ergo at 65.4 is the best open-weights score they report there. Inkling 2 Small is 51.3. GPT-5.5 is 55.3 and Opus 4.8 is 40.8. Opus 5.5 is 85.3 and GPT-6 Astra is 80.8.
+
+Two other public coding rows in the seven show the same shape. FrontierSWE v2: Ergo 31.5, the best open-weights score in the table, against Astra 65.5 † and Opus 5.5 62.3 †. ProgramBench, "Almost resolved": Ergo 23.5, Kimi 24.1, Astra 54.8, Opus 5.5 68.8. Terminal-Bench 4.0 pass@1: Ergo 46.2, Kimi 63.3, Astra 58.3, Opus 5.5 65.2 †. Ultra Long Horizon, held out: Ergo 20.5, best open-weights in the table, against Astra 44.9 and Opus 5.5 60.1. A first-place open-weights rank can still be a wide gap to the closed models in the next columns.
+
+## Why are open weights not a routing policy?
+
+The license answers a deployment question. You may run Ergo, fine-tune it, modify it, redistribute it, and ship it in a product, under the acceptable use policy. You may call it on Bedrock under the zero-data-retention terms above, or you may host the weights and take on the evaluation duty Amazon assigns to that choice. The agent's step list is a separate config.
+
+A single `amazon.ergo-1.0` in the agent config assigns every step to Ergo. The $1 / $3 rate makes that assignment look thrifty. Repository work in the DeepSWE band is where Ergo is close to the highlighted field. A science or long-horizon step is the 21.3 row and the 20.5 Ultra Long Horizon row.
+
+Intelligent prompt routing is on the unsupported list for this model, so the branch stays in your caller. Count tokens is on that list too. Read usage from the response you already got. The split lives in the caller: one config the agent and the app both read, and a different slug when the step changes. [The Real Cost of Switching Models](/posts/the-real-cost-of-switching-models/) is what you pay in context and evals after the string changes. This page is about which string belongs on which step.
+
+[Flagship Models Are a Tax](/posts/flagship-models-are-a-tax/) keeps an expensive frontier slug for escalation. The habit in front of this chart is Ergo on every step because the weights are open and Bedrock is $1 / $3.
+
+<PostLink href="/posts/flagship-models-are-a-tax/">Where does the flagship-as-default mistake sit next to this one?</PostLink>
+
+## When is Ergo the right default anyway?
+
+Self-hosting and Bedrock's zero data retention do increase control. On Bedrock, Amazon says it does not store prompts or outputs, does not train on them, and does not give operators access. The request still goes to AWS. A process on your own hardware that loads the weights is a separate contract, and you own its tools, logs, and fallbacks.
+
+For cost-sensitive software engineering and agent glue, Ergo can be the right first call. DeepSWE at 74.2 and AutomationBench-AA at 70.0 are the rows that support that. On Amazon's held-out AI SWE tasks, 65.4 is ahead of the other open-weights scores they printed, and ahead of GPT-5.5 at 55.3 and Opus 4.8 at 40.8. Amazon's own timing on that set is 14.3 minutes and $1.41 per task for Ergo. If your logs look like that work, start those steps on Ergo once search prints a slug.
+
+The other rows stay at the scores in the table. Terminal-Bench Science is 21.3, against Astra at 67.9 and Opus 5.5 at 61.2. FMR-Bench AI SWE is 65.4, against Opus 5.5 at 85.3 and Astra at 80.8. Ultra Long Horizon is 20.5, against Opus 5.5 at 60.1 and Astra at 44.9. Unmarked scores are Amazon's runs. † scores come from independently run public leaderboards. Your tasks can land somewhere else, so log task id, slug, and tokens before you treat the launch chart as the default for every step. If you cannot say which row a step resembles, leave that step off a pinned Ergo slug.
+
+## How do you try the split without rewriting the agent?
+
+Put the model id in one place. Point an OpenAI-compatible SDK at `https://vectoree.ai/api/v1` and keep the project key on the server that makes the call. The samples on this blog read `VECTOREE_API_KEY`. Leave the key out of prompts, out of the browser, and out of any `NEXT_PUBLIC_` name. The [Model Gateway docs](https://docs.vectoree.ai/models) describe the same base URL, and `vectoree/auto` when you omit a slug or want a catalog route.
+
+Search before you pin anything:
+
+```bash
+npx @vectoree/cli ai models search ergo
+```
+
+On 2 December 2026 the CLI stopped before any model list came back:
+
+```text
+Error: No API key. Run `vectoree link` or set VECTOREE_API_KEY.
+```
+
+I did not link a project, and I did not open the dashboard. The public changelog is still [1.0.6, 23 November 2026](https://docs.vectoree.ai/changelog). It names models through that date and does not mention Ergo. Search on a linked project anyway, and copy the slug it prints. If the search is empty, stay on `vectoree/auto` or another slug that search prints. On Vectoree, the slug is whatever that search returns. `amazon.ergo-1.0`, `us.amazon.ergo-1.0`, and `global.amazon.ergo-1.0` are the Bedrock ids.
+
+Use Ergo, once listed, for steps in the shape of the close rows: repository work in the DeepSWE band, and professional agent tasks in the AutomationBench-AA band. Start Terminal-Bench Science, ultra-long-horizon work, and judgments where you need the current closed band on FMR-Bench AI SWE on a frontier slug that search lists. Log task id, slug, and token counts on your own ticket.
+
+```ts
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://vectoree.ai/api/v1",
+  apiKey: process.env.VECTOREE_API_KEY,
+});
+
+const ergo = process.env.VECTOREE_ERGO_SLUG ?? "vectoree/auto";
+const frontier = process.env.VECTOREE_FRONTIER_SLUG ?? "vectoree/auto";
+
+// DeepSWE-shaped repo work and AutomationBench-shaped tasks: ergo.
+// Science, ultra-long horizon, or a judgment in the current closed band: frontier.
+const model = step.needsFrontier ? frontier : ergo;
+
+const completion = await client.chat.completions.create({
+  model,
+  messages: [{ role: "user", content: step.prompt }],
+});
+```
+
+[Which Model Gets Which Step](/posts/which-model-gets-which-step/) is the longer card for assigning those roles. The snippet follows the rows above: Ergo on the close ones, a frontier slug on Science and on judgments that need the current closed band.
+
+![Left: repo edits, tool glue, science, long-horizon work, and judgment all go to amazon.ergo-1.0. Right: DeepSWE-shaped and AutomationBench-shaped steps go to Ergo if search lists it. Science, ultra-long horizon, and hard judgment go to a frontier slug from search. An empty search stays on vectoree/auto. One key, base URL https://vectoree.ai/api/v1.](/posts/dont-hand-the-whole-agent-to-ergo/02-one-slug-versus-split.svg)
+
+<PostLink href="/posts/which-model-gets-which-step/">Which model should get which step once Ergo is only one of the slugs?</PostLink>
+
+<PostLink href="/posts/call-models-through-vectoree-gateway/">How do you keep that split on one project key?</PostLink>
+
+## Which steps are you handing to Ergo today?
+
+After reading Ergo's Terminal-Bench Science 21.3 against Astra's 67.9, would you still paste Ergo into every step, or only the ones the chart supports?
+
+Reply with the steps, and the scores you are willing to live with, to [@VectoreeAI](https://x.com/VectoreeAI).
