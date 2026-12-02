@@ -1,12 +1,18 @@
 # Vectoree Blog
 
-> Product updates and guides for https://vectoree.ai
+Opinionated writing on AI models, agents, and gateways.
 
-- Site: https://blog.vectoree.ai
-- Source theme: [Astro Theme Lotus](https://astro.build/themes/details/lotus/)
-- Product docs (API / SDK): https://docs.vectoree.ai
+https://blog.vectoree.ai
 
-`https://vectoree.ai/blog` should 301 to this host (Cloudflare on the app zone).
+- Product: https://vectoree.ai
+- Docs: https://docs.vectoree.ai
+
+## Latest posts
+
+- [Don't Hand the Whole Agent to Ergo Just Because the Weights Are Open](https://blog.vectoree.ai/posts/dont-hand-the-whole-agent-to-ergo/)
+- [Your Default Model Has a Shutdown Date](https://blog.vectoree.ai/posts/your-default-model-has-a-shutdown-date/)
+- [Claude Ship: Keep Merge Approval Off the Default Path](https://blog.vectoree.ai/posts/claude-ship-keep-approval-off-the-default-path/)
+- [Skills over MCP: Pin the Playbook Before the Server Updates It](https://blog.vectoree.ai/posts/skills-over-mcp-pin-the-playbook/)
 
 ## Operators: publish a post
 
@@ -33,6 +39,10 @@ pnpm preview
 GitHub Actions (`.github/workflows/site.yml`) builds with pnpm and publishes to
 GitHub Pages. Enable Pages → Source: **GitHub Actions**, then set custom domain
 `blog.vectoree.ai` (CNAME file is already in `public/`).
+
+`https://vectoree.ai/blog` should 301 to https://blog.vectoree.ai (Cloudflare on the app zone).
+
+Source theme: [Astro Theme Lotus](https://astro.build/themes/details/lotus/).
 
 ## Layout
 
