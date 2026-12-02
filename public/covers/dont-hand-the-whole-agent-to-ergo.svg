@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Don't hand the whole agent to Ergo</title>
+  <desc>Cover. Amazon's 1 December 2026 Ergo launch. DeepSWE pass@1, Amazon's run: Ergo 74.2. Terminal-Bench Science 0.1 pass@1, Amazon's run: Ergo 21.3, GPT-6 Astra 67.9. Bedrock Global cross-Region price: $1 per million input tokens and $3 per million output tokens.</desc>
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.15" fill="#d8ff00"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#101010"/>
+  <polygon points="1180,0 1600,0 1600,320" fill="url(#dots)"/>
+  <rect x="0" y="760" width="1600" height="140" fill="#161616"/>
+
+  <text x="80" y="88" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">CHALLENGE</text>
+  <text x="1520" y="88" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="end">1 DECEMBER 2026</text>
+
+  <text x="80" y="200" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="700">Don't hand the whole</text>
+  <text x="80" y="278" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="700">agent to Ergo.</text>
+  <text x="80" y="348" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="500">Bedrock Global: $1 in, $3 out. Science pass@1 is 21.3.</text>
+
+  <rect x="80" y="400" width="680" height="320" fill="#d8ff00"/>
+  <text x="116" y="458" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2">TERMINAL-BENCH SCIENCE 0.1</text>
+  <text x="116" y="560" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="108" font-weight="700">21.3</text>
+  <text x="116" y="620" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">Ergo pass@1, Amazon's run</text>
+  <text x="116" y="668" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">GPT-6 Astra on that row: 67.9</text>
+
+  <rect x="840" y="400" width="680" height="320" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
+  <text x="876" y="458" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2">DEEPSWE PASS@1 · AMAZON'S RUN</text>
+  <text x="876" y="560" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="108" font-weight="700">74.2</text>
+  <text x="876" y="628" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">Kimi K3.1 Pro 77.9</text>
+  <text x="876" y="672" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">Opus 5.5 71.3 · Astra 71.2</text>
+
+  <text x="80" y="818" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Amazon's published scores. Bedrock Global cross-Region: $1 input and $3 output per million tokens.</text>
+  <text x="80" y="858" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Highlighted Science chart rank #4. Highlighted DeepSWE chart rank #2. Not a Vectoree eval.</text>
+</svg>

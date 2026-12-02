@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1240" width="1600" height="1240" role="img">
+  <title>Ergo's published scores split by benchmark</title>
+  <desc>Four benchmarks, same 0 to 100 scale. DeepSWE pass@1, Amazon run: Ergo 74.2, Kimi K3.1 Pro 77.9, Opus 5.5 71.3, GPT-6 Astra 71.2. AutomationBench-AA, independent public leaderboard: Ergo 70.0, Kimi 73.3, Opus 5.5 69.5, Astra 68.5. Terminal-Bench Science 0.1 pass@1, Amazon run: Ergo 21.3, Kimi 35.7, Opus 5.5 61.2, Astra 67.9. FMR-Bench AI SWE pass@1, Amazon held-out: Ergo 65.4, Kimi 58.6, Opus 5.5 85.3, Astra 80.8.</desc>
+  <rect width="1600" height="1240" fill="#101010"/>
+  <text x="64" y="68" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.4">AMAZON ERGO LAUNCH · 1 DECEMBER 2026 · HIGHER IS BETTER</text>
+  <text x="64" y="128" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="44" font-weight="700">The same chart already splits</text>
+  <text x="64" y="176" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Bar length is the published score. 0 to 100 on every row. Science is the short Ergo bar.</text>
+
+  <rect x="64" y="204" width="22" height="22" fill="#d8ff00"/>
+  <text x="96" y="222" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Ergo</text>
+  <rect x="180" y="204" width="22" height="22" fill="#8a8a82"/>
+  <text x="212" y="222" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Kimi K3.1 Pro</text>
+  <rect x="400" y="204" width="22" height="22" fill="#c8c8be"/>
+  <text x="432" y="222" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Opus 5.5</text>
+  <rect x="580" y="204" width="22" height="22" fill="#f3f3ec"/>
+  <text x="612" y="222" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">GPT-6 Astra</text>
+
+  <text x="64" y="292" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.4">DEEPSWE PASS@1 · AMAZON RUN · HIGHLIGHTED CHART RANK #2</text>
+  <text x="64" y="336" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Ergo</text>
+  <rect x="250" y="316" width="608" height="26" fill="#d8ff00"/>
+  <text x="870" y="336" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">74.2</text>
+  <text x="64" y="372" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Kimi</text>
+  <rect x="250" y="352" width="639" height="26" fill="#8a8a82"/>
+  <text x="901" y="372" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">77.9</text>
+  <text x="64" y="408" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Opus</text>
+  <rect x="250" y="388" width="585" height="26" fill="#c8c8be"/>
+  <text x="847" y="408" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">71.3</text>
+  <text x="64" y="444" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Astra</text>
+  <rect x="250" y="424" width="584" height="26" fill="#f3f3ec"/>
+  <text x="846" y="444" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">71.2</text>
+
+  <text x="64" y="512" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.4">AUTOMATIONBENCH-AA · INDEPENDENT LEADERBOARD · HIGHLIGHTED CHART RANK #2</text>
+  <text x="64" y="556" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Ergo</text>
+  <rect x="250" y="536" width="574" height="26" fill="#d8ff00"/>
+  <text x="836" y="556" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">70.0</text>
+  <text x="64" y="592" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Kimi</text>
+  <rect x="250" y="572" width="601" height="26" fill="#8a8a82"/>
+  <text x="863" y="592" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">73.3</text>
+  <text x="64" y="628" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Opus</text>
+  <rect x="250" y="608" width="570" height="26" fill="#c8c8be"/>
+  <text x="832" y="628" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">69.5</text>
+  <text x="64" y="664" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Astra</text>
+  <rect x="250" y="644" width="562" height="26" fill="#f3f3ec"/>
+  <text x="824" y="664" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">68.5</text>
+
+  <rect x="48" y="700" width="1504" height="210" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="64" y="736" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.4">TERMINAL-BENCH SCIENCE 0.1 PASS@1 · AMAZON RUN · HIGHLIGHTED CHART RANK #4</text>
+  <text x="64" y="780" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Ergo</text>
+  <rect x="250" y="760" width="175" height="26" fill="#d8ff00"/>
+  <text x="437" y="780" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">21.3</text>
+  <text x="64" y="816" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Kimi</text>
+  <rect x="250" y="796" width="293" height="26" fill="#8a8a82"/>
+  <text x="555" y="816" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">35.7</text>
+  <text x="64" y="852" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Opus</text>
+  <rect x="250" y="832" width="502" height="26" fill="#c8c8be"/>
+  <text x="764" y="852" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">61.2</text>
+  <text x="64" y="888" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Astra</text>
+  <rect x="250" y="868" width="557" height="26" fill="#f3f3ec"/>
+  <text x="819" y="888" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">67.9</text>
+
+  <text x="64" y="968" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.2">FMR-BENCH AI SWE PASS@1 · AMAZON HELD-OUT · BEST OPEN-WEIGHTS SCORE THEY REPORT</text>
+  <text x="64" y="1012" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Ergo</text>
+  <rect x="250" y="992" width="536" height="26" fill="#d8ff00"/>
+  <text x="798" y="1012" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">65.4</text>
+  <text x="64" y="1048" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Kimi</text>
+  <rect x="250" y="1028" width="481" height="26" fill="#8a8a82"/>
+  <text x="743" y="1048" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">58.6</text>
+  <text x="64" y="1084" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Opus</text>
+  <rect x="250" y="1064" width="699" height="26" fill="#c8c8be"/>
+  <text x="961" y="1084" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">85.3</text>
+  <text x="64" y="1120" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Astra</text>
+  <rect x="250" y="1100" width="663" height="26" fill="#f3f3ec"/>
+  <text x="925" y="1120" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">80.8</text>
+
+  <text x="64" y="1176" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">Unmarked DeepSWE, Science, and FMR-Bench cells are Amazon's runs. AutomationBench-AA is an independently run public leaderboard.</text>
+  <text x="64" y="1208" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">Widths use 8.2px per point. The full launch table also lists other models. This drawing does not.</text>
+</svg>
