@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Don't treat Gemini 4 Live's 0.39-second greeting as a finished ticket</title>
+  <desc>Cover. Google's 2 December 2026 Gemini 4 Live launch. Time to First Audio 0.39 seconds, from over a second on Gemini 3.8 Live. Tau Voice v2 at high thinking: 79.6 percent, up from 65.1 percent on Gemini 3.8 Live. Google's published numbers.</desc>
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.15" fill="#d8ff00"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#101010"/>
+  <polygon points="1180,0 1600,0 1600,320" fill="url(#dots)"/>
+  <rect x="0" y="760" width="1600" height="140" fill="#161616"/>
+
+  <text x="80" y="88" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">CHALLENGE</text>
+  <text x="1520" y="88" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="end">2 DECEMBER 2026</text>
+
+  <text x="80" y="200" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700">The 0.39-second hello</text>
+  <text x="80" y="278" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700">is the greeting.</text>
+  <text x="80" y="348" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="500">Tau Voice v2 79.6%, from 65.1% on Gemini 3.8 Live.</text>
+
+  <rect x="80" y="400" width="680" height="320" fill="#d8ff00"/>
+  <text x="116" y="458" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2">TIME TO FIRST AUDIO</text>
+  <text x="116" y="560" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="108" font-weight="700">0.39s</text>
+  <text x="116" y="620" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">Gemini 4 Live, Google's figure</text>
+  <text x="116" y="668" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">Gemini 3.8 Live: over a second</text>
+
+  <rect x="840" y="400" width="680" height="320" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
+  <text x="876" y="458" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2">TAU VOICE V2 · HIGH THINKING</text>
+  <text x="876" y="560" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="108" font-weight="700">79.6%</text>
+  <text x="876" y="628" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">Gemini 4 Live, Google's score</text>
+  <text x="876" y="672" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">Gemini 3.8 Live on that score: 65.1%</text>
+
+  <text x="80" y="818" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Google's published numbers, 2 December 2026. More than 3x faster to first audio.</text>
+  <text x="80" y="858" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Pareto claim is Google's, at high thinking. Not a Vectoree eval.</text>
+</svg>
