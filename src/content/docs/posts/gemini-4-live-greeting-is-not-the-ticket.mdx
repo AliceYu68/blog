@@ -1,0 +1,195 @@
+---
+title: "Don't Treat Gemini 4 Live's 0.39-Second Greeting as a Finished Ticket"
+description: "Google's 2 December 2026 launch cuts Time to First Audio to 0.39 seconds and raises Tau Voice v2 to 79.6%. Keep the live model on the conversation, and send the tool work elsewhere."
+cover: /covers/gemini-4-live-greeting-is-not-the-ticket.svg
+category: challenge
+tags:
+  - models
+  - gateway
+  - agents
+sidebar:
+  label: "0.39s Greeting"
+  order: 8
+nav:
+  "What Google shipped on 2 December": "What did Google ship on 2 December?"
+  "First audio and the rest of the ticket": "Why is first audio the greeting?"
+  "What thinking_level already splits": "What does thinking_level already split?"
+  "When one Live session is the right default": "When is one Live session enough?"
+  "Keep the voice, move the ticket": "How do you keep the voice and move the ticket?"
+  "Which step is still riding the greeting?": "Which step is still riding the greeting?"
+faq:
+  - question: What is Gemini 4 Live?
+    answer: Gemini 4 Live (gemini-4-live) is Google's unified real-time audio model on the Gemini Live API, announced 2 December 2026 by Bo Li and Evan Crew for the Gemini Audio Team. Time to First Audio is 0.39 seconds, from over a second on Gemini 3.8 Live. At high thinking, Google reports Tau Voice v2 at 79.6%, up from 65.1%.
+  - question: What does the paid tier charge for gemini-4-live?
+    answer: Per million tokens, input is $0.75 for text, $3.00 or $0.005/min for audio, and $1.00 or $0.002/min for image or video. Output, including thinking tokens, is $4.50 for text and $12.00 or $0.018/min for audio. The table lists both output rates and does not say which one a thinking token uses. Free-tier tokens are free of charge, and Google marks "Used to improve our products" as Yes. Paid tier is No.
+  - question: Does Vectoree proxy the Gemini Live API or list gemini-4-live?
+    answer: I could not verify either. On 3 December 2026 a catalog search required a project key, and the public changelog (1.0.6, 23 November 2026) does not mention Gemini 4 Live. Keep the voice session on Google's Live API. Use one Vectoree project key at https://vectoree.ai/api/v1 for tool results, auth, Postgres, storage, and text-model steps. Stay on vectoree/auto until search prints a slug.
+  - question: When should one Live session stay the default?
+    answer: When the product is the conversation and the tools fit that session. MINIMAL supports blocking calls. LOW, MEDIUM, and HIGH require non-blocking calls. Code execution, structured outputs, context caching, and URL context are unsupported. Translation belongs on gemini-4-live-translate, which has its own rate card.
+links:
+  - label: What did the Gemini 3.8 Live post already cover?
+    href: /posts/gemini-3-8-live-real-time-voice-agents/
+  - label: Which model should get which step?
+    href: /posts/which-model-gets-which-step/
+  - label: Why is a flagship default a tax?
+    href: /posts/flagship-models-are-a-tax/
+  - label: How do you call models through one gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+Google published [Gemini 4 Live and Gemini 4 Live Translate](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/) on 2 December 2026. Bo Li and Evan Crew wrote the post for the Gemini Audio Team. I read it with the [`gemini-4-live` model page](https://aistudio.google.com/docs/models/gemini-4-live), the [pricing page](https://aistudio.google.com/docs/pricing), the [changelog](https://aistudio.google.com/docs/changelog), the [deprecations page](https://aistudio.google.com/docs/deprecations), and the [Gemini 4 Audio model card](https://deepmind.google/models/model-cards/gemini-4-audio/) on 3 December 2026, morning, Asia/Shanghai.
+
+Time to First Audio is **0.39 seconds**, down from over a second on Gemini 3.8 Live. Google calls that cut more than 3x. At high thinking, Google reports Tau Voice v2 at **79.6%**, up from **65.1%** on Gemini 3.8 Live, and says Gemini 4 Live sits on the Pareto frontier of speed and reasoning quality. Those two gains are real on the pages Google published. I did not re-run them.
+
+0.39 seconds is the wait before the model starts speaking. Keep `gemini-4-live` on that spoken turn. Send tool work, hard reasoning, auth, and data to a backend, or to another model, when the step needs code execution, a schema, or a write.
+
+[Gemini 3.8 Live: Building Real-Time Voice Agents](/posts/gemini-3-8-live-real-time-voice-agents/) introduced the Live API as a voice layer. The limits below belong to the 2 December model.
+
+<CtaRow />
+
+## What Google shipped on 2 December
+
+`gemini-4-live` is one model on the Gemini Live API. The model page says it replaces both Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking. Omit `thinking_level`, or set `MINIMAL`, for the fast default. Set `LOW`, `MEDIUM`, or `HIGH` for background reasoning on that same endpoint. Token pricing stays the same as Gemini 3.8 Live. Paid-tier TPM limits increase, and the page does not print the new numbers.
+
+Inputs are text, images, audio, and video. Outputs are text and audio. Token limits are 131,072 in and 65,536 out. The model card describes that window as up to 128K in and 64K out, and it dates the knowledge cutoff to January 2025.
+
+| Supported | Not supported |
+| --- | --- |
+| Audio generation | Code execution |
+| Function calling | Structured outputs |
+| Grounding with Google Search | Context caching |
+| Live API | URL context |
+| Thinking | File search, Maps grounding, image generation, Batch, Flex, Priority, designed voices |
+
+Google also opened an extended voice library: more than 2,000 preset voices in Google AI Studio and the Live API, listed at `GET /v1beta/voices?type=prebuilt`. Custom voice replication is for Tier 3 projects, with verbal consent verification and safety guardrails. Designed voices are on the unsupported list. In the Gemini app, the new voices include local accents from the U.S., U.K., India, Indonesia, South Korea, and Brazil.
+
+Proactive video watches a live camera or screen feed and speaks when the scene changes. AI Studio has a toggle. The Live API preview takes `proactive_video=True` in the proactivity config. You can change instructions or tools mid-session with `send_context_update` (`BidiGenerateContentContextUpdate`) without reconnecting. Telephony voice activity detection is upgraded. With proactive video on, Google says Gemini 4 Live leads among reported scores of streaming-capable systems on OmniInteract and ProactiveVideoQA. Those scores are drawn as images.
+
+Gemini 4 Live Translate is a second model, `gemini-4-live-translate`. The changelog counts more than 70 languages and 4,900+ language pairs. Initial wait time drops roughly in half versus Gemini 3.5 Live Translate, from over three seconds to under two, with automatic echo reduction. Instant voice replication, meaning speaker matching, is the default. The extended library is optional through `speechConfig`. Voices from the Voices API are not supported. Tier 2 and Tier 3 rate limits are higher. The changelog does not print those caps either.
+
+Google's translate eval is 1,500 speech segments and 12 language pairs from FLORAS, ACL 60/60, and MCIF. Google says the model sits on the Pareto frontier among evaluated models for quality and latency, with the fastest start time, natural voice quality, the highest speaker similarity, and consistent voice output. The metrics it names are S2S AutoMQM, UTMOSv2, WavLM Similarity, WavLM Consistency, Start Offset, and S2S YAAL. Those chart values are images. The figures quoted here are the ones printed as text.
+
+Where you can call them, from the launch post:
+
+| | Gemini 4 Live | Gemini 4 Live Translate |
+| --- | --- | --- |
+| People | Gemini app, Search Live, intelligent eyewear (pre-order now, on shelves 10 December) | Google Translate on Android and iOS, eyewear initially in the U.S. and Korea, Google Meet speech translation for eligible Google AI subscribers |
+| Developers | Preview in Antigravity, Google AI Studio, and the Gemini Live API. Custom voice replication for Tier 3 | Gemini Live API and Google AI Studio |
+| Enterprises | Coming soon in Gemini for business via API | Coming soon in Gemini for business via API, and in Google Meet for eligible Workspace subscribers |
+
+In Antigravity, Gemini 4 Live runs native voice mode on the desktop app and the CLI. You can brainstorm, start multi-file work, debug hands free, hear progress, interrupt, and verbally approve a routine step. High-impact actions still require a click.
+
+Every audio stream from both models carries an imperceptible SynthID watermark. The [model card](https://deepmind.google/models/model-cards/gemini-4-audio/) is where Google points for evaluations, custom-voice safeguards, and safety testing. Google names LiveKit, Agora, and Stream as platforms that connect the Live API to phone lines, web apps, and live video streams.
+
+## First audio and the rest of the ticket
+
+When a request needs multi-step tool calls, Google says the model acknowledges the caller right away and keeps the conversation moving while it finishes the work in parallel. The published Time to First Audio is 0.39 seconds, from over a second on Gemini 3.8 Live. The launch post's picture of the old wait is an order lookup or a booking.
+
+![Google's 2 December 2026 text figures. Time to First Audio: Gemini 4 Live 0.39 seconds, Gemini 3.8 Live over a second, more than 3x faster. Tau Voice v2 at high thinking: 79.6% versus 65.1%. Gemini 4 Live Translate initial wait: under two seconds, from over three seconds on Gemini 3.5 Live Translate. No chart value that appeared only as an image.](/posts/gemini-4-live-greeting-is-not-the-ticket/01-launch-numbers.svg)
+
+Tau Voice v2 moving from 65.1% to 79.6% is Google's quality claim at high thinking. A higher voice-benchmark score supports the spoken turn. Code execution, structured outputs, context caching, and URL context are unsupported. A program and a schema need another system. The model card's knowledge cutoff is January 2025, so today's order row lives in your database. Function calling can ask your server. Your server reads the row.
+
+Paid tier, per 1 million tokens, from the model page and the pricing page:
+
+| | Input | Output, including thinking tokens |
+| --- | --- | --- |
+| Text | $0.75 | $4.50 |
+| Audio | $3.00, or $0.005 per minute | $12.00, or $0.018 per minute |
+| Image or video | $1.00, or $0.002 per minute | Text and audio are the published output rates |
+
+Grounding with Google Search on the paid tier includes 5,000 free search requests per month, shared across all Gemini 3 and newer models, then $14 per 1,000 requests, with a daily cap of 1,500 requests. Google notes that one caller request can become more than one billed search query. Free-tier tokens cost nothing, and the row "Used to improve our products" says Yes. On the paid tier that row says No. A customer call that has to stay out of product improvement belongs on the paid row.
+
+Thinking tokens are included in the output price. The table publishes a text output rate and an audio output rate. It does not say which rate a thinking token uses.
+
+One hypothetical, with every count stated. Paid tier, the per-minute audio column, no text tokens, no image tokens, and no thinking tokens in the count. This uses the minute prices as printed. It does not convert minutes into tokens. The 25-tokens-per-second note lives on the Translate footnote, and it is quoted later for that model only.
+
+```text
+cost = user_audio_minutes × 0.005 + model_audio_minutes × 0.018
+```
+
+One minute of caller audio and one minute of spoken reply: `1 × 0.005 + 1 × 0.018 = 0.023`. A thousand copies of that same pair are $23. The $0.023 is the conversation on this sketch. A tool round trip, a Postgres write, and any `HIGH` thinking tokens are outside it. Read the usage the API returns before you budget thinking.
+
+## What thinking_level already splits
+
+The model page publishes two contracts.
+
+| | Fast default | Deeper thinking |
+| --- | --- | --- |
+| Setting | Omit `thinking_level`, or set `MINIMAL` | `LOW`, `MEDIUM`, or `HIGH` |
+| Function calls | `NON_BLOCKING` and `BLOCKING`, plus function response scheduling | `NON_BLOCKING` only. Track `server_content.interaction_status` |
+| What the model page says | More than 3x faster Time to First Audio than Gemini 3.8 Live, and the same `turnComplete` lifecycle | Background reasoning for multi-step tasks while the model speaks updates |
+
+`thinking_budget` and `XHIGH` are not supported. The migration note from Gemini 3.8 Live Extended Thinking says so. A config that still sends either of those does not keep the old behavior on `gemini-4-live`.
+
+On `MINIMAL`, a blocking call can hold the turn until the tool returns. From `LOW` upward, the declaration has to be non-blocking, because the model speaks updates while the work runs. The tool result can arrive while audio is already in flight. Check the result in your server before the speech treats it as final, or hold the speech until that check returns. `send_context_update` can swap the tool list without a reconnect. The swapped tool still runs under the Live limits: no code execution, no structured outputs, and no blocking call once thinking is on.
+
+Antigravity draws the same line in the product. Voice mode on the desktop app and the CLI can run a hands-free session and accept a verbal OK for a routine step. High-impact actions still require a click.
+
+<PostLink href="/posts/claude-ship-keep-approval-off-the-default-path/">Where should a high-impact approval stay off the voice path?</PostLink>
+
+## When one Live session is the right default
+
+Use one `gemini-4-live` session when the product is the conversation and the tools fit the mode you picked.
+
+You get one endpoint instead of a separate Extended Thinking model. Token prices match Gemini 3.8 Live. Paid-tier rate limits are higher, and neither the model page nor the changelog prints the new numbers. A spoken support turn with a light tool, and proactive video that should speak when the camera changes, are session jobs. On `MINIMAL`, blocking calls and function response scheduling can keep a short tool inside that session. Developers can turn thinking up for a harder spoken task and leave the voice on the same socket.
+
+Translation is the other model. Paid audio input on `gemini-4-live-translate` is $3.50 per million tokens, or $0.0053 per minute. Paid audio output is $21.00 per million tokens, or $0.0315 per minute. Google's footnote reads: "Billing is based on total input and output audio token consumption, calculated at a rate of 25 tokens per second of audio, equating to an effective price of approximately $0.0368 per minute." The changelog says that price matches Gemini 3.5 Live Translate. A translation product calls `gemini-4-live-translate`. Its published start is under two seconds, from over three. The 0.39-second figure belongs to `gemini-4-live`.
+
+On 1 December 2026 Google deprecated `gemini-4-argon`, and from 15 December those API requests route to `gemini-4-carbon` at Carbon's Standard rates, $4.00 per million input tokens and $20.00 per million output tokens. [Gemini 4 Argon](/posts/gemini-4-argon-long-horizon-ai-agents/) is the earlier piece. [Your Default Model Has a Shutdown Date](/posts/your-default-model-has-a-shutdown-date/) is the habit of reading the date. The deprecations table on 3 December lists no shutdown date for `gemini-4-live`.
+
+If the logs are short spoken turns and a light tool, one Live session is an honest default. Leave the session when the step writes money or has to return a schema. [Which Model Gets Which Step](/posts/which-model-gets-which-step/) assigns the step. [Flagship Models Are a Tax](/posts/flagship-models-are-a-tax/) prices a strong slug left on glue. [Don't Hand the Whole Agent to Ergo Just Because the Weights Are Open](/posts/dont-hand-the-whole-agent-to-ergo/) is the open-weights case of one new id on every row.
+
+## Keep the voice, move the ticket
+
+The Gemini Live API is Google's streaming voice endpoint. I could not verify that Vectoree proxies that stream or lists `gemini-4-live`. On 3 December 2026 the search stopped before a list:
+
+```bash
+npx @vectoree/cli ai models search gemini-4-live
+```
+
+```text
+Error: No API key. Run `vectoree link` or set VECTOREE_API_KEY.
+```
+
+I did not link a project, and I did not open the dashboard. The public changelog is still [1.0.6, 23 November 2026](https://docs.vectoree.ai/changelog). It describes a $5 welcome credit in three steps, names models through that date, and does not mention Gemini 4 Live. Search on a linked project. Copy the slug it prints. An empty search stays on `vectoree/auto`.
+
+Spoken audio stays on the Live API. The work behind that audio can use one project key: a tool result you have already checked, auth, Postgres, storage, and a text-model step. The OpenAI-compatible base URL is `https://vectoree.ai/api/v1`. The [Model Gateway docs](https://docs.vectoree.ai/models) describe that URL, and `vectoree/auto` when you omit a slug. Usage debits the organization wallet. Pro is optional. Keep `VECTOREE_API_KEY` on the server that makes the call. Leave it out of the browser and out of any `NEXT_PUBLIC_` name.
+
+```ts
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://vectoree.ai/api/v1",
+  apiKey: process.env.VECTOREE_API_KEY,
+});
+
+// Spoken audio stays on the Gemini Live API.
+// This call is a checked tool result, an auth decision, or a text step.
+const model = process.env.VECTOREE_TEXT_SLUG ?? "vectoree/auto";
+
+const completion = await client.chat.completions.create({
+  model,
+  messages: [{ role: "user", content: step.prompt }],
+});
+```
+
+Log task id, slug, and token counts on your own ticket. [Call Models Through the Vectoree Gateway](/posts/call-models-through-vectoree-gateway/) is the setup. [The Real Cost of Switching Models](/posts/the-real-cost-of-switching-models/) is the context and eval work after the string changes.
+
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">How do I mint the project key?</PostLink>
+
+![Left: conversation, tools, auth, Postgres, and hard reasoning all pinned on gemini-4-live. Right: the voice session stays on the Gemini Live API, and tool, backend, and text-model steps use a Vectoree project key at https://vectoree.ai/api/v1, on vectoree/auto until search prints a slug.](/posts/gemini-4-live-greeting-is-not-the-ticket/02-voice-versus-split.svg)
+
+<PostLink href="/posts/which-model-gets-which-step/">Which model should get the step once voice is only the conversation?</PostLink>
+
+<CtaRow />
+
+## Which step is still riding the greeting?
+
+The model can start speaking in 0.39 seconds. Google's Tau Voice v2 move, from 65.1% to 79.6% at high thinking, is a reason to keep that voice. An order lookup and a schema-bound judgment need a system that can finish them.
+
+Which of those steps are you leaving inside `gemini-4-live` because Time to First Audio got faster?
+
+Reply with the step, and with the check you run before the model speaks the result, to [@VectoreeAI](https://x.com/VectoreeAI).

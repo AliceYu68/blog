@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" role="img">
+  <title>Whole agent on gemini-4-live versus voice on the Live API</title>
+  <desc>Left: conversation, tool calls, auth, Postgres, and hard reasoning all pinned on gemini-4-live. Right: the voice session stays on the Gemini Live API with gemini-4-live. Tool, backend, and text-model steps use one Vectoree project key. Empty catalog search stays on vectoree/auto. Base URL https://vectoree.ai/api/v1.</desc>
+  <rect width="1600" height="980" fill="#101010"/>
+  <text x="72" y="72" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.6">ONE PROJECT KEY · VOICE STAYS ON THE LIVE API</text>
+  <text x="72" y="132" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="44" font-weight="700">The greeting on one model, the ticket on the key</text>
+
+  <rect x="72" y="176" width="700" height="720" fill="#161616"/>
+  <text x="104" y="228" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2">THE PASTE</text>
+  <text x="104" y="276" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="700">Every step. One live model.</text>
+
+  <rect x="104" y="312" width="300" height="56" fill="#2a2a2a"/>
+  <text x="124" y="348" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Conversation</text>
+  <rect x="420" y="312" width="300" height="56" fill="#2a2a2a"/>
+  <text x="440" y="348" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Tool calls</text>
+  <rect x="104" y="384" width="300" height="56" fill="#2a2a2a"/>
+  <text x="124" y="420" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Auth and Postgres</text>
+  <rect x="420" y="384" width="300" height="56" fill="#2a2a2a"/>
+  <text x="440" y="420" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Hard reasoning</text>
+
+  <line x1="412" y1="460" x2="412" y2="508" stroke="#d8ff00" stroke-width="4"/>
+  <polygon points="412,528 400,504 424,504" fill="#d8ff00"/>
+
+  <rect x="104" y="544" width="616" height="168" fill="#d8ff00"/>
+  <text x="128" y="596" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.6">PINNED MODEL CODE</text>
+  <text x="128" y="648" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700">gemini-4-live</text>
+  <text x="128" y="688" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">No code execution. No structured outputs.</text>
+  <text x="104" y="760" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">Knowledge cutoff on the model card: January 2025.</text>
+  <text x="104" y="800" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">0.39s is Time to First Audio, Google's figure.</text>
+  <text x="104" y="848" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">The row in Postgres is still your write.</text>
+
+  <rect x="828" y="176" width="700" height="720" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
+  <text x="860" y="228" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2">THE SPLIT</text>
+  <text x="860" y="276" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="700">Voice here. Ticket on the key.</text>
+
+  <rect x="860" y="312" width="636" height="120" fill="#2a2a2a"/>
+  <text x="884" y="352" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.4">VOICE SESSION</text>
+  <text x="884" y="392" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700">Gemini Live API · gemini-4-live</text>
+  <text x="884" y="424" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Google's streaming endpoint. Not a gateway claim.</text>
+
+  <rect x="860" y="452" width="636" height="150" fill="#2a2a2a"/>
+  <text x="884" y="492" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.4">TOOL, BACKEND, TEXT MODEL</text>
+  <text x="884" y="532" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700">Vectoree project key</text>
+  <text x="884" y="568" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">vectoree/auto, or a slug search prints</text>
+
+  <rect x="860" y="622" width="636" height="112" fill="#d8ff00"/>
+  <text x="884" y="664" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.4">ONE KEY</text>
+  <text x="884" y="704" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">https://vectoree.ai/api/v1</text>
+
+  <text x="860" y="788" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">Auth, Postgres, storage, checked tool results.</text>
+  <text x="860" y="828" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">Empty search stays on vectoree/auto. Key stays on the server.</text>
+</svg>
