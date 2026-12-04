@@ -9,10 +9,10 @@ https://blog.vectoree.ai
 
 ## Latest posts
 
+- [Don't Treat an MCP Gateway as a Security Boundary by Default](https://blog.vectoree.ai/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/)
 - [Don't Treat Gemini 4 Live's 0.39-Second Greeting as a Finished Ticket](https://blog.vectoree.ai/posts/gemini-4-live-greeting-is-not-the-ticket/)
 - [Don't Hand the Whole Agent to Ergo Just Because the Weights Are Open](https://blog.vectoree.ai/posts/dont-hand-the-whole-agent-to-ergo/)
 - [Your Default Model Has a Shutdown Date](https://blog.vectoree.ai/posts/your-default-model-has-a-shutdown-date/)
-- [Claude Ship: Keep Merge Approval Off the Default Path](https://blog.vectoree.ai/posts/claude-ship-keep-approval-off-the-default-path/)
 
 ## Operators: publish a post
 

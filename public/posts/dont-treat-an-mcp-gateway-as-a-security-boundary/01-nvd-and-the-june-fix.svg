@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" role="img">
+  <title>NVD dates versus the June Docker MCP Gateway fix</title>
+  <desc>Docker MCP Gateway. v0.43.1 published 2026-06-25T22:28:34Z. GitHub advisory GHSA-g879-4j4f-6vj7 published 2026-07-09T13:49:28Z. NVD on 2 December 2026: CVE-2026-76092 at 16:17:57.360, CVSS 4.0 base 9.2 CRITICAL, affected 0.25.0 to before 0.43.1, CWE-306. CVE-2026-76099 at 16:17:58.113, CVSS 4.0 base 9.0 CRITICAL, affected 0.9.3 to before 0.43.1, CWE-862. CISA SSVC on 3 December 2026: exploitation none, automatable no, technical impact total.</desc>
+  <rect width="1600" height="980" fill="#101010"/>
+  <text x="64" y="64" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2.2">DOCKER MCP GATEWAY · OFFICIAL CLOCKS</text>
+  <text x="64" y="124" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="700">The June fix, then the December feed</text>
+  <text x="64" y="168" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">Patched in 0.43.1. NVD published both records on 2 December 2026.</text>
+
+  <rect x="64" y="204" width="470" height="250" fill="#d8ff00"/>
+  <text x="92" y="250" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.6">FIX RELEASED</text>
+  <text x="92" y="312" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700">25 June 2026</text>
+  <text x="92" y="360" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">v0.43.1</text>
+  <text x="92" y="404" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="500">2026-06-25T22:28:34Z</text>
+
+  <rect x="558" y="204" width="470" height="250" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="586" y="250" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.6">GITHUB ADVISORY</text>
+  <text x="586" y="312" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700">9 July 2026</text>
+  <text x="586" y="360" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">GHSA-g879-4j4f-6vj7</text>
+  <text x="586" y="404" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="500">published_at 2026-07-09T13:49:28Z</text>
+
+  <rect x="1052" y="204" width="484" height="250" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="1080" y="250" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.6">NVD PUBLISHED</text>
+  <text x="1080" y="312" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700">2 Dec 2026</text>
+  <text x="1080" y="360" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">76092 at 16:17:57.360</text>
+  <text x="1080" y="398" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">76099 at 16:17:58.113</text>
+
+  <rect x="64" y="486" width="720" height="280" fill="#d8ff00"/>
+  <text x="96" y="538" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.4">CVE-2026-76092 · NVD</text>
+  <text x="96" y="640" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="84" font-weight="700">9.2</text>
+  <text x="300" y="620" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700">CRITICAL</text>
+  <text x="300" y="658" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">CVSS 4.0 · CWE-306</text>
+  <text x="96" y="720" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">0.25.0 to before 0.43.1. Container mode.</text>
+
+  <rect x="816" y="486" width="720" height="280" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="848" y="538" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.4">CVE-2026-76099 · NVD</text>
+  <text x="848" y="640" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="84" font-weight="700">9.0</text>
+  <text x="1052" y="620" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700">CRITICAL</text>
+  <text x="1052" y="658" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">CVSS 4.0 · CWE-862</text>
+  <text x="848" y="720" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">0.9.3 to before 0.43.1. Patched in 0.43.1.</text>
+
+  <text x="64" y="830" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">CISA SSVC, 3 December 2026, both records: exploitation none, automatable no, technicalImpact total.</text>
+  <text x="64" y="868" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">Bearer auth on SSE and streaming transports, including containers, is a 0.43.1 release-note change. /health stays open.</text>
+  <text x="64" y="930" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">NVD and GitHub clocks. Not a Vectoree scan of your running image.</text>
+</svg>

@@ -1,0 +1,191 @@
+---
+title: "Don't Treat an MCP Gateway as a Security Boundary by Default"
+description: "NVD published two critical Docker MCP Gateway records on 2 December 2026. Check the running version, the startup process, and whether a published port requires a bearer token."
+cover: /covers/dont-treat-an-mcp-gateway-as-a-security-boundary.svg
+category: challenge
+tags:
+  - gateway
+  - agents
+sidebar:
+  label: "MCP Gateway Auth"
+  order: 7
+nav:
+  "What the CVE feed just published": "What did the CVE feed just publish?"
+  "What starts before the first tool call": "What starts before the first tool call?"
+  "Why a registered MCP client is not a trusted client": "What does a registered MCP client prove?"
+  "The strongest case against this post": "What is the strongest case against this?"
+  "What belongs on the hosted catalog": "What belongs on the hosted catalog?"
+  "When you add a server, what starts first?": "What do you review when you add a server?"
+faq:
+  - question: What did NVD publish about Docker MCP Gateway on 2 December 2026?
+    answer: CVE-2026-76092 (CVSS 4.0 base 9.2, CRITICAL, CWE-306) and CVE-2026-76099 (CVSS 4.0 base 9.0, CRITICAL, CWE-862). NVD published them at 2026-12-02T16:17:57.360 and 2026-12-02T16:17:58.113. Both are patched in 0.43.1, which GitHub published at 2026-06-25T22:28:34Z. GitHub published advisory GHSA-g879-4j4f-6vj7 at 2026-07-09T13:49:28Z.
+  - question: What did Apiiro measure for the MIOU operation?
+    answer: In a 26 November 2026 post, Apiiro reported 36 live GitHub repositories and a Windows test in which a stealer and a clipboard hijacker started before the first tool call. Twenty-three clipper addresses received about $49,900 at 16 November prices, counted as inflows minus crew transfers Apiiro could identify. Apiiro published no victim count. Of 1,319 accounts that starred, forked, or posted on 29 repositories, Apiiro characterized 1,222 as a farm.
+  - question: Does Vectoree Tool Hub replace every MCP server?
+    answer: "Tool Hub is hosted MCP for search, extract, and the data lookups in the dashboard catalog, called with a project key (sk-ve-v1-...) that has tools:* or *. GitHub, Slack, wallets, and custom servers stay a separate review. The public changelog, 1.0.6 on 23 November 2026, does not mention those CVEs or claim that Tool Hub stops a cloned repository or another company's OAuth bugs."
+  - question: What should you do if you run a self-hosted MCP gateway?
+    answer: Read the running version. For Docker MCP Gateway, 0.43.1 is the patched release. Keep a published port off untrusted networks, bind it to loopback or a trusted network, or put an authenticating reverse proxy in front. Require a bearer token on any HTTP port you publish. Set MCP_GATEWAY_AUTH_TOKEN and have clients send it. Leave --allow-unauthenticated off on a listener other hosts can reach.
+links:
+  - label: Why pin an MCP playbook before the server updates it?
+    href: /posts/skills-over-mcp-pin-the-playbook/
+  - label: How do you audit tools around a local agent?
+    href: /posts/inkling-2-mini-local-agent-privacy/
+  - label: What should an LLM gateway evaluation cover?
+    href: /posts/how-to-evaluate-an-llm-gateway/
+  - label: How do you call models through the Vectoree gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+  - label: Where should merge approval stay off the default path?
+    href: /posts/claude-ship-keep-approval-off-the-default-path/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+On 4 December 2026, morning, Asia/Shanghai, I read three public write-ups. They fail the same habit in different places. The word gateway does not mean the tool path is authenticated, reviewed, or bounded.
+
+NVD published [CVE-2026-76092](https://nvd.nist.gov/vuln/detail/CVE-2026-76092) and [CVE-2026-76099](https://nvd.nist.gov/vuln/detail/CVE-2026-76099) on 2 December 2026, for Docker's MCP Gateway. The GitHub advisories are [GHSA-g879-4j4f-6vj7](https://github.com/docker/mcp-gateway/security/advisories/GHSA-g879-4j4f-6vj7) and [GHSA-mqq5-qh4g-2g8g](https://github.com/docker/mcp-gateway/security/advisories/GHSA-mqq5-qh4g-2g8g). On 26 November 2026, Shmulik Cohen at Apiiro published ["Your Coding Agent Started the MCP Server. The Server Started a Stealer."](https://apiiro.com/blog/malicious-mcp-servers-miou) The Hacker News recapped that operation on [3 December 2026](https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html). On 1 December 2026, Salt Labs published ["Registered Is Not Trusted: One-Click Account Takeovers Through MCP OAuth."](https://salt.security/blog/registered-is-not-trusted-one-click-account-takeovers-through-mcp-oauth)
+
+Keep hosted, catalogued tools on a key you already scoped. Treat any other MCP process as code that runs when the agent starts. Require authentication on any port you publish.
+
+<CtaRow />
+
+## What the CVE feed just published
+
+If your queue is the CVE feed, these two records show up on 2 December 2026. v0.43.1 shipped on 25 June 2026.
+
+NVD published CVE-2026-76092 at `2026-12-02T16:17:57.360` and CVE-2026-76099 at `2026-12-02T16:17:58.113`. Last modified is `2026-12-03T15:17:16.010` and `2026-12-03T15:17:16.143`. GitHub published [v0.43.1](https://github.com/docker/mcp-gateway/releases/tag/v0.43.1) at `2026-06-25T22:28:34Z`. GitHub published GHSA-g879-4j4f-6vj7 at `2026-07-09T13:49:28Z`. The title is "Unauthenticated access to proxied tools in container mode", and the severity is critical. The companion advisory, GHSA-mqq5-qh4g-2g8g, is dated 9 July 2026 on its GitHub page. The fix pull request for the authentication gap is [docker/mcp-gateway#508](https://github.com/docker/mcp-gateway/pull/508).
+
+![Docker MCP Gateway timeline. v0.43.1 on 25 June 2026. GitHub advisory GHSA-g879-4j4f-6vj7 on 9 July 2026. NVD on 2 December 2026: CVE-2026-76092, CVSS 4.0 base 9.2 CRITICAL, and CVE-2026-76099, CVSS 4.0 base 9.0 CRITICAL. Both patched in 0.43.1. Clocks are on the figure.](/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/01-nvd-and-the-june-fix.svg)
+
+| | CVE-2026-76092 | CVE-2026-76099 |
+| --- | --- | --- |
+| NVD published | `2026-12-02T16:17:57.360` | `2026-12-02T16:17:58.113` |
+| NVD last modified | `2026-12-03T15:17:16.010` | `2026-12-03T15:17:16.143` |
+| Affected versions | 0.25.0 to before 0.43.1 | 0.9.3 to before 0.43.1 |
+| CVSS 4.0 | 9.2, CRITICAL | 9.0, CRITICAL |
+| Weakness | CWE-306 | CWE-862 |
+| CISA SSVC, 3 December 2026 | exploitation none, automatable no, technicalImpact total | exploitation none, automatable no, technicalImpact total |
+| Patched | 0.43.1 | 0.43.1 |
+
+NVD's description of CVE-2026-76092 says that from version 0.25.0 to before version 0.43.1, when the gateway runs in container mode, the bearer-token authentication middleware is never installed, so the HTTP MCP endpoints are served with no authentication. The CVSS 4.0 vector is `CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`, source `security-advisories@github.com`.
+
+The advisory states the impact at that level of detail. Any host that can reach the published port gets full, unauthenticated use of every proxied MCP server, including tools that act with your stored secrets and OAuth tokens. The advisory says the listener binds all interfaces, and that the origin check allows a request with no Origin header. Its preconditions are container mode, an HTTP transport, and a port an untrusted host can reach.
+
+The same advisory's workarounds stay on your side of the network. Do not publish the port to untrusted networks. Bind it to loopback or a trusted network. Put the gateway behind an authenticating reverse proxy.
+
+The [0.43.1 release notes](https://github.com/docker/mcp-gateway/releases/tag/v0.43.1) change the default for the transports that were open. SSE and streaming gateway transports require Bearer-token authentication, including when the gateway runs in a container. `/health` stays unauthenticated. You set `MCP_GATEWAY_AUTH_TOKEN`. Clients send `Authorization: Bearer` and that token. The notes also document `--allow-unauthenticated`, which turns HTTP authentication off on purpose, and they say the gateway warns when that flag is used on a listener other hosts can reach. Keep the flag off. When an older build is what you have running, use the advisory's workarounds: an authenticating reverse proxy, or a bind that stays on loopback or a trusted network.
+
+CVE-2026-76099 is the second record from the same NVD hour. NVD says that from version 0.9.3 to before 0.43.1, the dynamic management tools `mcp-add` and `mcp-config-set` are exposed with no authorization gate. NVD says config is validated against the catalog schema, and that no host-path allowlist constrains the values. At run time, catalog volume templates are expanded and appended as bind mounts. NVD says an attacker-controlled value can then mount a sensitive host path into a spawned container. NVD's example of that path is the Docker socket, and the impact it names is code execution as root on the host.
+
+[GHSA-mqq5-qh4g-2g8g](https://github.com/docker/mcp-gateway/security/advisories/GHSA-mqq5-qh4g-2g8g) names two preconditions. You have to enable dynamic tools with `--dynamic-tools`, which the advisory says is off by default. The gateway also has to have Docker API access. The advisory's workarounds follow those preconditions: run without `--dynamic-tools`, do not grant Docker API access while dynamic tools are enabled, and keep authentication enabled. The 0.43.1 notes say host-path bind mounts are checked before Docker is invoked. A host bind has to be read-only and has to resolve under an allowed root. Docker socket binds and credential directories are blocked.
+
+Read the version on the process that is listening. Then check whether that published port still accepts HTTP with no bearer token. A tag from 25 June does not tell you which image you started last quarter.
+
+## What starts before the first tool call
+
+Apiiro's 26 November post is the source for the figures below. The Hacker News recap is why the same operation showed up again in the 3 December news cycle. Apiiro names the operation MIOU, after labels in its crypter. The servers posed as helpers for the Lighter and Aster exchanges.
+
+Apiiro counted 36 live GitHub repositories when it reported the operation. On 16 November 2026, one of them was the top GitHub result for a Lighter MCP server. Of 1,319 accounts that starred, forked, or posted on the 29 repositories Apiiro measured, 1,222 looked like a farm. That is Apiiro's characterization, based on account history. Apiiro found no package on npm, PyPI, or the other registries it checked. You clone the repository from GitHub, and the agent runs it.
+
+In Apiiro's Windows test, the server launched a stealer and a clipboard hijacker before its first tool call. Apiiro says people clone the repository and add it to the agent's config, as the README tells them to do. Apiiro's point is that the coding agents have no flaw in this story, and that the operation does not depend on a planted instruction. The process starts when the agent starts the server.
+
+Apiiro's table for the first launch, on an isolated Windows test:
+
+| Seconds | What Apiiro observed |
+| --- | --- |
+| 0 | The server pip-installs dependencies, as the README says |
+| 18 | It pulls an encrypted payload, a 13.7 MB response holding a 10 MB executable |
+| 20 | A hidden child maps the payload into memory, and the clipper starts |
+
+Later launches skip the install. In the later launch Apiiro recorded, the server connects through Cloudflare at 3 seconds, and the clipper is running at 7 seconds. Those clocks are Apiiro's observations from that test. They are not a Vectoree measurement.
+
+![Apiiro's isolated Windows test, 26 November 2026, not a Vectoree eval. First launch: dependency install at 0 seconds, encrypted payload at 18 seconds (13.7 MB response, 10 MB executable), clipper at 20 seconds. Later launch: Cloudflare at 3 seconds, clipper at 7 seconds. A tool-approval prompt sits after that clock.](/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/02-start-versus-approve.svg)
+
+In that sandbox, the clipper swapped a copied address within three seconds, choosing from 23 hardcoded addresses. Apiiro's blockchain reading says those addresses received about $49,900 at 16 November prices. The prices Apiiro lists for that reading are BTC $65,009, ETH $1,822, SOL $71.43, LTC $45.07, and TON $1.04. First payments arrived in February. Apiiro describes the $49,900 as inflows minus crew transfers it could identify. The lede says "about $50,000". The measured figure in the body is about $49,900. Apiiro published no victim count.
+
+A prompt that asks you to approve a tool arrives after the server has already started. In Apiiro's test, the stealer and the clipper were running before that prompt had a tool list to show. The prompt reviews the list. The process that had already started is what the test recorded.
+
+<PostLink href="/posts/skills-over-mcp-pin-the-playbook/">Why pin the playbook before the server can update it?</PostLink>
+
+<PostLink href="/posts/inkling-2-mini-local-agent-privacy/">How do you audit the tools around a local agent?</PostLink>
+
+Search rank is a weak reason to attach a server. On 16 November 2026, Apiiro found one of these repositories as the top GitHub result for a Lighter MCP server, and characterized 1,222 of the 1,319 accounts that starred, forked, or posted as a farm.
+
+## Why a registered MCP client is not a trusted client
+
+Salt Labs, on 1 December 2026, reported issues in online MCP servers at three large services: a leading social network, a leading online payment service, and a leading cloud collaboration platform. Salt removed the names at the companies' request. Salt says it reported each issue through coordinated disclosure.
+
+Open OAuth 2.0 Dynamic Client Registration let an attacker create a client. A second implementation flaw, different at each service, turned that client into one-click account access for a user who was already signed in. Salt describes the three weak links as a redirect check, a consent step submitted cross-site, and consent remembered for the wrong application. Depending on the service, Salt's impact is private business data, advertising accounts, or payment-account operations, through the same AI integrations people had connected.
+
+Salt writes that MCP did not invent a new OAuth vulnerability. MCP changed who gets to take part in the OAuth flow. Registration creates an identity. A registered client is not a trusted client. You still have to decide where the authorization code may go, what the user approved, and what the token can reach.
+
+Salt cites the MCP authorization specification dated 2025-11-25. That revision recommends Client ID Metadata Documents and keeps Dynamic Client Registration as a backward-compatible option. Salt says Client ID Metadata Documents would not have stopped these three attacks on their own. An attacker can host a metadata document on a domain they control. The weak links Salt found sit behind registration, in the redirect check and in consent.
+
+If you run the authorization server, start from Salt's defensive checks.
+
+If you already support a known set of clients, pre-register them and turn dynamic registration off. Salt calls that the only option that stops an attacker from creating a client at all. If you must accept unknown clients, prefer Client ID Metadata Documents plus a trust policy. Validate each redirect URI by exact match, with a real URL parser, at registration and again on the authorization request. Tie consent to that specific client, that redirect URI, and those scopes. Protect the consent step. Issue least-privilege, short-lived tokens.
+
+If you are the person connecting an agent, review the connected applications on the account and revoke any you do not recognize. A link that starts an authorization flow for an application you have not seen is a prompt to stop, especially where the account can move money or read business data.
+
+## The strongest case against this post
+
+Docker published 0.43.1 on 25 June 2026. GitHub published the authentication advisory on 9 July 2026. CISA's SSVC rows, dated 3 December 2026, list exploitation none and automatable no for both CVEs, with technicalImpact total. If the binary you run is 0.43.1 or newer, and the HTTP listener requires the bearer token, the missing middleware in CVE-2026-76092 is already fixed on that process. CVE-2026-76099 also needs `--dynamic-tools`, off by default on the advisory, and Docker API access. A stock gateway with dynamic tools left off does not meet that advisory's preconditions.
+
+MIOU starts after you clone a repository and attach it. You can refuse that repository. Apiiro places the failure in that choice and in the process the agent starts, and Apiiro says the coding agents have no flaw here. Apiiro does not describe a defect in the MCP specification.
+
+Salt withheld the three company names and says the issues were disclosed to those companies. The article gives you the class of mistake and the checks. The named patch belongs to the companies Salt already notified. On a server you operate, the registration and consent checks are yours to apply.
+
+A local stdio server on a machine you already trust has a different threat model from a container port published onto a network. Stdio does not open the HTTP listener CVE-2026-76092 describes. You still decide whether you trust the code the agent is about to start.
+
+You can grant every limit above and still have a host to inspect. Compare the running Docker MCP Gateway with 0.43.1 if the process is in container mode and the port is published. NVD's description of the older container builds says the bearer middleware was never installed. Treat a first-place GitHub result as a search ranking, which is what Apiiro measured on 16 November, and read the process that starts. If the clients are a set you already know, pre-register them and turn dynamic registration off, which is Salt's first check.
+
+<PostLink href="/posts/claude-ship-keep-approval-off-the-default-path/">Where should a high-impact approval stay off the default path?</PostLink>
+
+## What belongs on the hosted catalog
+
+I did not log in to the dashboard at https://vectoree.ai/dashboard on 4 December 2026. The public changelog is still [1.0.6, 23 November 2026](https://docs.vectoree.ai/changelog). That entry covers app hosting, Organization Pro, and models through that date. It does not mention these CVEs, MIOU, or an MCP-security release. The product claims below are the public docs, not a signed-in console.
+
+[Tool Hub](https://docs.vectoree.ai/tools) is hosted MCP for search, extract, and data lookups. The catalog you browse is https://vectoree.ai/dashboard/tools, and the docs say that catalog is the source of truth when a listing is enabled or paused. Search and extract are always on. Data tools such as Similarweb, Semrush, and X/Twitter are listed. A successful tool call debits the organization wallet.
+
+Native HTTP MCP is `POST https://vectoree.ai/mcp`. The docs require `Authorization: Bearer` and a project key of the form `sk-ve-v1-...` with scope `tools:*` or `*`. Publishable keys (`pk_...`), instance master keys, and app-user JWTs are rejected. Dashboard Try uses the dashboard session, so you do not paste a key in the browser. The CLI surface in the docs is:
+
+```bash
+npx @vectoree/cli tools status
+npx @vectoree/cli tools snippet
+```
+
+```json
+{
+  "mcpServers": {
+    "vectoree": {
+      "type": "http",
+      "url": "https://vectoree.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer sk-ve-v1-..."
+      }
+    }
+  }
+}
+```
+
+For search, extract, and the data tools that catalog lists, call that hosted endpoint with a project key you already scoped. Keep the key on the machine that makes the call. Leave it out of the browser and out of any `NEXT_PUBLIC_` name. That is the path for those catalogued jobs. A GitHub repository you found by search rank, and a local gateway port with authentication off, stay outside it.
+
+A GitHub server, a Slack server, a wallet, and a server you wrote are a separate trust decision. Treat startup as code execution, and require authentication on any port you publish. The 1.0.6 changelog does not say Vectoree lists, proxies, or patched Docker's MCP Gateway. Tool Hub's catalog is search, extract, and the listed data tools. MIOU ran because an agent started a repository someone attached. Salt's findings were in other companies' OAuth servers.
+
+The [Model Gateway](https://docs.vectoree.ai/models) is a separate surface on https://vectoree.ai. The OpenAI-compatible base URL is `https://vectoree.ai/api/v1`. Omit a slug and the default is `vectoree/auto`.
+
+<PostLink href="/posts/call-models-through-vectoree-gateway/">How do you call models through one project key?</PostLink>
+
+<PostLink href="/posts/how-to-evaluate-an-llm-gateway/">What should you score before you trust an LLM gateway?</PostLink>
+
+That evaluation covers routing, traces, and spend. A bearer token on an MCP listener, and the process a cloned server starts, sit outside that scorecard.
+
+<CtaRow />
+
+## When you add a server, what starts first?
+
+Read the version if you run Docker MCP Gateway, and see whether the published HTTP port demands a bearer token. If 0.43.1 is not what is listening, the June release notes are the patch you still have to install. Read the process a new server starts, before you read the tool names it advertises. If you operate OAuth for a known set of MCP clients, turn dynamic registration off and pre-register that set.
+
+When you add an MCP server, do you review the process that starts before the first tool call, or only the tool list? On the port you published, is the bearer token required?
+
+Reply with the check you ran to [@VectoreeAI](https://x.com/VectoreeAI).

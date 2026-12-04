@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080" role="img">
+  <title>Apiiro Windows test timeline versus a later tool-approval prompt</title>
+  <desc>Apiiro isolated Windows test, 26 November 2026. Not a Vectoree eval. First launch: pip install at 0 seconds, encrypted payload at 18 seconds (13.7 MB response holding a 10 MB executable), clipper starts at 20 seconds. Later launch skips the install: Cloudflare at 3 seconds, clipper running at 7 seconds. A tool-approval prompt is drawn after those clocks. Apiiro reported the stealer and the clipboard hijacker before the first tool call.</desc>
+  <rect width="1600" height="1080" fill="#101010"/>
+  <text x="64" y="64" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2.2">APIIRO · WINDOWS TEST · 26 NOVEMBER 2026</text>
+  <text x="64" y="124" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="700">The server ran, then you could approve a tool</text>
+  <text x="64" y="170" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">Isolated test. Stealer and clipboard hijacker before the first tool call. Not a Vectoree eval.</text>
+
+  <rect x="64" y="210" width="720" height="520" fill="#161616"/>
+  <text x="96" y="262" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.8">FIRST LAUNCH</text>
+
+  <text x="96" y="340" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="42" font-weight="700">0s</text>
+  <text x="220" y="328" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">pip-installs dependencies</text>
+  <text x="220" y="360" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">as the README says</text>
+
+  <text x="96" y="460" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="42" font-weight="700">18s</text>
+  <text x="220" y="448" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">encrypted payload</text>
+  <text x="220" y="480" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">13.7 MB response, 10 MB executable</text>
+
+  <text x="96" y="580" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="42" font-weight="700">20s</text>
+  <text x="220" y="568" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">payload mapped, clipper starts</text>
+  <text x="220" y="600" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">hidden child, Apiiro's table</text>
+
+  <rect x="816" y="210" width="720" height="520" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="848" y="262" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.8">LATER LAUNCH</text>
+  <text x="848" y="310" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">Install skipped.</text>
+
+  <text x="848" y="420" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="42" font-weight="700">3s</text>
+  <text x="980" y="408" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">connects through Cloudflare</text>
+  <text x="980" y="440" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">Apiiro's later-launch recording</text>
+
+  <text x="848" y="560" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="42" font-weight="700">7s</text>
+  <text x="980" y="548" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">clipper running</text>
+  <text x="980" y="580" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">same isolated Windows test</text>
+
+  <rect x="64" y="762" width="1472" height="200" fill="#d8ff00"/>
+  <text x="96" y="818" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.8">A LATER TOOL-APPROVAL PROMPT</text>
+  <text x="96" y="872" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700">It reviews the tool list. The test had already started.</text>
+  <text x="96" y="920" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">Apiiro, 26 November 2026. 23 clipper addresses. About $49,900 at 16 November prices. No victim count.</text>
+</svg>
