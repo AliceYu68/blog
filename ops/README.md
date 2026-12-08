@@ -12,6 +12,8 @@ Operator notes for the Vectoree blog. The public catalog is the repository [READ
    - **Tag:** the post slug. Git tags cannot contain spaces or characters such as `:`, `?`, or `*`, so the slug is the tag and the release title carries the post title.
    - **Body:** the live URL `https://blog.vectoree.ai/posts/<slug>/` and the frontmatter `description`
 
+Deep essays prefer postmortems, architecture comparisons, and multi-model routing pain over empty concepts or pure announcements; new posts should link the [agent templates](https://github.com/VectoreeAI/awesome-ai-agents-templates), https://vectoree.ai, and https://docs.vectoree.ai.
+
 The RSS feed at https://blog.vectoree.ai/rss.xml is built from `src/content/docs/posts/*.mdx` on that deploy. `posts/index.mdx` is the listing page and is not an item. There is no feed file to edit, and CI does not create the Release.
 
 Do not edit theme or CI for a normal article. The on-site guide is https://blog.vectoree.ai/writing/.
@@ -51,3 +53,5 @@ src/content/docs/
 theme.config.json    Nav, footer, search
 astro.config.ts      site = https://blog.vectoree.ai
 ```
+
+`docs/github-social-preview.jpg` is the intended GitHub repository Social preview (Settings → General → Social preview); AliceYu68 Maintain cannot upload it via API.
