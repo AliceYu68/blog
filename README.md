@@ -73,7 +73,7 @@ What Vectoree provides, and why that is worth using.
 - [Vectoree V1 Is Here: Building the Backend for AI Agents](https://blog.vectoree.ai/posts/vectoree-v1-backend-for-ai-agents/) — Vectoree V1 is a new agent-native backend that helps developers build, connect, and ship AI agents with models, authentication, database, and storage.
 - [Ship Your Agent with Vectoree](https://blog.vectoree.ai/posts/ship-your-agent-with-vectoree/) — Vectoree helps AI agents turn working demos into production-ready applications with Models, Auth, Database, Storage, and Deploy. Build with your agent. Ship with Vectoree.
 
-Star the repository to keep the catalog, or watch it for new essays.
+Follow new essays with the [RSS feed](https://blog.vectoree.ai/rss.xml). On GitHub, use Watch → Custom → Releases for [VectoreeAI/blog](https://github.com/VectoreeAI/blog/releases).
 
 ## Contributing
 
