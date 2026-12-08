@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<title>The letter is a pledge. The runtime still has to load files.</title>
+<desc>The 7 December 2026 letter names four collaborators and four existing standards, and publishes no new spec, date, or governing body. The next coding agent still loads AGENTS.md, a skill path, and MCP configuration. The previous chat stays in the old client.</desc>
+<rect width="1600" height="900" fill="#101010"/>
+<text x="80" y="86" fill="#9a9a92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24" letter-spacing="2">PLEDGE VERSUS WHAT THE NEXT AGENT LOADS</text>
+<rect x="80" y="130" width="700" height="690" fill="#2a2a2a"/>
+<rect x="80" y="130" width="700" height="78" fill="#d8ff00"/>
+<text x="112" y="180" fill="#101010" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">THE LETTER</text>
+<text x="120" y="280" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="650">OpenAI</text>
+<text x="120" y="340" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="650">Notion</text>
+<text x="120" y="400" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="650">Microsoft</text>
+<text x="120" y="460" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="650">NVIDIA</text>
+<text x="120" y="560" fill="#d8ff00" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26">MCP · AGENTS.md · Skills · Plugins</text>
+<text x="120" y="640" fill="#9a9a92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24">No new spec name on the page</text>
+<text x="120" y="684" fill="#9a9a92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24">No date · no governing body</text>
+<text x="120" y="760" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24">join@interoperable-context.org</text>
+<rect x="820" y="130" width="700" height="690" fill="#1a1a1a" stroke="#d8ff00" stroke-width="4"/>
+<rect x="820" y="130" width="700" height="78" fill="#101010"/>
+<text x="852" y="180" fill="#d8ff00" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">THE RUNTIME</text>
+<text x="860" y="290" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="650">Load AGENTS.md</text>
+<text x="860" y="360" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="650">Load SKILL.md</text>
+<text x="860" y="430" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="650">Load MCP config</text>
+<line x1="860" y1="490" x2="1420" y2="490" stroke="#3a3a3a" stroke-width="4"/>
+<text x="860" y="570" fill="#c8c8be" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="650">Previous chat</text>
+<text x="860" y="620" fill="#9a9a92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24">Stays in the old client</text>
+<text x="860" y="720" fill="#d8ff00" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24">The new agent loads the files.</text>
+<text x="860" y="764" fill="#d8ff00" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24">The thread does not follow.</text>
+</svg>

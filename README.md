@@ -42,6 +42,7 @@ Snippets in [examples/](examples/README.md). Placeholders only. Each file names 
 
 Challenges and the situations agents are asked to handle.
 
+- [Interoperable Context Moves Your Files, Not Your Agent](https://blog.vectoree.ai/posts/interoperable-context-moves-your-files-not-your-agent/) — The 7 December 2026 letter pledges shared formats for knowledge bases, skills, and documents. Chat history can stay private. A new coding agent still has to load the files.
 - [Don't Treat an MCP Gateway as a Security Boundary by Default](https://blog.vectoree.ai/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/) — NVD published two critical Docker MCP Gateway records on 2 December 2026. Check the running version, the startup process, and whether a published port requires a bearer token.
 - [Don't Treat Gemini 4 Live's 0.39-Second Greeting as a Finished Ticket](https://blog.vectoree.ai/posts/gemini-4-live-greeting-is-not-the-ticket/) — Google's 2 December 2026 launch cuts Time to First Audio to 0.39 seconds and raises Tau Voice v2 to 79.6%. Keep the live model on the conversation, and send the tool work elsewhere.
 - [Your Default Model Has a Shutdown Date](https://blog.vectoree.ai/posts/your-default-model-has-a-shutdown-date/) — On 1 December 2026, several OpenAI image models leave the API. GPT-5 and o3 follow on the 11th. GPT-5.6 Sol and Terra leave Chat, Work, and Codex on the 23rd. The API copies of 5.6 have no listed date.

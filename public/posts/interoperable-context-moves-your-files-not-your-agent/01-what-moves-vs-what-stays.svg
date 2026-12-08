@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<title>What the letter says moves, and what it says can stay private</title>
+<desc>Moves: a shared knowledge base, plugins skills and instructions, and documents or artifacts. Stays private: conversation histories, memories and personalization, and proprietary model and system information.</desc>
+<rect width="1600" height="900" fill="#101010"/>
+<text x="80" y="88" fill="#9a9a92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24" letter-spacing="2">LETTER · 7 DECEMBER 2026</text>
+<rect x="80" y="130" width="700" height="690" fill="#2a2a2a"/>
+<rect x="80" y="130" width="16" height="690" fill="#d8ff00"/>
+<text x="128" y="200" fill="#d8ff00" font-family="ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="700">MOVES</text>
+<text x="128" y="280" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="650">Knowledge base</text>
+<text x="128" y="328" fill="#9a9a92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22">Shared across many agents</text>
+<text x="128" y="420" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="650">Plugins, skills, instructions</text>
+<text x="128" y="468" fill="#9a9a92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22">Reused from a single source</text>
+<text x="128" y="560" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="650">Documents and artifacts</text>
+<text x="128" y="608" fill="#9a9a92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22">One agent creates, another uses</text>
+<text x="128" y="740" fill="#d8ff00" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22">Common formats and protocols</text>
+<rect x="820" y="130" width="700" height="690" fill="#1a1a1a" stroke="#3a3a3a" stroke-width="4"/>
+<text x="868" y="200" fill="#c8c8be" font-family="ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="700">STAYS PRIVATE</text>
+<text x="868" y="300" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="650">Conversation histories</text>
+<text x="868" y="390" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="650">Memories</text>
+<text x="868" y="480" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="650">Personalization</text>
+<text x="868" y="570" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="650">Model and system state</text>
+<text x="868" y="680" fill="#9a9a92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22">Inside an agent or host platform.</text>
+<text x="868" y="718" fill="#9a9a92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22">Providers may protect model internals.</text>
+</svg>
