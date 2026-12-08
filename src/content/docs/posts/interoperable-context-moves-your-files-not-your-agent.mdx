@@ -1,0 +1,187 @@
+---
+title: "Interoperable Context Moves Your Files, Not Your Agent"
+description: "The 7 December 2026 letter pledges shared formats for knowledge bases, skills, and documents. Chat history can stay private. A new coding agent still has to load the files."
+cover: /covers/interoperable-context-moves-your-files-not-your-agent.svg
+category: challenge
+tags:
+  - agents
+  - integration
+sidebar:
+  label: "Files Move, Agents Stay"
+  order: 15
+nav:
+  "What the 7 December letter says will move": "What does the letter say will move?"
+  "What the letter says can stay private": "What can stay private?"
+  "Named standards, and no new spec": "Which standards does the letter name?"
+  "Where those standards already live": "Where do those standards live?"
+  "The strongest case against this post": "What is the strongest case against this?"
+  "Where portable context belongs": "Where does portable context belong?"
+  "What to load when you switch agents": "What do you load when you switch agents?"
+  "Which thread are you assuming the next agent already read?": "Which thread are you assuming it already read?"
+faq:
+  - question: What does the Interoperable Context letter promise?
+    answer: The English letter, last updated 7 December 2026, says customers should be able to share information across AI tools through common formats and protocols. Its examples are a knowledge base shared across agents, plugins, skills, and instructions reused from one source, and documents or other artifacts one agent creates for another. Companies join the working group by writing to join@interoperable-context.org.
+  - question: Which companies are listed as collaborators?
+    answer: On 8 December 2026 the letter showed four collaborator logos, with alt text OpenAI, Notion, Microsoft, and NVIDIA, in that order. The same four appear again at the bottom of the page. Anthropic and Google are not in that logo row.
+  - question: Does interoperable context include chat history?
+    answer: The letter says users and platforms may reasonably expect conversation histories, memories, personalization, and other internal states to stay private within an agent or host platform. Providers may need to protect proprietary model and system information. A portable skill or AGENTS.md file does not carry a teammate's private thread.
+  - question: Does the letter publish a new specification or a ship date?
+    answer: No. It names MCP, AGENTS.md, Agent Skills, and Agent Plugins, calls them just the start, and pledges to adopt existing standards and develop missing ones as AI evolves. The page gives no specification name, no version, no date, and no governing body. Agent Plugins 1.0 is a separate package format. The letter does not say that format is the working group's new spec.
+links:
+  - label: Why pin a skill before the server updates it?
+    href: /posts/skills-over-mcp-pin-the-playbook/
+  - label: Why is an MCP gateway not a security boundary?
+    href: /posts/dont-treat-an-mcp-gateway-as-a-security-boundary/
+  - label: Which model gets which step?
+    href: /posts/which-model-gets-which-step/
+  - label: How do you call models through the Vectoree gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+  - label: How do you ship an agent with Vectoree?
+    href: /posts/ship-your-agent-with-vectoree/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+I read the English letter at [interoperable-context.org/letter](https://interoperable-context.org/letter) and the canonical page [interoperable-context.org/en/letter](https://interoperable-context.org/en/letter) on 8 December 2026. Both pages showed the same text. The visible line is "Last updated December 7, 2026." The heading under the title is "Collaborators." Four logo images carry alt text, in this order: OpenAI, Notion, Microsoft, and NVIDIA. The footer repeats those four. I did not find a fifth logo.
+
+The subtitle is "Promoting greater choice across the AI ecosystem." Companies that support the idea are invited to join a working group at [join@interoperable-context.org](mailto:join@interoperable-context.org). The page names no new specification, no ship date, and no governing body.
+
+For an operator, the useful split is already in the letter. Knowledge bases, skills, instructions, and documents are the things it wants to move. Conversation histories, memories, personalization, and proprietary model state are the things it says may stay put. A new coding agent still has to load the files. The previous chat does not load itself.
+
+<CtaRow />
+
+## What the 7 December letter says will move
+
+The letter says interoperable context gives customers the freedom to share their information across the AI tools they choose. That information "can be made available to different agents through common formats and protocols, so people can choose different tools for different tasks."
+
+The examples on the page are:
+
+- a knowledge base shared across many agents
+- plugins, skills, and instructions reused from a single source in any agent
+- documents and other artifacts that one agent creates and another can use
+
+The benefit paragraph stays with those objects. A business can adopt a new agent or product without recreating its instructions, skills, documents, and artifacts. "An engineering team can adopt a new coding agent that already knows how to work with the codebase." A marketing or support team can run several agents from the same knowledge base, using the same skills. An individual can try a new agent while bringing along documents, instructions, and skills.
+
+Read the engineering sentence next to that list. "Already knows how to work with the codebase" sits with instructions, skills, documents, and artifacts. The following paragraph is where conversation histories go, among the states that may stay private inside an agent or a host.
+
+![Two columns drawn from the 7 December 2026 letter. Moves: a knowledge base shared across agents; plugins, skills, and instructions from one source; documents and artifacts one agent creates for another. Stays private: conversation histories, memories, personalization, and other internal state; proprietary model and system information.](/posts/interoperable-context-moves-your-files-not-your-agent/01-what-moves-vs-what-stays.svg)
+
+## What the letter says can stay private
+
+The letter says new kinds of context should be considered for the same treatment as they appear. Then it draws the line in one sentence: "Not all data needs to be interoperable."
+
+Users and platforms "may reasonably expect conversation histories, memories, personalization, and other internal states to be kept private within an agent or host platform." Providers "may need to protect proprietary model and system information." The page still says many forms of information will benefit from being interoperable.
+
+That exception is the operating rule. A teammate's private thread is the kind of state the letter leaves inside the agent or the host. A skill file that travels with the repo does not include that thread unless someone pasted it into the file.
+
+## Named standards, and no new spec
+
+The letter says the foundations are already taking shape. It names four, and it links only one of them: MCP, [AGENTS.md](https://agents.md/), Agent Skills, and Agent Plugins. "Their growing adoption suggests that interoperable context is both possible and useful. But these standards are just the start."
+
+The next paragraph is the pledge. The companies building agents and context systems "commit to expanding support for standards that enable interoperable context." Where standards already exist, they will adopt and extend them. Where they do not, they will develop them together as AI evolves. They invite partners "to join us as we invest in the new standards required to make emerging forms of context interoperable."
+
+I looked in that letter for a specification title, a version, a date, and a named body that would publish the work. The page has none of those. The operational detail is the mailbox, join@interoperable-context.org.
+
+## Where those standards already live
+
+The four names are older than the letter, and they do not share one owner. I read the pages in this section on 8 December 2026.
+
+On 9 December 2025, Anthropic wrote that it introduced MCP and was [donating it to the Agentic AI Foundation](https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation), a directed fund under the Linux Foundation. That post says the AAIF was co-founded by Anthropic, Block, and OpenAI, with support from Google, Microsoft, AWS, Cloudflare, and Bloomberg. It says MCP joins goose by Block and AGENTS.md by OpenAI as founding projects.
+
+On 22 October 2026, Anthropic wrote that it was [donating Agent Skills to the AAIF](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation). A skill, in that post, is a folder containing a SKILL.md file that teaches an agent a task or domain, along with any scripts or reference material. Anthropic says it developed skills while working on Claude Code, launched them in October 2025, and published Agent Skills as an open standard in December 2025. The same post says more than 70 agent platforms, including ChatGPT, Cursor, GitHub Copilot, and VS Code, have integrated Agent Skills since that December 2025 publication. The [Linux Foundation release of 22 October 2026](https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox) says Agent Skills was contributed by Anthropic, and lists it with AGENTS.md and MCP among AAIF projects.
+
+[agents.md](https://agents.md/) calls AGENTS.md "a README for agents": a Markdown file for build steps, tests, and conventions. The page says the format emerged from collaborative efforts including OpenAI Codex, Amp, Jules from Google, Cursor, and Factory, and that it is used by over 60k open-source projects. It says the format is now stewarded by the AAIF. The closest AGENTS.md to the file being edited wins. An explicit chat prompt overrides the file.
+
+[Agent Plugins](https://agent-plugins.org/) is a package format, version 1.0.0. The site and the [published spec](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md) describe a directory with `plugin.json`, Agent Skills under `skills/` as `SKILL.md` files, and MCP server configuration in `mcp.json`. Installation, permissions, and trust stay with the client. A guest post on the AAIF site, from the Agent Plugins Technical Steering Committee, says the specification is independently governed, that it is not an AAIF project, and that it has not submitted a proposal to become one. agent-plugins.org says the initial Technical Steering Committee includes Core Maintainers from Amazon, Cursor, Microsoft, OpenAI, and Vercel.
+
+Anthropic and Google do not appear in the letter's collaborator logos. Google is named as an AAIF supporter in the 9 December 2025 MCP post, and Anthropic's 22 October 2026 skills post says engineers from Anthropic, Google, OpenAI, and other companies will maintain Agent Skills as individuals. That is context about those standards. It is not a logo on the 7 December letter. NVIDIA and Notion are on the letter. I did not find either name on the AAIF pages fetched for this essay.
+
+The letter does not say the working group is the AAIF. It does not say Agent Plugins 1.0 is the new spec the invitation is asking the industry to write.
+
+![Left: the 7 December 2026 letter, a pledge from OpenAI, Notion, Microsoft, and NVIDIA, naming MCP, AGENTS.md, Agent Skills, and Agent Plugins, with no new spec name, no date, and no governing body on the page. Right: the runtime, where the next coding agent still loads AGENTS.md, a SKILL.md path, and MCP configuration, while the previous chat stays in the old client.](/posts/interoperable-context-moves-your-files-not-your-agent/02-letter-vs-runtime.svg)
+
+<PostLink href="/posts/skills-over-mcp-pin-the-playbook/">Why pin a skill before the server updates it?</PostLink>
+
+## The strongest case against this post
+
+A public letter with four company logos is progress. A company can write to join@interoperable-context.org and ask to join a working group. The page states that invitation in the open.
+
+The standards the letter names already exist as files and formats. You can add AGENTS.md to a repository today. Anthropic's 22 October 2026 post says more than 70 platforms have integrated Agent Skills. Agent Plugins 1.0 already describes a directory that carries a skill and an MCP config. A team that wants two agents to see the same document can export the file or call an API, and can do that without joining the working group.
+
+Notion and Microsoft sit on the collaborator row with OpenAI and NVIDIA. The letter's examples put a shared knowledge base, and documents one agent creates for another, in the middle of the pledge. A fair reading is that documents and knowledge bases are the gap those products already live next to. The page still publishes no Notion export, no Microsoft connector, no schema, and no date for either company.
+
+Grant that, and the challenge stays. A portable skill is a file the next agent can load. It does not mean the agent has read a teammate's private thread. The letter says conversation histories, memories, and personalization may stay inside the agent or the host. Switching coding agents still means the new process loads AGENTS.md, the skill path, and the MCP configuration. The old chat window stays in the old client.
+
+<PostLink href="/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/">Why is an MCP gateway still a process you have to check?</PostLink>
+
+## Where portable context belongs
+
+Put the context you want a second agent to reuse into files that agent can open.
+
+- Coding-agent instructions belong in AGENTS.md. The agents.md page says you add the file at the repo root, and that a nested file closer to the edit wins over the root file.
+- A skill belongs in a folder whose instructions are a SKILL.md file. That is Anthropic's description of Agent Skills. Agent Plugins 1.0 looks for those folders under `skills/`.
+- An MCP server the next agent should call belongs in that agent's own configuration, or in `mcp.json` if you are packing it with Agent Plugins. The file names a command or an endpoint. It does not replay a previous session.
+- A knowledge base, and documents another agent should reuse, belong in an export both tools can read. The letter does not name the file format.
+
+Conversation histories, memories, and personalization stay in the product that holds them, unless that product gives you an export you have opened and checked. Proprietary model and system state stays with the provider. The letter says providers may need to protect it.
+
+<PostLink href="/posts/which-model-gets-which-step/">Which model gets which step once the files are loaded?</PostLink>
+
+## What to load when you switch agents
+
+Before you call the switch done, name the files the new session loaded. A fresh session that cannot point at AGENTS.md, the skill path, and the MCP entry is a new agent with an empty desk.
+
+The paths below are placeholders. They are the load list. The snippet does not read those files, and it has no real key.
+
+```ts
+import OpenAI from "openai";
+
+const root = process.env.PROJECT_ROOT ?? ".";
+
+// The next coding agent has to open these itself.
+const portableContext = [
+  `${root}/AGENTS.md`,
+  `${root}/plugins/review/plugin.json`,
+  `${root}/plugins/review/skills/review-pr/SKILL.md`,
+  `${root}/plugins/review/mcp.json`,
+];
+
+const client = new OpenAI({
+  baseURL: "https://vectoree.ai/api/v1",
+  apiKey: process.env.VECTOREE_API_KEY,
+});
+
+// Everyday model step. Vectoree is not a collaborator on the 7 December letter.
+const model = process.env.VECTOREE_TEXT_SLUG ?? "vectoree/auto";
+
+const completion = await client.chat.completions.create({
+  model,
+  messages: [
+    {
+      role: "user",
+      content: `Follow the files at:\n${portableContext.join("\n")}`,
+    },
+  ],
+});
+```
+
+Keep `VECTOREE_API_KEY` on the server that makes the call. Leave it out of the browser and out of any `NEXT_PUBLIC_` name. The endpoint `https://vectoree.ai/api/v1` is how an everyday step calls a catalog model, or `vectoree/auto` when you leave the slug unset. That call does not pull another product's chat history. Vectoree is not one of the four logos on the letter.
+
+<PostLink href="/posts/call-models-through-vectoree-gateway/">How do you call models through one project key?</PostLink>
+
+<PostLink href="/posts/ship-your-agent-with-vectoree/">How do you ship the agent once the step has a key?</PostLink>
+
+<CtaRow />
+
+## Which thread are you assuming the next agent already read?
+
+The 7 December letter is a pledge to carry knowledge bases, skills, instructions, and documents across agents. It leaves conversation histories, memories, personalization, and proprietary model state where they are. MCP, AGENTS.md, Agent Skills, and Agent Plugins are the names it gives for work already underway. The page adds no new spec and no date.
+
+When you next switch coding agents, which file did the new session load, and which teammate thread did you assume it already knew?
+
+Reply with the file path, and with what you left behind, to [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+[awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates) is a curated list of open-source agent templates, grouped by the job. The list says a listing is not a security review, so read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). API and SDK notes are at [docs.vectoree.ai](https://docs.vectoree.ai).

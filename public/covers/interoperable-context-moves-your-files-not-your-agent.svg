@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<title>Files move. The agent stays.</title>
+<desc>A dark cover. Files that travel sit in a lime panel: AGENTS.md, SKILL.md, a knowledge base, and documents. Chat history, memories, and model state stay in a separate panel.</desc>
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+<circle cx="1.2" cy="1.2" r="1.15" fill="#d8ff00"/>
+</pattern>
+</defs>
+<rect width="1600" height="900" fill="#101010"/>
+<polygon points="1180,0 1600,0 1600,280" fill="url(#dots)"/>
+<rect x="0" y="0" width="18" height="900" fill="#d8ff00"/>
+<text x="80" y="92" fill="#9a9a92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" letter-spacing="3">7 DECEMBER 2026</text>
+<text x="80" y="200" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="78" font-weight="700">Files move.</text>
+<text x="80" y="292" fill="#d8ff00" font-family="ui-sans-serif, system-ui, sans-serif" font-size="78" font-weight="700">The agent stays.</text>
+<rect x="80" y="370" width="680" height="430" fill="#2a2a2a"/>
+<rect x="80" y="370" width="680" height="78" fill="#d8ff00"/>
+<text x="112" y="422" fill="#101010" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">MOVES</text>
+<text x="112" y="520" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="650">AGENTS.md</text>
+<text x="112" y="590" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="650">SKILL.md</text>
+<text x="112" y="660" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="650">Knowledge base</text>
+<text x="112" y="730" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="650">Documents</text>
+<rect x="840" y="370" width="680" height="430" fill="#1a1a1a" stroke="#3a3a3a" stroke-width="4"/>
+<rect x="840" y="370" width="680" height="78" fill="#3a3a3a"/>
+<text x="872" y="422" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">STAYS</text>
+<text x="872" y="520" fill="#c8c8be" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="650">Chat history</text>
+<text x="872" y="590" fill="#c8c8be" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="650">Memories</text>
+<text x="872" y="660" fill="#c8c8be" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="650">Personalization</text>
+<text x="872" y="730" fill="#c8c8be" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="650">Model state</text>
+</svg>
