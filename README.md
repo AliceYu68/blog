@@ -1,13 +1,8 @@
 # Vectoree Blog
 
-Opinionated writing on AI models, agents, and gateways.
+The formatted essays are at https://blog.vectoree.ai. Start the product at https://vectoree.ai. Docs: https://docs.vectoree.ai.
 
-https://blog.vectoree.ai
-
-- Product: https://vectoree.ai
-- Docs: https://docs.vectoree.ai
-
-The essays are also published on the site. Start with the job in front of you. The full catalog is below.
+Start with the job in front of you. The full catalog is below.
 
 ## Start here
 
