@@ -1,0 +1,153 @@
+---
+title: "Don't Put GPT-6.2 Cyber on the Default Route Until It Has a Rate Card"
+description: "OpenAI announced GPT-6.2 Cyber on 1 December 2026 with no API id and no list price. Keep it off the default agent path until a card and a Daybreak seat exist."
+cover: /covers/dont-put-gpt-6-2-cyber-on-the-default-route.svg
+category: challenge
+tags:
+  - models
+  - gateway
+  - agents
+sidebar:
+  label: "No Rate Card"
+  order: 6
+nav:
+  "What OpenAI published on 1 December": "What did OpenAI publish on 1 December?"
+  "What is still missing from the card": "What is still missing from the card?"
+  "Why an announcement is not a default route": "Why is an announcement not a default route?"
+  "The strongest case against this post": "What is the strongest case against this?"
+  "Where a Cyber model belongs once a card exists": "Where does a Cyber model belong once a card exists?"
+  "What are you routing without a rate card?": "What are you routing without a rate card?"
+faq:
+  - question: What did OpenAI publish about GPT-6.2 Cyber on 1 December 2026?
+    answer: The post "OpenAI and AWS expand partnership at re:Invent" says GPT-6.2 Cyber is coming soon to Bedrock, with stronger performance on cyber tasks and more efficient token use. It does not publish an API id, a list price, a context window, or a score. Eligible AWS customers can now access GPT-6 Cyber through Daybreak Red, and GPT-6 Sol and GPT-6 Luna through Daybreak Blue.
+  - question: What credit figures did OpenAI publish, and are they a list price?
+    answer: Up to $25 million in OpenAI-funded AWS credits for eligible AWS customers in essential services industries. Each eligible customer can receive $50,000 in credits toward qualifying Daybreak models on Amazon Bedrock. Credits expire March 31, 2027. OpenAI's Academy recap says model access and credit eligibility are reviewed separately, and that organizations selected for the credit program must complete a joint AWS and OpenAI workshop before receiving credits. Those figures are a credit program, not a list price for GPT-6.2 Cyber.
+  - question: What Cyber rates are on the public API pricing page as of 7 December 2026?
+    answer: The pricing page lists gpt-6-cyber, gpt-5.6-cyber, and gpt-5.5-cyber-preview. For gpt-6-cyber at short context, Standard prices per 1 million tokens are $20.00 input, $100.00 output, $2.00 cached input, $25.00 for a 30-minute cache write, and $50.00 for a 12-hour cache write. At long context they are $40.00, $150.00, $4.00, $50.00, and $100.00. There is no gpt-6.2-cyber row. A request for the gpt-6.2-cyber model page returned 404.
+  - question: Does Vectoree list GPT-6.2 Cyber or proxy Daybreak Red?
+    answer: I could not verify either. I did not log in to the dashboard on 7 December 2026, and I did not run a catalog search. The public changelog is still 1.0.6, dated 23 November 2026. It lists GPT-6.2 Astra and Claude Fable 5.2 among new models and does not mention GPT-6.2 Cyber. Keep authorized Cyber work on OpenAI's Daybreak path. For everyday steps, use one Vectoree project key at https://vectoree.ai/api/v1, and stay on vectoree/auto until search on a linked project prints a slug.
+links:
+  - label: How do you call GPT-6.2 Astra and Sol through one gateway?
+    href: /posts/call-gpt-6-2-through-vectoree-gateway/
+  - label: Which model should get which step?
+    href: /posts/which-model-gets-which-step/
+  - label: Why is a flagship default a tax?
+    href: /posts/flagship-models-are-a-tax/
+  - label: What happens when a default model has a shutdown date?
+    href: /posts/your-default-model-has-a-shutdown-date/
+  - label: How do you call models through the Vectoree gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+OpenAI published [OpenAI and AWS expand partnership at re:Invent](https://openai.com/index/openai-aws-reinvent-2026/) on 1 December 2026. I read that post with the [OpenAI Academy recap](https://academy.openai.com/public/clubs/openai-on-aws/blogs/openai-on-amazon-bedrock-whats-new-at-aws-reinvent), the [Daybreak API guide](https://developers.openai.com/api/docs/guides/daybreak), the [API pricing page](https://developers.openai.com/api/docs/pricing), the [models index](https://developers.openai.com/api/docs/models), the [GPT-6 Cyber model page](https://developers.openai.com/api/docs/models/gpt-6-cyber), the [API changelog](https://developers.openai.com/api/docs/changelog), and [GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents](https://openai.com/index/introducing-gpt-6-cyber/) on 7 December 2026, morning, Asia/Shanghai. A request for [`https://developers.openai.com/api/docs/models/gpt-6.2-cyber`](https://developers.openai.com/api/docs/models/gpt-6.2-cyber) returned 404.
+
+The partnership post gives GPT-6.2 Cyber two phrases: "stronger performance on cyber tasks and more efficient token use." It says the model is "coming soon to Bedrock." It does not publish an API id, a list price, a context window, or a score.
+
+A default agent route needs a slug you can call and a rate you can bill. GPT-6 Cyber has both, under Daybreak Red. Leave 6.2 Cyber off that route until a card exists.
+
+<CtaRow />
+
+## What OpenAI published on 1 December
+
+The 1 December post is a partnership announcement. Eligible AWS customers can now access GPT-6 Cyber through Daybreak Red, and GPT-6 Sol and GPT-6 Luna through Daybreak Blue, "to find exploitable flaws in their applications and test their defenses." GPT-6.2 Cyber "is coming soon to Bedrock, with stronger performance on cyber tasks and more efficient token use."
+
+OpenAI is offering up to **$25 million** in OpenAI-funded AWS credits to eligible AWS customers in essential services industries. Each eligible customer can receive **$50,000** in credits toward qualifying Daybreak models on Amazon Bedrock. Credits expire **March 31, 2027**. The Academy recap, dated 2 December 2026, adds that model access and credit eligibility are reviewed separately, and that organizations selected for the credit program must complete a joint AWS and OpenAI workshop before receiving credits. Those figures are a credit program. They are not a list price for GPT-6.2 Cyber.
+
+The post names JPMorgan Chase as a customer putting OpenAI Cyber models to work on Amazon Bedrock for red teaming and penetration testing. The bank's security team aims to move faster from spotting a potential weakness to evaluating a response. "The team decides what changes to make." That example describes Cyber models in use. It is not a GPT-6.2 Cyber benchmark.
+
+AWS Continuum for code vulnerabilities is now generally available in Daybreak. Developers with Continuum access can bring a finding into Codex through Daybreak. The post also introduces a joint forward-deployed engineering program, and on-premises inference through Amazon Bedrock via AWS AI Factories. Those are delivery programs. They leave GPT-6.2 Cyber without a model page.
+
+![OpenAI's public pages on 7 December 2026. GPT-6 Cyber has model id gpt-6-cyber, Daybreak Red plus model approval, and Standard short-context rates of $20 input and $100 output per million tokens. GPT-6.2 Cyber has the 1 December wording "coming soon to Bedrock, with stronger performance on cyber tasks and more efficient token use," and no API id, no list price, no score, and no Daybreak table row. Credits of up to $25 million, $50,000 per eligible customer, expire 31 March 2027, and are not a list price.](/posts/dont-put-gpt-6-2-cyber-on-the-default-route/01-published-versus-missing.svg)
+
+## What is still missing from the card
+
+I checked the public API surfaces on 7 December 2026.
+
+The Daybreak guide's model table lists `gpt-6-cyber` for Daybreak Red, with organization approval "Red + model approval." It also lists `gpt-5.6-cyber` and `gpt-5.5-cyber-preview`. The 6.2 family appears only as `gpt-6.2-astra` and `gpt-6.2-sol`, and those two rows send `daybreak_blue`. The table has no `gpt-6.2-cyber` row.
+
+The models index, under OpenAI Daybreak, names GPT-6 Cyber and GPT-5.6 Cyber. It does not name GPT-6.2 Cyber. The model page for `gpt-6-cyber` exists. The same path for `gpt-6.2-cyber` returned 404. The December 2026 API changelog entries, dated 3 December and 4 December, do not mention GPT-6.2 Cyber. The 5 November entry is the one that added `gpt-6-cyber`.
+
+The pricing page publishes rates for the Cyber models that have ids. Standard prices, per 1 million tokens:
+
+| Model | Input | Output | Cached input | 30-minute cache write | 12-hour cache write |
+| --- | --- | --- | --- | --- | --- |
+| `gpt-6-cyber` (short context) | $20.00 | $100.00 | $2.00 | $25.00 | $50.00 |
+| `gpt-6-cyber` (long context) | $40.00 | $150.00 | $4.00 | $50.00 | $100.00 |
+| `gpt-5.6-cyber` (short context) | $12.50 | $75.00 | $1.25 | $15.625 | $31.25 |
+| `gpt-5.5-cyber-preview` (short context) | $12.50 | $75.00 | $1.25 | - | - |
+| `gpt-6.2-cyber` | No row | No row | No row | No row | No row |
+
+Do not copy `gpt-6.2-sol`'s Standard short-context rates, **$2.00** input and **$10.00** output per million tokens, or `gpt-6.2-astra`'s **$8.00** and **$40.00**, onto a model with no row. Those rates belong to the ids on the flagship table. The Cyber family bills higher on the published `gpt-6-cyber` card. Treating 6.2 Cyber as a Sol-priced 6.2 model is a guess. The pricing page does not support it.
+
+The 5 November GPT-6 Cyber post is what a Cyber launch looks like when the card is filled in. On ExploitGym, GPT-6 Cyber scores **48.5%**, up from **32.1%** for GPT-5.6 Cyber. In a separate alignment evaluation, GPT-6 Cyber avoided exploiting out-of-scope services in **99.93%** of tests without its deployment prompt, and **100%** with this prompt. On a web penetration-testing evaluation that OpenAI built, GPT-6 Cyber achieved **40.3%** recall of vulnerabilities, compared with **32.0%** for GPT-6 Astra. OpenAI classifies GPT-6 Cyber as Critical in cybersecurity under the Preparedness Framework, up from High for GPT-5.6 Cyber. The 1 December post publishes none of those figures for 6.2 Cyber.
+
+## Why an announcement is not a default route
+
+A coding agent that pins its default model to a name from a keynote will stall or mis-bill. There is no public id to put in the `model` field. There is no list price to put in a budget. Daybreak Red for GPT-6 Cyber requires organization approval, a named non-default project, an API key from that project, and an IP allowlist. All Daybreak Red organizations must require SSO for the API organization that holds Cyber access, and enforce MFA through the identity provider. A general coding-agent default does not meet that bar.
+
+The 5 November post draws the split in plain language. Mainline models such as GPT-6 Astra support code review, vulnerability triage, and patch development. Daybreak Blue helps verified defenders validate vulnerabilities and fixes with fewer unnecessary refusals. Daybreak Red enables deeper exploit development and authorized security testing with GPT-6 Cyber. A Cyber model is a scoped tool for authorized work. Keep it off everyday tickets, docs, and glue.
+
+"More efficient token use" is a reason to wait for the card, then compare it with the `gpt-6-cyber` rates above. It is not a reason to borrow Sol's $2 / $10, or to put a Cyber model on every step.
+
+<PostLink href="/posts/which-model-gets-which-step/">Which model should get which step?</PostLink>
+
+<PostLink href="/posts/flagship-models-are-a-tax/">Why is a flagship default a tax?</PostLink>
+
+## The strongest case against this post
+
+Enterprise model launches can land the contract, the credits, and the Bedrock wording first, and the API card a few days later. "Coming soon" is a normal phrase in that sequence. Security teams in essential services have a concrete next step: apply for Daybreak and for the credit program, which expires 31 March 2027. GPT-6 Cyber is on a public card for approved Daybreak Red organizations. You do not have to wait for 6.2 to do authorized testing.
+
+The 1 December post is also larger than one model. Continuum is generally available. The joint engineering program and AWS AI Factories take much of the text. A reader who came for the partnership is not required to change an agent default today.
+
+If your organization is on Daybreak Red, and your account team has told you that GPT-6.2 Cyber early access is live for your project, follow that guidance and the id they give you. This post is about the public pages on 7 December 2026. Those pages have no id and no rate.
+
+You can grant all of that and keep the default route on a model that has a card. When the 6.2 Cyber page appears, read the id, the rate, and the approval row. Then decide which tickets may call it.
+
+<PostLink href="/posts/your-default-model-has-a-shutdown-date/">What happens when a default model has a shutdown date?</PostLink>
+
+## Where a Cyber model belongs once a card exists
+
+I did not log in to https://vectoree.ai/dashboard on 7 December 2026. The public changelog is still [1.0.6, 23 November 2026](https://docs.vectoree.ai/changelog). That entry lists GPT-6.2 Astra and Claude Fable 5.2 among new models. It does not mention GPT-6.2 Cyber. I did not run a catalog search, and I did not set a project key.
+
+Authorized Cyber work stays on OpenAI's Daybreak path until a public card and a catalog slug exist. For GPT-6 Cyber today, that path is `gpt-6-cyber` with `access_programs.cyber` set to `daybreak_red`, from a key on an approved, named project, as the Daybreak guide specifies.
+
+Everyday agent steps, auth, Postgres, and storage can use one Vectoree project key at `https://vectoree.ai/api/v1`. Omit a slug and the default is `vectoree/auto`. Search on a linked project. Copy the slug it prints. Do not invent a `gpt-6.2-cyber` string and paste it into the gateway.
+
+```ts
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://vectoree.ai/api/v1",
+  apiKey: process.env.VECTOREE_API_KEY,
+});
+
+// Authorized Cyber work stays on OpenAI Daybreak (gpt-6-cyber today).
+// This call is an everyday step on a catalog slug, or vectoree/auto.
+const model = process.env.VECTOREE_TEXT_SLUG ?? "vectoree/auto";
+
+const completion = await client.chat.completions.create({
+  model,
+  messages: [{ role: "user", content: step.prompt }],
+});
+```
+
+Keep `VECTOREE_API_KEY` on the server that makes the call. Leave it out of the browser and out of any `NEXT_PUBLIC_` name. Usage debits the organization wallet.
+
+<PostLink href="/posts/call-gpt-6-2-through-vectoree-gateway/">How do you call GPT-6.2 Astra and Sol through one project key?</PostLink>
+
+<PostLink href="/posts/call-models-through-vectoree-gateway/">How do you call models through the Vectoree gateway?</PostLink>
+
+![Left: a default agent route pinned to a guessed gpt-6.2-cyber slug, with no public id and no list price. Right: everyday steps use a Vectoree project key at https://vectoree.ai/api/v1, on vectoree/auto until search prints a slug; authorized Cyber work stays on OpenAI Daybreak with gpt-6-cyber and daybreak_red.](/posts/dont-put-gpt-6-2-cyber-on-the-default-route/02-default-versus-scoped.svg)
+
+<CtaRow />
+
+## What are you routing without a rate card?
+
+GPT-6.2 Cyber may get a card this week or next. The public pages on 7 December 2026 do not have one. GPT-6 Cyber has an id, a rate, and a Daybreak row.
+
+Which of your agent defaults points at a name that has no price?
+
+Reply with the slug you actually send, and with the page that lists its rate, to [@VectoreeAI](https://x.com/VectoreeAI).

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" role="img">
+  <title>Published GPT-6 Cyber card versus missing GPT-6.2 Cyber row</title>
+  <desc>Public pages on 7 December 2026. GPT-6 Cyber has model id gpt-6-cyber, Daybreak Red plus model approval, and Standard short-context rates of $20 input and $100 output per million tokens. GPT-6.2 Cyber has the 1 December wording coming soon to Bedrock, with stronger performance on cyber tasks and more efficient token use, and no API id, no list price, no score, and no Daybreak table row. A request for the gpt-6.2-cyber model page returned 404. Credits of up to $25 million, $50,000 per eligible customer, expire 31 March 2027, and are not a list price. Pages read 7 December 2026, Asia/Shanghai. Not a Vectoree eval.</desc>
+  <rect width="1600" height="980" fill="#101010"/>
+  <text x="64" y="64" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2.2">OPENAI PUBLIC PAGES · 7 DECEMBER 2026</text>
+  <text x="64" y="124" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="700">A published card, and a missing row</text>
+  <text x="64" y="168" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">GPT-6 Cyber is on the card. GPT-6.2 Cyber is still the 1 December sentence.</text>
+
+  <rect x="64" y="204" width="720" height="560" fill="#d8ff00"/>
+  <text x="96" y="256" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.6">PUBLISHED · GPT-6 CYBER</text>
+  <text x="96" y="320" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700">gpt-6-cyber</text>
+  <text x="96" y="364" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Daybreak Red + model approval</text>
+  <text x="96" y="470" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="72" font-weight="700">$20</text>
+  <text x="400" y="470" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="72" font-weight="700">$100</text>
+  <text x="96" y="512" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">input</text>
+  <text x="400" y="512" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">output</text>
+  <text x="96" y="560" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">Standard short context, per 1M tokens</text>
+  <text x="96" y="640" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Model page exists</text>
+  <text x="96" y="684" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">developers.openai.com/api/docs/models/gpt-6-cyber</text>
+  <text x="96" y="728" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Daybreak table row is present.</text>
+
+  <rect x="816" y="204" width="720" height="560" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="848" y="256" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.6">MISSING · GPT-6.2 CYBER</text>
+  <text x="848" y="324" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700">No API id</text>
+  <text x="848" y="372" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700">No list price</text>
+  <text x="848" y="420" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700">No score</text>
+  <text x="848" y="468" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700">No Daybreak table row</text>
+  <text x="848" y="540" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700">Model page returned 404</text>
+  <text x="848" y="578" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="500">/api/docs/models/gpt-6.2-cyber</text>
+  <text x="848" y="640" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">1 December: "coming soon to Bedrock,</text>
+  <text x="848" y="668" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">with stronger performance on cyber tasks</text>
+  <text x="848" y="696" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">and more efficient token use."</text>
+  <text x="848" y="732" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="500">No context window on that post either.</text>
+
+  <text x="64" y="830" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">Credits: up to $25 million. $50,000 per eligible customer. Expire 31 March 2027.</text>
+  <text x="64" y="870" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">Those credits are not a list price for GPT-6.2 Cyber.</text>
+  <text x="64" y="930" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Pages read 7 December 2026, Asia/Shanghai. Not a Vectoree eval.</text>
+</svg>

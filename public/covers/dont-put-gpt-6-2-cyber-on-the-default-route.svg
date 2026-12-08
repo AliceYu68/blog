@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Coming soon is not a rate card</title>
+  <desc>Cover. OpenAI, 1 December 2026. GPT-6 Cyber has model id gpt-6-cyber, Daybreak Red plus model approval, and Standard short-context prices of $20 input and $100 output per 1 million tokens. GPT-6.2 Cyber has no API id, no list price, and no Daybreak table row. The partnership post says it is coming soon to Bedrock. Credits of up to $25 million, $50,000 per eligible customer, expire 31 March 2027, and are not a list price. Pages read 7 December 2026, Asia/Shanghai. Not a Vectoree eval.</desc>
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.15" fill="#d8ff00"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#101010"/>
+  <polygon points="1180,0 1600,0 1600,280" fill="url(#dots)"/>
+  <rect x="0" y="760" width="1600" height="140" fill="#161616"/>
+
+  <text x="80" y="88" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">CHALLENGE</text>
+  <text x="1520" y="88" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="end">1 DECEMBER 2026</text>
+
+  <text x="80" y="196" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="60" font-weight="700">Coming soon is not</text>
+  <text x="80" y="268" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="60" font-weight="700">a rate card.</text>
+  <text x="80" y="328" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="500">GPT-6 Cyber has a public card. GPT-6.2 Cyber does not.</text>
+
+  <rect x="80" y="368" width="700" height="360" fill="#d8ff00"/>
+  <text x="116" y="420" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">GPT-6 CYBER · ON THE CARD</text>
+  <text x="116" y="530" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="84" font-weight="700">$20</text>
+  <text x="430" y="530" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="84" font-weight="700">$100</text>
+  <text x="116" y="572" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">input</text>
+  <text x="430" y="572" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">output</text>
+  <text x="116" y="624" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Standard short context, per 1M tokens</text>
+  <text x="116" y="668" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700">id gpt-6-cyber</text>
+  <text x="116" y="704" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Daybreak Red + model approval</text>
+
+  <rect x="820" y="368" width="700" height="360" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
+  <text x="856" y="420" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">GPT-6.2 CYBER · NOT ON THE CARD</text>
+  <text x="856" y="500" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700">No API id</text>
+  <text x="856" y="556" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700">No list price</text>
+  <text x="856" y="612" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700">No Daybreak table row</text>
+  <text x="856" y="688" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">"Coming soon to Bedrock."</text>
+
+  <text x="80" y="818" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Up to $25M in credits, $50,000 per eligible customer, expire 31 March 2027.</text>
+  <text x="80" y="858" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Those credits are not a list price. Pages read 7 December 2026, Asia/Shanghai. Not a Vectoree eval.</text>
+</svg>
