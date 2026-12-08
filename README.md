@@ -17,6 +17,10 @@ The essays are also published on the site. This page is the full catalog.
 - [Skills over MCP: Pin the Playbook Before the Server Updates It](https://blog.vectoree.ai/posts/skills-over-mcp-pin-the-playbook/) — On November 24, MCP servers began shipping skills that update with the server, and Google set a February 1, 2027 date for Workspace agents. Review the playbook like production code.
 - [How to Evaluate an LLM Gateway](https://blog.vectoree.ai/posts/how-to-evaluate-an-llm-gateway/) — A scorecard for an LLM gateway — unified API, routing, observability, and cost controls — set against the provider stack you would keep if you walked away.
 
+## Reference
+
+- [LLM gateway scorecard](reference/llm-gateway-scorecard.md) — the checklist from that essay: one contract, a named routing policy, one trace, a hard spend stop, and a way out.
+
 ## Challenge
 
 Challenges and the situations agents are asked to handle.
@@ -77,4 +81,6 @@ Follow new essays with the [RSS feed](https://blog.vectoree.ai/rss.xml). On GitH
 
 ## Contributing
 
-To publish a post, or to run and deploy the site, see [ops/README.md](ops/README.md).
+Typo and fact fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). To publish a post, or to run and deploy the site, see [ops/README.md](ops/README.md).
+
+This repository is [MIT licensed](LICENSE). The Lotus theme notice is in [NOTICE](NOTICE).
