@@ -1,0 +1,50 @@
+# Routing card. Confirm every slug with:
+#   npx @vectoree/cli ai models search …
+# An empty search stays on vectoree/auto. OpenAI ids are not Vectoree slugs.
+#
+# Which Model Gets Which Step
+# https://blog.vectoree.ai/posts/which-model-gets-which-step/
+# Flagship Models Are a Tax
+# https://blog.vectoree.ai/posts/flagship-models-are-a-tax/
+#
+# Dollar figures are OpenAI's published standard card, per million tokens.
+# They are not a Vectoree invoice. Model Plaza bills the catalog price.
+
+roles:
+  triage:
+    job: Classify, extract a field, format into a schema you specified.
+    good: Fast, cheap, good enough labels.
+    prefer: vectoree/auto # or a flash / Luna-class row from search
+    avoid: A frontier model on every ticket.
+
+  everyday:
+    job: Scoped edit with a repro, summaries, everyday coding and docs.
+    good: Clear repro, tight diff.
+    prefer: # slug from search — Sonnet 5.5 or GPT-6.2 Sol class
+      - claude-sonnet-5-5 # replace with the slug search prints
+      - gpt-6.2-sol # OpenAI id; copy the Vectoree slug search prints
+    published_standard_card:
+      # Sonnet 5.5 keeps Sonnet 5's published rates.
+      sonnet_5_5: { input_usd_per_mtok: 2, output_usd_per_mtok: 10 }
+      # GPT-6.2 Sol on OpenAI's standard card.
+      gpt_6_2_sol: { input_usd_per_mtok: 2, cached_input: 0.10, cache_write_30m: 2.50, output_usd_per_mtok: 10 }
+    avoid: Astra or Opus prices for a one-file fix.
+
+  hard:
+    job: Ambiguous plan, a judgment where the score is the product, or a step that already failed twice on Sol at high (same task id).
+    good: Careful plan. A person still approves payments, permission changes, and protected merges.
+    prefer: # Opus 5.5 or Astra-class, from search
+      - gpt-6.2-astra # OpenAI id; copy the Vectoree slug search prints
+    published_standard_card:
+      # GPT-6.2 Astra is four times Sol on that card.
+      gpt_6_2_astra: { input_usd_per_mtok: 8, cached_input: 0.40, cache_write_30m: 10, output_usd_per_mtok: 40 }
+    avoid: Forcing a flash model to think harder with a longer prompt alone.
+
+  auto:
+    job: A step you have not measured, or several catalog rows that are interchangeable.
+    prefer: vectoree/auto
+    pin_when:
+      - An evaluation shows a clear winner for that step.
+      - A contract names a model family.
+      - Latency or price needs a known ceiling.
+    leave_on_auto: Triage and formatting, even after the hard steps are pinned.
