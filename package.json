@@ -13,6 +13,7 @@
   "dependencies": {
     "@astrojs/check": "latest",
     "@astrojs/mdx": "latest",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.3",
     "@prosefly/astro-components": "^0.5.0",
     "@prosefly/astro-theme-lotus": "^0.6.2",

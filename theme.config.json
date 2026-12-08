@@ -42,6 +42,15 @@
     {
       "tag": "style",
       "src": "./public/brand.css"
+    },
+    {
+      "tag": "link",
+      "attrs": {
+        "rel": "alternate",
+        "type": "application/rss+xml",
+        "title": "Vectoree Blog",
+        "href": "/rss.xml"
+      }
     }
   ],
   "siteNav": [
@@ -140,6 +149,10 @@
           {
             "label": "Blog",
             "href": "https://blog.vectoree.ai"
+          },
+          {
+            "label": "RSS",
+            "href": "https://blog.vectoree.ai/rss.xml"
           },
           {
             "label": "Privacy Policy",

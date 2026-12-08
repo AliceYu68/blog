@@ -7,6 +7,12 @@ Operator notes for the Vectoree blog. The public catalog is the repository [READ
 1. Copy `ops/post-template.mdx` → `src/content/docs/posts/<slug>.mdx`
 2. Fill `title` / `description` / body
 3. Open a PR; merge to `main` → GitHub Pages deploys
+4. After the post is live, publish a GitHub Release on [VectoreeAI/blog](https://github.com/VectoreeAI/blog/releases) so Watch → Custom → Releases notifies subscribers:
+   - **Title:** the post `title`
+   - **Tag:** the post slug. Git tags cannot contain spaces or characters such as `:`, `?`, or `*`, so the slug is the tag and the release title carries the post title.
+   - **Body:** the live URL `https://blog.vectoree.ai/posts/<slug>/` and the frontmatter `description`
+
+The RSS feed at https://blog.vectoree.ai/rss.xml is built from `src/content/docs/posts/*.mdx` on that deploy. `posts/index.mdx` is the listing page and is not an item. There is no feed file to edit, and CI does not create the Release.
 
 Do not edit theme or CI for a normal article. The on-site guide is https://blog.vectoree.ai/writing/.
 

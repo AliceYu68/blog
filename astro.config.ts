@@ -20,6 +20,7 @@ export default defineConfig({
       },
     }),
     sitemap({
+      filter: (page) => !page.endsWith('/rss.xml'),
       serialize(item) {
         try {
           const { pathname } = new URL(item.url);
