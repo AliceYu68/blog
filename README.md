@@ -7,19 +7,41 @@ https://blog.vectoree.ai
 - Product: https://vectoree.ai
 - Docs: https://docs.vectoree.ai
 
-The essays are also published on the site. This page is the full catalog.
+The essays are also published on the site. Start with the job in front of you. The full catalog is below.
 
 ## Start here
 
-- [Don't Treat an MCP Gateway as a Security Boundary by Default](https://blog.vectoree.ai/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/) — NVD published two critical Docker MCP Gateway records on 2 December 2026. Check the running version, the startup process, and whether a published port requires a bearer token.
-- [Flagship Models Are a Tax: Sol Is Enough for Most Agent Steps](https://blog.vectoree.ai/posts/flagship-models-are-a-tax/) — GPT-6.2 Astra is four times GPT-6.2 Sol on OpenAI's published card. Price one hypothetical agent ticket, then make the flagship an escalation instead of the default.
-- [Don't Hand the Whole Agent to Ergo Just Because the Weights Are Open](https://blog.vectoree.ai/posts/dont-hand-the-whole-agent-to-ergo/) — Ergo-1.0 posts 74.2 on DeepSWE and 21.3 on Terminal-Bench Science. Keep the open-weights model on the steps those scores support, and escalate the rest.
-- [Skills over MCP: Pin the Playbook Before the Server Updates It](https://blog.vectoree.ai/posts/skills-over-mcp-pin-the-playbook/) — On November 24, MCP servers began shipping skills that update with the server, and Google set a February 1, 2027 date for Workspace agents. Review the playbook like production code.
-- [How to Evaluate an LLM Gateway](https://blog.vectoree.ai/posts/how-to-evaluate-an-llm-gateway/) — A scorecard for an LLM gateway — unified API, routing, observability, and cost controls — set against the provider stack you would keep if you walked away.
+Five picks, grouped by the job. The full catalog is below.
 
-## Reference
+### Why agents break after the demo
 
-- [LLM gateway scorecard](reference/llm-gateway-scorecard.md) — the checklist from that essay: one contract, a named routing policy, one trace, a hard spend stop, and a way out.
+State drift, a tool that fails without a sound, a rate limit, or a model that leaves on a date.
+
+- [Don't Treat an MCP Gateway as a Security Boundary by Default](https://blog.vectoree.ai/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/) — Read the running version, require a bearer token on any published port, and check the process that starts before the first tool call.
+- [Your Default Model Has a Shutdown Date](https://blog.vectoree.ai/posts/your-default-model-has-a-shutdown-date/) — Image models, GPT-5, and o3 leave the API on published dates. Same class of break: [the real cost of switching models](https://blog.vectoree.ai/posts/the-real-cost-of-switching-models/) (context, prompts, and evals stay put) and [Claude Ship](https://blog.vectoree.ai/posts/claude-ship-keep-approval-off-the-default-path/) (merge approval stays off the default path).
+
+### Route models by task complexity
+
+Cheap where the job is clear. Stronger where a miss is the product.
+
+- [Flagship Models Are a Tax: Sol Is Enough for Most Agent Steps](https://blog.vectoree.ai/posts/flagship-models-are-a-tax/) — On OpenAI's published card, GPT-6.2 Astra is four times GPT-6.2 Sol. Escalate to the flagship.
+- [Which Model Gets Which Step](https://blog.vectoree.ai/posts/which-model-gets-which-step/) — Triage on a cheap default, everyday work on Sonnet or Sol, hard judgment on Opus or Astra, and `vectoree/auto` until you measure.
+
+### One backend for models, auth, database, and deploy
+
+One project key for the gateway and the rest of the project.
+
+- [Call Models Through the Vectoree Gateway](https://blog.vectoree.ai/posts/call-models-through-vectoree-gateway/) — Point an OpenAI SDK at `https://vectoree.ai/api/v1` with one project key and `vectoree/auto`. Mint that key with [the CLI](https://blog.vectoree.ai/posts/vectoree-cli-project-key-workflow/) (`whoami`, then `ai chat "ping"`). Score the contract before you trust it: [How to Evaluate an LLM Gateway](https://blog.vectoree.ai/posts/how-to-evaluate-an-llm-gateway/). [Vectoree vs OpenRouter](https://blog.vectoree.ai/posts/vectoree-vs-openrouter/) is when a router is enough.
+
+## Copyable assets
+
+Snippets in [examples/](examples/README.md). Placeholders only. Each file names the essay it follows.
+
+- [Python](examples/gateway/openai_client.py) and [TypeScript](examples/gateway/openai_client.ts) clients — `base_url` `https://vectoree.ai/api/v1`, placeholder `sk-ve-v1-…`, model `vectoree/auto`.
+- [Routing card](examples/routing/model-routing-card.yaml) — triage, everyday, hard, and auto.
+- [MCP gateway checklist](examples/ops/mcp-gateway-checklist.md) — version pin, no public port without a bearer, startup process check.
+- [CLI smoke](examples/cli/smoke.sh) — prints `whoami` and `ai chat "ping"`. `--run` executes them. No key in the file.
+- [LLM gateway scorecard](reference/llm-gateway-scorecard.md) — the checklist from the evaluation essay.
 
 ## Challenge
 
@@ -28,6 +50,7 @@ Challenges and the situations agents are asked to handle.
 - [Don't Treat an MCP Gateway as a Security Boundary by Default](https://blog.vectoree.ai/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/) — NVD published two critical Docker MCP Gateway records on 2 December 2026. Check the running version, the startup process, and whether a published port requires a bearer token.
 - [Don't Treat Gemini 4 Live's 0.39-Second Greeting as a Finished Ticket](https://blog.vectoree.ai/posts/gemini-4-live-greeting-is-not-the-ticket/) — Google's 2 December 2026 launch cuts Time to First Audio to 0.39 seconds and raises Tau Voice v2 to 79.6%. Keep the live model on the conversation, and send the tool work elsewhere.
 - [Your Default Model Has a Shutdown Date](https://blog.vectoree.ai/posts/your-default-model-has-a-shutdown-date/) — On 1 December 2026, several OpenAI image models leave the API. GPT-5 and o3 follow on the 11th. GPT-5.6 Sol and Terra leave Chat, Work, and Codex on the 23rd. The API copies of 5.6 have no listed date.
+- [Don't Put GPT-6.2 Cyber on the Default Route Until It Has a Rate Card](https://blog.vectoree.ai/posts/dont-put-gpt-6-2-cyber-on-the-default-route/) — OpenAI announced GPT-6.2 Cyber on 1 December 2026 with no API id and no list price. Keep it off the default agent path until a card and a Daybreak seat exist.
 - [Claude Ship: Keep Merge Approval Off the Default Path](https://blog.vectoree.ai/posts/claude-ship-keep-approval-off-the-default-path/) — Claude Ship can review pull requests, fix failing checks, and approve when your policy allows it. Keep that approval off the default path.
 - [Skills over MCP: Pin the Playbook Before the Server Updates It](https://blog.vectoree.ai/posts/skills-over-mcp-pin-the-playbook/) — On November 24, MCP servers began shipping skills that update with the server, and Google set a February 1, 2027 date for Workspace agents. Review the playbook like production code.
 - [Flagship Models Are a Tax: Sol Is Enough for Most Agent Steps](https://blog.vectoree.ai/posts/flagship-models-are-a-tax/) — GPT-6.2 Astra is four times GPT-6.2 Sol on OpenAI's published card. Price one hypothetical agent ticket, then make the flagship an escalation instead of the default.

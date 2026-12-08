@@ -4,6 +4,8 @@ A checklist for an LLM gateway, set against the provider stack you would keep if
 
 Full essay: [How to Evaluate an LLM Gateway](https://blog.vectoree.ai/posts/how-to-evaluate-an-llm-gateway/).
 
+Copyable probes that sit next to this checklist: [examples/README.md](../examples/README.md).
+
 The rows are a unified API, routing, observability, and cost controls. A logo is not a row. Mark pass or fail. A gateway that wins on routing and loses on traces is not ready for on-call. A hand-built stack that already has traces, and only one provider, can be the better system this quarter.
 
 If the pain is a model switch — lost context, a drifted prompt, an eval that stayed green — start with [The Real Cost of Switching Models in Production](https://blog.vectoree.ai/posts/the-real-cost-of-switching-models/).
