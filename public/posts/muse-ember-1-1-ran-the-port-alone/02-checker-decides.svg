@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>A checker in the task, or a check that happens later</title>
+  <desc>Left: steps with a built-in checker, a lexer checker, 62 held-out files, a pipeline that tests itself, where the planner can leave. Right: steps checked later by a person or an incident, where the plan still says what correct means.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="80" y="78" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">WHERE THE PLANNER CAN LEAVE</text>
+  <text x="80" y="140" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="44" font-weight="700">The checker decides.</text>
+
+  <rect x="80" y="190" width="680" height="620" fill="#2a2a2a"/>
+  <rect x="80" y="190" width="16" height="620" fill="#d8ff00"/>
+  <text x="128" y="270" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="700">CHECKER IN THE TASK</text>
+  <text x="128" y="370" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">Lexer checker</text>
+  <text x="128" y="450" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">62 held-out files</text>
+  <text x="128" y="530" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">Pipeline tests itself</text>
+  <rect x="128" y="640" width="440" height="64" fill="#d8ff00"/>
+  <text x="152" y="682" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700">The planner can leave</text>
+
+  <rect x="840" y="190" width="680" height="620" fill="#1a1a1a" stroke="#3a3a3a" stroke-width="4"/>
+  <text x="888" y="270" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="700">CHECKED LATER</text>
+  <text x="888" y="370" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">A person, after the run</text>
+  <text x="888" y="450" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">An incident, later</text>
+  <text x="888" y="540" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="600">The plan says what correct means</text>
+  <rect x="888" y="640" width="360" height="64" fill="#3a3a3a"/>
+  <text x="912" y="682" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700">The planner stays</text>
+</svg>
