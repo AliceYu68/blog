@@ -11,22 +11,21 @@ sidebar:
   label: "Don't Retire the Planner"
   order: 17
 nav:
-  "What Meta published about Muse Ember 1.1": "What did Meta publish about Muse Ember 1.1?"
-  "Which jobs let the planner leave": "Which jobs let the planner leave?"
+  "Two shapes for the same model": "Does Meta want a planner or not?"
+  "What made the lone run safe": "What made the lone run safe?"
   "Where the 96% comes from": "Where does the 96% come from?"
-  "The limit during the free week": "What does the free week limit?"
   "The strongest case against this post": "What is the strongest case against this post?"
   "How to check it on your own bill": "How do you check it on your own bill?"
   "Which of your steps has a checker?": "Which of your steps has a checker?"
 faq:
   - question: Did one Muse Ember 1.1 agent port the lexers without a planner?
-    answer: Meta's developer post, dated 7 December 2026, says one Muse Ember 1.1 agent ported 16 Pygments lexers from Python to Rust on its own, built its own checker, and passed all 62 held-out files. Against the Ember 1.0 recipe, where Muse Wonder plans and 41 Ember 1.0 workers port in parallel, that run used 59% fewer input tokens and cost 96% less at list price ($0.24 vs $5.78).
-  - question: Should the planner leave every agent step?
-    answer: Leave it on a step that already has tests, a type check, or a verifier you trust. On a step where a person or an incident is the check, the plan is still what says correct. Meta's research post, dated 8 December 2026, still describes Ember as a subagent under a larger model such as Muse Wonder.
-  - question: What sits inside the 96% saving?
-    answer: The developer post compares one Ember 1.1 agent with the older Wonder-plus-41-workers recipe, at list price. It does not split Ember 1.1's price cut from the effect of dropping the planner. Ember 1.1 is free on Meta Model API from 8 December until 11:59pm Pacific Time on 15 December 2026, and while free it is limited to 150 requests per minute and 3,000,000 tokens per minute per team.
-  - question: How do you compare the two setups on a Vectoree bill?
-    answer: Vectoree Cloud 1.0.7, dated 8 December 2026, adds per-call model bills and per-model usage exports under Organization, then Billing. The bill names the model and the tokens. Tag the step yourself with a task id, a step name, and the model slug. The export does not label a call as planner or worker.
+    answer: Yes, in Meta's developer post of 7 December 2026. One Muse Ember 1.1 agent ported 16 Pygments lexers from Python to Rust, built its own checker, and passed all 62 held-out files. Against the earlier recipe, where Muse Wonder plans and 41 Ember 1.0 workers port in parallel, that run used 59% fewer input tokens and cost 96% less at list price ($0.24 vs $5.78).
+  - question: Should I drop the planner from every agent step?
+    answer: Drop it on a step that already has tests, a type check, or a verifier you trust. Keep it on a step where a person or an incident decides later whether the output was right. Meta's research post of 8 December 2026 still describes Ember as a subagent under a larger model such as Muse Wonder.
+  - question: How much of the 96% comes from dropping the planner?
+    answer: Meta does not say. The comparison changes two things at once, the model version (1.0 to 1.1, with lower rates) and the shape of the run (no Wonder, one agent instead of 41 workers). Ember 1.1's new input and output rates are 30% below Ember 1.0's rates up to 200K tokens, so even a 30% discount on every dollar of the old $5.78 would leave $4.05. The rest comes from fewer input tokens and from tokens that no longer go through Wonder.
+  - question: How do I compare the two setups on my own bill?
+    answer: Vectoree Cloud 1.0.7 (8 December 2026) adds per-call model bills and per-model usage exports under Organization, then Billing. The bill names the model and the tokens on each call. Log a task id and a step name (plan, execute, check) with each call, then join the two.
 links:
   - label: Which model gets which step?
     href: /posts/which-model-gets-which-step/
@@ -41,21 +40,46 @@ links:
 import CtaRow from '../../../components/post/CtaRow.astro';
 import PostLink from '../../../components/post/PostLink.astro';
 
-I read three Meta pages on 9 December 2026. The [developer post](https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1) is dated 7 December. The [research post](https://research.meta.ai/blog/muse-ember-1-1) is dated 8 December. The [pricing page](https://dev.meta.ai/docs/pricing-rate-limits) is the rate card I used for the dollar figures below.
+Suppose your agent runs a planner model that breaks a task into steps, and a cheaper model that works through them. Then you read that one [Muse Ember 1.1](https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1) agent ported 16 Pygments lexers from Python to Rust by itself, for $0.24 at list price. The earlier setup, with Muse Wonder planning and 41 Ember 1.0 workers porting in parallel, cost $5.78 for the same port. The obvious next thought is to delete the planner.
 
-The two posts describe two shapes. The research post says Muse Ember 1.1 "works especially well as a subagent: a larger model like Muse Wonder plans, Muse Ember handles the volume." The developer post shows one Ember 1.1 agent porting 16 Pygments lexers on its own, and a photo recipe "with no larger model in the loop."
+Before you do, look at how the port was checked. The agent built its own checker and passed all 62 held-out test files. A held-out file either lexes the way the reference does, or it fails. The task carried its own definition of correct, and a program could run that definition without a person in the loop.
 
-The lexer recipe is the number people will quote. One agent built a Rust lexing engine, a checker, and a benchmark, ported every lexer, and passed all 62 held-out files. Against the Ember 1.0 recipe, where Muse Wonder plans and 41 Ember 1.0 workers port in parallel, it used 59% fewer input tokens and cost 96% less at list price ($0.24 vs $5.78).
-
-The planner could leave because the task already knew how to fail. A held-out file matches the lexer, or the checker rejects it. Many production steps get their verdict later, from a person or from an incident. Until then, the plan is what says correct. The 96% is Meta's list-price result on one checkable recipe. Before you copy that shape onto your own tickets, name the steps that already carry a checker, and read the per-call bill on the rest.
+Many steps in a production agent have no such definition. Someone reads the output later, or a customer files a ticket, or an incident review finds the mistake a week on. Until that happens, the plan is the only written statement of what the step was supposed to do. A saving measured on a self-checking port says little about those steps.
 
 <CtaRow />
 
-## What Meta published about Muse Ember 1.1
+## Two shapes for the same model
 
-Regular pricing in the developer post, per million tokens, is $0.07 for input, $0.35 for output, and $0.002 for cached input, with no long-context premium. That sentence calls the card "a 30% decrease in costs over Muse Ember 1.0."
+Meta describes Ember 1.1 in two ways within a day of each other.
 
-The research post itemizes the same move. Cached input reads were cut by 50%. New input and output tokens were cut by 30%. The long-context premium is gone. On a prompt that stays under Ember 1.0's 200K line and misses the cache, the 30% is the whole price difference. On a cached prefix, the pricing page shows $0.002 against Ember 1.0's $0.004. On a prompt past 200K input tokens, Ember 1.0 bills the whole request at the long-context tier, cached tokens included.
+On 8 December, the [research post](https://research.meta.ai/blog/muse-ember-1-1) says Ember 1.1 "works especially well as a subagent: a larger model like Muse Wonder plans, Muse Ember handles the volume." On 7 December, the developer post tells you to "pair Muse Ember 1.1 with a larger Muse model for complex work," and in the same article shows the lone-agent lexer port and a photo recipe that runs "with no larger model in the loop."
+
+Read as advice for a team, the two shapes split along one line: who decides whether the output is right. In the subagent shape, the larger model writes the plan, and the plan sets the target the small model works toward. In the lone-agent shape, a checker that ships with the task does that job, so paying Wonder's rates for a plan buys a second opinion the tests already give.
+
+## What made the lone run safe
+
+Look at what the lone agent built before it ported anything. Meta lists a Rust lexing engine, a checker, and a benchmark. The checker is the part that matters here. Once it existed, every ported lexer could be run against held-out files, and a failure came back as a failed test instead of a complaint.
+
+The photo recipe has the same property in a looser form. One prompt in Muse Code has Ember 1.1 pick the albums from a sample, write and test the pipeline, and coordinate 16 copies of itself to caption, rename, and sort 10,000 photos, "at 75% lower costs with no larger model in the loop." Meta gives no baseline for that 75%. The recipe title in the TL;DR still reads "one planner and many small agents," which fits an Ember 1.1 that plans for its own copies. What the paragraph removes is the larger model.
+
+![Two lexer recipes from Meta's developer post of 7 December 2026. Left: Muse Wonder plans and 41 Muse Ember 1.0 workers port in parallel, at a list price of $5.78. Right: one Muse Ember 1.1 agent builds the checker, passes 62 held-out files, uses 59% fewer input tokens, at a list price of $0.24.](/posts/muse-ember-1-1-ran-the-port-alone/01-two-recipes.svg)
+
+Now think about a step with no held-out files. An agent drafts a migration plan for a customer's database, or writes a reply to a billing dispute. Nothing in the task returns pass or fail on its own. A reviewer decides, sometimes days later. If you remove the planner from that step, you remove the document that says what the step was for, and the only check left is the one that arrives late.
+
+![Steps whose failure is a checker the agent can run, against steps whose failure shows up later. Left: a lexer checker, 62 held-out files, and a pipeline that tests itself, where the planner can leave. Right: a person or an incident finds the miss, and the plan is still what says correct.](/posts/muse-ember-1-1-ran-the-port-alone/02-checker-decides.svg)
+
+<PostLink href="/posts/which-model-gets-which-step/">Which model gets which step once you can name the failure?</PostLink>
+
+## Where the 96% comes from
+
+The comparison changes two things at once.
+
+| Recipe | Who plans | Who ports | Input tokens | List price |
+| --- | --- | --- | --- | --- |
+| Earlier | Muse Wonder | 41 Ember 1.0 workers, in parallel | The baseline | $5.78 |
+| New | None above the agent | One Ember 1.1 agent | 59% fewer | $0.24 |
+
+The first change is the model version. Ember 1.1 costs less per token than Ember 1.0.
 
 | Standard mode, per 1M tokens | Cached input | Input | Output |
 | --- | --- | --- | --- |
@@ -64,70 +88,31 @@ The research post itemizes the same move. Cached input reads were cut by 50%. Ne
 | `muse-ember-1.0`, over 200K input tokens, billed in full | $0.012 | $0.30 | $1.50 |
 | `muse-wonder-1.0` | $0.20 | $4.00 | $20.00 |
 
-Source: the [pricing and rate limits page](https://dev.meta.ai/docs/pricing-rate-limits), read 9 December 2026. Wonder and Ember are Standard mode on Model API. Contributor mode is not offered for either on that page. Wonder is the planner named in the old lexer recipe, at $4.00 input and $20.00 output.
+Source: Meta's [pricing and rate limits page](https://dev.meta.ai/docs/pricing-rate-limits), read 9 December 2026. Ember 1.1 is free on Model API until 11:59pm Pacific Time on 15 December 2026; the table shows the rates after that.
 
-The developer post still tells you to keep the pair for complex work: "Pair Muse Ember 1.1 with a larger Muse model for complex work: the larger model handles planning and deeper reasoning, while Muse Ember carries out the steps that move the work forward."
+The second change is the shape of the run. Wonder leaves, and one agent replaces 41 workers.
 
-The research post's summary line is "It's smarter across agents, coding, and multimodal work, at about half the cost per task." The Artificial Analysis Intelligence Index v5.0.2 chart on that page, at list pricing, plots Muse Ember 1.1 at max effort at $0.077 per task and a score of 40.8. Muse Ember 1.0 appears at $0.116 / 34.2 and at $0.136 / 36.1, two effort settings. Claude Haiku 5.5 reaches $0.411 / 36.5. GPT-6 Luna reaches $0.152 / 27.9. Those points are Meta's chart, at list pricing. A gateway invoice is a separate document.
+The rate cut alone cannot explain the gap. Ember 1.1's input and output rates are 30% below Ember 1.0's rates up to 200K tokens. Even if you gave that 30% discount to every dollar of the old $5.78, including the Wonder tokens, $4.05 would remain, about 17 times $0.24. The rest of the gap comes from using 59% fewer input tokens and from sending no tokens through Wonder, whose rates are $4.00 input and $20.00 output per million. Meta does not publish how the old bill split between Wonder and the workers, so nobody outside Meta can say how much of the saving belongs to dropping the planner.
 
-Two coding rows on the same page point different ways. Terminal-Bench 4.1-AA: Ember 1.1 scores 54.0 and Ember 1.0 scores 41.9, and the table marks 54.0 as the best result in the row (Haiku 5.5 is 33.3, GPT-6 Luna is 12.6). FrontierCode 2.0.1-AA: Ember 1.1 scores 29.7, Ember 1.0 scores 27.0, and Claude Haiku 5.5 scores 34.9, the best result in that row. GPT-6 Luna scores 25.2 there. "The new cheap model leads coding" fits Terminal-Bench. FrontierCode is Haiku's row.
-
-<PostLink href="/posts/flagship-models-are-a-tax/">When is the expensive model a tax on the ordinary step?</PostLink>
-
-## Which jobs let the planner leave
-
-The lexer recipe is one agent. Meta writes that it ports 16 Pygments lexers from Python to Rust on its own, builds the Rust lexing engine, the checker, and the benchmark, ports every lexer, and passes all 62 held-out files.
-
-The photo recipe is the second place a larger model is absent. One prompt in Muse Code: Ember 1.1 picks the albums from a sample, writes and tests the pipeline, and coordinates 16 copies of itself to caption, rename, and sort a 10,000-photo collection, "at 75% lower costs with no larger model in the loop." The page gives no baseline for that 75%. The TL;DR still titles the recipe "Scale multimodal work with one planner and many small agents." The paragraph is the line that takes the larger model out.
-
-Both recipes include a check the agent can run. The lexer run builds a checker and faces 62 held-out files. The photo run writes a pipeline and tests it. A planner's usual job is to say what correct means. In these recipes the program can fail that check on its own.
-
-![Two lexer recipes from Meta's developer post of 7 December 2026. Left: Muse Wonder plans and 41 Muse Ember 1.0 workers port in parallel, at a list price of $5.78. Right: one Muse Ember 1.1 agent builds the checker, passes 62 held-out files, uses 59% fewer input tokens, at a list price of $0.24.](/posts/muse-ember-1-1-ran-the-port-alone/01-two-recipes.svg)
-
-A third figure on the same page compares the two Ember models on one long prompt. The planner is absent from both sides. Ember 1.1 reads a short description of every photo in a 10,000-photo library in one prompt, about 675K tokens, and gives a first answer in 12 to 14 seconds. Ember 1.0 took 49 to 52 seconds on the same questions. Meta calls that about 3.8× sooner, and 77% less at list price, with no long-context premium. A 675K-token input sits past Ember 1.0's 200K line, so the older model would bill that whole request at the long-context rates in the table above. The input and output mix behind the 77% stays off the page.
-
-![Steps whose failure is a checker the agent can run, against steps whose failure shows up later. Left: a lexer checker, 62 held-out files, and a pipeline that tests itself, where the planner can leave. Right: a person or an incident finds the miss, and the plan is still what says correct.](/posts/muse-ember-1-1-ran-the-port-alone/02-checker-decides.svg)
-
-<PostLink href="/posts/which-model-gets-which-step/">Which model gets which step once you can name the failure?</PostLink>
-
-## Where the 96% comes from
-
-Meta's sentence compares one run with another. The lone Ember 1.1 agent used 59% fewer input tokens than the Ember 1.0 recipe and cost 96% less at list price, $0.24 against $5.78.
-
-| Recipe | Who plans | Who ports | Input tokens | List price |
-| --- | --- | --- | --- | --- |
-| Ember 1.0 | Muse Wonder | 41 Ember 1.0 workers, in parallel | The baseline in Meta's sentence | $5.78 |
-| Ember 1.1 | The same agent, on its own | One Ember 1.1 agent | 59% fewer | $0.24 |
-
-Two changes sit inside those two totals. Ember 1.1's list price for new input and output is 30% below Ember 1.0's rate up to 200K. Cached input is $0.002 against $0.004. Ember 1.1 has no long-context tier. The shape of the run changes too: Muse Wonder is gone, and one Ember 1.1 agent replaces the 41 workers.
-
-A 30% cut on the same tokens leaves 70% of the old bill. Meta prints $0.24 next to $5.78. The developer post omits Wonder's token share, the workers' token share, and the output mix. What it prints is the combined result. Wonder's standard rates are $4.00 input and $20.00 output per million, against Ember 1.1's $0.07 and $0.35. Tokens that move off Wonder change the bill by that gap, and the page never says how many did. Treat 96% as the saving on this recipe at list price. Pasted onto a different ticket, it stops being a measurement.
-
-## The limit during the free week
-
-"At list price" matters this week. On Model API, Ember 1.1 costs nothing until the window ends.
-
-The pricing page says `muse-ember-1.1` is free on Model API from 8 December until `11:59pm` Pacific Time on 15 December 2026. While it is free, that page limits it to 150 requests per minute and 3,000,000 tokens per minute. Limits apply per team, and every key on the team shares them. The same table lists `muse-ember-1.0` at 3,000 requests per minute and 4,000,000 tokens per minute.
-
-The developer post, dated 7 December, offers Ember 1.1 at no charge on Muse Code plans and Meta Model API accounts until `11:59pm` PST on 15 December, on Meta Model API, Google Cloud (subject to capacity), OpenCode, OpenRouter, Oracle, and Vercel. Its footnote says other models, tools, and providers may charge separately. PST and Pacific Time are the same clock in December. The research post, dated 8 December, says the model is free through 15 December, then repeats the $0.07 and $0.35 rates. It lists Google Cloud, Cloudflare, Oracle, OpenCode, OpenRouter, Vercel, and Box as places the model is available. Cloudflare and Box are availability names there. The developer post's no-charge sentence stops at Oracle and Vercel. I am using the pricing page for the Model API cap and the developer post for the no-charge surfaces.
-
-A wide fan-out meets the request cap while the token price on Model API is still zero. The photo recipe coordinates 16 copies of Ember 1.1. Sixteen is the count of copies in the recipe. The cap while free is 150 requests per minute per team. After `11:59pm` Pacific Time on 15 December, the pricing page says the list rates apply. The $0.24 figure belongs to that card, which is the card Meta used for the 96%.
+For your own budget, the practical reading is narrow. On a port with a checker, one small agent beat a planner plus a fleet of workers by a wide margin. Carry that number to a step with no checker and you are guessing.
 
 ## The strongest case against this post
 
-If the step already has tests, a type check, or a verifier, run the small model alone. A planner on that step adds a call, the wait for that call, and a handoff. Meta's lexer result is this case. The agent built the checker, the held-out files passed, and Wonder stayed out of the loop. Putting Wonder back would spend Wonder's rates to restate a check the files already express.
+Plenty of teams should drop the planner, and the lexer port is the argument for it. If a step has unit tests, a type checker, a schema validator, or a golden-output diff, the small model can try, fail, read the failure, and try again. A planner above it adds one more model call, the wait for that call, and a handoff where context gets lost. On those steps the lone small model is the simpler design, and it is cheaper on Meta's own numbers.
 
-The concession stops where the checker stops. FrontierCode 2.0.1-AA is a separate row: Haiku 5.5 scores 34.9 and Ember 1.1 scores 29.7. Cheaper describes the rate card. Match the coding row to the work. Where the work can fail a test you already trust, the lone small model is the simpler design, and the lexer recipe is the evidence.
+The concession has a boundary, and the boundary is the checker. Before you copy the lone-agent shape, ask whether the step has a check that a program runs, and whether that check covers what you care about. A test suite that only checks syntax will happily pass a port that changed behavior. Held-out files help because someone outside the run picked them.
+
+Price is a separate question from quality. On FrontierCode 2.0.1-AA, one of the coding rows in the research post, Claude Haiku 5.5 scores 34.9 and Ember 1.1 scores 29.7. On Terminal-Bench 4.1-AA, Ember 1.1 leads at 54.0. A cheap model that retries against a good checker can still win on cost. A cheap model on a step with a weak checker can save money and ship the wrong result.
 
 <PostLink href="/posts/dont-hand-the-whole-agent-to-ergo/">Why does one strong row still leave the other steps alone?</PostLink>
 
 ## How to check it on your own bill
 
-[Vectoree Cloud 1.0.7](https://docs.vectoree.ai/changelog), dated 8 December 2026, adds organization billing exports. Under Organization → Billing you can open per-call model bills and export statements for the tenant, including PDF. The release adds billing period presets and per-model usage exports. Exports can include savings and model-level line items. The same release groups gateway debug logs by request and response, and it fixes incorrect image-generation billing, some Claude Beta request failures, and unclear errors when cache parameters exceed limits.
+You do not need Meta's split to answer this for your own tickets. You need to know, for each call, which step it belonged to.
 
-A per-call bill names the model and the tokens on that call. The planner-or-worker label has to come from your log. Write a task id, a step name, and the model slug on each call, then set the export next to those lines. That is how a lone-small-model week compares with a planner-plus-workers week on tickets you run.
+[Vectoree Cloud 1.0.7](https://docs.vectoree.ai/changelog), released 8 December 2026, adds per-call model bills and per-model usage exports under Organization → Billing, with statement exports that include PDF. Each line names the model and the tokens. It does not know whether that call planned, executed, or checked, because that label lives in your agent's code.
 
-This essay leaves the slug in an environment variable, with `vectoree/auto` when the variable is unset. Confirm the slug against your own catalog before you pin one.
+So write the label yourself:
 
 ```ts
 import OpenAI from "openai";
@@ -137,38 +122,39 @@ const client = new OpenAI({
   apiKey: process.env.VECTOREE_API_KEY,
 });
 
-const model = process.env.VECTOREE_MODEL ?? "vectoree/auto";
+type Step = "plan" | "execute" | "check";
 
-export async function runStep(taskId: string, stepName: string, content: string) {
+export async function runStep(taskId: string, step: Step, model: string, content: string) {
   const completion = await client.chat.completions.create({
     model,
     messages: [{ role: "user", content }],
   });
 
-  // The bill names the model and the tokens. The step name exists only here.
-  console.log({
+  // Join this line to the per-call bill by time, model, and token counts.
+  console.log(JSON.stringify({
     taskId,
-    stepName,
+    step,
     model,
     promptTokens: completion.usage?.prompt_tokens,
     completionTokens: completion.usage?.completion_tokens,
-  });
+    at: new Date().toISOString(),
+  }));
 
   return completion.choices[0]?.message?.content;
 }
 ```
 
-Keep `VECTOREE_API_KEY` in the environment of the process that makes the call. Leave it out of the browser and out of any `NEXT_PUBLIC_` name. `https://vectoree.ai/api/v1` is the OpenAI-compatible base URL. The log line is yours to grep. Organization → Billing will show the model and the tokens for the same call, once 1.0.7 is the release you are on.
+Run one class of ticket for a week with the planner and a week with the lone small model. For each week, add up cost per finished ticket from the bill, and count how many tickets a reviewer sent back. The second number is the one the list price leaves out.
+
+One more caution before a wide fan-out. While Ember 1.1 is free on Model API, the pricing page limits it to 150 requests per minute and 3,000,000 tokens per minute per team. Ember 1.0 gets 3,000 requests per minute. If you plan to run many copies in parallel during the free week, the request cap can stop you before the price does.
 
 <PostLink href="/posts/the-real-cost-of-switching-models/">What stays put when you change the model string?</PostLink>
 
-<CtaRow />
-
 ## Which of your steps has a checker?
 
-The research post still puts a larger model on the plan and Ember on the volume. The developer post shows the planner leaving when one agent can build a checker and pass held-out files. Both sentences are on Meta's own sites. The sentence that fits a given step is the one that matches how that step fails.
+Meta's two descriptions of Ember 1.1 fit different steps. The subagent shape fits work where someone decides later whether it was right. The lone-agent shape fits work that fails a test on its own.
 
-Which of your agent steps has a checker that could let a small model run alone?
+Which of your agent steps has a checker that could let a small model run alone, and which ones only a person checks?
 
 Reply with the step name to [@VectoreeAI](https://x.com/VectoreeAI).
 
