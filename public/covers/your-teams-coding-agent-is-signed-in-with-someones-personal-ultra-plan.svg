@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Personal plan. Team code.</title>
+  <desc>Cover. A coding agent can sign in with a personal Google AI Ultra plan or use a key the organization owns. Google's guide sends work and commercial code to a paid API key, and the 30-day trial ends on 9 January 2027.</desc>
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.15" fill="#d8ff00"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#101010"/>
+  <polygon points="1180,0 1600,0 1600,300" fill="url(#dots)"/>
+  <rect x="0" y="0" width="18" height="900" fill="#d8ff00"/>
+
+  <text x="80" y="86" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="3">CHALLENGE</text>
+  <text x="1520" y="86" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="end">GOOGLE, 9 DEC 2026</text>
+
+  <text x="80" y="200" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="76" font-weight="700">Personal plan.</text>
+  <text x="80" y="290" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="76" font-weight="700">Team code.</text>
+  <text x="80" y="356" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="500">Google's guide sends work and commercial code to a paid API key.</text>
+
+  <rect x="80" y="410" width="680" height="330" fill="#2a2a2a"/>
+  <rect x="80" y="410" width="16" height="330" fill="#6a6a62"/>
+  <text x="128" y="470" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">PERSONAL ULTRA PLAN</text>
+  <text x="128" y="540" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="34" font-weight="700">One person's @gmail.com</text>
+  <text x="128" y="600" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="34" font-weight="700">Unpaid-services terms</text>
+  <text x="128" y="660" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="34" font-weight="700">Ends 9 January 2027</text>
+
+  <rect x="840" y="410" width="680" height="330" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
+  <text x="888" y="470" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">ORGANIZATION KEY</text>
+  <text x="888" y="540" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="34" font-weight="700">Issued by the organization</text>
+  <text x="888" y="600" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="34" font-weight="700">Paid-services terms</text>
+  <text x="888" y="660" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="34" font-weight="700">Per-call bill you can export</text>
+
+  <text x="80" y="830" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500">Seven eligible coding agents: Amp, fx, Hermes Agent, omp, OpenClaw, OpenCode, Pi.</text>
+</svg>
