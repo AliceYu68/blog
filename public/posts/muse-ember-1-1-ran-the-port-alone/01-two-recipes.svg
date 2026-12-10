@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Two lexer recipes, planner plus workers against one agent</title>
+  <desc>Left: Muse Wonder plans and 41 Muse Ember 1.0 workers port in parallel, list price $5.78. Right: one Muse Ember 1.1 agent builds the checker, passes 62 held-out files, uses 59% fewer input tokens, list price $0.24.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="80" y="78" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">DEVELOPER POST · 7 DECEMBER 2026 · LIST PRICE</text>
+  <text x="80" y="140" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="44" font-weight="700">Same port. Two recipes.</text>
+
+  <rect x="80" y="190" width="680" height="620" fill="#1a1a1a" stroke="#3a3a3a" stroke-width="4"/>
+  <rect x="80" y="190" width="680" height="84" fill="#3a3a3a"/>
+  <text x="116" y="244" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="700">WONDER PLANS</text>
+  <text x="116" y="350" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">Muse Wonder</text>
+  <text x="116" y="398" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22">Plans the port</text>
+  <text x="116" y="480" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">41 Ember 1.0 workers</text>
+  <text x="116" y="528" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22">Port in parallel</text>
+  <text x="116" y="620" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="600">Input tokens: the baseline</text>
+  <text x="116" y="730" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="56" font-weight="700">$5.78</text>
+
+  <rect x="840" y="190" width="680" height="620" fill="#2a2a2a"/>
+  <rect x="840" y="190" width="680" height="84" fill="#d8ff00"/>
+  <text x="876" y="244" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="700">ONE AGENT</text>
+  <text x="876" y="350" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">Muse Ember 1.1</text>
+  <text x="876" y="398" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22">Ports 16 lexers on its own</text>
+  <text x="876" y="480" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">Builds the checker</text>
+  <text x="876" y="528" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22">Passes all 62 held-out files</text>
+  <text x="876" y="620" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="600">59% fewer input tokens</text>
+  <text x="876" y="730" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="56" font-weight="700">$0.24</text>
+</svg>
