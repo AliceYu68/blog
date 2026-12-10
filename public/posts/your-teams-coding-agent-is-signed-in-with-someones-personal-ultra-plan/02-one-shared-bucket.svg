@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>One monthly allowance, seven coding agents</title>
+  <desc>One monthly third-party allowance on a personal Google AI Ultra plan feeds seven eligible coding agents and four Gemini models. Google has not published its size, and a usage meter is coming soon. When it runs out, the path continues on a Gemini API key.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="80" y="78" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">ONE SHARED MONTHLY THIRD-PARTY ALLOWANCE</text>
+  <text x="80" y="140" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="44" font-weight="700">Size not published. Meter coming soon.</text>
+
+  <rect x="80" y="230" width="420" height="520" fill="#d8ff00"/>
+  <text x="116" y="300" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">PERSONAL ULTRA PLAN</text>
+  <text x="116" y="470" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="150" font-weight="700">?</text>
+  <text x="116" y="560" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">Allowance size</text>
+  <text x="116" y="610" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="600">Larger reasoning models</text>
+  <text x="116" y="648" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="600">use it faster</text>
+
+  <g stroke="#d8ff00" stroke-width="3" fill="none">
+    <path d="M500 300 C 600 300, 600 250, 700 250"/>
+    <path d="M500 360 C 600 360, 600 330, 700 330"/>
+    <path d="M500 420 C 600 420, 600 410, 700 410"/>
+    <path d="M500 490 L 700 490"/>
+    <path d="M500 560 C 600 560, 600 570, 700 570"/>
+    <path d="M500 620 C 600 620, 600 650, 700 650"/>
+    <path d="M500 680 C 600 680, 600 730, 700 730"/>
+  </g>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="700" fill="#f3f3ec">
+    <rect x="700" y="220" width="420" height="60" fill="#2a2a2a"/><text x="724" y="261">Amp</text>
+    <rect x="700" y="300" width="420" height="60" fill="#2a2a2a"/><text x="724" y="341">fx from Vercel</text>
+    <rect x="700" y="380" width="420" height="60" fill="#2a2a2a"/><text x="724" y="421">Hermes Agent</text>
+    <rect x="700" y="460" width="420" height="60" fill="#2a2a2a"/><text x="724" y="501">omp</text>
+    <rect x="700" y="540" width="420" height="60" fill="#2a2a2a"/><text x="724" y="581">OpenClaw</text>
+    <rect x="700" y="620" width="420" height="60" fill="#2a2a2a"/><text x="724" y="661">OpenCode</text>
+    <rect x="700" y="700" width="420" height="60" fill="#2a2a2a"/><text x="724" y="741">Pi</text>
+  </g>
+
+  <rect x="1180" y="220" width="340" height="540" fill="#161616" stroke="#3a3a3a" stroke-width="4"/>
+  <text x="1210" y="280" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">MODELS IN THE POOL</text>
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="700" fill="#f3f3ec">
+    <text x="1210" y="360">Gemini 4 Neon</text>
+    <text x="1210" y="430">Gemini 4 Carbon</text>
+    <text x="1210" y="500">Gemini 4 Hydrogen</text>
+    <text x="1210" y="570">Gemini 3.5 Flash-Lite</text>
+  </g>
+  <line x1="1210" y1="620" x2="1490" y2="620" stroke="#3a3a3a" stroke-width="3"/>
+  <text x="1210" y="675" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700">When it runs out:</text>
+  <text x="1210" y="715" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700">connect a Gemini API key</text>
+
+  <text x="80" y="840" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500">Source: Google AI Studio guide to using a Google AI Ultra plan in eligible coding agents, read 10 December 2026.</text>
+</svg>

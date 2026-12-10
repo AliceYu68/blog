@@ -1,0 +1,115 @@
+---
+title: "Your Team's Coding Agent Is Signed In With Someone's Personal Ultra Plan"
+description: "Google's 30-day trial lets a personal Google AI Ultra plan pay for Gemini 4 inside seven coding agents until 9 January 2027. Google's own guide sends work and commercial code to a paid API key, and requests on the plan follow the unpaid-services terms. Keep personal plans on personal repos."
+cover: /covers/your-teams-coding-agent-is-signed-in-with-someones-personal-ultra-plan.svg
+category: challenge
+tags:
+  - agents
+  - models
+  - gateway
+sidebar:
+  label: "Personal Plan, Team Code"
+  order: 18
+nav:
+  "What the trial connects": "What does the trial connect?"
+  "three-lines-in-googles-guide": "What does Google's guide say about work code?"
+  "One bucket, shared by seven apps": "How does the shared bucket run out?"
+  "The strongest case against this post": "What is the strongest case against this post?"
+  "Find the personal sign-ins before 9 January": "How do you find personal sign-ins before 9 January?"
+  "whose-account-pays-for-your-agents-gemini-calls": "Whose account pays for your agent's Gemini calls?"
+faq:
+  - question: Can I use my Google AI Ultra plan inside third-party coding agents?
+    answer: During a fixed 30-day trial through 9 January 2027, an individual Google AI Ultra subscriber, or the paying manager of a family plan, can connect a personal Google Account (@gmail.com) to Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, or Pi. The available models are Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, and Gemini 3.5 Flash-Lite.
+  - question: Can a team use one person's Ultra plan for work code?
+    answer: Google's guide says no for work or commercial code. Workspace, Education, and Google AI Ultra for Business accounts are not eligible, and the guide tells those users to connect a paid Gemini API key backed by Google Cloud Billing. It also says not to send confidential or regulated enterprise code on a personal Ultra plan.
+  - question: Are prompts sent on the Ultra plan used to improve Google's models?
+    answer: Google's guide says requests made with a Google AI Ultra plan in eligible third-party apps follow the Gemini API Additional Terms of Service for Unpaid Services, and that prompts, code context, tool calls, and responses may be logged and used to improve and develop Google products and models.
+  - question: How big is the trial's monthly allowance?
+    answer: Google has not published a number. The guide says all four models and all seven eligible apps draw from one shared monthly third-party quota, that larger reasoning models consume it faster, and that a usage meter is coming soon. When the allowance runs out, the guide says to connect a Gemini API key.
+links:
+  - label: What else moves when you switch models?
+    href: /posts/the-real-cost-of-switching-models/
+  - label: Why is a flagship default a tax?
+    href: /posts/flagship-models-are-a-tax/
+  - label: Why keep one open model off the whole agent?
+    href: /posts/dont-hand-the-whole-agent-to-ergo/
+  - label: How do you call models through the Vectoree gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+A developer on your team pays for Google AI Ultra at home. On 9 December 2026 Google [opened a 30-day trial](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/) that lets that plan run Gemini 4 inside seven coding agents: Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi. Google charges nothing extra for it.
+
+If that developer also uses OpenCode or Amp at work, clicking the same option there saves an expense report. It also puts the team's code under the terms Google applies to unpaid services, where prompts and code context may be logged and used to improve Google's products. Nobody on the team decided that.
+
+Google's [guide to the offer](https://aistudio.google.com/docs/google-ai-plan-in-other-apps) says where that setup breaks: which accounts can join, which terms cover the requests, and which apps are allowed. Its quota rules add a second problem for a team, because the allowance belongs to one personal account and Google has not said how big it is.
+
+<CtaRow />
+
+## What the trial connects
+
+The trial ends on 9 January 2027. Google says eligible apps, quotas, and the end date may change based on what it learns.
+
+You connect from the coding agent's model provider settings, sign in with the personal Google Account (`@gmail.com`) that holds the Ultra plan, and pick one of four models: Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, or Gemini 3.5 Flash-Lite. The connection is inference-only. Google's table lists what the app never receives: your Gemini chats, your Workspace and Cloud data, your password, and your Gemini API keys.
+
+Two smaller details matter for a team. Google requires you to reconnect every 7 days. And it binds each connection to the machine where you set it up, so copying a saved credential file to a cloud devbox does not work.
+
+## Three lines in Google's guide
+
+The first line is about who can connect. The eligibility table marks "Google Workspace, Education, or Google AI Ultra for Business" as not supported. Its advice for those accounts: "Connect a paid Gemini API key with Google Cloud Billing for work or commercial code."
+
+The second line is about data. Requests made with the Ultra plan in eligible third-party apps "follow the Gemini API Additional Terms of Service for Unpaid Services. Prompts, code context, tool calls, and responses may be logged and used to improve and develop Google products and models." Then it adds: "Do not send confidential or regulated enterprise code using a personal Google AI Ultra plan."
+
+The third line is about unofficial routes. Only the seven listed apps are allowed. Using the subscription in unlisted apps, unofficial plugins, or proxies "may result in permanent loss of access to this feature." Reusing an Antigravity login outside Antigravity violates Antigravity's additional terms and may suspend that access.
+
+Put the first two together. A personal plan that a work repository rides on sends that repository's code under the unpaid-services terms, and the company account that would carry paid terms cannot join the trial at all.
+
+![Two routes for the same coding agent. Left: a personal Google AI Ultra plan, a personal @gmail.com account, the unpaid-services terms where prompts and code context may be logged, a trial ending 9 January 2027. Right: a key the organization owns, paid-services terms through Google Cloud Billing, and a per-call bill the organization can export.](/posts/your-teams-coding-agent-is-signed-in-with-someones-personal-ultra-plan/01-two-routes.svg)
+
+## One bucket, shared by seven apps
+
+Google describes the third-party quota as an added monthly allowance, separate from the limits in the Gemini app, Google AI Studio, and Antigravity. It does not publish how big the allowance is. The guide says a usage meter is coming soon. Until the meter ships, a `429` error is the only signal, and it is ambiguous. Google uses the same code when the monthly allowance is gone and when a fast tool-calling loop hits a one-minute burst limit with allowance left.
+
+All four models and all seven apps draw from that one pool, and larger reasoning models consume it faster. So a developer who tries Neon in OpenCode in the morning and Carbon in Amp in the afternoon spends the same bucket twice.
+
+![One monthly third-party allowance feeding seven eligible coding agents and four Gemini models, with no published size and a usage meter marked coming soon. When the bucket is empty, the path continues on a Gemini API key.](/posts/your-teams-coding-agent-is-signed-in-with-someones-personal-ultra-plan/02-one-shared-bucket.svg)
+
+Now add a team. If two engineers sign in with their own personal plans, the team has two buckets of unknown size, and both end when the trial ends. When a bucket runs dry mid-task, the agent's fallback is a Gemini API key, which may or may not be configured. Nobody on the team can see any of this from a shared dashboard, because the quota belongs to a personal Google Account.
+
+<PostLink href="/posts/the-real-cost-of-switching-models/">What else moves when you change how a model is paid for?</PostLink>
+
+## The strongest case against this post
+
+For a solo developer on side projects, the offer is a good deal. You already pay for Ultra, you want to try Gemini 4 Neon in the agent you like, and Google charges nothing extra for 30 days. If the code is yours and you are fine with the unpaid-services terms, connecting the plan is reasonable. Google's eligibility table sends work or commercial code to a paid Gemini API key, and adds: "For personal projects, connect a personal Google Account (`@gmail.com`) on Google AI Ultra."
+
+What matters is which repository the agent opens. A personal repo on a personal plan matches what Google describes. A company repo on a personal plan puts one person's consumer account, one person's unknown quota, and the unpaid-services terms under work that the company will ship. Google's own eligibility table already excludes company accounts from the trial, so the company cannot fix this by buying Ultra for Business.
+
+There is also a fair point about the end date. Google might extend the trial, and says what it learns "will guide what comes next." That helps the solo developer plan a month ahead. A team that built its workflow on a 30-day trial has to plan for 9 January either way.
+
+## Find the personal sign-ins before 9 January
+
+Start with an inventory. Ask each developer which coding agents they use, and for each agent, which credential sits in the provider settings: an API key the organization issued, or a personal plan sign-in. The 7-day reconnect prompt will surface some of these on its own.
+
+Then move work repositories to a key the organization owns and pays for. Google's guide names the paid Gemini API key backed by Google Cloud Billing. If your agents call models through Vectoree instead, [Vectoree Cloud 1.0.7](https://docs.vectoree.ai/changelog), released 8 December 2026, adds per-call model bills and per-model usage exports under Organization → Billing, with statement exports that include PDF. Either way, the bill belongs to the organization, and a personal Ultra sign-in never shows up on it.
+
+A week later, compare that bill with your inventory. If a developer said their agent does team work, and its calls are missing from the organization's bill, the agent is still paying from somewhere else.
+
+<PostLink href="/posts/call-models-through-vectoree-gateway/">How do you call models through one organization key?</PostLink>
+
+## Whose account pays for your agent's Gemini calls?
+
+Google built this for people trying Gemini 4 in the coding agent they like, and it wrote the limits into its own guide. The risky setup is a work repository running on a personal plan because the button was there.
+
+Whose Google Account is signed in to the coding agent your team uses, and what happens to that workflow on 10 January?
+
+Tell [@VectoreeAI](https://x.com/VectoreeAI) which agent and which kind of account.
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway and billing notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
