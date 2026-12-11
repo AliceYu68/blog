@@ -42,6 +42,7 @@ Snippets in [examples/](examples/README.md). Placeholders only. Each file names 
 
 Challenges and the situations agents are asked to handle.
 
+- [A Hand-Written TLS Curve List Replaced the Post-Quantum Default](https://blog.vectoree.ai/posts/hand-written-tls-curve-list-replaced-the-post-quantum-default/) — In OX Security's 9 December 2026 study, 17 of 56 TLS-hardening runs replaced a Node.js or Go default with a classical curve list. Review the default the list removed, and assert the group the handshake negotiates.
 - [Your Team's Coding Agent Is Signed In With Someone's Personal Ultra Plan](https://blog.vectoree.ai/posts/your-teams-coding-agent-is-signed-in-with-someones-personal-ultra-plan/) — Google's 30-day trial lets a personal Google AI Ultra plan run Gemini 4 inside seven coding agents until 9 January 2027. Google's own guide sends work and commercial code to a paid API key.
 - [Muse Ember 1.1 Ran the Port Alone. That Does Not Retire the Planner](https://blog.vectoree.ai/posts/muse-ember-1-1-ran-the-port-alone/) — One Muse Ember 1.1 agent ported 16 lexers for $0.24 at list price, against $5.78 when Muse Wonder planned and 41 Ember 1.0 workers ported in parallel. Drop the planner on steps that already have a checker.
 - [Interoperable Context Moves Your Files, Not Your Agent](https://blog.vectoree.ai/posts/interoperable-context-moves-your-files-not-your-agent/) — The 7 December 2026 letter pledges shared formats for knowledge bases, skills, and documents. Chat history can stay private. A new coding agent still has to load the files.
