@@ -1,0 +1,175 @@
+---
+title: "PostHog's Attacker Took 329 AI Provider Keys. Team Model Calls Should Run on Keys the Org Can Cap and Revoke"
+description: "PostHog's 11 December 2026 write-up says an attacker took 329 third-party AI provider keys sent in plain text. Team model calls can run on Vectoree employee keys the organization can cap, limit by model, rotate, and switch off."
+pubDate: 2026-12-14
+cover: /covers/your-teams-model-calls-should-run-on-keys-the-org-can-cap-and-revoke.svg
+category: challenge
+tags:
+  - agents
+  - gateway
+sidebar:
+  label: "Keys the Org Can Revoke"
+  order: 19
+nav:
+  "What the write-up says was taken": "What does the write-up say was taken?"
+  "A personal provider key has no org off switch": "Who can switch off a personal provider key?"
+  "Employee keys the organization can cap and stop": "What can the organization do with an employee key?"
+  "Issue a key, set a cap, and turn one off": "How do you issue a key, set a cap, and turn one off?"
+  "The strongest case against this post": "What is the strongest case against this post?"
+  "Whose key is in the coding agent?": "Whose key is in the coding agent?"
+  "Where to go from here": "Where do you go from here?"
+faq:
+  - question: What did PostHog report about AI provider keys on 11 December 2026?
+    answer: "The PostHog Security Team wrote that between 6 December and 8 December an attacker took 329 third-party AI provider keys sent to PostHog in plain text, including in LLM traces, AI chats, and SQL queries. The provider table lists Google 250, OpenAI 26, Anthropic 25, Groq 13, OpenRouter 12, and xAI 3."
+  - question: Did the attacker take those keys from PostHog's MCP server?
+    answer: "The write-up says the attacker first used a bug in the MCP server to send requests to internal services. It says the keys came from plain text already stored there: setup input, SQL queries, LLM traces, and PostHog's own copies of traces."
+  - question: What can an organization do with a Vectoree employee key?
+    answer: "Employee AI docs say a member with a seat creates a key starting with ek-ve-v1-. Spend comes from the organization wallet. An admin can set a monthly cap and a daily cap in USD, limit models with an allowlist, and turn the seat off, which stops that person's employee key right away. Rotating the key in My AI stops the old key right away. A cap returns 429. The Seats list shows spend per person this month and today."
+  - question: Does an employee key stop secrets from landing in prompts or traces?
+    answer: "The employee-key docs do not describe a scan of prompts or third-party traces. They say not to paste an employee key into a chat, a document, or a repository. A provider key already stored in someone else's trace still has to be replaced at that provider. An admin can cap the employee key or turn the seat off. The member can rotate it in My AI, which stops the old key right away."
+links:
+  - label: Whose plan pays for the coding agent?
+    href: /posts/your-teams-coding-agent-is-signed-in-with-someones-personal-ultra-plan/
+  - label: When is an MCP gateway not a boundary?
+    href: /posts/dont-treat-an-mcp-gateway-as-a-security-boundary/
+  - label: Where does a project key live?
+    href: /posts/vectoree-cli-project-key-workflow/
+  - label: How do you call models through the gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+On 11 December 2026 the PostHog Security Team published [PostHog got attacked. Here's what we're doing about it](https://posthog.com/blog/posthog-attack-dec-2026). The post says: "Between December 6 and December 8, an attacker chained several bugs in PostHog to get into our internal systems." The attacker took 329 third-party AI provider keys. "These keys were sent in plain text to PostHog, such as LLM traces, AI chats, and SQL queries." PostHog writes that the keys are valuable to attackers because they can use them to "run models on the owner's account without paying the bill."
+
+Whose key does each teammate's agent use when it calls a model, and can the organization cap that key, rotate it, or switch it off when the person leaves or a leak shows up?
+
+<CtaRow />
+
+## What the write-up says was taken
+
+On 6 December the attacker "Used a bug in our MCP server to send requests to our internal services." That is the entry the timeline names. The keys are listed apart from it. PostHog says the 329 came from plain text it already held, from three sources.
+
+| Source in the write-up | What PostHog says was in it |
+| --- | --- |
+| Setup wizard or SQL queries | Keys customers pasted in |
+| LLM traces that customer products sent to PostHog | Keys belonging to those customers' users |
+| PostHog's own AI features | A copy in PostHog's internal project. When those features summarize or group a customer's traces, they record that work there. "If a trace contained a key, our copy contained it too." |
+
+The summary line also names AI chats among the plain-text examples. The three rows are the sources the write-up gives for the keys that were taken. When a customer uses PostHog AI or AI Observability, PostHog says it stores the full text of prompts and responses. A key pasted into a prompt as plain text, or a trace that contains a plain text key, is then in that stored text.
+
+| Provider | Keys |
+| --- | --- |
+| Google | 250 |
+| OpenAI | 26 |
+| Anthropic | 25 |
+| Groq | 13 |
+| OpenRouter | 12 |
+| xAI | 3 |
+
+The six rows sum to 329. PostHog says it worked with each provider to revoke those inference keys, and that it emailed 760 people whose projects had sent an exposed key. It also emailed 2,365 owners and admins of organizations that had saved AI provider keys in AI Observability settings. Those saved keys are encrypted. PostHog says it is treating them as exposed and that it cannot revoke them, so each of those customers has to replace them.
+
+The attacker viewed names and email addresses for 321 customers. PostHog says that view included no secrets, keys, or other information. The incident affected fewer than 0.5% of organizations that use PostHog.
+
+The advice PostHog addresses to everyone, emailed or not, includes this line: "Never put a secret in a prompt, an event, or a trace." If you did, replace that secret in the service it belongs to. A key you do not recognize can belong to one of your users.
+
+![Three sources of plain text PostHog says it held: keys pasted into the setup wizard or SQL, keys inside LLM traces customer products sent, and PostHog's own copy of those traces in its internal project. Below that, full prompt and response text, then 329 keys taken, split Google 250, OpenAI 26, Anthropic 25, Groq 13, OpenRouter 12, xAI 3. A note says the 6 December MCP server bug was the entry into internal services, and the keys came from the plain text.](/posts/your-teams-model-calls-should-run-on-keys-the-org-can-cap-and-revoke/01-where-the-keys-sat.svg)
+
+The 4 December 2026 post [Don't Treat an MCP Gateway as a Security Boundary by Default](/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/) is about authentication on a gateway you run: the version, the process that starts before the first tool call, and a bearer token on any published port. PostHog's timeline uses an MCP server bug as the way into internal services. The keys in the table above had already been sent as plain text.
+
+<PostLink href="/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/">What should you check before treating an MCP gateway as a boundary?</PostLink>
+
+## A personal provider key has no org off switch
+
+A personal provider key pasted into Codex, Claude Code, or Cursor calls models on that person's provider account. The team's admin console does not set a cap on it, and removing the person from the company directory does not rotate the key at the provider. If that same string is pasted into a setup field, a SQL query, or a prompt, it is the plain text PostHog says it stored. The write-up says a key like that can run models on the owner's account without the attacker paying the bill.
+
+The 10 December 2026 post [Your Team's Coding Agent Is Signed In With Someone's Personal Ultra Plan](/posts/your-teams-coding-agent-is-signed-in-with-someones-personal-ultra-plan/) follows a personal Google AI Ultra subscription paying for Gemini inside a coding agent, under the terms Google applies to unpaid services. The credential there is a plan sign-in. The credential here is the provider API key: who issued it, and who can cap it or switch it off.
+
+<PostLink href="/posts/your-teams-coding-agent-is-signed-in-with-someones-personal-ultra-plan/">Whose plan pays when a personal Ultra subscription runs the coding agent?</PostLink>
+
+Moving later model calls onto a key the organization issued does not pull a provider secret back out of a prompt or a trace. The [Employee AI](https://docs.vectoree.ai/employee-ai) docs do not describe a scan of prompts, events, or third-party traces. They describe employee keys the organization can limit and turn off. PostHog's line about prompts still applies to the text people type.
+
+## Employee keys the organization can cap and stop
+
+[Employee AI](https://docs.vectoree.ai/employee-ai) is how Vectoree documents team model calls from coding tools. Each member with a seat can create an employee key and use it in Codex, Claude Code, or Cursor. The key starts with `ek-ve-v1-`. The member creates it under My AI, it is shown once, and the docs say not to paste it into a chat, a document, or a code repository. Spend comes out of the organization wallet, one shared balance. An owner or admin tops that wallet up under Billing.
+
+Owners, admins, and developers get a seat automatically once Employee AI is on. Someone who joins as a member gets a seat automatically only while Auto-seat new members is on. Both switches are on by default. Only an organization owner or admin can change the settings.
+
+Caps are in USD, and they are per person. Configuration has Default monthly cap (USD) and Default daily cap (USD). New seats start with those values. On the Seats list, Grant seat can set a monthly cap and a daily cap for that person, and the edit button on a row changes them later. Leave a cap empty for no limit. Once the person reaches a cap, their requests are blocked. The troubleshooting table calls that response 429, limit reached: the key works, and the cap is what stopped the call. My AI shows that person spend this month and today, plus the monthly cap and the daily cap. Only an admin can change the caps.
+
+A Model allowlist in Configuration limits which models employee keys can use, one model name per line. Leave it empty to allow every model. A model off the list is one of the cases that returns 403, along with Employee AI being off and the seat being off.
+
+The off switch is the Active control on the seat row. The docs say: "Turning it off stops that person's employee key from working right away."
+
+Rotation is a button in My AI, which is the member's page. "When you click Rotate key in My AI, the old key stops working right away, and any tool still using it shows a 401 error." The docs say to rotate right away if the key leaks, then replace the token in the tool: `experimental_bearer_token` in Codex's config, `ANTHROPIC_AUTH_TOKEN` in Claude Code's settings, or the OpenAI API Key field in Cursor. The Codex one-click script, including a run with `--force-new-key`, creates a key and writes it into the config. The docs say the script never revokes existing keys. Stopping the old employee key is Rotate key, or an admin turning the seat off.
+
+The Seats list shows how much each person has spent this month and today. Audit Log records who changed settings or turned seats on or off. The public docs do not describe a per-call audit row for each person. Billing is a different page. [Vectoree Cloud 1.0.7](https://docs.vectoree.ai/changelog), released 8 December 2026, says that in Organization → Billing you can open per-call model bills and export statements for the tenant, including PDF, with per-model usage exports for month-end reconciliation. Those are model bills for the organization. Per-person spend, in the docs, is the Seats list.
+
+The application uses a different key. The [project key](https://docs.vectoree.ai/project-key) page says a project key is for the app, looks like `sk-ve-v1-...`, carries scopes such as `auth:*` and `tools:*`, and belongs in a server environment variable. Usage is drawn from the organization wallet. The same page says people using models from Cursor, Claude Code, or Codex need an employee key. It does not describe monthly caps, daily caps, or a model allowlist on project keys.
+
+![Two credentials for the same coding tool. Left: a personal provider key in the tool, a prompt, or a query, billed to that provider account, with no org cap and no seat switch. Right: an employee key ek-ve-v1-, spend from the organization wallet, a monthly and daily cap that returns 429, a model allowlist, rotate stopping the old key with 401, and the seat's Active switch stopping the key right away. The Seats list shows spend this month and today. A footer says an employee key does not revoke a provider key already stored in a third-party trace.](/posts/your-teams-model-calls-should-run-on-keys-the-org-can-cap-and-revoke/02-personal-provider-key-and-employee-key.svg)
+
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">Where does a project key live when the caller is the app?</PostLink>
+
+## Issue a key, set a cap, and turn one off
+
+The developer in this walkthrough is hypothetical. The clicks are the ones on the employee-key page.
+
+Suppose one developer runs Claude Code on the team's repository, and `ANTHROPIC_AUTH_TOKEN` in `~/.claude/settings.json` is a personal Anthropic key. The organization did not issue that key. Disabling the company login does not rotate it at Anthropic. If that string has already landed in a prompt, an event, or a trace, PostHog's advice is to replace it in the service it belongs to. An employee key does not perform that replacement.
+
+What you can change is the key the next Claude Code call presents.
+
+1. An owner or admin opens the organization space: the organization name at the top of the console, then the first menu item, Manage followed by the organization name.
+2. Open Employee AI (`/dashboard/organization/employee-ai`) and then Configuration. Enable employee AI is on by default. Save after a change.
+3. Confirm the developer has a seat. Owners, admins, and developers already receive one. For someone who joined as a member, Auto-seat new members has to have been on, or you click Grant seat, pick the person, and set a monthly cap and a daily cap in USD on that form.
+4. In Configuration, fill Default monthly cap (USD) and Default daily cap (USD) if new seats should start limited. Leave a field empty when you mean no per-person limit. Fill Model allowlist with one model name per line when employee keys should be limited to those models. Leave the allowlist empty to allow every model. Top up the organization wallet under Billing. Employee AI calls draw from that wallet.
+5. The developer opens My AI and clicks Create key. The value is shown once and starts with `ek-ve-v1-`. The docs say to copy it then, and not to paste it into a chat, a document, or a repository.
+6. In `~/.claude/settings.json`, set three fields under `env` and keep any other settings. `ANTHROPIC_BASE_URL` is `https://vectoree.ai/api` with no `/v1` on the end. `ANTHROPIC_AUTH_TOKEN` is the employee key. `ANTHROPIC_MODEL` is a catalog name, for example `anthropic/claude-sonnet-5.5`. Quit Claude Code and open it again. Codex and Cursor take the same employee key, with different base URLs. Codex uses `https://vectoree.ai/api/v1/` with the trailing slash. Cursor's override is `https://vectoree.ai/api/v1`. The employee-key page has the file for each. The URLs are not interchangeable.
+
+The Claude Code file, with the placeholder the docs use:
+
+```json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://vectoree.ai/api",
+    "ANTHROPIC_AUTH_TOKEN": "<your employee key>",
+    "ANTHROPIC_MODEL": "anthropic/claude-sonnet-5.5"
+  }
+}
+```
+
+7. After a few calls, read that row on the Seats list: spend this month and today. The developer sees the same totals, plus the caps, on My AI.
+8. A 429 that says limit reached means the key is valid and the monthly or daily cap is hit. Raise the cap or leave the block. A 403 means Employee AI is off, the seat is off, or the model is outside the allowlist. A 401 means the key is wrong or was rotated and the tool still has the old value.
+9. When the person leaves, turn that row's Active switch off. The docs say that stops the person's employee key right away.
+10. When the employee key leaks and the person can still sign in, they click Rotate key in My AI. The old key stops right away. Update the tool or it keeps returning 401. The Codex one-click script does not do this revocation. With `--force-new-key` it creates another key and leaves the earlier ones in place. In PowerShell the docs say to set `$env:VECTOREE_FORCE_NEW_KEY='1'` before that re-run. That flag still does not revoke the old key.
+
+Steps 9 and 10 stop a Vectoree employee key. They leave a provider key that already sits in someone else's trace until that key is replaced at the provider.
+
+## The strongest case against this post
+
+Per-person keys are admin work. Someone grants the seat, picks two caps, keeps the allowlist current, and after a rotation tells a person which local file to edit. A shared provider key in a team password manager skips those steps. That shared key is one string. After it shows up in a trace, the provider account keeps the bill until someone rotates the key at the provider.
+
+Caps block real sessions. A long agent run can cross the daily cap and return 429, limit reached, in the middle of a task. The member cannot raise the cap. Leaving the cap empty, which the docs define as no limit, avoids that 429 and removes the per-person ceiling, so one seat can draw the organization wallet until the balance is gone or someone reads the Seats list. On the employee-key page, 429 means the person's cap. That page does not name a status code for an empty wallet. Top the wallet up under Billing, and read a 429 as the cap.
+
+Rotation stops running agents. The old key stops right away, and any tool still holding it returns 401, including a Codex or Claude Code process halfway through a repository. The docs tell the member to rotate after a leak. A rotation on a calendar does the same thing to a job that is still running. Turning the Active switch off stops that person's employee key immediately as well.
+
+An employee key does not clean up a provider secret already stored in a third-party trace. The 329 keys in PostHog's write-up had already been sent in plain text, including the copies PostHog's own features made when they summarized traces. Tomorrow's calls on `ek-ve-v1-` do not revoke an OpenAI or Anthropic key that left last week. PostHog tells you to replace that secret in the service it belongs to. For the encrypted keys saved in AI Observability settings, PostHog says it cannot revoke them and the customer has to replace them. The employee-key docs also say not to paste the employee key into a chat, a document, or a repository. If someone does, the organization can turn the seat off, or the member can rotate, and the copy in the other product remains until that product deletes it.
+
+Check the defaults before you treat seats as limited. Enable employee AI is on by default, and Auto-seat new members is on by default. An empty default cap means a new seat has no per-person limit, and an empty allowlist allows every model. An organization that never opens Configuration can have seats spending the wallet with no monthly cap. The Active switch still stops a key once someone uses it.
+
+## Whose key is in the coding agent?
+
+PostHog's write-up says an attacker took 329 provider keys between 6 December and 8 December, from plain text in setup input, SQL queries, traces, and PostHog's own copies of traces. For a team, the follow-on is which key the coding agent sends on the next call, and whether someone in the organization can cap that key or switch it off when a person leaves.
+
+Whose key is in each coding agent on your team, and if that person is out tomorrow, who can switch it off?
+
+Send the tool, and say whether the key is a personal provider key or one the organization issued, to [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Employee keys, project keys, and billing exports are in [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />

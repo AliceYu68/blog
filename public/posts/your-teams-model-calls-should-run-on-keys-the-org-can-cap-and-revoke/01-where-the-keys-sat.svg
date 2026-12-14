@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Where the 329 keys had been sitting</title>
+  <desc>Three sources of plain text from PostHog's 11 December 2026 write-up: setup wizard or SQL queries, LLM traces customer products sent, and PostHog's own copy in its internal project. Those stores held full prompt and response text. The attacker took 329 third-party AI provider keys. The MCP server bug on 6 December was the entry into internal services.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="70" y="72" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">POSTHOG WRITE-UP, 11 DEC 2026</text>
+  <text x="70" y="132" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="700">Where the 329 keys had been sitting</text>
+
+  <rect x="70" y="175" width="460" height="300" fill="#2a2a2a"/>
+  <rect x="70" y="175" width="460" height="64" fill="#3a3a3a"/>
+  <text x="94" y="216" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="700">SETUP OR SQL</text>
+  <text x="94" y="286" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="600">Customers pasted keys</text>
+  <text x="94" y="332" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="500">Setup wizard, or a SQL</text>
+  <text x="94" y="368" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="500">query sent to PostHog.</text>
+
+  <rect x="570" y="175" width="460" height="300" fill="#2a2a2a"/>
+  <rect x="570" y="175" width="460" height="64" fill="#3a3a3a"/>
+  <text x="594" y="216" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="700">LLM TRACES</text>
+  <text x="594" y="286" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="600">Customer products sent them</text>
+  <text x="594" y="332" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="500">Keys in those traces</text>
+  <text x="594" y="368" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="500">belonged to their users.</text>
+
+  <rect x="1070" y="175" width="460" height="300" fill="#2a2a2a"/>
+  <rect x="1070" y="175" width="460" height="64" fill="#3a3a3a"/>
+  <text x="1094" y="216" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="700">POSTHOG'S OWN COPY</text>
+  <text x="1094" y="286" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="600">Internal project</text>
+  <text x="1094" y="332" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="500">AI summaries kept a key</text>
+  <text x="1094" y="368" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="500">if the trace had one.</text>
+
+  <rect x="70" y="510" width="1460" height="88" fill="#161616" stroke="#6a6a62" stroke-width="2"/>
+  <text x="94" y="562" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="600">Stored as the full text of prompts and responses</text>
+
+  <rect x="70" y="622" width="1460" height="150" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
+  <text x="94" y="678" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">Attacker took 329 third-party AI provider keys</text>
+  <text x="94" y="728" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="500">Google 250 · OpenAI 26 · Anthropic 25 · Groq 13 · OpenRouter 12 · xAI 3</text>
+
+  <text x="70" y="830" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500">6 December: an MCP server bug sent requests to internal services. That was the entry. The keys came from the plain text above.</text>
+</svg>
