@@ -89,6 +89,7 @@ Selection and integration notes for models and APIs.
 
 What Vectoree provides, and why that is worth using.
 
+- [9 秒的 3D 片头，为什么要重看第 210 帧？](https://blog.vectoree.ai/posts/threejs-product-animation-vision-review/) — A two-frame visual review test in Chinese. Try it in the browser, then use the Python example to check whether a model reads or guesses obscured text.
 - [Call Models Through the Vectoree Gateway](https://blog.vectoree.ai/posts/call-models-through-vectoree-gateway/) — One OpenAI-compatible endpoint and one project key for multiple models. Point any OpenAI SDK at Vectoree and ship.
 - [From Zero to a Project Key with the Vectoree CLI](https://blog.vectoree.ai/posts/vectoree-cli-project-key-workflow/) — Install the Skill, log in, link a project, and get one scoped API key under .vectoree/ — then chat, tools, db, and storage share that key.
 - [Call GPT-6.2 Astra and Sol Through the Vectoree Gateway](https://blog.vectoree.ai/posts/call-gpt-6-2-through-vectoree-gateway/) — One Vectoree endpoint and one project key for GPT-6.2 Astra and Sol. Use the slug search prints, or stay on vectoree/auto.

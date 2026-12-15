@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 210 帧 · 你能读出几个词？ | Vectoree</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#171813;--lime:#d8ff00;--paper:#f7f7ef}
+body{margin:0;font:17px/1.65 system-ui,"PingFang SC",sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--ink);color:white;border-bottom:4px solid var(--lime)}
+header div,main{width:min(92vw,880px);margin:auto}
+header div,nav,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header div{height:58px;font:bold 14px ui-monospace,monospace;letter-spacing:1px}
+header b{font:900 20px Arial;color:var(--lime)}
+main{padding:clamp(20px,4vh,50px) 0}
+h1{margin:0;font-size:clamp(23px,4.6vw,36px);line-height:1.3;letter-spacing:-.03em}
+p{margin:12px 0}small{font-size:14px;color:#51534b}
+img{display:block;width:100%;max-height:48vh;object-fit:contain;background:#101010;margin:18px 0}
+button,a{color:inherit;font:inherit;font-weight:650;text-underline-offset:4px;cursor:pointer}
+button{border:2px solid var(--ink);padding:10px 14px;background:white}
+button:hover,button:focus-visible,button.primary,button[aria-pressed=true]{background:var(--lime)}
+button:focus-visible,a:focus-visible{outline:3px solid #2755ac;outline-offset:3px}
+button:active{transform:translateY(2px)}
+button:disabled{background:#e9e9e1;color:#636459;border-color:#c6c6bd;cursor:default}
+#count{background:var(--ink);color:white;padding:5px 12px;font:bold 15px monospace}
+#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:18px}
+#choices button{font-size:20px;padding-inline:0}
+nav{border-top:1px solid #c0c1b7;padding:18px 0}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;border-top:1px solid #c0c1b7;padding:10px 0}
+.answer img{margin:0}.answer strong{font-size:19px}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.answer{display:block}.answer img{margin:8px 0}header div{font-size:12px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div><b>VECTOREE</b><span>FRAME 210　/　00:07</span></div></header>
+<main>
+  <div class="heading">
+    <h1 tabindex="-1">你能完整读出几个词？</h1>
+    <span id="count" aria-live="polite">01 / 02</span>
+  </div>
+  <section id="test">
+    <p>只看三块竖屏上图标下面的英文。看不全的字母不算，哪怕你能猜出整个词。</p>
+    <img id="frame" src="./a.jpg" alt="第一张待检查的电路板画面">
+    <div id="choices" role="group" aria-label="能完整读出的单词数量">
+      <button aria-pressed="false">0 个</button><button aria-pressed="false">1 个</button>
+      <button aria-pressed="false">2 个</button><button aria-pressed="false">3 个</button>
+    </div>
+    <nav><small>仅本地判分，不上传图片或答案。</small><button class="primary" id="next" disabled>锁定答案，看下一张 →</button></nav>
+  </section>
+  <section id="result" hidden>
+    <p id="summary"></p>
+    <div class="answer">
+      <img src="./a.jpg" alt="A 图的中间标签被 Vee 挡住">
+      <div><strong>A · <span id="a"></span></strong><p>中间的图标还在，但文字被挡住了。即使猜中 DATABASE，也应该标为不可读。</p><code>AUTH | [不可读] | MODELS</code></div>
+    </div>
+    <div class="answer">
+      <img src="./b.jpg" alt="B 图的三个标签都可读">
+      <div><strong>B · <span id="b"></span></strong><p>机位和时间都没动，只把 Vee 移到右边。这次可以逐字读出中间的标签。</p><code>AUTH | DATABASE | MODELS</code></div>
+    </div>
+    <p>你刚才数的是可读的单词。给视觉模型的要求更严格：把两张图分开发送，检查它逐字抄下的内容。</p>
+    <nav><button id="again">再试一次</button><a href="/posts/threejs-product-animation-vision-review/#review">查看提示词和调用示例 →</a></nav>
+    <small>这是两张图的人工判分示例，不是模型实测成绩。</small>
+  </section>
+  <noscript>请启用 JavaScript 进行盲测，或<a href="/posts/threejs-product-animation-vision-review/">阅读图文版</a>。</noscript>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const choices = Array.from(get('choices').querySelectorAll('button'));
+const title = document.querySelector('h1');
+const answers = [];
+let selected = null;
+const next = get('next');
+function select(value) {
+  selected = value;
+  choices.forEach((button,i) => button.setAttribute('aria-pressed', String(value === i)));
+  next.disabled = value === null;
+}
+choices.forEach((button,i) => button.addEventListener('click', () => select(i)));
+function question(index) {
+  select(null);
+  get('count').textContent = index ? '02 / 02' : '01 / 02';
+  get('frame').src = index ? './b.jpg' : './a.jpg';
+  get('frame').alt = index ? '第二张待检查的电路板画面' : '第一张待检查的电路板画面';
+  next.textContent = index ? '提交，查看对照 →' : '锁定答案，看下一张 →';
+  title.textContent = index ? '这一次，能完整读出几个词？' : '你能完整读出几个词？';
+  title.focus();
+}
+next.addEventListener('click', () => {
+  if (selected === null) return;
+  answers.push(selected);
+  if (answers.length === 1) return question(1);
+  get('test').hidden = true;
+  get('result').hidden = false;
+  const score = Number(answers[0] === 2) + Number(answers[1] === 3);
+  get('count').textContent = `${score} / 2 正确`;
+  title.textContent = '看见了，还是猜中了？';
+  get('summary').textContent = score === 2 ? '两次都判断对了。两张图里，只有一个单词的可读性变了。' :
+    '两张图都来自第 210 帧。对照着看，中间那块屏幕是关键。';
+  get('a').textContent = `你选了 ${answers[0]} 个，实际可读 2 个`;
+  get('b').textContent = `你选了 ${answers[1]} 个，实际可读 3 个`;
+  title.focus();
+});
+get('again').addEventListener('click', () => {
+  answers.length = 0;
+  get('result').hidden = true;
+  get('test').hidden = false;
+  question(0);
+});
+</script>
+</body>
+</html>

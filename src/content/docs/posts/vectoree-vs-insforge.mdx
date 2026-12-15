@@ -24,7 +24,7 @@ faq:
   - question: Is Vectoree the same kind of product as InsForge?
     answer: Yes. Both are backends for coding agents, with Postgres, auth, storage, and a path to more than one model. The live catalogs are not the same, and the model call is not issued the same way.
   - question: Does Vectoree deploy the app today?
-    answer: No. Deploy, a public HTTPS URL for the linked project, is documented as coming soon. Until then the agent runs where you run it, against the project key.
+    answer: Yes. Authorize GitHub and link a repository with a Compose file or a root Dockerfile. Once the build and deployment succeed, Vectoree returns a public URL.
   - question: Does InsForge include a model gateway?
     answer: Yes. It is OpenRouter-backed. Current InsForge docs tell new code to call OpenRouter with the key InsForge provisions, and they mark the older InsForge proxy routes as deprecated.
   - question: Should I use Vectoree and InsForge together?
@@ -47,11 +47,13 @@ If you only need multi-model routing and the rest of the app already exists, rea
 
 ![Vectoree is a model gateway plus auth, Postgres, and storage on one project key. InsForge is an AI-native backend whose model path is OpenRouter, with functions, realtime, and site deploy in its live catalog.](/covers/vectoree-vs-insforge.svg)
 
+**Deployment update · December 15, 2026.** [Vectoree Deploy](https://docs.vectoree.ai/deploy.md) now builds an app from a linked GitHub repository. Use a Compose file or a root `Dockerfile`. For CLI deployments, authorize GitHub, commit and push your changes, then run `npx @vectoree/cli deploy` from a clean checkout. A successful deployment returns a public URL.
+
 <CtaRow />
 
 ## What each product is
 
-[Vectoree](https://vectoree.ai/) is an agent-native backend. The live launch is one Cloud project: a [Model Gateway](/posts/call-models-through-vectoree-gateway/), Tool Hub, Authentication, Postgres, and object storage. Agents operate that project with a Skill pack and the CLI. Deploy (a public HTTPS URL) and Payments are in the docs as coming soon. Edge functions, realtime, and compute are not part of this launch. The short version is in [Vectoree V1](/posts/vectoree-v1-backend-for-ai-agents/).
+[Vectoree](https://vectoree.ai/) is an agent-native backend. The live launch is one Cloud project: a [Model Gateway](/posts/call-models-through-vectoree-gateway/), Tool Hub, Authentication, Postgres, and object storage. Agents operate that project with a Skill pack and the CLI. You can deploy an app from GitHub and keep its public URL across updates. Edge functions, realtime, and compute are not part of this launch. The short version is in [Vectoree V1](/posts/vectoree-v1-backend-for-ai-agents/).
 
 [InsForge](https://insforge.dev/) is an AI-native backend for agentic coding. Its product list includes Postgres, authentication, storage, realtime, edge functions, a model gateway, site deployment, analytics, and payments. Compute is called out as a private preview. Coding agents reach the backend through an MCP server on cloud and on self-hosted installs. Cloud also offers a CLI and skills. InsForge documents self-hosting. Vectoree does not.
 
@@ -78,7 +80,7 @@ Vectoree keeps the model call on its own gateway: `https://vectoree.ai/api/v1`, 
 
 InsForge's model gateway is OpenRouter-backed. The current REST and TypeScript docs tell new integrations to call OpenRouter directly with a key InsForge provisions, and they mark the older InsForge proxy routes as deprecated compatibility. Database, auth, storage, and functions stay on the InsForge client. In the path those docs recommend, the model call and the backend call are two clients.
 
-InsForge's extra live primitives are the ones Vectoree left out of this launch: edge functions, realtime, and site deployment. InsForge also documents self-hosting. Vectoree's Deploy and Payments pages say launching soon.
+Both products can publish an app. InsForge also offers edge functions and realtime, and documents how to self-host.
 
 That is a scope choice, not a verdict. Pick the scope you will use this month.
 
@@ -89,8 +91,8 @@ That is a scope choice, not a verdict. Pick the scope you will use this month.
 | | Vectoree | InsForge |
 | --- | --- | --- |
 | Primary operator | A coding agent, with a human reviewing | A coding agent, with a human reviewing |
-| How the agent operates | Skill pack plus CLI: `login`, `link`, `ai`, `db`, `storage`, `tools` | MCP for schemas, queries, functions, and deploy. Cloud also documents CLI and skills |
-| What the human still does | Sign in, pick or create the project, review the change, top up the wallet | Define intent, review outcomes, hold the keys the dashboard issues |
+| How the agent operates | Skill pack plus CLI: `login`, `link`, `ai`, `db`, `storage`, `tools`, `github`, `deploy` | MCP for schemas, queries, functions, and deploy. Cloud also documents CLI and skills |
+| What the human still does | Sign in, choose a project, review changes, authorize GitHub for deployment and manage the wallet | Define intent, review outcomes, hold the keys the dashboard issues |
 | App users | Email and Google through App Auth. That login is not Cloud login | Email and password, passwordless, OAuth, and mobile logins, with JWT sessions |
 | Where it runs | Vectoree Cloud | InsForge Cloud, or self-hosted |
 
@@ -100,7 +102,7 @@ InsForge's MCP is how an agent reads backend state and applies changes. Vectoree
 
 ## Backend primitives
 
-![Shared primitives are Postgres, auth, and storage. Vectoree's live extras are its own gateway and Tool Hub. InsForge's live extras include edge functions, realtime, site deploy, and self-host.](/posts/vectoree-vs-insforge/02-primitives.svg)
+![Both platforms offer Postgres, auth, storage and deployment. Vectoree has its own gateway and Tool Hub. InsForge also offers edge functions, realtime and self-hosting.](/posts/vectoree-vs-insforge/02-primitives.svg)
 
 | Capability | Vectoree, this launch | InsForge |
 | --- | --- | --- |
@@ -110,7 +112,7 @@ InsForge's MCP is how an agent reads backend state and applies changes. Vectoree
 | Storage | Buckets, public or private, signed access | S3-compatible storage, signed URLs, row-level policies |
 | Serverless functions | Not in this launch | Deno edge functions, including schedules |
 | Realtime | Not in this launch | Database changes, broadcast, and presence |
-| Public URL | Deploy is documented as coming soon | Site deployment is a shipping product |
+| Public URL | Deploy from a linked GitHub repository | Site deployment is available |
 | Payments | Coming soon. Today's wallet is you paying Vectoree | Listed as a product |
 | Agent tools | Tool Hub on the project key: hosted search, extract, and data lookups | MCP that operates the backend. A different job from Tool Hub |
 | Self-host | No | Documented |
@@ -128,16 +130,16 @@ A typed REST API for every table, database branching, and an S3 gateway are InsF
 | Models | Point an OpenAI SDK at `https://vectoree.ai/api/v1` with the project key. Change `model` per step | Copy the OpenRouter key into server-side config and call OpenRouter. Keep the InsForge client for data |
 | Data and files | The agent runs `db` and `storage`, or you use the dashboard | The agent uses MCP to migrate, query, and configure buckets |
 | App login | Email or Google. RLS so a signed-in user only sees their rows | Providers you enable. The same JWT is what database, storage, realtime, and functions enforce |
-| Ship a URL | Not available yet. The agent runs where you run it, against the linked project | Site deployment is part of the product |
+| Ship a URL | Authorize the repository with `vectoree github`, then run `vectoree deploy` and open the returned URL | Site deployment is part of the product |
 | Human checkpoint | Review the diff, the schema, and the wallet | Review what the agent provisioned |
 
 Which slug belongs on which step, once the gateway is the model path, is [Which Model Gets Which Step](/posts/which-model-gets-which-step/).
 
 ## When to choose which
 
-Choose InsForge when the backend you need this month includes edge functions, realtime, a public site, or a self-hosted stack, and you are fine calling models through OpenRouter on a separate key. The agent still has an MCP surface for the backend. OpenRouter remains a deep router. That combination is coherent.
+Choose InsForge when the backend you need this month includes edge functions, realtime, or a self-hosted stack, and you are fine calling models through OpenRouter on a separate key. The agent still has an MCP surface for the backend. OpenRouter remains a deep router. That combination is coherent.
 
-Choose Vectoree when the coding agent should link one project and use that key for the gateway, Tool Hub, database, and storage — and you do not need edge functions, realtime, or a public URL yet. Chat, speech, and images stay on Vectoree's endpoint. You are not asked to keep a second provider key in sync for the model call.
+Choose Vectoree when the coding agent should link one project and use that key for the gateway, Tool Hub, database, and storage — and you can ship without edge functions or realtime. Chat, speech, and images stay on Vectoree's endpoint. You are not asked to keep a second provider key in sync for the model call.
 
 Stay on a single vendor SDK only for a spike that will never change models. That setup, and where it broke, is [Why We Stopped Wiring Providers One by One](/posts/why-we-stopped-wiring-providers-one-by-one/).
 
@@ -145,7 +147,8 @@ Stay on a single vendor SDK only for a spike that will never change models. That
 
 | You need | Closer fit today |
 | --- | --- |
-| Edge functions, realtime, or a public site | InsForge |
+| Edge functions or realtime | InsForge |
+| Publish an app at a public URL | Both. Vectoree builds from GitHub |
 | Self-hosting | InsForge |
 | Broader app login (password, OAuth, mobile) | InsForge |
 | One project key for models, tools, Postgres, and files | Vectoree |
@@ -153,7 +156,7 @@ Stay on a single vendor SDK only for a spike that will never change models. That
 | Provider failover, generation logs, and spend guardrails as the main model product | OpenRouter, including the key InsForge provisions |
 | Auth, database, and storage with no separate meter in the current launch | Vectoree. Gateway and Tool Hub still bill the wallet |
 
-If the first rows are the product, InsForge is the honest pick. If the middle rows are the product, Vectoree is the one built around that key.
+A public URL alone does not decide this comparison. Check whether you need realtime or self-hosting, and which credential your app will use for model calls.
 
 <CtaRow
   items={[

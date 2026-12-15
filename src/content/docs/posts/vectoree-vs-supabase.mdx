@@ -49,6 +49,8 @@ The direct comparison inside the agent-backend category is [Vectoree vs InsForge
 
 ![Supabase is a Postgres backend a developer operates, including realtime and edge functions. Vectoree links models, auth, Postgres, and files to one project key for a coding agent.](/covers/vectoree-vs-supabase.svg)
 
+**Deployment update · December 15, 2026.** [Vectoree Deploy](https://docs.vectoree.ai/deploy.md) now builds an app from a linked GitHub repository. Use a Compose file or a root `Dockerfile`. For CLI deployments, authorize GitHub, commit and push your changes, then run `npx @vectoree/cli deploy` from a clean checkout. A successful deployment returns a public URL.
+
 <CtaRow />
 
 ## What Supabase is for
@@ -63,7 +65,7 @@ Supabase does not include a multi-provider model gateway in that backend. You ca
 
 Vectoree is an agent-native backend. The live project is a Model Gateway, Tool Hub, email and Google auth, Postgres, and storage. Agents operate it with the Skill pack and the CLI. The project key the gateway uses is the key `db` and `storage` use.
 
-Vectoree does not, in this launch, copy the Supabase features people adopt it for: realtime, edge functions, a generated API per table, database branching, a local self-hostable stack, or a public URL. Deploy is documented as coming soon. If those missing rows are the product, stay on Supabase.
+Stay on Supabase if you need realtime, edge functions, a generated API per table, database branching, or a local self-hostable stack. If you just need to put the app online, Vectoree can build it from GitHub and serve it at a public URL.
 
 The gateway only matters after that shape fits. The call itself is [Call Models Through the Vectoree Gateway](/posts/call-models-through-vectoree-gateway/).
 
@@ -90,7 +92,7 @@ A small app with accounts, rows, and uploads can be sketched on either. Someone 
 | Edge functions | Yes | Not in this launch |
 | Data API | Generated APIs over tables | SQL and row commands in the dashboard and CLI. Not a generated API per table |
 | Open source and self-host | Yes | Cloud only |
-| Public app hosting | You deploy the frontend yourself. Supabase hosts the backend | Deploy, a public URL for the linked project, is coming soon |
+| Public app hosting | You deploy the frontend yourself. Supabase hosts the backend | Deploy builds the app from GitHub and returns a public URL |
 | Agent loop | You can connect an agent. The product is still SQL, the dashboard, and a CLI a human runs | Skill plus CLI is the loop: `link`, then `ai`, `db`, `storage`, and `tools` |
 
 The model row is the one teams skip, then meet again as a handful of environment variables. Keeping models at OpenRouter and data in Supabase is a clean architecture. It is the split described in [Vectoree vs OpenRouter](/posts/vectoree-vs-openrouter/).
@@ -133,7 +135,7 @@ App Auth on Vectoree is email or Google. Supabase's auth list is wider. If the p
 | Add files | Create a bucket and policies | `storage` commands, or the dashboard |
 | Add a model | Store a provider key. Call it from the app or an edge function | Set `base_url` to Vectoree and pass the project key |
 | Change models later | Change client code and secrets, or put a gateway in front | Change the `model` slug. The client stays |
-| Put the app on the internet | Deploy the frontend to your host. Supabase remains the backend | The app runs where you run it today. A Vectoree public URL is not live yet |
+| Put the app on the internet | Deploy the frontend to your host. Supabase remains the backend | Push the app to the linked repository, run `vectoree deploy`, and open the returned URL |
 
 Supabase will not stop you from swapping models. It also will not do that swap for you. The slug change on one client is the gateway's whole contribution, and it is covered in [Which Model Gets Which Step](/posts/which-model-gets-which-step/).
 
@@ -155,7 +157,7 @@ Lean toward Vectoree when a coding agent is assembling the product and the missi
 - One key for chat and for `db`, `storage`, and `tools`.
 - You can ship without realtime, edge functions, and a generated data API.
 - Email and Google are enough for app login in this version.
-- You do not need a public Vectoree URL on day one. [Ship Your Agent with Vectoree](/posts/ship-your-agent-with-vectoree/) is the product path. Deploy itself is still coming soon, so plan hosting the way you would for any other app.
+- You want to [ship the app](/posts/ship-your-agent-with-vectoree/) from a linked GitHub repository and keep the same public URL when you redeploy.
 
 You can also keep Supabase and call Vectoree only as the gateway. That is two projects and two bills. It is the right move when Supabase is already the system of record and the only pain left is provider wiring, which is the story in [Why We Stopped Wiring Providers One by One](/posts/why-we-stopped-wiring-providers-one-by-one/).
 
@@ -169,7 +171,7 @@ You can also keep Supabase and call Vectoree only as the gateway. That is two pr
 | A coding agent links one project for models and data | Vectoree |
 | Speech, image, video, and embeddings without another vendor key | Vectoree |
 | Hosted search and extract on that key | Vectoree |
-| A public URL from the backend vendor today | Neither, for the frontend. Supabase hosts the backend. Vectoree Deploy is not live |
+| Publish the app from GitHub without choosing another host | Vectoree Deploy |
 
 <CtaRow
   items={[
