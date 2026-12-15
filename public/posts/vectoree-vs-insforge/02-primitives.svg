@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
   <title>Live primitives</title>
-  <desc>Shared Postgres, auth, and storage. Vectoree adds its own gateway and Tool Hub. InsForge adds functions, realtime, sites, and self-host.</desc>
+  <desc>Both offer Postgres, auth, storage, and deployment. Vectoree adds its own gateway and Tool Hub. InsForge adds functions, realtime, and self-hosting.</desc>
   <rect width="1600" height="900" fill="#101010"/>
   <polygon points="1180,0 1600,0 1600,220" fill="#1c1c1c"/>
   <circle cx="1488" cy="72" r="6" fill="#d8ff00"/>
@@ -23,7 +23,7 @@
   <rect x="96" y="624" width="384" height="58" fill="#2a2a2a"/>
   <text x="116" y="662" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="0" text-anchor="start">Object storage</text>
   <rect x="96" y="700" width="384" height="58" fill="#2a2a2a"/>
-  <text x="116" y="738" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="0" text-anchor="start">Hosted project</text>
+  <text x="116" y="738" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="0" text-anchor="start">App deployment</text>
   <rect x="584" y="200" width="432" height="620" fill="#161616"/>
   <rect x="584" y="200" width="432" height="72" fill="#d8ff00"/>
   <text x="608" y="246" fill="#101010" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="1.2" text-anchor="start">VECTOREE LIVE</text>
@@ -49,7 +49,7 @@
   <rect x="1120" y="472" width="384" height="58" fill="#2a2a2a"/>
   <text x="1140" y="510" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="0" text-anchor="start">Realtime</text>
   <rect x="1120" y="548" width="384" height="58" fill="#2a2a2a"/>
-  <text x="1140" y="586" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="0" text-anchor="start">Site deployment</text>
+  <text x="1140" y="586" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="0" text-anchor="start">Database branching</text>
   <rect x="1120" y="624" width="384" height="58" fill="#2a2a2a"/>
   <text x="1140" y="662" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="0" text-anchor="start">MCP operator</text>
   <rect x="1120" y="700" width="384" height="58" fill="#2a2a2a"/>

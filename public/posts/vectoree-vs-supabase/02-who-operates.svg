@@ -36,7 +36,7 @@
   <rect x="1040" y="570" width="220" height="88" fill="#d8ff00"/>
   <text x="1150" y="624" fill="#101010" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="0" text-anchor="middle">App Auth</text>
   <rect x="1282" y="570" width="220" height="88" fill="#d8ff00"/>
-  <text x="1392" y="624" fill="#101010" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="0" text-anchor="middle">URL still yours</text>
+  <text x="1392" y="624" fill="#101010" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="0" text-anchor="middle">Deploy via GitHub</text>
   <text x="72" y="760" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="0" text-anchor="start">Supabase hosts the backend. You host the frontend.</text>
-  <text x="72" y="812" fill="#d8ff00" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="0" text-anchor="start">Vectoree Deploy, a public URL for the project, is not live yet.</text>
+  <text x="72" y="812" fill="#d8ff00" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="0" text-anchor="start">Vectoree builds your app from GitHub and returns a public URL.</text>
 </svg>

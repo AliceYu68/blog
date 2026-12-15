@@ -49,6 +49,8 @@ If the other product on the table is a full agent backend, the matching post is 
 
 ![OpenRouter routes model calls and records them. A Vectoree project key reaches the gateway and also auth, Postgres, storage, and Tool Hub.](/covers/vectoree-vs-openrouter.svg)
 
+**Deployment update · December 15, 2026.** [Vectoree Deploy](https://docs.vectoree.ai/deploy.md) now builds an app from a linked GitHub repository. Use a Compose file or a root `Dockerfile`. For CLI deployments, authorize GitHub, commit and push your changes, then run `npx @vectoree/cli deploy` from a clean checkout. A successful deployment returns a public URL.
+
 <CtaRow />
 
 ## What you are actually comparing
@@ -58,7 +60,7 @@ If the other product on the table is a full agent backend, the matching post is 
 | Job | Route model calls | Route model calls | Run the agent and the app behind it |
 | API | One OpenAI-compatible API across many providers | One OpenAI-compatible API at `https://vectoree.ai/api/v1` | That gateway, plus Tool Hub, Auth, Postgres, and storage |
 | Credential | An OpenRouter API key | A project key (`sk-ve-v1-…`) | The same project key for gateway, tools, `db`, and `storage` |
-| Outside the product | Your users, your tables, your files | The rest of the backend, if you only use the gateway | Edge functions, realtime, and a public URL. Deploy is coming soon |
+| Outside the product | Your users, your tables, your files | The rest of the backend, if you only use the gateway | Edge functions and realtime |
 
 Use the first two columns when the only new work is the model call. Use the third column when a coding agent is also supposed to create tables and buckets.
 
@@ -154,7 +156,7 @@ Vectoree is the right scope when the agent is building the product, not only com
 - You do not yet have a place for users, rows, and files.
 - You want chat and a second modality without a second vendor client. Five clients is how [we stopped wiring providers one by one](/posts/why-we-stopped-wiring-providers-one-by-one/).
 - You want Tool Hub — search, extract, data lookups — on the same key and the same wallet.
-- You can live without OpenRouter's routing console, and without edge functions, realtime, or a hosted public URL, until Deploy ships.
+- You can ship without OpenRouter's routing console, edge functions, or realtime. If you also need hosting, the linked Vectoree project can deploy the app from GitHub.
 
 Using both on purpose is allowed. You then own two bills and two keys. Do that when the router and the backend are both load-bearing. It should not be the default.
 
@@ -170,7 +172,7 @@ Using both on purpose is allowed. You then own two bills and two keys. Do that w
 | Auth, Postgres, storage | No | Yes, on the linked project |
 | Hosted search and extract | Not an application backend | Tool Hub, same project key |
 | Coding agent operates the project | Not the product | Skill plus CLI |
-| Public app URL | No | Coming soon. Not this launch |
+| Public app URL | Not part of the gateway | Yes, through Vectoree Deploy after a successful build and publish |
 
 <CtaRow
   items={[
