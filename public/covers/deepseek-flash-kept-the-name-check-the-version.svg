@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" font-family="Inter, Liberation Sans, Arial, sans-serif">
+  <title>Same request name, new Flash weights</title>
+  <desc>Cover. On 14 December 2026 the request name deepseek-flash stayed put while DeepSeek's API moved to V4.1-Flash-1214. The previous checkpoint, V4.1-Flash-1017, sits behind the new one. The price card is unchanged. Diagram, not a product screenshot.</desc>
+  <rect width="1600" height="900" fill="#F6F3EA"/>
+
+  <text x="72" y="88" fill="#29755C" font-size="28" font-weight="700" letter-spacing="3.2">14 DECEMBER 2026</text>
+  <text x="72" y="196" fill="#172522" font-size="84" font-weight="800" letter-spacing="-1.6">SAME NAME</text>
+  <text x="72" y="292" fill="#172522" font-size="84" font-weight="800" letter-spacing="-1.6">NEW WEIGHTS</text>
+
+  <rect x="72" y="360" width="700" height="460" rx="28" fill="#172522"/>
+  <text x="112" y="428" fill="#7DCFB0" font-size="22" font-weight="700" letter-spacing="2.4">REQUEST NAME</text>
+  <text x="112" y="530" fill="#F6F3EA" font-size="58" font-weight="800">deepseek-flash</text>
+  <text x="112" y="590" fill="#F6F3EA" font-size="28" font-weight="600">The string you already send</text>
+  <rect x="112" y="640" width="620" height="128" rx="16" fill="#29755C"/>
+  <text x="144" y="694" fill="#D7EBE2" font-size="20" font-weight="700" letter-spacing="2">PRICE CARD</text>
+  <text x="144" y="742" fill="#F6F3EA" font-size="32" font-weight="800">Unchanged on the API</text>
+
+  <rect x="860" y="390" width="668" height="176" rx="24" fill="#E7E0D2" stroke="#BE7835" stroke-width="6"/>
+  <text x="896" y="448" fill="#8A5A28" font-size="20" font-weight="700" letter-spacing="2">PREVIOUS CHECKPOINT</text>
+  <text x="896" y="518" fill="#6E655C" font-size="44" font-weight="800">V4.1-Flash-1017</text>
+
+  <rect x="820" y="548" width="708" height="272" rx="28" fill="#29755C"/>
+  <text x="860" y="612" fill="#D7EBE2" font-size="20" font-weight="700" letter-spacing="2">NOW ON DEEPSEEK'S API</text>
+  <text x="860" y="700" fill="#F6F3EA" font-size="52" font-weight="800">V4.1-Flash-1214</text>
+  <text x="860" y="762" fill="#F6F3EA" font-size="26" font-weight="600">Third parties: check the version</text>
+</svg>

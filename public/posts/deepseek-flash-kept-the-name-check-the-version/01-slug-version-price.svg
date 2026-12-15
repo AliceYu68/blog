@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040" role="img" font-family="Inter, Liberation Sans, Arial, sans-serif">
+  <title>Slug, version, and price for one DeepSeek Flash request</title>
+  <desc>On 15 December 2026 a DeepSeek Flash request still uses the slug deepseek-flash. The pricing page MODEL VERSION row reads DeepSeek-V4.1-Flash-1214. Peak cache-miss price is $0.30 input and $1.20 output per million tokens, off-peak half. Legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are still accepted and served by 1214 at the Flash price. The example response model field is deepseek-flash. system_fingerprint is documented as backend configuration.</desc>
+  <rect width="1600" height="1040" fill="#F6F3EA"/>
+
+  <text x="64" y="72" fill="#29755C" font-size="24" font-weight="800" letter-spacing="2.6">ONE REQUEST, THREE FACTS</text>
+  <text x="64" y="124" fill="#172522" font-size="36" font-weight="800">Read on DeepSeek's docs, 15 December 2026</text>
+
+  <rect x="64" y="168" width="468" height="520" rx="24" fill="#172522"/>
+  <text x="96" y="228" fill="#7DCFB0" font-size="22" font-weight="700" letter-spacing="2.2">SLUG</text>
+  <text x="96" y="320" fill="#F6F3EA" font-size="40" font-weight="800">deepseek-flash</text>
+  <text x="96" y="390" fill="#F6F3EA" font-size="26" font-weight="600">Unchanged</text>
+  <text x="96" y="470" fill="#D5E4DC" font-size="22" font-weight="600">Legacy names still</text>
+  <text x="96" y="508" fill="#D5E4DC" font-size="22" font-weight="600">accepted, served</text>
+  <text x="96" y="546" fill="#D5E4DC" font-size="22" font-weight="600">by 1214 at the</text>
+  <text x="96" y="584" fill="#D5E4DC" font-size="22" font-weight="600">Flash price</text>
+  <text x="96" y="632" fill="#F6F3EA" font-size="18" font-weight="700">deepseek-v4-flash</text>
+  <text x="96" y="662" fill="#F6F3EA" font-size="18" font-weight="700">deepseek-v4-flash-vision-exp</text>
+
+  <rect x="566" y="168" width="468" height="520" rx="24" fill="#29755C"/>
+  <text x="598" y="228" fill="#D7EBE2" font-size="22" font-weight="700" letter-spacing="2.2">VERSION</text>
+  <text x="598" y="310" fill="#F6F3EA" font-size="36" font-weight="800">V4.1-Flash</text>
+  <text x="598" y="364" fill="#F6F3EA" font-size="36" font-weight="800">1214</text>
+  <text x="598" y="450" fill="#F6F3EA" font-size="24" font-weight="600">MODEL VERSION row</text>
+  <text x="598" y="494" fill="#F6F3EA" font-size="24" font-weight="600">on the pricing page</text>
+  <text x="598" y="580" fill="#D7EBE2" font-size="22" font-weight="600">Named on this row</text>
+  <text x="598" y="620" fill="#D7EBE2" font-size="22" font-weight="600">for the first-party API</text>
+
+  <rect x="1068" y="168" width="468" height="520" rx="24" fill="#F3E6D4" stroke="#BE7835" stroke-width="6"/>
+  <text x="1100" y="228" fill="#8A5A28" font-size="22" font-weight="700" letter-spacing="2.2">PRICE</text>
+  <text x="1100" y="320" fill="#172522" font-size="40" font-weight="800">$0.30 in</text>
+  <text x="1100" y="380" fill="#172522" font-size="40" font-weight="800">$1.20 out</text>
+  <text x="1100" y="460" fill="#172522" font-size="24" font-weight="700">Peak, cache miss</text>
+  <text x="1100" y="504" fill="#172522" font-size="24" font-weight="700">per 1M tokens</text>
+  <text x="1100" y="580" fill="#5C5348" font-size="24" font-weight="600">Off-peak is half</text>
+  <text x="1100" y="624" fill="#5C5348" font-size="24" font-weight="600">$0.15 in / $0.6 out</text>
+
+  <rect x="64" y="724" width="1472" height="248" rx="22" fill="#172522"/>
+  <text x="100" y="788" fill="#7DCFB0" font-size="22" font-weight="700" letter-spacing="2">WHAT THE EXAMPLE RESPONSE SHOWS</text>
+  <text x="100" y="860" fill="#F6F3EA" font-size="32" font-weight="800">model: "deepseek-flash"</text>
+  <text x="100" y="918" fill="#F6F3EA" font-size="26" font-weight="600">system_fingerprint is the backend configuration.</text>
+</svg>
