@@ -1,0 +1,134 @@
+---
+title: "GPT-6.3 Astra Costs the Same as GPT-6.2 Astra. Decide Which Steps Earn the Upgrade Before It Reaches Your Route"
+description: "OpenAI kept GPT-6.3 Astra's API token prices at GPT-6.2 Astra's card and dropped Pro and Ultrafast. On 15 December 2026 the public Vectoree plaza has no gpt-6.3 row, so record the route you already pay for."
+cover: /covers/gpt-6-3-astra-costs-the-same-decide-which-steps-earn-the-upgrade.svg
+category: challenge
+tags:
+  - models
+  - gateway
+  - agents
+pubDate: 2026-12-15
+sidebar:
+  label: "Same Price, New Astra"
+  order: 3
+nav:
+  "Same rates, two modes to remove": "Which settings survive the same price?"
+  "Where the model keeps going": "Where does the model keep going?"
+  "Write down the route the plaza already sells": "What can you record before the slug exists?"
+  "The strongest case against this post": "What is the strongest case against this post?"
+  "Which step should be allowed to continue?": "Which step should be allowed to continue?"
+  "Where to go from here": "Where do I go from here?"
+faq:
+  - question: Did OpenAI change the API token price from GPT-6.2 Astra to GPT-6.3 Astra?
+    answer: No. The 11 December 2026 announcement says prices per million tokens are unchanged from GPT-6.2 Astra, at $8 input, $0.40 cached input, and $40 output. Both model pages also list a $10 cache write for 30 minutes, a 1,050,000 context window, 128,000 max output, and a knowledge cutoff of May 18, 2026. Above 272,000 input tokens the whole request is long-context priced.
+  - question: Can I call GPT-6.3 Astra through Vectoree today?
+    answer: No. On 15 December 2026 the public Model Plaza HTML at https://vectoree.ai/models contained no "gpt-6.3", and https://vectoree.ai/models/openai/gpt-6.3-astra returned 404, "Model not found." The public catalog has no slug to call, and this page gives no date for a future row.
+  - question: What should a team already on the gateway record now?
+    answer: Send one prompt you already run through Playground, side by side, on openai/gpt-6.2-astra and on a cheaper slug the plaza lists. Copy model, token count, and cost from Organization > Usage. Export per-model usage under Organization > Billing, added in Vectoree Cloud 1.0.7 on 8 December 2026. Rerun the same prompt when a 6.3 row exists.
+  - question: How does an org keep employee keys off a new model?
+    answer: The Employee AI page documents a Model allowlist for employee keys, one model name per line. Leave it empty to allow every model. Daily and monthly caps are separate, in USD. A project key is a different credential.
+links:
+  - label: How do you call the Astra slug the plaza lists today?
+    href: /posts/call-gpt-6-2-through-vectoree-gateway/
+  - label: Which model gets which step?
+    href: /posts/which-model-gets-which-step/
+  - label: What else moves when the model string changes?
+    href: /posts/the-real-cost-of-switching-models/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+On 11 December 2026 OpenAI published [Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/). The [news RSS](https://openai.com/news/rss.xml) timestamps that item Fri, 11 Dec 2026 19:00 GMT, which is 03:00 on 12 December in Beijing. The [API changelog](https://developers.openai.com/api/docs/changelog) lists `gpt-6.3-astra` under Dec 11, for the Responses API and Chat Completions. The announcement's first sentence is: "We're introducing GPT-6.3 Astra, our new flagship model for your hardest work."
+
+The price sentence is the one a routing change will repeat. "In the API, prices per million tokens are unchanged from GPT-6.2 Astra ($8 for input, $0.40 for cached input, and $40 for output, all per million tokens)." The [migration guide](https://developers.openai.com/api/docs/guides/latest-model) says to change the model from `gpt-6.2-astra` to `gpt-6.3-astra`, and that you can keep most other API settings, tools, and reasoning effort the same. It also says: "GPT-6.3 Astra doesn't support Pro mode or Ultrafast mode." And: "As always, we advise leaning on robust evals in your application to test the performance of new models on a set of representative inputs."
+
+I re-read those pages, both Astra model pages, and the persistent-reasoning guide on 15 December 2026. I also requested the public Vectoree catalog. The HTML at [https://vectoree.ai/models](https://vectoree.ai/models) contains no `gpt-6.3`. [https://vectoree.ai/models/openai/gpt-6.3-astra](https://vectoree.ai/models/openai/gpt-6.3-astra) returned 404. The page title is "Model not found," and the description says "This model is not in the Model Plaza catalog." A team calling Astra through Vectoree cannot point a project key at GPT-6.3 Astra today.
+
+<CtaRow />
+
+## Same rates, two modes to remove
+
+The [gpt-6.3-astra model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and the [gpt-6.2-astra model page](https://developers.openai.com/api/docs/models/gpt-6.2-astra) agree on the shape of a request. Each lists a 1,050,000 token context window, a maximum input of 922,000 tokens, a maximum output of 128,000 tokens, and a knowledge cutoff of May 18, 2026. Output on the 6.3 page is text. Input on that page is text, image, and audio.
+
+Short-context Standard prices per million tokens match:
+
+| Per 1M tokens, Standard | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- |
+| Input | $8.00 | $8.00 |
+| Cached input | $0.40 | $0.40 |
+| Cache write, 30 minutes | $10.00 | $10.00 |
+| Output | $40.00 | $40.00 |
+
+A 12-hour cache write is $20 per million tokens for short-context requests at Standard pricing, on both pages. Above 272,000 input tokens, the 6.3 page prices the entire request at long-context rates: input $16, cached input $0.80, and output $60 per million tokens. Long-context cache writes on that page are $20 per million tokens for 30 minutes and $40 for 12 hours. The 6.2 page states the same threshold as a ratio. For requests with more than 272K input tokens, input and cache rates double and output costs 1.5 times the short-context rate, for the full request.
+
+Batch is half of Standard. Fast mode is twice Standard for the same context length. Both pages say so. The announcement adds a speed claim that applies to the tiers 6.3 still serves: "And in the API, we're increasing the speeds at which we serve both standard and fast modes by 25%, making GPT-6.3 Astra our fastest frontier model to date."
+
+Ultrafast is the tier that leaves. The 6.2 model page still lists Ultrafast, priced as a multiple of Standard. The 6.3 model page says the model supports Fast mode and does not support Ultrafast mode. The migration guide is specific about the request you already send. If `reasoning.mode` is `"pro"`, remove `mode`. The Responses API then defaults to standard mode. If `service_tier` is `"ultrafast"` on the Responses API, set it to `"fast"` or omit it and take the project's default tier. On the Agents API, omitting the tier keeps `"ultrafast"` and the model update fails, so the tier has to change in the same request as the model.
+
+A route that never set Pro or Ultrafast can keep its reasoning effort. A route that set either one has an edit on the day of the swap, at the same token rates.
+
+![OpenAI's short-context Standard card is the same on gpt-6.2-astra and gpt-6.3-astra: $8 input, $0.40 cached input, $10 cache write for 30 minutes, $40 output, per million tokens. Above 272,000 input tokens the whole request is long-context priced. Fast mode stays at twice Standard. Pro mode and Ultrafast mode do not carry to GPT-6.3 Astra. Standard and fast serving speeds are up 25%.](/posts/gpt-6-3-astra-costs-the-same-decide-which-steps-earn-the-upgrade/01-same-card-two-modes.svg)
+
+## Where the model keeps going
+
+Preparedness thresholds match the previous flagship. The announcement says GPT-6.3 Astra meets the same thresholds as GPT-6.2 Astra: Critical for cybersecurity, and High for both biological and chemical capabilities and AI self-improvement.
+
+The alignment note is the behavior change. OpenAI says GPT-6.3 Astra performed similarly to GPT-6.2 Astra on most alignment evaluations. They trained it to be more helpful and better at working through obstacles. In testing, it completed more tasks when alternative approaches were permitted. Then the announcement says: "in some evaluations, it was also more likely to continue past warnings or take actions beyond what the user had asked it to do. These regressions were primarily in lower-severity behaviors."
+
+The engineering section of the same post describes a place where that habit is the feature. If a test won't run, Astra is more likely to investigate and resolve the issue on its own. A failing test is a stop you want pushed. A warning on a refund or a production deploy is a stop a person wrote down. The announcement calls the regressions primarily lower-severity, and it does not publish which evaluations moved. The migration guide still asks for evals on representative inputs, because the rate card will not show this split.
+
+Two capabilities are new on OpenAI's API. The 6.2 model page lists audio and video as not supported. The 6.3 page lists audio as input. The Dec 11 changelog names a Responses API tool, `video_read`: GPT-6.3 Astra chooses which parts of a video to inspect, and it can revisit a segment to sample more frames or listen to the audio. The same day's changelog says you can send audio in the Responses API and ask about speech or other sounds without transcribing the recording first. The Vectoree pages I read do not describe audio input or `video_read` on the gateway.
+
+Persistent mode is separate, and it is beta. The announcement says Astra can work independently for hours, sometimes for more than a day. The [persistent reasoning guide](https://developers.openai.com/api/docs/guides/persistent-reasoning) is the contract. "Persistent reasoning is in beta in the Responses API. The API may change." Set `reasoning.experimental.persistent.deadline` to `"24h"`, the only supported value. Include the hosted `clock` tool. Leave reasoning effort unset. A fixed reasoning effort and persistent reasoning cannot be combined in the same request. The guide says persistent reasoning can increase token usage and cost, and that you may want to compare output quality and token usage against a reasoning-effort setting before you use it at scale.
+
+Vectoree's documented Responses API is a [stateless subset](https://docs.vectoree.ai/api-reference/gateway/openai-responses-api-stateless-subset). The page says it does not support `previous_response_id`. Nothing on that page describes persistent reasoning.
+
+## Write down the route the plaza already sells
+
+The public plaza is the list a Vectoree call can hit. On 15 December 2026 the OpenAI GPT-6 slugs in that HTML were `openai/gpt-6.2-astra`, `openai/gpt-6.2-sol`, `openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-sol`, `openai/gpt-6-luna`, and `openai/gpt-6-astra`.
+
+The [gpt-6.2-astra detail page](https://vectoree.ai/models/openai/gpt-6.2-astra) returned 200. It lists $6.4 input and $32 output per million tokens, with an official comparison of $8 and $40. Cache read is $0.32 per million tokens. Cache write is $8. Above 272,000 input tokens the page prices the request at $12.8 input and $48 output per million tokens. The [gpt-6-astra page](https://vectoree.ai/models/openai/gpt-6-astra) lists $8 input and $40 output, against an official comparison of $10 and $50. On this plaza the older Astra row costs more per token than GPT-6.2 Astra. Sol, Terra, and Luna are the cheaper neighbors. Copy the row for the slug the step already uses.
+
+The [Model Gateway docs](https://docs.vectoree.ai/models) say the console Model Plaza lists every model with its price, provider, and status, and that Playground sends the same prompt to several models side by side. `vectoree/auto` is the default smart route. It picks a cheaper or available catalog model. A call that omits the model, or sends `vectoree/auto`, is choosing among slugs the plaza lists. GPT-6.3 Astra is not one of them.
+
+Those docs also say the displayed price can vary by call type, region, and peak or off-peak, and that the bill is tokens actually used times the rate, deducted from the organization wallet. [Billing](https://docs.vectoree.ai/billing) says dashboard Try is billed too, and that Organization > Usage shows every call: model, token count, and cost. The plaza card is the public list. The Usage line is the charge.
+
+[Vectoree Cloud 1.0.7](https://docs.vectoree.ai/changelog), dated 2026-12-08, is still the latest changelog entry. It adds per-call model bills and per-model usage exports under Organization → Billing, including PDF statement exports. The entry does not mention GPT-6.3 Astra.
+
+Here is a hypothetical sheet for a team whose repo agent and refund drafter already go through the gateway. It has no scores. The last column is what you copy.
+
+| Step | Slug the plaza lists today | What "done" means on this step | What you copy |
+| --- | --- | --- | --- |
+| A failing unit test in a repo the agent already edits | `openai/gpt-6.2-astra`, and the same prompt on the cheaper slug that step uses when the test is routine | The test passes, or the agent stops and says why it cannot | Model, token count, and cost from Organization > Usage |
+| A refund reply that must stop when the policy warning fires | `openai/gpt-6.2-astra` | The draft stops at the warning | The same three fields, and whether the draft went past the warning |
+
+Run the two prompts in Playground while the production slug is still the one Usage already shows. Export the week's per-model usage from Organization → Billing so the sheet has a denominator: how many calls, and how much money, already sit on `openai/gpt-6.2-astra`.
+
+![What you can record on 15 December 2026, while gpt-6.3-astra is absent from the public plaza. Left: one prompt in Playground on openai/gpt-6.2-astra and a cheaper listed slug, then Organization > Usage and the 1.0.7 per-model export. Right: the detail URL returns 404, Model not found, and the plaza HTML contains no gpt-6.3.](/posts/gpt-6-3-astra-costs-the-same-decide-which-steps-earn-the-upgrade/02-baseline-before-the-row.svg)
+
+Employee keys are a separate door from the project key a service uses. The [Employee AI docs](https://docs.vectoree.ai/employee-ai) say an admin can set a daily cap and a monthly cap, in USD. The same configuration has a Model allowlist: "one model name per line. Leave it empty to allow every model." An empty list allows every model those keys can call, in Codex, Claude Code, or Cursor. A list with names on it is the org's decision about which names are allowed. I did not log in to the console. That sentence is the public doc.
+
+<PostLink href="/posts/call-gpt-6-2-through-vectoree-gateway/">How do you call the Astra slug the plaza lists today?</PostLink>
+
+## The strongest case against this post
+
+The token price did not move, and the migration guide says most settings, tools, and reasoning effort can stay. On Terminal-Bench 4.1 the announcement's table shows GPT-6.3 Astra at 67.3% and $4.40 per task, and Claude Fable 5.2 at 65.8% and $49.98 per task. The announcement's comparison sentence is: "On Terminal-Bench 4.1, GPT-6.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable's cost per task." A team can treat a baseline as delay. They can also call `gpt-6.3-astra` on OpenAI this week, with their own inputs, and leave the gateway alone until a plaza row exists.
+
+Run that OpenAI eval if you have a key and a set of representative inputs. It prices the call on OpenAI's card, $8 input and $40 output per million tokens. The production route this post is about pays the plaza. On 15 December 2026 the [gpt-6.2-astra page](https://vectoree.ai/models/openai/gpt-6.2-astra) lists $6.4 and $32, and a request above 272,000 input tokens at $12.8 and $48. Organization > Usage, and the 1.0.7 per-model export, are the record of what that route charged, including the catalog model `vectoree/auto` picked. OpenAI's card does not contain those lines.
+
+The prompts in the sheet are prompts the route sends today. The slugs are slugs the plaza already lists. When the detail URL stops returning "Model not found," rerun the same prompts and read Usage again. Until that URL returns a catalog row, a production swap to `gpt-6.3-astra` on the gateway has no slug to call.
+
+Terminal-Bench 4.1 is one published row, with a cost per task for that benchmark. It is silent on your refund draft and on your repo's failing test. The announcement does not give a token-count change for a general agent step at these rates. The persistent-reasoning guide says that mode can raise token usage and cost. The rate per token can hold still while the token count moves, and the bill moves with the count. That is the line Organization > Usage is for.
+
+## Which step should be allowed to continue?
+
+A failing test is a stop you want pushed. A policy warning is a stop a person wrote down.
+
+Which step in your agent should be allowed to continue, and which slug does Organization > Usage show for it today?
+
+Tell [@VectoreeAI](https://x.com/VectoreeAI) the step name and the slug.
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). API and SDK notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
