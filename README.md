@@ -42,6 +42,7 @@ Snippets in [examples/](examples/README.md). Placeholders only. Each file names 
 
 Challenges and the situations agents are asked to handle.
 
+- [GPT-6.3 Astra Costs the Same as GPT-6.2 Astra. Decide Which Steps Earn the Upgrade Before It Reaches Your Route](https://blog.vectoree.ai/posts/gpt-6-3-astra-costs-the-same-decide-which-steps-earn-the-upgrade/) — OpenAI kept the API token prices and dropped Pro and Ultrafast. On 15 December 2026 the public Vectoree plaza has no gpt-6.3 row. Record the route you already pay for.
 - [Your Team's Coding Agent Is Signed In With Someone's Personal Ultra Plan](https://blog.vectoree.ai/posts/your-teams-coding-agent-is-signed-in-with-someones-personal-ultra-plan/) — Google's 30-day trial lets a personal Google AI Ultra plan run Gemini 4 inside seven coding agents until 9 January 2027. Google's own guide sends work and commercial code to a paid API key.
 - [Muse Ember 1.1 Ran the Port Alone. That Does Not Retire the Planner](https://blog.vectoree.ai/posts/muse-ember-1-1-ran-the-port-alone/) — One Muse Ember 1.1 agent ported 16 lexers for $0.24 at list price, against $5.78 when Muse Wonder planned and 41 Ember 1.0 workers ported in parallel. Drop the planner on steps that already have a checker.
 - [Interoperable Context Moves Your Files, Not Your Agent](https://blog.vectoree.ai/posts/interoperable-context-moves-your-files-not-your-agent/) — The 7 December 2026 letter pledges shared formats for knowledge bases, skills, and documents. Chat history can stay private. A new coding agent still has to load the files.
