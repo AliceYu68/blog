@@ -595,12 +595,11 @@ html[data-theme="dark"] .vt-share__row button:hover {
 
 /*
   Homepage splash only. Lotus centers the copy and stacks hero.image in a
-  box underneath; an earlier pass pulled that box into a right-hand panel.
-  Paint the geometric art across the whole hero instead, with a scrim so
-  the title and CTAs stay readable. Scoped to this asset so other splash
-  pages stay on the theme layout.
+  box underneath. Paint the gateway diagram across the whole hero, with a
+  scrim so the brand and CTAs stay readable. Scoped to this asset so other
+  splash pages stay on the theme layout.
 */
-main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type {
+main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -608,22 +607,23 @@ main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type {
   min-height: clamp(24rem, 78vw, 34rem);
   overflow: hidden;
   border-bottom: 3px solid #d8ff00;
+  animation: vt-hero-in 0.7s ease-out both;
 }
 
-main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type::before {
+main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: rgba(16, 16, 16, 0.82);
+  background: rgba(16, 16, 16, 0.78);
   pointer-events: none;
 }
 
-main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type > div {
+main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type > div {
   width: 100%;
 }
 
-main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type > div > div:first-child {
+main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type > div > div:first-child {
   position: relative;
   z-index: 2;
   max-width: 40rem;
@@ -631,25 +631,27 @@ main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type >
   text-align: left;
 }
 
-main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type > div > div:first-child > p {
+main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type > div > div:first-child > p {
   max-width: 34rem;
   margin-inline: 0;
   color: #e7e5e4;
 }
 
-main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type > div > div:first-child > div {
+main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type > div > div:first-child > div {
   justify-content: flex-start;
 }
 
-main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type h1 {
-  max-width: 14ch;
+main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type h1 {
+  max-width: 12ch;
   color: #fafaf9;
-  font-weight: 750;
-  letter-spacing: -0.035em;
+  font-size: clamp(3rem, 8vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
   text-wrap: balance;
 }
 
-main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type > div > div:last-child {
+main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type > div > div:last-child {
   position: absolute;
   z-index: 0;
   inset: 0;
@@ -657,44 +659,154 @@ main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type >
   margin: 0;
 }
 
-main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) .lotus-splash-image {
+main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) .lotus-splash-image {
   display: block;
   width: 100%;
   height: 100%;
   border-radius: 0;
   object-fit: cover;
-  object-position: center;
+  object-position: 72% center;
   aspect-ratio: auto;
 }
 
-main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type a[href="https://docs.vectoree.ai"] {
+main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type a[href="/posts/threejs-product-animation-vision-review/frame-210.html"] {
   border-color: rgba(250, 250, 249, 0.72);
   background: transparent;
   color: #fafaf9;
 }
 
-main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type a[href="https://docs.vectoree.ai"]:hover {
+main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type a[href="/posts/threejs-product-animation-vision-review/frame-210.html"]:hover {
   border-color: #d8ff00;
   background: #d8ff00;
   color: #101010;
 }
 
 @media (min-width: 64rem) {
-  main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type {
+  main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type {
     min-height: clamp(28rem, 68vh, 40rem);
   }
 
-  main:has(img.lotus-splash-image[src="/hero-geom.jpg"]) > section:first-of-type::before {
+  main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type::before {
     background: linear-gradient(
       105deg,
-      rgba(16, 16, 16, 0.9) 0%,
-      rgba(16, 16, 16, 0.8) 42%,
-      rgba(16, 16, 16, 0.62) 100%
+      rgba(16, 16, 16, 0.92) 0%,
+      rgba(16, 16, 16, 0.78) 44%,
+      rgba(16, 16, 16, 0.48) 100%
     );
+  }
+
+  main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) .lotus-splash-image {
+    object-position: right center;
   }
 }
 
-/* Homepage close: FAQ under the grouped list, then one primary action. */
+@keyframes vt-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type {
+    animation: none;
+  }
+
+  .lotus-prose .vt-start-paths .pf-card {
+    animation: none;
+  }
+}
+
+/* Homepage start paths: curated entries, not the full catalog. */
+.lotus-prose .vt-start-paths {
+  margin-top: 0.5rem;
+}
+
+.lotus-prose .vt-start-paths__eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--lotus-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.lotus-prose .vt-start-paths__eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.45rem;
+  background: #d8ff00;
+  vertical-align: 0.08em;
+}
+
+.lotus-prose h2.vt-start-paths__title {
+  margin: 0;
+  color: var(--lotus-text-strong, #101010);
+  font-size: clamp(1.55rem, 3vw, 1.9rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.lotus-prose .vt-start-paths__blurb {
+  max-width: 36rem;
+  margin: 0.45rem 0 0;
+  color: var(--lotus-text-subtle, #78716c);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.lotus-prose .vt-start-paths .pf-card-grid {
+  margin-top: 1.15rem;
+}
+
+.lotus-prose .vt-start-paths .pf-card {
+  animation: vt-card-in 0.55s ease-out both;
+}
+
+.lotus-prose .vt-start-paths .pf-card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.lotus-prose .vt-start-paths .pf-card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.lotus-prose .vt-start-paths .pf-card:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+@keyframes vt-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lotus-prose .vt-start-paths__more {
+  margin: 1.25rem 0 0;
+}
+
+.lotus-prose .vt-start-paths__more a {
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .lotus-prose .vt-start-paths__blurb {
+  color: var(--lotus-text-muted);
+}
+
+/* Homepage close: FAQ under the start paths, then one primary action. */
 .lotus-prose .vt-home-faq {
   margin-top: 3.25rem;
 }

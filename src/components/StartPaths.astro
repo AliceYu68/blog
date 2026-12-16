@@ -1,0 +1,63 @@
+---
+import { CardGrid } from '@prosefly/astro-components';
+import PostCard from './PostCard.astro';
+
+/**
+ * Curated entry paths for the homepage. Full catalog lives on /posts/.
+ */
+const paths = [
+  {
+    href: '/posts/call-models-through-vectoree-gateway/',
+    kicker: 'Gateway',
+    title: 'Call models through one endpoint',
+    summary: 'OpenAI-compatible API, one project key, multiple catalog models.',
+    cover: '/covers/call-models-through-vectoree-gateway.svg',
+  },
+  {
+    href: '/posts/threejs-product-animation-vision-review/frame-210.html',
+    kicker: 'Try it',
+    title: 'Frame 210: how many words can you read?',
+    summary: 'Local browser quiz — no login, no model call. The article adds an optional gateway blind test.',
+    cover: '/covers/threejs-product-animation-vision-review.jpg',
+  },
+  {
+    href: '/posts/vectoree-cli-project-key-workflow/',
+    kicker: 'CLI',
+    title: 'From zero to a project key',
+    summary: 'Login, link, then chat, tools, db, and storage on the same scoped key.',
+    cover: '/covers/vectoree-cli-project-key-workflow.svg',
+  },
+  {
+    href: 'https://github.com/VectoreeAI/awesome-ai-agents-templates',
+    kicker: 'GitHub',
+    title: 'Agent template list',
+    summary: 'Curated open-source starters by job. Read each upstream repo before you run one.',
+    cover: '/covers/ship-your-agent-with-vectoree.svg',
+  },
+] as const;
+---
+
+<section class="vt-start-paths" aria-labelledby="vt-start-heading">
+  <p class="vt-start-paths__eyebrow">Start here</p>
+  <h2 id="vt-start-heading" class="vt-start-paths__title">Pick a path, then browse the rest</h2>
+  <p class="vt-start-paths__blurb">
+    Gateway call, frame quiz, CLI key, or the template list. The full post
+    catalog stays on <a href="/posts/">Posts</a>.
+  </p>
+  <CardGrid>
+    {
+      paths.map((path) => (
+        <PostCard
+          href={path.href}
+          kicker={path.kicker}
+          title={path.title}
+          summary={path.summary}
+          cover={path.cover}
+        />
+      ))
+    }
+  </CardGrid>
+  <p class="vt-start-paths__more">
+    <a href="/posts/">Browse all posts</a>
+  </p>
+</section>

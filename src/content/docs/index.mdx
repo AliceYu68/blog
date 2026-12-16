@@ -1,33 +1,33 @@
 ---
-title: Vectoree Blog
-description: Ship agents on one gateway. Models, CLI, and the agent-native cloud — notes for builders.
+title: Notes for builders
+description: Vectoree — one project key for models, CLI, and the agent-native cloud. Guides, quizzes, and shipping notes for builders.
 template: splash
 pagefind: false
 sidebar:
   hidden: true
 hero:
-  title: Ship agents on one gateway.
-  tagline: Models, CLI, and the agent-native cloud — for builders.
+  title: Vectoree
+  tagline: One project key for models, CLI, and the agent-native cloud.
   image:
-    file: /hero-geom.jpg
-    alt: Abstract black and lime geometric pattern
+    file: /hero-gateway.svg
+    alt: App and providers connect through one Vectoree gateway
   actions:
-    - text: Read posts
-      link: /posts/
+    - text: Call the gateway
+      link: /posts/call-models-through-vectoree-gateway/
       variant: primary
-      icon: lucide:newspaper
-    - text: Product docs
-      link: https://docs.vectoree.ai
+      icon: lucide:cable
+    - text: Try the frame quiz
+      link: /posts/threejs-product-animation-vision-review/frame-210.html
       variant: secondary
-      icon: lucide:book-open
+      icon: lucide:eye
 ---
 
-import PostList from '../../components/PostList.astro';
+import StartPaths from '../../components/StartPaths.astro';
 import Faq from '../../components/post/Faq.astro';
 import FaqItem from '../../components/post/FaqItem.astro';
 import Cta from '../../components/post/Cta.astro';
 
-<PostList grouped />
+<StartPaths />
 
 <div class="vt-home-faq">
   <Faq title="Common questions">
@@ -39,13 +39,12 @@ import Cta from '../../components/post/Cta.astro';
       Product narrative, how-tos, comparisons, and launch notes. API reference
       and SDK guides stay on the [product docs](https://docs.vectoree.ai).
     </FaqItem>
-    <FaqItem question="How are the posts grouped?">
-      Challenge is the job an agent is asked to do. Evaluate covers models and
-      APIs. Solution is what Vectoree provides.
+    <FaqItem question="Where is the full post list?">
+      On [Posts](/posts/), grouped as Challenge, Evaluate, Solution, and Adopt.
     </FaqItem>
     <FaqItem question="How do I try it?">
       Create a project at [vectoree.ai](https://vectoree.ai) and call the gateway
-      with that key.
+      with that key. Or start with the [gateway guide](/posts/call-models-through-vectoree-gateway/).
     </FaqItem>
   </Faq>
 </div>

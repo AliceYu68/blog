@@ -46,7 +46,7 @@ Source theme: [Astro Theme Lotus](https://astro.build/themes/details/lotus/).
 
 ```text
 src/content/docs/
-  index.mdx          Splash homepage
+  index.mdx          Splash homepage (curated StartPaths; full list on /posts/)
   about.mdx
   writing.mdx
   posts/             ← day-to-day publishing

@@ -28,8 +28,9 @@ sidebar:
 ---
 ```
 
-`category` is the funnel stage. Set exactly one. The homepage and the posts
-index group by these, in this order, and hide a stage that has no posts.
+`category` is the funnel stage. Set exactly one. The posts index groups by
+these, in this order, and hides a stage that has no posts. The homepage
+shows a short curated start list instead of the full catalog.
 Every listing card shows the label:
 
 | `category` | Label | Write this when |
@@ -43,8 +44,9 @@ Every listing card shows the label:
 these slugs: `models`, `gateway`, `agents`, `cli`, `integration`.
 
 Use `sidebar.order` so newer posts can sort how you want in the Blog nav and
-on the homepage (lower numbers appear first). Within a stage, the posts index
-uses the same order.
+on the posts index (lower numbers appear first). Within a stage, the posts
+index uses the same order. To feature a post on the homepage start list,
+edit `src/components/StartPaths.astro`.
 
 Posts use the default doc template. Do not set `template: splash` on a post.
 Splash drops the right rail, the share row, and the recommendations. The
