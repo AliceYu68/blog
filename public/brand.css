@@ -604,7 +604,7 @@ main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-typ
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: clamp(17rem, 54vw, 21rem);
+  min-height: clamp(15rem, 46vw, 18rem);
   overflow: hidden;
   border-bottom: 3px solid #d8ff00;
   animation: vt-hero-in 0.7s ease-out both;
@@ -644,9 +644,9 @@ main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-typ
 main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type h1 {
   max-width: 12ch;
   color: #fafaf9;
-  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-size: clamp(2rem, 4.4vw, 2.6rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.038em;
   line-height: 1;
   text-wrap: balance;
 }
@@ -683,28 +683,29 @@ main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-typ
 
 @media (min-width: 64rem) {
   main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type {
-    min-height: clamp(18rem, 38vh, 22rem);
+    min-height: clamp(15rem, 30vh, 18rem);
   }
 
   main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type::before {
     background: linear-gradient(
       105deg,
-      rgba(16, 16, 16, 0.94) 0%,
-      rgba(16, 16, 16, 0.86) 46%,
-      rgba(16, 16, 16, 0.6) 100%
+      rgba(16, 16, 16, 0.95) 0%,
+      rgba(16, 16, 16, 0.88) 46%,
+      rgba(16, 16, 16, 0.66) 100%
     );
   }
 
-  /* Keep the diagram to the right and inside the hero, instead of a wall of art. */
+  /* Supporting illustration on the right. Contained, so it never outgrows the copy. */
   main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type > div > div:last-child {
     inset: 0 0 0 auto;
-    width: 42%;
-    padding: 1.35rem 2rem 1.35rem 0;
+    width: 34%;
+    padding: 1rem 2.5rem 1rem 0;
   }
 
   main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) .lotus-splash-image {
     object-fit: contain;
     object-position: right center;
+    opacity: 0.9;
   }
 }
 
