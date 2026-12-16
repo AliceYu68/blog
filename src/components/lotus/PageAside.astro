@@ -1,26 +1,13 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import { EditThisPage, PageAside as LotusPageAside } from '@prosefly/astro-theme-lotus/components';
 import CtaRow from '../post/CtaRow.astro';
 import { getPostPage } from '../../lib/post-page';
 import { labelForHeading } from '../../lib/questions';
 
-interface Heading {
-  depth: number;
-  slug: string;
-  text: string;
-}
+type Props = ComponentProps<typeof LotusPageAside>;
 
-interface Props {
-  currentSlug?: string;
-  editUrl?: string | boolean;
-  headings?: Heading[];
-  markdownUrl?: string;
-  pageUrl?: string;
-  tableOfContents?: boolean;
-  title?: string;
-}
-
-const props = Astro.props as Props;
+const props = Astro.props;
 const page = await getPostPage(Astro.url.pathname, Astro.site);
 const showRail = Boolean(page) && props.tableOfContents !== false;
 const headings = props.headings ?? [];

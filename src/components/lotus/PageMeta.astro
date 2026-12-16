@@ -1,10 +1,13 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import { PageMeta as LotusPageMeta } from '@prosefly/astro-theme-lotus/components';
 import CtaRow from '../post/CtaRow.astro';
 import Faq from '../post/Faq.astro';
 import KeepReading from '../post/KeepReading.astro';
 import Share from '../post/Share.astro';
 import { getPostPage } from '../../lib/post-page';
+
+type Props = ComponentProps<typeof LotusPageMeta>;
 
 const page = await getPostPage(Astro.url.pathname, Astro.site);
 const props = Astro.props;

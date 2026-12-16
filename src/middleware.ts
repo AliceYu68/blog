@@ -13,18 +13,6 @@ import {
   resolveOgImageUrl,
 } from './lib/seo';
 
-interface ExtendedDocData {
-  title?: string;
-  description?: string;
-  cover?: string;
-  ogImage?: string;
-  canonical?: string;
-  pubDate?: string | Date;
-  updatedDate?: string | Date;
-  category?: string;
-  tags?: string[];
-}
-
 let docsByPathPromise: Promise<Map<string, CollectionEntry<'docs'>>> | undefined;
 
 function getDocsByPath(): Promise<Map<string, CollectionEntry<'docs'>>> {
@@ -121,8 +109,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     pathname === '/' ? '/' : `/${pathname.replace(/^\/+|\/+$/g, '')}/`;
 
   const docsMap = await getDocsByPath();
-  const entry = docsMap.get(normalizedPath);
-  const entryData = entry?.data as ExtendedDocData | undefined;
+  const entryData = docsMap.get(normalizedPath)?.data;
   const { page_type, post_slug } = classifyPathname(normalizedPath);
 
   const canonicalUrl = normalizeCanonicalUrl(
@@ -130,7 +117,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     siteOrigin,
     entryData?.canonical,
   );
-  const title = entryData?.title ? `${entry.data.title} | ${SITE_NAME}` : SITE_NAME;
+  const title = entryData?.title ? `${entryData.title} | ${SITE_NAME}` : SITE_NAME;
   const ogTitle = entryData?.title ?? SITE_NAME;
   const description = entryData?.description ?? SITE_DESCRIPTION;
   const ogType = page_type === 'post' ? 'article' : 'website';
