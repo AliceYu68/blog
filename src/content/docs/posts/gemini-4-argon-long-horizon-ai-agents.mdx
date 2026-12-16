@@ -1,6 +1,6 @@
 ---
-title: "Gemini 4 Argon: The New Frontier for Long-Horizon AI Agents"
-description: "Explore Gemini 4 Argon, Google's frontier model for long-horizon AI agents with 1 million token output capacity and advanced coding capabilities. Learn how developers can build next-generation AI applications with multi-model infrastructure from vectoree.ai."
+title: "Gemini 4 Argon: Long-Horizon Agents and the Move to Carbon"
+description: "Google now routes Gemini 4 Argon API requests to Gemini 4 Carbon. Review the original Argon use cases and what changed for pricing and model selection."
 cover: /covers/gemini-4-argon-long-horizon-ai-agents.svg
 category: evaluate
 tags:
@@ -20,9 +20,9 @@ faq:
   - question: What is Gemini 4 Argon for?
     answer: Long-horizon agent work. Google describes it for planning, coding, enterprise workflows, and tasks that need a very large output window, rather than a single question and answer.
   - question: How large is the output window?
-    answer: Google describes a 1 million token output capacity, aimed at workflows that have to keep going instead of stopping at a short reply.
-  - question: How do I use it next to other models?
-    answer: Vectoree's model gateway is one interface across providers, so Argon can sit next to other models on the same project. Start at https://vectoree.ai and read https://docs.vectoree.ai.
+    answer: Argon had a shared 1,048,576-token context window. Default synchronous output was limited to 65,536 tokens. Longer output required long decode and enough remaining context.
+  - question: What happens if I still request Gemini 4 Argon?
+    answer: Since 15 December 2026, Google routes gemini-4-argon API requests to gemini-4-carbon at Carbon pricing. Check the model and rate listed by your provider before migrating.
 links:
   - label: What is the Vectoree backend?
     href: /posts/vectoree-v1-backend-for-ai-agents/
@@ -33,11 +33,13 @@ links:
 import CtaRow from '../../../components/post/CtaRow.astro';
 import PostLink from '../../../components/post/PostLink.astro';
 
-Google has introduced **Gemini 4 Argon**, a new frontier AI model designed for complex, long-horizon workflows across software engineering, enterprise knowledge work, and cybersecurity.
+**Update · 16 December 2026.** [Google retired Argon from AI Studio](https://aistudio.google.com/docs/deprecations) on 15 December. Google now routes `gemini-4-argon` API requests to `gemini-4-carbon` at Carbon rates. If you use a gateway, check its catalog and your usage records before assuming the same routing. The rest of this article describes Argon at launch.
+
+Google introduced **Gemini 4 Argon** for complex, long-horizon workflows across software engineering, enterprise knowledge work, and cybersecurity.
 
 Unlike traditional AI assistants that focus on answering individual questions, Gemini 4 Argon is built for a new generation of AI agents that can understand, plan, execute, and complete complex tasks over longer workflows.
 
-With a **1 million token output capacity**, advanced reasoning capabilities, and strong performance in coding and enterprise workflows, Gemini 4 Argon represents a shift from AI assistants toward more autonomous AI agents.
+Argon supported long outputs through a separate mode called long decode. The default limit was much smaller.
 
 ![A short reply is one function. Argon is for a long-horizon agent that keeps going through a repository-sized workflow.](/posts/gemini-4-argon-long-horizon-ai-agents/01-short-reply-versus-horizon.svg)
 
@@ -96,7 +98,7 @@ This makes Gemini 4 Argon especially relevant for developers building the next g
 ![The 1 million token output is room for a coding workflow: read the repo, plan, edit many files, test, review, and keep improving.](/posts/gemini-4-argon-long-horizon-ai-agents/02-million-output-steps.svg)
 
 
-One of the most notable features of Gemini 4 Argon is its **1 million token output capacity**.
+[Google’s Argon specifications](https://aistudio.google.com/docs/models/gemini-4-argon) list a **65,536-token default synchronous output limit**. Long decode allowed up to 1,048,576 tokens, shared between input and output. A large repository in the prompt reduced the room left for generation.
 
 For AI agents, output capacity is not just a technical specification. It directly affects what types of tasks an agent can complete.
 
@@ -123,7 +125,7 @@ The direction is clear:
 
 ## Gemini 4 Argon Pricing
 
-Gemini 4 Argon launches with introductory API pricing:
+At launch, Google offered these introductory Argon API prices per million tokens:
 
 | Usage | Price |
 | --- | --- |
@@ -131,7 +133,7 @@ Gemini 4 Argon launches with introductory API pricing:
 | Output tokens | $10 / 1M tokens |
 | Cached input | 95% discount |
 
-After the introductory period, pricing is expected to move to:
+For the replacement model, check [Google’s pricing page](https://aistudio.google.com/docs/pricing). The standard Carbon rates as of 16 December 2026 are:
 
 | Usage | Price |
 | --- | --- |
@@ -234,7 +236,7 @@ However, as AI capabilities increase, strong safety controls and responsible dep
 
 ## The Rise of Multi-Model AI Development
 
-Gemini 4 Argon is arriving in a rapidly expanding AI model ecosystem.
+Argon’s retirement illustrates why an application should keep model selection separate from the rest of its workflow.
 
 Developers today can choose from models created by:
 
@@ -294,7 +296,7 @@ Example:
         --------------------------------
         |              |               |
      Gemini        OpenAI          Other Models
-     Argon         Models          Providers
+     Models        Models          Providers
 ```
 
 With a multi-model approach, developers can:

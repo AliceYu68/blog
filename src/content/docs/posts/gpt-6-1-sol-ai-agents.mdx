@@ -1,5 +1,5 @@
 ---
-title: "GPT-6.1 Sol for AI Agents: Near-Astra Performance at a Lower"
+title: "GPT-6.1 Sol for AI Agents: Near-Astra Performance at a Lower Cost"
 description: "GPT-6.1 Sol is $2 / MTok in and $10 / MTok out, with near-Astra results on coding, documents, and multi-step work. Run it beside Astra and Luna on one Vectoree project key."
 cover: /covers/gpt-6-1-sol-ai-agents.svg
 category: evaluate
@@ -60,12 +60,12 @@ Uncached input and output match GPT-6 Sol. Cached input is half of GPT-6 Sol's c
 Three rules change the invoice even when the card above does not:
 
 - More than **272,000** input tokens bills the **whole** request at 2× input and cache, and 1.5× output. A full repo dump or a 200-page contract is cheaper after a retrieval step that sends only the pages the question needs.
-- **Fast** mode is 2× standard. **Batch** and **Flex** are about half of standard. **Ultrafast**, up to 8× token generation in Codex, is coming in the next few days. Tool calls are billed on top of text.
+- **Fast** mode is 2× standard. **Batch** and **Flex** are about half of standard. Tool calls are billed on top of text.
 - US and EU data residency are available. Fast mode is off when the request stays in the EU.
 
 On Terminal-Bench Science 0.1 at maximum effort, GPT-6.1 Sol averaged $5.47 per task. OpenAI reports $23.80 for the same run on GPT-6 Astra and $23.21 on Claude Opus 5.5, so this scientific workflow costs about a quarter as much on Sol.
 
-On Vectoree you do not copy this card into the app. [Model Plaza](https://vectoree.ai/) charges the catalog price from the organization wallet. There is no monthly plan. [Sign in](https://vectoree.ai/dashboard/login), then `npx @vectoree/cli login` and `link`, and the project includes **$5** of credit. An empty wallet cannot call the gateway. Spend shows up under Organization → Billing, beside the slug that spent it.
+Vectoree charges the organization wallet at the [Model Plaza](https://vectoree.ai/models) rate. You can [pay as you go](https://vectoree.ai/) without a subscription. Pro is optional. Check Organization → Usage for the model, token count, and charge.
 
 ## What the model can do
 
@@ -132,7 +132,7 @@ Pin Sol at `medium` for the script. After two failures, send the same task id to
 
 The path is the [Vectoree overview](https://docs.vectoree.ai/introduction): a local agent, one Cloud project, then models, auth, data, and files.
 
-**Open the project.** [Create the account](https://vectoree.ai/dashboard/login), install the [skill](https://vectoree.ai/SKILL.md), and link. Login plus link is the $5 credit.
+**Open the project.** [Create the account](https://vectoree.ai/dashboard/login), install the [skill](https://vectoree.ai/SKILL.md), and link. Check the dashboard for any welcome credit, the steps to claim it, and the wallet balance before your first call.
 
 ```bash
 npx skills add VectoreeAI/vectoree-skills

@@ -1,5 +1,5 @@
 ---
-title: "Moon Sling: A One-File Gravity Game, and What It Cost"
+title: "Moon Sling: A One-File Gravity Game and Its Build Log"
 description: "Five shots, four hoops, one moon. The prompt and the clock are real. The token bill is not measured."
 cover: /covers/moon-sling-one-file-browser-game.jpg
 category: solution
@@ -48,7 +48,7 @@ A gravity slingshot is a small game: pull, release, watch the curve, thread a ho
 
 The moon sits near the middle and pulls with `GM / r²`. You get five shots. Drag back from the pad and release. The velocity points back through the pad, like a sling. Left and right change aim, up and down change power, Space fires. A dashed preview uses the same integrator, so the line you see is the shot you get.
 
-Four hoops. Each scores 150 once. Two hoops in one shot add 100 when that shot ends. Hitting the moon ends the shot. Leaving the field ends it too. A shot also ends after eight seconds so a slow arc cannot run forever.
+Four hoops. Each scores 150 once. Two hoops show 300 points during flight. The 100-point bonus brings that to 400 when the shot ends. Hitting the moon ends the shot. Leaving the field ends it too. A shot also ends after eight seconds so a slow arc cannot run forever.
 
 ![The title screen, with the dashed preview already bending over the moon.](/posts/moon-sling-one-file-browser-game/02-aim.jpg)
 
@@ -86,9 +86,9 @@ Moon Sling took the extra pass. The clock includes the fix after the first play,
 | Dollar cost | not measured |
 | Vectoree gateway | not used |
 
-Iteration 1 was the first file. Iteration 2 happened before any browser check. Space on the title screen started the round and fired in the same keydown. The on-screen hint sat on the pad. And a Python copy of this gravity showed the first default aim, about −0.95 radians at power 250, missed every hoop. Aim −1.05 at power 240 hits two. The first headless play used that aim: Space scored 300, and the HUD read 2/4 hoops with 4 shots left.
+Iteration 1 was the first file. Iteration 2 happened before any browser check. Space on the title screen started the round and fired in the same keydown. The on-screen hint sat on the pad. And a Python copy of this gravity showed the first default aim, about −0.95 radians at power 250, missed every hoop. Aim −1.05 at power 240 hits two. The first headless play used that aim: after pressing Space, the HUD showed 300 points in flight and 2/4 hoops with 4 shots left.
 
-Iteration 3 was the picture. The rubber band stayed tied to the pebble for the whole flight, so two acid lines crossed the moon. The band now drops at launch. The retest scored 300 from Space. A drag on a 390×844 viewport scored 150.
+Iteration 3 was the picture. The rubber band stayed tied to the pebble for the whole flight, so two acid lines crossed the moon. The band now drops at launch. The retest showed the same 300 points before the end-of-shot bonus. A drag on a 390×844 viewport scored 150.
 
 <PostLink href="/posts/call-models-through-vectoree-gateway/">Where do those token counts come from when you do have a key?</PostLink>
 
@@ -108,22 +108,27 @@ The band. Drawing a line from the pad to the pebble is correct while you pull an
 
 [Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) is the model this week of one-file games is about. Anthropic lists it at $8 per million input tokens and $40 per million output tokens. Use that only as their published rate. This post has no measured token count to multiply.
 
+Save the spec above as `prompt.txt` in your working directory. Install the OpenAI Python SDK and set `VECTOREE_API_KEY` on the server. The example uses the [Vectoree catalog ID](https://vectoree.ai/models/anthropic/claude-fable-5.2). Running it makes a billable request, separate from the build log above.
+
 ```python
+import os
+from pathlib import Path
 from openai import OpenAI
 
 client = OpenAI(
     base_url="https://vectoree.ai/api/v1",
-    api_key="sk-ve-v1-your-key",
+    api_key=os.environ["VECTOREE_API_KEY"],
 )
 
+prompt = Path("prompt.txt").read_text(encoding="utf-8")
 resp = client.chat.completions.create(
-    model="claude-fable-5-2",
+    model="anthropic/claude-fable-5.2",
     messages=[{"role": "user", "content": prompt}],
 )
 print(resp.choices[0].message.content)
 print(resp.usage)
 ```
 
-Confirm `claude-fable-5-2` in Model Plaza first. The key stays on the server. [The gateway post](/posts/call-models-through-vectoree-gateway/) is the longer version of that setup.
+The key stays on the server. [The gateway post](/posts/call-models-through-vectoree-gateway/) is the longer version of that setup.
 
 Open the file, press Sling, then Space, and do not touch the arrows. A faithful run threads two hoops on that default. If the preview and the pebble disagree, the preview is using a different step than the flight. Make them one function.

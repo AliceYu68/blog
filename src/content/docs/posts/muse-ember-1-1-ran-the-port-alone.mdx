@@ -88,7 +88,7 @@ The first change is the model version. Ember 1.1 costs less per token than Ember
 | `muse-ember-1.0`, over 200K input tokens, billed in full | $0.012 | $0.30 | $1.50 |
 | `muse-wonder-1.0` | $0.20 | $4.00 | $20.00 |
 
-Source: Meta's [pricing and rate limits page](https://dev.meta.ai/docs/pricing-rate-limits), read 9 December 2026. Ember 1.1 is free on Model API until 11:59pm Pacific Time on 15 December 2026; the table shows the rates after that.
+Source: Meta's [pricing and rate limits page](https://dev.meta.ai/docs/pricing-rate-limits), read 9 December 2026. Meta listed a free period for Ember 1.1 on Model API through 11:59 pm Pacific time on 15 December 2026. The table shows the published post-promotion rates.
 
 The second change is the shape of the run. Wonder leaves, and one agent replaces 41 workers.
 
@@ -146,7 +146,7 @@ export async function runStep(taskId: string, step: Step, model: string, content
 
 Run one class of ticket for a week with the planner and a week with the lone small model. For each week, add up cost per finished ticket from the bill, and count how many tickets a reviewer sent back. The second number is the one the list price leaves out.
 
-One more caution before a wide fan-out. While Ember 1.1 is free on Model API, the pricing page limits it to 150 requests per minute and 3,000,000 tokens per minute per team. Ember 1.0 gets 3,000 requests per minute. If you plan to run many copies in parallel during the free week, the request cap can stop you before the price does.
+During the free period, Meta listed limits of 150 requests and 3,000,000 tokens per minute per team for Ember 1.1, compared with 3,000 requests per minute for Ember 1.0. Check your current team limits before sizing a parallel run.
 
 <PostLink href="/posts/the-real-cost-of-switching-models/">What stays put when you change the model string?</PostLink>
 

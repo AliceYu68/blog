@@ -108,20 +108,21 @@ Arrow keys were scrolling the page until the key handler called `preventDefault`
 
 [Claude Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) is `claude-fable-5-2` on the Claude API. Anthropic's list price on that page is $8 per million input tokens and $40 per million output tokens. That is their price, not a bill for this post.
 
-Point a server-side OpenAI SDK at Vectoree. Confirm the catalog slug in Model Plaza before you hard-code it. This session never received a gateway response, so the slug below is the provider id to look up, not a measured Vectoree route.
+Save the spec above as `prompt.txt` in your working directory. Install the OpenAI Python SDK and set `VECTOREE_API_KEY` on the server. The example uses the [Vectoree catalog ID](https://vectoree.ai/models/anthropic/claude-fable-5.2). Running it makes a billable request, separate from the build log above.
 
 ```python
+import os
+from pathlib import Path
 from openai import OpenAI
 
 client = OpenAI(
     base_url="https://vectoree.ai/api/v1",
-    api_key="sk-ve-v1-your-key",
+    api_key=os.environ["VECTOREE_API_KEY"],
 )
 
-prompt = """paste the Ring Glide spec here"""
-
+prompt = Path("prompt.txt").read_text(encoding="utf-8")
 resp = client.chat.completions.create(
-    model="claude-fable-5-2",
+    model="anthropic/claude-fable-5.2",
     messages=[{"role": "user", "content": prompt}],
 )
 print(resp.choices[0].message.content)

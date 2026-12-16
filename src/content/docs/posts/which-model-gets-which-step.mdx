@@ -95,19 +95,28 @@ Leave auto (or a cheap default) on triage and formatting even after the hard ste
 Keep one OpenAI-compatible client pointed at the [Vectoree Model Gateway](/posts/call-models-through-vectoree-gateway/) with one project key from [CLI login and link](/posts/vectoree-cli-project-key-workflow/). Changing a step is changing the `model` string.
 
 ```python
-# Same client. Only the slug changes per step.
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://vectoree.ai/api/v1",
+    api_key=os.environ["VECTOREE_API_KEY"],
+)
+ticket = "Where can I download my invoice?"
+classify_prompt = f"Classify this ticket as billing, account, or other: {ticket}"
+draft_prompt = f"Draft a short acknowledgment without guessing the answer: {ticket}"
 triage = client.chat.completions.create(
     model="vectoree/auto",
     messages=[{"role": "user", "content": classify_prompt}],
 )
 
 draft = client.chat.completions.create(
-    model="claude-sonnet-5-5",  # replace with the slug `ai models search` prints
+    model="anthropic/claude-sonnet-5.5",
     messages=[{"role": "user", "content": draft_prompt}],
 )
 ```
 
-If search prints nothing for a launch-day name, stay on `vectoree/auto` until the catalog row appears. Do not fork a second SDK "temporarily."
+These are two independent, billable calls. Print `triage.choices[0].message.content` and `draft.choices[0].message.content` to inspect the results. Check [Sonnet’s catalog entry](https://vectoree.ai/models/anthropic/claude-sonnet-5.5) and your project access first.
 
 <PostLink href="/posts/call-models-through-vectoree-gateway/">How do I point the SDK at one gateway?</PostLink>
 

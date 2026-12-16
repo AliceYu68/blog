@@ -76,7 +76,7 @@ That is a routing product. A request can also pick up charges for web search, we
 
 The gateway is the part that resembles OpenRouter. One endpoint, many models, pay per token from an organization wallet. Model Plaza lists price, provider, and status. Playground runs one prompt across models. `vectoree/auto` picks by cost and availability when you have not pinned a slug. The same key reaches chat, speech, transcription, images, video, and embeddings. The call shape is in [Call Models Through the Vectoree Gateway](/posts/call-models-through-vectoree-gateway/).
 
-Vectoree does not document provider-level failover waterfalls, a `models` fallback array, per-generation upstream logs, or guardrail budgets. If those are the requirement, use OpenRouter. On Vectoree, changing a step means changing the `model` string. That workflow is [Which Model Gets Which Step](/posts/which-model-gets-which-step/).
+For project keys, Vectoree does not document provider-level failover waterfalls, a `models` fallback array, per-generation upstream logs, or guardrail budgets. If those are the requirement, use OpenRouter. On Vectoree, changing a step means changing the `model` string. That workflow is [Which Model Gets Which Step](/posts/which-model-gets-which-step/).
 
 The rest of the project is why this comparison exists. After `login` and `link`, the agent holds a key that also runs database, storage, and Tool Hub commands. The app can use email or Google auth on that same project. Setup is [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/).
 
@@ -123,10 +123,10 @@ OpenRouter is the deeper router. Vectoree's routing is the right size when the d
 | --- | --- | --- |
 | What did this call cost? | Generation log: tokens, cost, provider, latency | The org wallet, at the Model Plaza unit price. Price can vary by call type, region, and peak versus off-peak |
 | Why that provider? | Upstream attempt waterfall in Logs | Not a documented feature. You chose the slug, or auto chose by cost and availability |
-| Can I cap spend? | Per-key credit limits, guardrail budgets, workspace budgets | The wallet balance. There is no separate guardrail product in this launch |
+| Can I cap spend? | Per-key credit limits, guardrail budgets, workspace budgets | Project calls draw on the organization wallet. Employee keys have separate spending limits |
 | Where do I compare models first? | Catalog and Activity | Model Plaza, Playground, and `ai models search` |
 
-OpenRouter is the better instrument panel for routing. Vectoree is a wallet and a catalog attached to the rest of the project. Do not buy Vectoree expecting those logs.
+For a coding assistant, [Vectoree Employee AI](https://docs.vectoree.ai/employee-ai) lets an admin set daily and monthly spending caps per employee. Those limits apply to employee keys. They do not set a budget for an application that uses a project key. For per-request provider logs and routing controls, choose OpenRouter.
 
 ## One project key
 
@@ -168,7 +168,7 @@ Using both on purpose is allowed. You then own two bills and two keys. Do that w
 | --- | --- | --- |
 | Unified OpenAI-compatible API | Yes | Yes, at `https://vectoree.ai/api/v1` |
 | Provider failover and model fallback lists | Yes | No. A slug, or `vectoree/auto` |
-| Generation logs and budget guardrails | Yes | No. Wallet and Model Plaza |
+| Generation logs and budget guardrails | Yes | No equivalent documented for project keys. Employee caps are separate |
 | Auth, Postgres, storage | No | Yes, on the linked project |
 | Hosted search and extract | Not an application backend | Tool Hub, same project key |
 | Coding agent operates the project | Not the product | Skill plus CLI |

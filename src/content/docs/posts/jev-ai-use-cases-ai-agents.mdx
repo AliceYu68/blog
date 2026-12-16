@@ -1,6 +1,6 @@
 ---
-title: "Jev AI Use Cases: 10 Ways Fast Decision Models Are Changing AI Agents"
-description: "Explore 10 practical Jev AI use cases, from 7-second flight searches and real-time browser agents to ad analysis, context filtering, and multi-model AI agents."
+title: "Jev AI Use Cases: 10 Decisions an Agent Can Make"
+description: "See what to ask Jev and how to act on the answer in 10 agent workflows, from shortlisting flights and sorting ads to filtering logs and routing support tickets."
 cover: /covers/jev-ai-use-cases-ai-agents.svg
 category: challenge
 tags:
@@ -10,430 +10,72 @@ sidebar:
   order: 70
 ---
 
-AI models have traditionally been measured by how well they write, reason, code, or answer questions.
+A traveler asks for a flight under $400 and adds, “I'd rather sleep in than save a few dollars.” Your search tool can enforce the price cap. Which flights should the agent show first?
 
-Jev introduces a different idea: what if an AI model does not need to generate a long answer at all?
+[TypeSafe AI's introduction to Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) describes a model that answers questions about the information you give it. You define the possible answers: yes or no, a choice from a list, or a score on a scale. Your code decides what to do with the result.
 
-Instead, it can make fast, structured decisions.
+Two examples below come from TypeSafe's demos: Doom and Wikiracing. The other eight are workflow ideas you can try with your own data.
 
-That simple idea has opened up a new range of AI agent use cases, from searching for flights in seconds to analyzing hundreds of advertisements, filtering irrelevant agent context, and making real-time decisions inside games and browser agents.
+![Ten decisions an agent can make about flight results, ads, context, drafts, games, leads, news, browser actions, and model routing.](/posts/jev-ai-use-cases-ai-agents/01-ten-fast-decisions.svg)
 
-The bigger idea is even more interesting:
+## 1. Shortlist flights by traveler preference
 
-**AI agents may not need one model to do everything.**
+Suppose the search returns a $320 flight at 6 a.m. and a $335 flight at 10 a.m. Give Jev the traveler's request and the eligible itineraries. Ask which option best fits the request, with “no clear preference” as a possible answer.
 
-![Ten Jev-style decisions from one state: flight search in about seven seconds, ad analysis, context filtering, draft scoring, games, leads, news, browser actions, split models, and a gateway.](/posts/jev-ai-use-cases-ai-agents/01-ten-fast-decisions.svg)
+If Jev picks the later flight, show it first alongside the cheaper alternative. The traveler can see what the extra $15 buys before choosing.
 
+## 2. Group ads by the pitch they make
 
-Different models can handle different parts of an agent workflow.
+“Get a month free” and “See how one studio cut its editing time” could promote the same product. Ask Jev to label each opening as a discount, a customer story, a product demonstration, or something else. Separately, classify the call to action.
 
-## 1. Search for a Flight in About 7 Seconds
+Now an analyst can pull up just the customer stories that end in a trial offer and compare the copy side by side.
 
-One of the most interesting Jev demonstrations is fast flight search.
+## 3. Filter logs for a coding agent
 
-A browser agent can use Jev to decide which action to take while navigating a flight-search website.
+When a test fails, ask whether each block of output helps explain the failing assertion. A warning about a missing fixture might matter more than the progress messages printed just before the failure.
 
-The agent may need to decide:
+Always include the assertion and stack trace. Add the blocks Jev flags as relevant and keep the full log available in case the first diagnosis falls short.
 
-- Which button should I click?
-- Which input field should I use?
-- Should I scroll?
-- Should I wait?
-- Which flight result is relevant?
-- Is the task finished?
+## 4. Score a draft before editorial review
 
-These are small decisions, but browser agents may need to make hundreds of them during a single task.
+Give Jev a social post and a three-point scale for its call to action: **missing**, **vague**, or **specific**. “Learn more” might count as vague when the brief asks readers to register for a workshop.
 
-Instead of sending every action to a large reasoning model, a fast decision model can select the next action from a structured set of possibilities.
+Send the draft and the unmet criterion back to the writing model for revision. An editor can then check the event details and approve the post.
 
-The workflow becomes:
+## 5. Choose a move in a game
 
-**Observe → Decide → Execute → Observe again**
+In [TypeSafe's Doom demo](https://typesafe.ai/blog/introducing-system-one-models-and-jev), Jev received a text description of game state, not images. You can try the same idea in a maze: provide the goal, nearby obstacles, and legal moves.
 
-This is a natural architecture for browser agents, API agents, and automation systems.
+Ask Jev to choose a move. Let the game engine apply it, then supply the updated position before asking again.
 
-## 2. Analyze Hundreds of Ads in Seconds
+## 6. Route sales inquiries by intent
 
-Another interesting Jev use case is large-scale advertising analysis.
+“What does the team plan cost?” and “Can we get a quote for 40 seats before Friday?” both mention pricing. Ask Jev whether the sender wants general information, a quote, or a conversation with sales.
 
-Imagine analyzing hundreds of advertisements from dozens of brands.
+The first inquiry can go to a pricing help queue. Send the second to a salesperson with the original message so the deadline stays visible.
 
-A traditional workflow might ask a large language model to generate a detailed report for every advertisement.
+## 7. Flag news that changes a research brief
 
-A decision-focused workflow can first classify and score the ads.
+A research agent tracking a product launch might collect a release note, a recap, and a new regional availability announcement. Give Jev the current brief and ask whether each item adds a date, market, or feature the brief doesn't cover.
 
-For example:
+Queue the new claims for a source check before updating the brief. A mention of the product alone shouldn't trigger a rewrite.
 
-- What is the main hook?
-- What product is being promoted?
-- What is the CTA?
-- What audience is being targeted?
-- Which format is being used?
-- Which ads follow a similar pattern?
-- Which ads deserve deeper analysis?
+## 8. Pick the next link in a browser
 
-Instead of generating hundreds of long reports, the system can first process the entire dataset and only send the most relevant items to a larger model.
+In [TypeSafe's Wikiracing demo](https://typesafe.ai/blog/introducing-system-one-models-and-jev), the goal was to get from one Wikipedia article to another by following links. At each step, Jev chose among links on the current page.
 
-This creates a more efficient pipeline:
+For a documentation browser, give Jev the user's question and the visible links. Include “none of these” so the browser can return to search if the page leads nowhere.
 
-**Collect → Classify → Score → Select → Analyze**
+## 9. Send a request to a writer or a coding model
 
-The same architecture can be used for competitive research, marketing intelligence, sales research, and content analysis.
+![Jev routes work to a writer or a coding model. The three models share a gateway and a project key.](/posts/jev-ai-use-cases-ai-agents/02-different-models-one-gateway.svg)
 
-## 3. Filter Irrelevant AI Agent Context
+“Document the new export option” and “Add an export option” share most of their vocabulary. Ask Jev to classify the requested change as documentation, code, both, or unclear.
 
-AI agents generate a lot of information.
+For a mixed request, have the coding model produce the change first. Give the writer the resulting diff so the documentation describes what the code actually does.
 
-Tool calls.
+## 10. Decide when a support ticket needs a person
 
-Browser states.
+“I was charged twice and payroll is due today.” Ask which team owns the issue and whether the message includes a deadline. The answers can put the ticket in the billing queue and flag it for prompt review.
 
-Terminal output.
-
-Search results.
-
-API responses.
-
-Temporary files.
-
-Not all of this information is useful for the next step.
-
-A decision model can act as a lightweight filtering layer.
-
-For example, an agent can ask:
-
-**Is this tool result relevant to the current task?**
-
-If the answer is no, the result can be discarded before it reaches the main reasoning model.
-
-The workflow becomes:
-
-**Agent output → Relevance check → Keep or discard → Main model**
-
-This can be particularly useful for coding agents, browser agents, and long-running research agents.
-
-Instead of allowing every tool call to consume valuable context, the agent can continuously remove information that is no longer useful.
-
-## 4. Score AI-Generated Content Before Publishing
-
-Jev can also be used as a quality-control layer for AI-generated content.
-
-Imagine an AI system generating hundreds of social posts.
-
-Instead of manually reviewing every post, a fast decision model can evaluate each one.
-
-For example:
-
-- Is the opening clear?
-- Is the message concise?
-- Is there a clear action?
-- Is the post relevant to the target audience?
-- Does it contain unnecessary information?
-- Does it match the desired format?
-
-This creates a simple loop:
-
-**Generate → Score → Rewrite → Score again → Publish**
-
-The large language model remains responsible for writing.
-
-The decision model becomes the fast evaluation layer.
-
-This separation can make content-generation systems easier to scale.
-
-## 5. Make Real-Time Decisions in Games
-
-Games are another natural use case.
-
-A game agent may need to make decisions repeatedly:
-
-- Move left or right?
-- Attack or defend?
-- Jump or wait?
-- Which target should be selected?
-- Should the current strategy change?
-
-These decisions do not always require a long explanation.
-
-They require a fast response.
-
-This makes games an interesting environment for decision-focused AI models.
-
-The same concept can extend beyond games to simulations, robotics, interactive environments, and other applications where an AI system needs to react continuously to changing state.
-
-## 6. Score Leads and Route Sales Opportunities
-
-The same architecture can be applied to sales automation.
-
-Imagine an AI system receiving thousands of leads.
-
-Instead of asking a large model to generate a detailed analysis for every lead, a fast decision layer can classify them.
-
-For example:
-
-**High intent / Medium intent / Low intent**
-
-It can then answer additional questions:
-
-- Is this lead relevant?
-- Which campaign should receive it?
-- Should a salesperson review it?
-- Which message should be used?
-- Does the lead match the target customer profile?
-
-Only complex or high-value cases need to be passed to a larger reasoning model.
-
-This leads to a useful principle for AI agents:
-
-**Use fast models for volume. Use reasoning models for complexity.**
-
-## 7. Detect Important News and Trends
-
-Another potential use case is large-scale information monitoring.
-
-An AI agent could continuously process:
-
-- News headlines
-- Product launches
-- X posts
-- Reddit discussions
-- Competitor announcements
-- Industry updates
-
-The system does not necessarily need to generate a full summary for every item.
-
-Instead, it can first ask:
-
-**Is this relevant?**
-
-Then:
-
-**Is this important?**
-
-Then:
-
-**Does it match our topic?**
-
-Only selected items need deeper research.
-
-The resulting workflow becomes:
-
-**Collect → Filter → Score → Research → Generate**
-
-This architecture can help research and marketing agents process much larger information streams without sending every item to an expensive reasoning model.
-
-## 8. Make Browser Agents More Reactive
-
-The flight-search example points to a broader possibility for browser automation.
-
-A browser agent continuously observes a changing environment.
-
-The page changes.
-
-Buttons appear and disappear.
-
-Forms update.
-
-Search results change.
-
-The agent needs to decide what to do next.
-
-A constrained action space can simplify this process.
-
-For example:
-
-**Click / Type / Scroll / Select / Wait / Finish**
-
-A fast decision model can select the next action and target.
-
-A larger language model can then handle the parts that actually require language understanding or complex reasoning.
-
-This creates a separation between:
-
-**Decision-making**
-
-and
-
-**Deep reasoning**
-
-That separation could become increasingly useful as browser agents become more capable.
-
-## 9. Let Different Models Handle Different Jobs
-
-![Different models take different jobs: a writer, a coder, and Jev for the decision. One gateway and one project key connect them.](/posts/jev-ai-use-cases-ai-agents/02-different-models-one-gateway.svg)
-
-
-Perhaps the most important lesson from Jev is that an AI agent does not necessarily need one model to do everything.
-
-A modern AI agent can use different models for different jobs.
-
-For example:
-
-**Large reasoning model**
-
-Used for:
-
-- Planning
-- Coding
-- Complex research
-- Long-form reasoning
-
-**Fast decision model**
-
-Used for:
-
-- Classification
-- Filtering
-- Routing
-- Scoring
-- Selecting the next action
-
-**Small language model**
-
-Used for:
-
-- Short text generation
-- Form filling
-- Simple transformations
-
-**Specialized models**
-
-Used for:
-
-- Vision
-- Speech
-- Embeddings
-- Retrieval
-
-This is similar to how traditional software systems work.
-
-Different components perform different jobs.
-
-The AI agent becomes a system of models rather than a single model.
-
-## 10. Connect These Models Through an AI Model Gateway
-
-Once an application starts using multiple models, another problem appears:
-
-**How do you manage all of them?**
-
-A developer may want one model for complex reasoning, another for fast decisions, and another for cost-sensitive workloads.
-
-Building and maintaining a separate integration for every model provider can quickly become an engineering burden.
-
-This is where an AI Model Gateway becomes useful.
-
-Vectoree provides a Model Gateway that gives AI agents access to multiple AI models through a single OpenAI-compatible API.
-
-Instead of building separate integrations for every provider, an agent can connect to Vectoree and work with models from different providers through one interface.
-
-The architecture can be as simple as:
-
-**AI Agent → Vectoree Model Gateway → AI Model**
-
-This becomes particularly useful when an agent uses different models for different jobs.
-
-For example:
-
-- A powerful model for planning and complex reasoning
-- A fast model for classification and decision-making
-- A lower-cost model for repetitive tasks
-- Specialized models for specific workflows
-
-Developers can experiment with different models without rebuilding the entire agent around a single provider.
-
-## From Fast Decisions to Multi-Model AI Agents
-
-Jev's early use cases highlight a broader shift in how AI agents are being built.
-
-An agent does not always need the same model for every task.
-
-A browser agent may need a fast model to decide what to click next.
-
-A coding agent may need a powerful reasoning model to solve a complex problem.
-
-A content workflow may need a lightweight model to classify hundreds of pieces of information.
-
-In other words, the question is no longer simply:
-
-**"Which AI model should I use?"**
-
-It is increasingly:
-
-**"Which model should I use for each part of my agent?"**
-
-This is where multi-model infrastructure becomes important.
-
-Instead of connecting every model provider separately, developers can use a model gateway to access different models through a common interface.
-
-## Building Multi-Model Agents with Vectoree
-
-This is one of the problems Vectoree is designed to solve.
-
-Vectoree provides a Model Gateway that gives AI agents access to multiple AI models through a single OpenAI-compatible API.
-
-Developers can connect their agents to different models through one interface instead of maintaining separate integrations for every provider.
-
-The architecture can be as simple as:
-
-**AI Agent → Vectoree Model Gateway → AI Model**
-
-This makes it easier to experiment with different models for different parts of an agent workflow.
-
-For example, an AI agent could use a high-capability model for planning while routing repetitive classification or scoring tasks to a faster model.
-
-The model becomes a component that can be selected based on the job it needs to perform.
-
-[Explore Vectoree Model Gateway →](https://vectoree.ai/)
-
-## What Jev Means for the Future of AI Agents
-
-Jev is interesting not simply because it can make decisions quickly.
-
-The bigger idea is that AI agents are becoming more modular.
-
-One model can plan.
-
-Another can decide.
-
-Another can generate.
-
-Another can retrieve information.
-
-Another can evaluate the result.
-
-This creates a new architecture for AI applications:
-
-**Observe → Decide → Act → Evaluate → Repeat**
-
-As these workflows become more complex, developers need infrastructure that makes it easy to connect different models and switch between them when needed.
-
-That is where model gateways become increasingly valuable.
-
-Jev shows what a fast decision layer can look like.
-
-Vectoree provides the infrastructure for connecting AI agents to the models they need.
-
-If you are building an AI agent and want to experiment with different models through one gateway, [try Vectoree](https://vectoree.ai/).
-
-## Conclusion
-
-Jev's early use cases show that AI agents do not always need the biggest model for every step.
-
-Sometimes the most useful model is the one that can make a small decision quickly.
-
-That can mean choosing the next browser action, filtering irrelevant context, scoring content, analyzing large datasets, or routing a task to another model.
-
-This points toward a more modular AI architecture:
-
-**One agent. Multiple models. Different jobs.**
-
-But once an agent becomes more sophisticated, models are only one part of the system.
-
-The agent also needs reliable access to the models and infrastructure required to run its workflow.
-
-That is where Vectoree can fit into the stack.
-
-**Build with your agent. Choose the right models. Ship with Vectoree.**
-
-[Explore Vectoree →](https://vectoree.ai/)
+For routine questions, a writing model could draft a reply. Keep refund approval with the billing team. The [Jev integration guide](/posts/jev/) walks through ticket triage and reply drafting with one Vectoree project key.

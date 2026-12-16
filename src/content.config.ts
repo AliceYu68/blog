@@ -3,10 +3,14 @@ import { z } from 'astro/zod';
 import { docsLoader, docsSchema } from '@prosefly/astro-theme-lotus/content';
 import { categorySlugs, tagSlugs } from './lib/categories';
 
+const lotusSchema = docsSchema();
+
 const docs = defineCollection({
   loader: docsLoader(),
-  schema: docsSchema({
-    extend: z.object({
+  // Lotus's `extend` option returns only the base type. Extend the Zod schema
+  // directly so Astro infers our frontmatter fields as well.
+  schema: (context) =>
+    lotusSchema(context).extend({
       /** Funnel stage. One per post. See src/lib/categories.ts. */
       category: z.enum(categorySlugs).optional(),
       /** Optional topics. Not used as primary navigation. */
@@ -47,7 +51,6 @@ const docs = defineCollection({
       pubDate: z.union([z.string(), z.date()]).optional(),
       updatedDate: z.union([z.string(), z.date()]).optional(),
     }),
-  }),
 });
 
 export const collections = { docs };
