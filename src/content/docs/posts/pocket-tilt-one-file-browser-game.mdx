@@ -139,23 +139,27 @@ Before that browser check, a small search confirmed each map has a path from S t
 
 ## Run it on the gateway
 
-Same door as the other posts. One project key, `base_url` `https://vectoree.ai/api/v1`. Look up Claude Fable 5.2 in Model Plaza. Anthropic's API id is `claude-fable-5-2`. This run did not call the gateway, so treat that string as the id to confirm, not as a recorded route.
+Save the spec above as `prompt.txt` in your working directory. Install the OpenAI Python SDK and set `VECTOREE_API_KEY` on the server. The example uses the [Vectoree catalog ID](https://vectoree.ai/models/anthropic/claude-fable-5.2). Running it makes a billable request, separate from the build log above.
 
 ```python
+import os
+from pathlib import Path
 from openai import OpenAI
 
 client = OpenAI(
     base_url="https://vectoree.ai/api/v1",
-    api_key="sk-ve-v1-your-key",
+    api_key=os.environ["VECTOREE_API_KEY"],
 )
 
+prompt = Path("prompt.txt").read_text(encoding="utf-8")
 resp = client.chat.completions.create(
-    model="claude-fable-5-2",
+    model="anthropic/claude-fable-5.2",
     messages=[{"role": "user", "content": prompt}],
 )
+print(resp.choices[0].message.content)
 print(resp.usage)
 ```
 
-`prompt` is the spec above. Print `resp.usage` and stop. If there is no usage object, the cost is not measured.
+Read the token counts from `resp.usage`. If there is no usage object, the cost is not measured.
 
 Do not put the key in the game file. After you save the HTML, roll maze 1 with Right along the top and Down the right-hand column. If the marble never reaches the pocket, the board and the collision code disagree, and the pretty walls are not the bug.

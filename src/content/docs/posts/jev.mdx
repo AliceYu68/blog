@@ -39,7 +39,7 @@ import Faq from '../../../components/post/Faq.astro';
 import FaqItem from '../../../components/post/FaqItem.astro';
 import PostLink from '../../../components/post/PostLink.astro';
 
-TypeSafe AI [shipped Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) on September 15. It is not a chat model. You hand it some state and a set of typed questions — yes or no, one of N, a score on a scale — and it answers all of them in one parallel pass, returning a probability and a confidence for each instead of generated text. TypeSafe's own launch numbers put a call at 70 to 500 milliseconds and $0.042 per million input tokens, with output free.
+TypeSafe AI [shipped Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) on September 15, 2026. It is not a chat model. You hand it some state and a set of typed questions — yes or no, one of N, a score on a scale — and it answers all of them in one parallel pass, returning a probability and a confidence for each instead of generated text. TypeSafe's own launch numbers put a call at 70 to 500 milliseconds and $0.042 per million input tokens, with output free.
 
 That changes where the expensive model sits in your agent. Jev decides; something else has to act. It has to draft the reply, fetch the page, remember what was decided, and know who asked. That something is Vectoree: one project, one key, a Model Gateway for the generative half, Tool Hub for retrieval, Postgres for the record, Auth for the people on the other end. Here's how the two fit together.
 
@@ -297,13 +297,13 @@ Or from code: `POST https://vectoree.ai/api/database/records/decisions` with a J
     It doesn't — it only sees what you send. Use Tool Hub's `search` and `extract` (hosted MCP at `https://vectoree.ai/mcp`, or REST at `/api/tools/v1/search` and `/api/tools/v1/extract`) to retrieve, filter in code, then pass only the relevant fields to Jev as state.
   </FaqItem>
   <FaqItem question="How is all of this billed?">
-    From the organization wallet, same as every other gateway model: top up with Stripe, no monthly plan. TypeSafe publishes Jev at $0.042 per million input tokens with output free; the price your project pays is the one in Model Plaza. Tool Hub bills per request. In this launch, Auth, Database, and Storage run on shared infrastructure and are not billed separately.
+    Gateway calls draw from the organization wallet. You can [pay as you go](https://vectoree.ai/) without a subscription. Pro is optional. TypeSafe publishes Jev at $0.042 per million input tokens with output free; the price your project pays is the one in Model Plaza. Tool Hub bills per request. In this launch, Auth, Database, and Storage run on shared infrastructure and are not billed separately.
   </FaqItem>
   <FaqItem question="What about rate limits and version drift?">
     A key over its request limit gets `429` with `Retry-After`. `typesafe/jev-latest` follows the current release. Once thresholds are tuned, pin a versioned slug from `ai models list --output-modality decisions` if one is listed, and log the slug with every decision.
   </FaqItem>
   <FaqItem question="Can I put the agent on a public URL?">
-    Deploy — a public HTTPS URL for the linked project — and Payments are in development and launching soon. Today the agent runs wherever you run it, against the same project; when Deploy ships, it attaches to that project without a migration.
+    Yes. [Vectoree Deploy](https://docs.vectoree.ai/deploy) builds your app from the GitHub repository you authorize and link to the project. After a successful deployment, you get a public URL. Payments is separate and still listed as coming soon.
   </FaqItem>
 </Faq>
 

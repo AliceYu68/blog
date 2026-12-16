@@ -9,7 +9,7 @@ sidebar:
   order: 70
 ---
 
-OpenAI has released **GPT-6 Sol** and **GPT-6 Luna**, two new models expanding the GPT-6 family beyond its flagship GPT-6 Astra.
+OpenAI [released GPT-6 Sol and GPT-6 Luna](https://openai.com/index/introducing-gpt-6-sol-and-luna/), two new models expanding the GPT-6 family beyond its flagship GPT-6 Astra.
 
 The new models focus on a practical goal: bringing more of GPT-6's capabilities to developers at a lower cost.
 
@@ -22,7 +22,7 @@ For developers building AI agents and production applications, the key story is 
 
 ## What Are GPT-6 Sol and GPT-6 Luna?
 
-GPT-6 Sol and GPT-6 Luna are part of OpenAI's latest GPT-6 model family.
+GPT-6 Sol and GPT-6 Luna are part of OpenAI's GPT-6 model family.
 
 OpenAI positions the models around different workload requirements:
 
@@ -38,7 +38,7 @@ The API model IDs are:
 - `gpt-6-sol`
 - `gpt-6-luna`
 
-Both models are available through the OpenAI Responses API and support tools including web search, file search, code interpreter, computer use, and MCP. :contentReference[oaicite:1]{index=1}
+The [Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) and [Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) model cards list support for the Responses API and tools including web search, file search, code interpreter, computer use, and MCP.
 
 ## GPT-6 Sol: Built for Coding and AI Agents
 
@@ -58,7 +58,7 @@ Potential use cases include:
 
 On OpenAI's FrontierCode evaluation, which measures whether coding agents can produce changes that are ready to merge into real codebases, GPT-6 Sol improves substantially over GPT-5.6 Sol.
 
-OpenAI also reports strong results on DeepSWE, a benchmark focused on complex software engineering tasks in real codebases. At maximum reasoning effort, GPT-6 Sol scored 68.8% in the reported evaluation. :contentReference[oaicite:2]{index=2}
+On DeepSWE, a benchmark based on real software engineering tasks, [OpenAI reports a score of 68.8%](https://openai.com/index/introducing-gpt-6-sol-and-luna/) for GPT-6 Sol at maximum reasoning effort.
 
 For developers, this means Sol is positioned not simply as a general-purpose model, but as a model for workflows where an AI agent needs to complete meaningful software engineering tasks.
 
@@ -91,14 +91,14 @@ Cost efficiency is one of the most notable aspects of the GPT-6 Sol and Luna rel
 
 OpenAI says it is reducing API prices for Sol and Luna by **50% compared with the promotional pricing of their GPT-5.6 predecessors**.
 
-The current standard pricing is:
+The [OpenAI Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) and [Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) cards list these Standard rates for short requests:
 
 - GPT-6 Sol: $2 per million input tokens
 - GPT-6 Sol: $10 per million output tokens
 - GPT-6 Luna: $0.10 per million input tokens
 - GPT-6 Luna: $0.50 per million output tokens
 
-Cached input is priced at $0.20 per million tokens for Sol and $0.01 per million tokens for Luna under standard pricing. :contentReference[oaicite:3]{index=3}
+Cached input is priced at $0.20 per million tokens for Sol and $0.01 per million tokens for Luna under standard pricing.
 
 The difference is especially significant for AI agents.
 
@@ -124,7 +124,7 @@ This creates a broader range of choices within the GPT-6 family:
 - **GPT-6 Sol** for complex coding and agentic workflows with a focus on cost efficiency
 - **GPT-6 Luna** for cost-sensitive, high-volume workloads
 
-Developers can therefore choose a model based on the requirements and economics of each workflow rather than using the same model for every request. :contentReference[oaicite:4]{index=4}
+Developers can therefore choose a model based on the requirements and economics of each workflow rather than using the same model for every request.
 
 ## A 1.05 Million Token Context Window
 
@@ -148,7 +148,7 @@ This can be useful for:
 - Complex software projects
 - Tool-heavy workflows
 
-Both models also support text and image input, making them suitable for applications that need to process more than text alone. :contentReference[oaicite:5]{index=5}
+Both models also support text and image input, making them suitable for applications that need to process more than text alone.
 
 ## GPT-6 Sol and Luna for AI Agents
 
@@ -171,7 +171,7 @@ GPT-6 Sol is designed for complex workflows of this type.
 
 GPT-6 Luna provides a lower-cost option when the workflow involves large numbers of more focused tasks.
 
-OpenAI also highlights improvements to caching and inference as part of the reason it can serve GPT-6 models at lower costs. Better prompt caching can reduce repeated processing for long conversations and persistent agent workflows. :contentReference[oaicite:6]{index=6}
+For a repeated prompt, check how much of the input qualifies for the cached rate. The [launch announcement](https://openai.com/index/introducing-gpt-6-sol-and-luna/) explains how cache reuse affects the cost of a long session.
 
 ## What GPT-6 Sol and Luna Mean for Developers
 
@@ -204,7 +204,7 @@ For example, developers can use GPT-6 Sol for complex coding and agentic tasks, 
 
 The same approach can also be extended to other AI models available through Vectoree, allowing developers to choose models based on capability, speed, and cost.
 
-Explore [Vectoree](https://vectoree.ai/) to access multiple AI models through a unified Model Gateway.
+Check the model ID and price in [Model Plaza](https://vectoree.ai/models), then follow the [gateway example](/posts/call-models-through-vectoree-gateway/). A provider’s list price is not a Vectoree invoice.
 
 ## Conclusion
 
@@ -212,7 +212,7 @@ GPT-6 Sol and GPT-6 Luna expand the GPT-6 family with a strong focus on **cost e
 
 GPT-6 Sol is built for complex coding and agentic workflows, while GPT-6 Luna is designed for focused, high-volume workloads.
 
-Both models offer a 1.05 million token context window, up to 128K output tokens, reasoning capabilities, and a broad set of tools for building AI applications. At the same time, OpenAI has reduced their standard API prices by 50% compared with the promotional pricing of their GPT-5.6 predecessors. :contentReference[oaicite:7]{index=7}
+Both models offer a 1.05 million token context window, up to 128K output tokens, reasoning capabilities, and a broad set of tools for building AI applications. At the same time, OpenAI has reduced their standard API prices by 50% compared with the promotional pricing of their GPT-5.6 predecessors.
 
 For developers building AI agents, coding tools, and large-scale AI applications, the combination of capability and lower operating costs makes GPT-6 Sol and Luna notable additions to the GPT-6 family.
 

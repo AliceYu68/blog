@@ -9,7 +9,7 @@ sidebar:
   order: 91
 ---
 
-Google has released **Gemini 3.8 Flash**, a new Flash-series model focused on software engineering, autonomous agents, and complex multi-step reasoning.
+Google [released Gemini 3.8 Flash on September 2, 2026](https://ai.google.dev/gemini-api/docs/changelog#09-02-2026) for software engineering, autonomous agents, and complex multi-step workflows.
 
 The release comes only a few weeks after Gemini 3.7 Flash, but the direction is clear: Google is putting more emphasis on **AI coding and agentic workflows**, where models are expected to do more than simply generate text or answer questions.
 
@@ -17,16 +17,14 @@ For developers building AI applications, the interesting part is not only the pe
 
 ## Gemini 3.8 Flash at a Glance
 
-Gemini 3.8 Flash is positioned by Google as its most capable Flash model yet, with significant improvements over Gemini 3.7 Flash across software engineering, agentic tasks, and multi-step reasoning.
-
-Key specifications include:
+[Google’s Gemini 3.8 Flash guide](https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.8) lists these specifications and introductory rates:
 
 - **Model:** Gemini 3.8 Flash
 - **Context window:** 1 million tokens
 - **Maximum output:** 64K tokens
-- **Thinking levels:** Low, Medium, High
-- **Input price:** $0.75 per 1M tokens
-- **Output price:** $3.75 per 1M tokens
+- **Thinking levels:** Low, Medium (default), High
+- **Introductory input price:** $0.75 per 1M tokens
+- **Introductory output price:** $3.75 per 1M tokens
 - **Primary focus:** Coding, AI agents, reasoning, and complex workflows
 
 Google says Gemini 3.8 Flash is designed for long-horizon software engineering and autonomous agents, rather than being optimized only for short conversational interactions.
@@ -36,11 +34,7 @@ Google says Gemini 3.8 Flash is designed for long-horizon software engineering a
 ![Gemini 3.8 Flash keeps the 3.7 Flash introductory price of $0.75 in and $3.75 out, with stronger coding, agent, and reasoning results.](/posts/gemini-3-8-flash-ai-coding-agents/01-same-price-taller-bars.svg)
 
 
-One of the most notable aspects of the launch is pricing.
-
-Gemini 3.8 Flash starts at the same introductory price as Gemini 3.7 Flash:
-
-**$0.75 per million input tokens and $3.75 per million output tokens.**
+[Google’s standard pricing schedule](https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.8#pricing) lists **$0.75 per million input tokens and $3.75 per million output tokens** through December 31, 2026. Starting January 1, 2027, the listed rates rise to **$1.50 and $7.50**, respectively. Output pricing includes thinking tokens.
 
 This is important for developers running AI coding tools and autonomous agents, because agentic applications can consume significantly more tokens than traditional chat applications.
 
@@ -56,7 +50,7 @@ For production AI applications, cost should therefore be evaluated at the workfl
 
 AI coding is one of the clearest priorities behind Gemini 3.8 Flash.
 
-Google highlights strong performance on long-horizon software engineering tasks, including the DeepSWE v1.1 benchmark. The model is designed to handle engineering problems that require multiple steps, tool calls, debugging, and iterative refinement.
+The model is designed to handle engineering problems that require multiple steps, tool calls, debugging, and iterative refinement.
 
 This represents an important shift in AI coding.
 

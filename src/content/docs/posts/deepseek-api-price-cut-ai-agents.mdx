@@ -1,6 +1,6 @@
 ---
-title: "DeepSeek API Price Cut: Up to 60% Lower Costs for AI Agents"
-description: "DeepSeek announces a major API price reduction of up to 60%, bringing lower off-peak inference costs for developers building AI agents and applications."
+title: "DeepSeek Flash API Pricing: What Off-Peak Calls Save"
+description: "Compare peak and off-peak DeepSeek Flash rates, see how cache hits affect the bill, and calculate what you can save by moving a batch job."
 cover: /covers/deepseek-api-price-cut-ai-agents.svg
 category: evaluate
 tags:
@@ -9,118 +9,37 @@ sidebar:
   order: 90
 ---
 
-DeepSeek has announced a major API price reduction, with prices for its V4-Flash series falling by as much as 60%.
+An evaluation that can wait until the weekend costs half as much in DeepSeek Flash token charges as the same run during peak hours. The comparison assumes the same token counts and cache behavior.
 
-The new pricing takes effect on September 10, 2026, at 12 PM Beijing Time.For developers building AI agents, coding agents, and API-powered applications, the change could significantly reduce inference costs.
+DeepSeek introduced V4.1 Flash in its [10 September 2026 announcement](https://api-docs.deepseek.com/news/news260910). The older V4-Flash names now route to a newer model. Use `deepseek-flash` on the direct DeepSeek API.
 
-## DeepSeek API Prices Drop Again
+## What does a million tokens cost?
 
-DeepSeek's latest pricing adjustment brings significantly lower prices during off-peak hours.
+These are the [DeepSeek API rates](https://api-docs.deepseek.com/quick_start/pricing) for `deepseek-flash` on 16 December 2026, in USD per million tokens.
 
-The new off-peak pricing includes:
+| Token type | Off-peak | Peak |
+| --- | --- | --- |
+| Input, cache hit | $0.003 | $0.006 |
+| Input, cache miss | $0.15 | $0.30 |
+| Output | $0.60 | $1.20 |
 
-- Input (cache hit): **$0.0028 per 1M tokens**
-- Input (cache miss): **$0.14 per 1M tokens**
-- Output: **$0.56 per 1M tokens**
+The earlier headline referred to a change in the cache-hit rate. That percentage did not apply to the entire bill.
 
-Peak-hour pricing remains twice the off-peak rate.
+## What would an evaluation cost?
 
-The biggest change is the cache-hit input price, which drops from ¥0.05 to ¥0.02 per million tokens, representing a 60% reduction.
+Suppose a batch uses 1 million cached input tokens, 1 million uncached input tokens, and 100,000 output tokens. Off-peak, that costs $0.003 + $0.15 + $0.06 = **$0.213**. At peak rates, the same token counts cost **$0.426**. This example excludes separately billed tools.
 
-![DeepSeek off-peak prices: cache-hit input $0.0028, cache-miss input $0.14, output $0.56 per million tokens. The cache-hit price is the 60 percent cut.](/posts/deepseek-api-price-cut-ai-agents/01-cache-hit-cut.svg)
-
-
-For developers running large-scale AI workloads, lower input costs can make a noticeable difference in overall API spending.
-
-## Why Lower API Prices Matter for AI Agents
-
-Lower model prices are particularly important for AI agents.
-
-Unlike a simple chatbot, an AI agent may make multiple model calls during a single task. It may need to understand a request, generate code, call tools, read information, perform reasoning, and review its own output.
-
-As agent workflows become more complex, inference costs can quickly become a significant part of the infrastructure bill.
-
-Lower API prices give developers more room to experiment with longer workflows, more model calls, and more advanced AI applications.
+A lower cache-hit price helps most when a workflow sends the same long prefix repeatedly. In this example, uncached input accounts for most of the cost. Check the usage breakdown before redesigning the prompt.
 
 ## Peak and Off-Peak Pricing
 
 ![On weekdays Beijing time, 9 to 12 and 2 to 6 are peak and cost twice the off-peak rate. Other hours are off-peak.](/posts/deepseek-api-price-cut-ai-agents/02-peak-and-off-peak.svg)
 
 
-DeepSeek's pricing also highlights the growing importance of peak and off-peak inference.
+Peak hours are **09:00–12:00 and 14:00–18:00 Beijing time**, Monday through Friday, excluding Chinese public holidays. The [pricing schedule](https://api-docs.deepseek.com/quick_start/pricing) lists the same windows as 01:00–04:00 and 06:00–10:00 UTC. Weekends and Chinese public holidays are off-peak all day.
 
-DeepSeek defines weekday peak periods from 9 AM to 12 PM and from 2 PM to 6 PM Beijing Time. The remaining hours are considered off-peak.
+Move flexible jobs such as nightly evaluations first. A customer waiting for a reply usually needs it now.
 
-For workloads that do not require immediate processing, developers can potentially run batch jobs, evaluations, background tasks, and other workloads during lower-cost periods.
+## What if I use Vectoree?
 
-This means AI cost optimization is becoming more than simply choosing a model.
-
-Developers also need to consider when a model is used and how each request is routed.
-
-## Vectoree: A Backend for AI Agents
-
-This is where AI infrastructure becomes increasingly important.
-
-[Vectoree](https://vectoree.ai/) is built for developers creating coding agents and AI applications. It provides a backend layer that brings together model access, authentication, databases, storage, and a model gateway.
-
-Vectoree's Model Gateway provides a unified interface for accessing multiple AI model providers.
-
-Instead of integrating every model provider separately, developers can manage model access through a single backend.
-
-This makes it easier to build AI applications that can work with different models as pricing, performance, and capabilities continue to change.
-
-## Lower Model Prices and Better Infrastructure
-
-DeepSeek's latest price reduction is another sign that the economics of AI inference are changing quickly.
-
-AI model providers are increasingly competing on:
-
-- Model quality
-- Token pricing
-- Inference speed
-- Context length
-- Agent capabilities
-- Caching efficiency
-
-For developers, this creates more choices but also more infrastructure complexity.
-
-The challenge is no longer simply finding one powerful AI model. Developers also need infrastructure that makes it easier to connect, manage, and switch between different models.
-
-[Vectoree](https://vectoree.ai/) helps developers build on top of this changing AI model ecosystem without rebuilding their backend whenever a new model or provider becomes available.
-
-## What This Means for AI Agent Developers
-
-DeepSeek's 60% price reduction could benefit developers running high-volume AI workloads.
-
-Lower inference costs can make it more practical to build:
-
-- Coding agents
-- AI assistants
-- Autonomous workflows
-- Developer tools
-- AI automation platforms
-- API-powered AI applications
-
-As these applications make more model calls, even small changes in token pricing can have a meaningful impact on operating costs.
-
-For startups and independent developers, lower inference prices can also create more room for experimentation and product development.
-
-## The AI Infrastructure Race Is Just Beginning
-
-DeepSeek's latest API price reduction reflects a broader trend toward cheaper and more competitive AI inference.
-
-As AI agents become more capable, developers will need more than access to powerful models. They will need infrastructure that makes those models easy to integrate, manage, and optimize.
-
-Model choice and backend infrastructure are becoming equally important parts of building modern AI applications.
-
-## Build Your AI Agent with Vectoree
-
-AI model prices are changing quickly. Developers need infrastructure that can adapt just as quickly.
-
-[Vectoree](https://vectoree.ai/) provides a unified backend for AI agents, including model access, authentication, databases, storage, and a model gateway.
-
-Build your AI application without rebuilding your backend every time the AI model landscape changes.
-
-**Build your agent. Let Vectoree handle the backend.**
-
-[Try Vectoree](https://vectoree.ai/)
+The table covers direct DeepSeek API calls. For a [Vectoree gateway request](/posts/call-models-through-vectoree-gateway/), look up the model in [Model Plaza](https://vectoree.ai/models) and compare the charge in Organization → Usage. Use that rate to decide whether to reschedule a job.

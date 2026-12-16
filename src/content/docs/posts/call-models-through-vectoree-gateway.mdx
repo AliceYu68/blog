@@ -55,14 +55,15 @@ Browse pricing and status in the dashboard Model Plaza. The same project key is 
 
 ## Call from your app
 
-Use the OpenAI Python SDK (or any compatible client). Change `base_url` and `api_key`:
+Install the OpenAI Python SDK and set `VECTOREE_API_KEY` to your project key in the server environment.
 
 ```python
+import os
 from openai import OpenAI
 
 client = OpenAI(
     base_url="https://vectoree.ai/api/v1",
-    api_key="sk-ve-v1-your-key",
+    api_key=os.environ["VECTOREE_API_KEY"],
 )
 
 resp = client.chat.completions.create(
@@ -72,7 +73,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Omit a specific slug or pass `vectoree/auto` when you want smart routing across the catalog.
+For automatic routing with the Python SDK, pass `model="vectoree/auto"` explicitly. To pin a model, replace that value with its catalog ID.
 
 Keep the key on the server. Never put it in a browser bundle, and do not prefix it with `NEXT_PUBLIC_`.
 

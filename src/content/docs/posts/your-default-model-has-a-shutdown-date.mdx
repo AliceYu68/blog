@@ -1,6 +1,6 @@
 ---
 title: "Your Default Model Has a Shutdown Date"
-description: "On 1 December 2026, several OpenAI image models leave the API. GPT-5 and o3 follow on the 11th. GPT-5.6 Sol and Terra leave Chat, Work, and Codex on the 23rd. The API copies of 5.6 have no listed date."
+description: "OpenAI retired GPT-5 and o3 from the API on 11 December 2026. See the replacements and why the 23 December ChatGPT and Codex changes follow a different schedule."
 cover: /covers/your-default-model-has-a-shutdown-date.svg
 category: challenge
 tags:
@@ -11,7 +11,7 @@ sidebar:
   label: "Model Shutdown Dates"
   order: 9
 nav:
-  "What shuts down this month?": "What shuts down this month?"
+  "What changed in December 2026?": "What changed in December 2026?"
   "Why is a Chat picker not the same contract as an API slug?": "Why is a Chat picker different from an API slug?"
   "What does OpenAI recommend you move to?": "What does OpenAI recommend?"
   "When is pinning the old slug still the right call?": "When should you keep the old slug?"
@@ -21,7 +21,7 @@ faq:
   - question: Does the 23 December GPT-5.6 retirement shut down the API slugs?
     answer: No. The 23 November 2026 release notes target GPT-5.6 Sol in Chat, and GPT-5.6 Sol and Terra in ChatGPT Work and Codex. As of 1 December 2026, OpenAI's deprecations page lists no shutdown date for gpt-5.6-sol or gpt-5.6-terra.
   - question: What replaces gpt-5 and o3 on the API?
-    answer: The deprecations page recommends gpt-6.1-sol for gpt-5 and o3, gpt-6.1-terra for gpt-5-mini, gpt-6-luna for gpt-5-nano, and gpt-6.1-sol with reasoning.mode set to pro in the Responses API for gpt-5-pro and o3-pro.
+    answer: The deprecations page recommends gpt-6.2-sol for gpt-5 and o3, gpt-6.1-terra for gpt-5-mini, gpt-6-luna for gpt-5-nano, and gpt-6.2-sol with reasoning.mode set to pro in the Responses API for gpt-5-pro and o3-pro.
   - question: Does Vectoree rewrite a retired model id for you?
     answer: No. Search the live catalog and change the slug, or send vectoree/auto. If the catalog still lists a slug the provider is retiring, the provider still turns that slug off on the published date.
 links:
@@ -30,31 +30,31 @@ links:
   - label: Which model should get which step?
     href: /posts/which-model-gets-which-step/
   - label: How do you call models through the Vectoree Gateway?
-    href: /posts/call-models-through-the-vectoree-gateway/
+    href: /posts/call-models-through-vectoree-gateway/
 ---
 
 import CtaRow from '../../../components/post/CtaRow.astro';
 import PostLink from '../../../components/post/PostLink.astro';
 
-A hardcoded model string stops working on a calendar date you did not pick. On 1 December 2026, OpenAI's [deprecations page](https://developers.openai.com/api/docs/deprecations) lists the shutdown of `gpt-image-1-mini`, `gpt-image-1.5`, `gpt-image-1.5-2025-12-16`, and `chatgpt-image-latest`. Ten days later the same page retires `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3`, and `o3-pro` from the API. A [separate note](https://help.openai.com/en/articles/9624314-model-release-notes) on 23 November 2026 targets 23 December to retire GPT-5.6 Sol from Chat, and GPT-5.6 Sol and Terra from ChatGPT Work and Codex. That note does not give the API slugs a shutdown date, and the deprecations table still has no row for them.
+OpenAI retired several image models on 1 December 2026 and the GPT-5 and o3 API models on 11 December. Its [deprecations table](https://developers.openai.com/api/docs/deprecations), checked on 16 December, lists `gpt-6.2-sol` as the replacement for `gpt-5` and `o3`. If you still send those IDs, update the affected calls and compare the new results against saved examples.
 
-If the agent still calls `gpt-5` or `o3` on the API, the window is ten days. If a Codex default is a ChatGPT-signed-in GPT-5.6 Sol or Terra session, the window is twenty-two days. Put those defaults in different configs, because they follow different lists.
+A [separate notice](https://help.openai.com/en/articles/9624314-model-release-notes) scheduled GPT-5.6 Sol to leave Chat, and GPT-5.6 Sol and Terra to leave ChatGPT Work and Codex, on 23 December 2026. That notice does not retire the API IDs. Keep the two defaults in separate configurations.
 
 <CtaRow />
 
-## What shuts down this month?
+## What changed in December 2026?
 
-I read the [deprecations page](https://developers.openai.com/api/docs/deprecations) and the [model release notes](https://help.openai.com/en/articles/9624314-model-release-notes) on 1 December 2026, morning, Asia/Shanghai.
+The product dates below come from the 23 November release notes. The API replacements reflect the [OpenAI deprecations table](https://developers.openai.com/api/docs/deprecations) as of 16 December 2026.
 
 | Date | What leaves | Where | Official replacement, if one is listed |
 | --- | --- | --- | --- |
 | 1 December 2026 | `gpt-image-1-mini`; `gpt-image-1.5` and `gpt-image-1.5-2025-12-16`; `chatgpt-image-latest` | OpenAI API | `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` |
-| 11 December 2026 | `gpt-5` and `gpt-5-2025-08-07` | OpenAI API | `gpt-6.1-sol` |
+| 11 December 2026 | `gpt-5` and `gpt-5-2025-08-07` | OpenAI API | `gpt-6.2-sol` |
 | 11 December 2026 | `gpt-5-mini` and `gpt-5-mini-2025-08-07` | OpenAI API | `gpt-6.1-terra` |
 | 11 December 2026 | `gpt-5-nano` and `gpt-5-nano-2025-08-07` | OpenAI API | `gpt-6-luna` |
-| 11 December 2026 | `gpt-5-pro` and `gpt-5-pro-2025-10-06` | OpenAI API | `gpt-6.1-sol` with `reasoning.mode: pro` in the Responses API |
-| 11 December 2026 | `o3` and `o3-2025-04-16` | OpenAI API | `gpt-6.1-sol` |
-| 11 December 2026 | `o3-pro` and `o3-pro-2025-06-10` | OpenAI API | `gpt-6.1-sol` with `reasoning.mode: pro` in the Responses API |
+| 11 December 2026 | `gpt-5-pro` and `gpt-5-pro-2025-10-06` | OpenAI API | `gpt-6.2-sol` with `reasoning.mode: pro` in the Responses API |
+| 11 December 2026 | `o3` and `o3-2025-04-16` | OpenAI API | `gpt-6.2-sol` |
+| 11 December 2026 | `o3-pro` and `o3-pro-2025-06-10` | OpenAI API | `gpt-6.2-sol` with `reasoning.mode: pro` in the Responses API |
 | 23 December 2026 | GPT-5.6 Sol | Chat | The 23 November note does not name a replacement |
 | 23 December 2026 | GPT-5.6 Sol and Terra | ChatGPT Work and Codex | The 23 November note does not name a replacement |
 
@@ -62,7 +62,7 @@ OpenAI says it emails customers who are actively using a model, and it documents
 
 To watch shutdowns in code, the same page says to call `GET /v1/models` and read each model's optional `shutdown_date` field. The Retrieve a model endpoint exposes that field too.
 
-The deprecations table already moved last week. On 30 November 2026 it lists the shutdown of `/v1/prompts` and reusable prompt objects, the Evals API and dashboard (with Datasets, the prompt optimizer, and graders), and Agent Builder. On 15 December, no organization can create new self-serve fine-tuning jobs. Existing fine-tuned models stay available for inference until their base models retire.
+The table also lists a 30 November 2026 shutdown for `/v1/prompts` and reusable prompt objects, the Evals API and dashboard (with Datasets, the prompt optimizer, and graders), and Agent Builder. On 15 December, OpenAI ended self-serve fine-tuning jobs. Existing fine-tuned models stay available for inference until their base models retire.
 
 ![Three dates on one December calendar. 1 December retires listed image models on the API. 11 December retires GPT-5 and o3 on the API. 23 December retires GPT-5.6 Sol from Chat, and Sol and Terra from Work and Codex. The API copies of 5.6 have no listed shutdown date.](/posts/your-default-model-has-a-shutdown-date/01-december-shutdown-dates.svg)
 
@@ -80,28 +80,28 @@ The 23 November note does not name a replacement for the Chat, Work, and Codex r
 
 ## What does OpenAI recommend you move to?
 
-This table is the 11 December API rows, with Standard short-context prices from OpenAI's [pricing page](https://developers.openai.com/api/docs/pricing), read on 1 December 2026. Long-context rates differ. Batch rates differ.
+Prices are USD per million tokens at Standard short-context rates. The retiring models use the [1 December price comparison](https://developers.openai.com/api/docs/pricing). The updated replacement for GPT-5 and o3 uses [GPT-6.2 Sol pricing](https://developers.openai.com/api/docs/models/gpt-6.2-sol), checked 16 December 2026.
 
 | Retiring slug | Standard short-context price, retiring slug | Listed replacement | Standard short-context price, replacement |
 | --- | --- | --- | --- |
-| `gpt-5` | $1.25 input, $10 output, $0.125 cached | `gpt-6.1-sol` | $2 input, $10 output, $0.10 cached |
+| `gpt-5` | $1.25 input, $10 output, $0.125 cached | `gpt-6.2-sol` | $2 input, $10 output, $0.10 cached |
 | `gpt-5-mini` | $0.25 input, $2 output, $0.025 cached | `gpt-6.1-terra` | $1 input, $5 output, $0.05 cached |
 | `gpt-5-nano` | $0.05 input, $0.40 output, $0.005 cached | `gpt-6-luna` | $0.10 input, $0.50 output, $0.01 cached |
-| `gpt-5-pro` | $15 input, $120 output | `gpt-6.1-sol` with `reasoning.mode: pro` in the Responses API | See `gpt-6.1-sol` above; the pricing page does not list a separate Standard short-context row for that mode |
-| `o3` | $2 input, $8 output, $0.50 cached | `gpt-6.1-sol` | $2 input, $10 output, $0.10 cached |
-| `o3-pro` | $20 input, $80 output | `gpt-6.1-sol` with `reasoning.mode: pro` in the Responses API | See `gpt-6.1-sol` above; the pricing page does not list a separate Standard short-context row for that mode |
+| `gpt-5-pro` | $15 input, $120 output | `gpt-6.2-sol` with `reasoning.mode: pro` in the Responses API | See `gpt-6.2-sol` above; the pricing page does not list a separate Standard short-context row for that mode |
+| `o3` | $2 input, $8 output, $0.50 cached | `gpt-6.2-sol` | $2 input, $10 output, $0.10 cached |
+| `o3-pro` | $20 input, $80 output | `gpt-6.2-sol` with `reasoning.mode: pro` in the Responses API | See `gpt-6.2-sol` above; the pricing page does not list a separate Standard short-context row for that mode |
 
 The listed replacement is not a lateral price move. `gpt-5-mini` at $0.25 / $2 becomes `gpt-6.1-terra` at $1 / $5. `gpt-5` input rises from $1.25 to $2. `o3` output rises from $8 to $10, while cached input falls from $0.50 to $0.10. Budget the new rates before you swap.
 
 OpenAI's migration guidance on the same page is to run representative requests against both models, then compare outputs, latency, and cost before you switch production traffic. In Codex, it says to invoke the OpenAI Docs skill with `$openai-docs` and ask it to migrate the project to the recommended replacement. It also points at its GPT-6 migration guide.
 
-The listed replacement for `gpt-5` and `o3` is `gpt-6.1-sol`, not GPT-6.2. If you already moved a workload to GPT-6.2 Sol or Astra, that is a later choice, and it is not the row OpenAI printed for this shutdown. [Call GPT-6.2 Astra and Sol Through the Vectoree Gateway](/posts/call-gpt-6-2-through-vectoree-gateway/) is the install note for those slugs once you have chosen them.
+For `gpt-5` and `o3`, the 1 December version of this article listed `gpt-6.1-sol`. OpenAI’s table now recommends `gpt-6.2-sol`. See [Call GPT-6.2 Astra and Sol Through the Vectoree Gateway](/posts/call-gpt-6-2-through-vectoree-gateway/) for setup.
 
 ## When is pinning the old slug still the right call?
 
-A dated snapshot keeps evals comparable. If the suite was collected on `gpt-5`, a jump to `gpt-6.1-sol` can score a different model and get logged as a quality change. Pin the slug you graded, and put the shutdown date next to it.
+A dated snapshot keeps evals comparable. If the suite was collected on `gpt-5`, a jump to `gpt-6.2-sol` can score a different model and get logged as a quality change. Pin a supported snapshot while it is available and store its outputs before retirement. Pinning does not extend the shutdown date.
 
-If you call `gpt-5.6-sol` or `gpt-5.6-terra` on the API, the deprecations page still lists no shutdown date. You can stay on those slugs. You still need a watch, because the next notice can show up in the same table. The [GPT-5.6 Sol model page](https://developers.openai.com/api/docs/models/gpt-5.6-sol), also read on 1 December 2026, lists Standard rates of $4 per million input tokens, $0.40 cached, and $20 output, and it still says promotional pricing is available until 30 November 2026. I am not inventing a post-promo rate. Check the pricing page again before you budget December traffic.
+Before moving `gpt-5.6-sol` or `gpt-5.6-terra`, check the API deprecations table for a date and the pricing page for your tier. The 23 December product notice alone is not a reason to change either API ID.
 
 Daybreak Blue and UAE inference residency are the documented exceptions for the product-surface retirement, if you need GPT-5.6 Sol or Terra there after the 23rd. OpenAI also says developers may be able to provision dedicated capacity after a shutdown date, through its sales team. That is an option it publishes. It does not replace a watch on the deprecations page.
 
@@ -113,7 +113,7 @@ Preview models, identified by `preview` in the name, may retire with notice as s
 
 Put the model id in one place the agent and the app both read. A slug pasted into a prompt, a CI variable, and a laptop env file will drift, and only one of them will get the migration.
 
-On Vectoree, point an OpenAI-compatible SDK at `https://vectoree.ai/api/v1` and use the project key from the environment. The [Model Gateway docs](https://docs.vectoree.ai/models) say you can omit the model or send `vectoree/auto` to route by cost and availability. For a named model, search the live catalog and use the slug the search prints:
+On Vectoree, point an OpenAI-compatible SDK at `https://vectoree.ai/api/v1` and use the project key from the environment. The [Model Gateway docs](https://docs.vectoree.ai/models) say you can pass `model="vectoree/auto"` to route by cost and availability. For a named model, search the live catalog and use the slug the search prints:
 
 ```bash
 npx @vectoree/cli ai models search sol

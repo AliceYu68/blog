@@ -60,7 +60,7 @@ Standard rates per million tokens:
 | Cache write, 30-minute retention | $10 | $2.50 |
 | Output | $40 | $10 |
 
-On each of those four rates, Sol is one quarter of Astra. Compared with GPT-6 Astra, Astra's input and output are 20% cheaper, and cached input is 60% off. Sol's output matches GPT-6.1 Sol. For short-context Standard, a 12-hour cache write is $20 per million tokens on Astra and $5 per million on Sol.
+On each of those four rates, Sol is one quarter of Astra. Compared with GPT-6 Astra, GPT-6.2 Astra's input and output are 20% cheaper, and cached input is 60% off. Sol's output matches GPT-6.1 Sol. For short-context Standard, a 12-hour cache write is $20 per million tokens on Astra and $5 per million on Sol.
 
 Four rules change the invoice even when the table does not:
 
@@ -69,7 +69,7 @@ Four rules change the invoice even when the table does not:
 - **Ultrafast** is 3× Standard through February 28, 2027, and 6× starting March 1, 2027 (Pacific time).
 - **Flex** processing (`service_tier: flex`) is not supported on these models.
 
-On Vectoree there is no monthly plan. [Sign in](https://vectoree.ai/dashboard/login), then `npx @vectoree/cli login` and `link`, and the project includes **$5** of credit. An empty wallet cannot call the gateway. Spend shows up under Organization → Billing, beside the slug that spent it. [GPT-6.1 Sol](/posts/gpt-6-1-sol-ai-agents/) is the previous everyday card if you are comparing generations. How to judge the gateway before a queue moves is in [How to Evaluate an LLM Gateway](/posts/how-to-evaluate-an-llm-gateway/).
+Vectoree charges the organization wallet at the [Model Plaza](https://vectoree.ai/models) rate. You can [pay as you go](https://vectoree.ai/) without a subscription. Pro is optional. Check Organization → Usage for the model, token count, and charge. [GPT-6.1 Sol](/posts/gpt-6-1-sol-ai-agents/) is the previous everyday card if you are comparing generations. How to judge the gateway before a queue moves is in [How to Evaluate an LLM Gateway](/posts/how-to-evaluate-an-llm-gateway/).
 
 ## What the models can do
 
@@ -104,7 +104,7 @@ Plus, Pro, Enterprise, and Edu can use both models in ChatGPT Work and Codex. On
 
 The path is the [Vectoree overview](https://docs.vectoree.ai/introduction): a local agent, one Cloud project, then models. Catalog and pricing live in the [Model Gateway docs](https://docs.vectoree.ai/models).
 
-**Open the project.** [Create the account](https://vectoree.ai/dashboard/login), install the [skill](https://vectoree.ai/SKILL.md), and link. Login plus link is the $5 credit.
+**Open the project.** [Create the account](https://vectoree.ai/dashboard/login), install the [skill](https://vectoree.ai/SKILL.md), and link. Check the dashboard for any welcome credit, the steps to claim it, and the wallet balance before your first call.
 
 ```bash
 npx skills add VectoreeAI/vectoree-skills

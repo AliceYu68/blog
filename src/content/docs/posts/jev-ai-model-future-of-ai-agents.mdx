@@ -1,6 +1,6 @@
 ---
-title: "Jev AI Model: Building the Future of Multi-Model AI Agents"
-description: "Explore Jev, a structured decision-making AI model, and how it enables more modular multi-model AI agents with Vectoree Model Gateway."
+title: "When to Use Jev, an LLM, or Plain Code in an AI Agent"
+description: "Use a coding agent's failed test to compare Jev, a language model, and plain code. Learn how to measure routing errors, latency, and cost per completed task."
 cover: /covers/jev-ai-model-future-of-ai-agents.svg
 category: evaluate
 tags:
@@ -11,112 +11,46 @@ sidebar:
   order: 70
 ---
 
-Jev has quickly become one of the most talked-about AI models among developers building AI agents.
+A coding agent runs a test and gets a failure. Should it retry, investigate the code, or ask for help? Before choosing a model, check what the test runner already tells you.
 
-But Jev is interesting for more than its recent popularity. Its approach points to a broader change in how AI agents may be built: instead of relying on one large language model for every task, agents can use different models for different types of decisions.
+If the runner reports that a worker went offline, a retry rule may be enough. If the only clue is a paragraph of logs, Jev can help classify the failure. If the agent needs to write a patch, use a language model.
 
-This shift could make AI agents more flexible, efficient, and easier to control.
+![A generative model writes an answer. Jev returns probabilities for choices such as retrying, switching tools, or asking the user.](/posts/jev-ai-model-future-of-ai-agents/01-decisions-not-essays.svg)
 
-![A generative model writes the long answer. Jev answers the small control questions: continue, retry, which tool, ask the user, or done, each with a probability.](/posts/jev-ai-model-future-of-ai-agents/01-decisions-not-essays.svg)
+## What does Jev return?
 
+[TypeSafe AI describes Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) as a decision model. You supply the current state and define the questions and possible answers. Jev evaluates the questions in parallel and returns typed values with probabilities and confidence scores. It doesn't generate prose or code.
 
-## What Is Jev?
+That distinction matters when a test times out. Jev can choose between **worker failure**, **application failure**, and **unclear**. It can't explain why a particular change caused the timeout. And even a valid choice can be wrong.
 
-Jev is a model from TypeSafe AI designed for structured decision-making inside software.
+## Which part of the task needs a model?
 
-Traditional large language models are mainly built to generate text. They are excellent at coding, reasoning, summarization, research, and conversation.
+- **Use plain code when a rule settles the question.** Read the test status, check the retry count, and enforce the time limit. A model shouldn't decide whether the agent can exceed its budget.
+- **Try Jev when the choices are known but the wording varies.** Different test runners may describe the same worker failure in different ways. Give Jev the relevant log excerpt and a definition of each category, including what counts as unclear.
+- **Use a language model when the answer has to be written.** Diagnosing a change may require comparing the diff with the failing assertion, proposing a fix, and explaining the tradeoff to a reviewer.
 
-But an AI agent often needs to make smaller decisions:
+A language model can also classify failures. If it already needs the full log to write a patch on every run, adding a separate Jev call may just add a delay. The case for a separate decision is strongest when the answer changes what happens next.
 
-- Should the agent continue?
-- Should it retry an action?
-- Which tool should it use?
-- Should it ask the user for more information?
-- Is the current task complete?
+## How should the agent handle a timeout?
 
-These are decisions rather than long-form generation.
+![The agent checks the result of each action and chooses whether to continue, retry, switch tools, or ask for help.](/posts/jev-ai-model-future-of-ai-agents/02-control-loop.svg)
 
-Jev is designed for this type of problem by producing structured decisions together with probability and confidence information.
+Consider two logs that end with the same line: `Timed out after 30 seconds`.
 
-That makes it particularly interesting for AI agent workflows.
+In the first, the worker stopped sending heartbeats before the test started. If Jev classifies that as a worker failure, the agent can retry once on a fresh worker, provided the test is safe to repeat and the retry budget allows it.
 
-## Jev and the Next Generation of AI Agents
+In the second, the test started and stalled while waiting for a response from the function the agent just changed. If Jev flags an application failure, send the diff, test, and log to the coding model for diagnosis.
 
-Modern AI agents operate in a continuous loop.
+If the log contains only the timeout line, the agent should fetch the worker history or ask for help. Treat a low-confidence answer the same way. Neither path should mark the test as passed.
 
-The agent receives a task, reasons about it, calls a tool, observes the result, and then decides what to do next.
+## Is the extra call worth it?
 
-A powerful reasoning model may be needed for complex tasks, but using the same large model for every small decision is not always necessary.
+Start with a set of past failures whose causes someone has confirmed. Compare your existing workflow with a version that adds Jev. Use one set of cases to choose a confidence threshold and a separate set to check it.
 
-This is where a model like Jev can become useful.
+1. **Count mistakes by consequence.** How often would the agent retry a real regression? How often would it send a worker outage to the coding model? Track unclear cases separately so you can see how much work still needs review.
+2. **Measure elapsed time through resolution.** Include retries, extra log retrieval, and follow-up model calls. Compare both typical runs and the slowest 5%.
+3. **Compare cost per resolved failure.** Divide total spend, including unsuccessful attempts and test runs, by the number of correctly resolved failures.
 
-A future AI agent could use a large reasoning model for complex planning while using a specialized decision model for smaller control-flow decisions.
+Keep the simpler workflow if the new step saves little time or money, or if it misses regressions you previously caught.
 
-For example, a coding agent could use a reasoning model to determine how to fix a bug, while another model helps decide whether to run tests, retry a command, or continue to the next step.
-
-Jev does not necessarily replace large language models. Instead, it can become another component in a multi-model AI system.
-
-## How Jev Can Improve Agent Control Loops
-
-![In the control loop the large model handles the hard reasoning. Jev handles the repeated continue, retry, tool, and ask decisions.](/posts/jev-ai-model-future-of-ai-agents/02-control-loop.svg)
-
-
-One of the most interesting applications for Jev is inside an agent's control loop.
-
-An agent may make dozens of small decisions while completing a single task. These decisions can determine whether the agent continues, retries, changes tools, or asks for human input.
-
-A specialized decision model can handle these steps without requiring a large reasoning model every time.
-
-This creates a clearer separation between reasoning and execution.
-
-The large model can focus on complex problems, while a decision model can help manage repetitive choices inside the workflow.
-
-For developers, this can lead to a more modular approach to building autonomous agents.
-
-## Jev + Vectoree for AI Agents
-
-Jev and Vectoree address different layers of the AI stack.
-
-Jev focuses on structured AI decisions.
-
-[Vectoree](https://vectoree.ai/) focuses on model access and infrastructure.
-
-Together, they fit naturally into a multi-model agent architecture.
-
-An agent might use a powerful reasoning model to understand a complex task, use Jev for specific decision points, and access different models through a unified gateway.
-
-This allows developers to treat AI models as specialized components rather than trying to make one model do everything.
-
-## What Jev Means for AI Development
-
-The rise of Jev reflects a broader trend in AI development.
-
-AI is moving from applications where one model generates an answer to systems where multiple models work together as part of a larger software workflow.
-
-Reasoning models can handle complex problems.
-
-Decision models can handle structured choices.
-
-Specialized models can handle specific tasks.
-
-Application code can control the overall workflow.
-
-This separation can make AI agents more modular and easier to evolve.
-
-## Conclusion
-
-Jev is more than another new AI model.
-
-Its approach highlights an important direction for AI agents: different models can perform different jobs inside the same system.
-
-Instead of asking one model to reason, decide, generate, and control the entire workflow, developers can build a model stack where each component has a specific responsibility.
-
-For developers building this kind of architecture, model infrastructure becomes increasingly important.
-
-With [Vectoree Model Gateway](https://vectoree.ai/), developers can access multiple AI models through one OpenAI-compatible interface and experiment with different models without rebuilding their entire integration layer.
-
-As AI agents become more modular, the future may not be about choosing one model.
-
-It may be about choosing the right model for every step.
-
-[Explore Vectoree](https://vectoree.ai/) and start building multi-model AI agents.
+For implementation, the [Jev integration guide](/posts/jev/) shows how to call Jev and a chat model through Vectoree Model Gateway. They share a project key but use different endpoints: `/api/v1/systemone` for decisions and `/api/v1/chat/completions` for generated text.

@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
-  <title>Record the plaza route before gpt-6.3-astra is listed</title>
-  <desc>On 15 December 2026 the public Vectoree plaza lists openai/gpt-6.2-astra and has no gpt-6.3 string. Record one prompt in Playground, then model, tokens, and cost from Organization, Usage, and the 1.0.7 per-model export under Billing. The detail URL for gpt-6.3-astra returns 404, Model not found.</desc>
+  <title>Compare the two Astra models on Vectoree</title>
+  <desc>On 16 December 2026, Vectoree listed both Astra models at $6.40 input and $32 output per million tokens. Compare actual usage and task outcomes before switching.</desc>
   <rect width="1600" height="900" fill="#101010"/>
-  <text x="72" y="72" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" letter-spacing="2">VECTOREE PUBLIC CATALOG · 15 DECEMBER 2026</text>
-  <text x="72" y="132" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="700">Record the route you can call.</text>
+  <text x="72" y="72" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" letter-spacing="2">VECTOREE PUBLIC CATALOG · 16 DECEMBER 2026</text>
+  <text x="72" y="132" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="700">Run the same prompt on both models.</text>
 
   <rect x="72" y="180" width="860" height="640" fill="#1c1c1c"/>
   <rect x="72" y="180" width="860" height="72" fill="#d8ff00"/>
-  <text x="104" y="226" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700">ON THE PLAZA TODAY</text>
+  <text x="104" y="226" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700">COMPARE THE ROUTES</text>
 
   <text x="104" y="310" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">PLAYGROUND</text>
   <text x="104" y="350" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="600">One prompt, side by side</text>
-  <text x="104" y="388" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20">openai/gpt-6.2-astra and a cheaper listed slug</text>
+  <text x="104" y="388" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20">openai/gpt-6.2-astra and openai/gpt-6.3-astra</text>
 
   <text x="104" y="460" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">ORGANIZATION &gt; USAGE</text>
   <text x="104" y="500" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="600">Model, token count, cost</text>
-  <text x="104" y="538" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20">Plaza card for 6.2 Astra: $6.4 in, $32 out</text>
+  <text x="104" y="538" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20">Record the result of each step alongside the charge.</text>
 
   <text x="104" y="610" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">BILLING · CLOUD 1.0.7</text>
   <text x="104" y="650" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="600">Per-call bill and per-model export</text>
@@ -24,12 +24,12 @@
   <text x="104" y="736" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20">Empty allows every model.</text>
 
   <rect x="968" y="180" width="560" height="640" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
-  <text x="1000" y="250" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" letter-spacing="1.6">NOT IN THE CATALOG</text>
-  <text x="1000" y="340" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="700">gpt-6.3-astra</text>
-  <text x="1000" y="420" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Plaza HTML</text>
-  <text x="1000" y="464" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22">No "gpt-6.3"</text>
-  <text x="1000" y="540" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Detail URL</text>
-  <text x="1000" y="584" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">404</text>
-  <text x="1000" y="632" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22">Model not found</text>
-  <text x="1000" y="730" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20">Rerun this sheet when a row exists.</text>
+  <text x="1000" y="250" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" letter-spacing="1.6">MODEL PLAZA · PER 1M TOKENS</text>
+  <text x="1000" y="340" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="700">Astra 6.2 and 6.3</text>
+  <text x="1000" y="420" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Input / cached input</text>
+  <text x="1000" y="464" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22">$6.40 / $0.32</text>
+  <text x="1000" y="540" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Output</text>
+  <text x="1000" y="584" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">$32</text>
+  <text x="1000" y="632" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22">Same rates, different token counts possible.</text>
+  <text x="1000" y="730" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20">Confirm access in your project.</text>
 </svg>

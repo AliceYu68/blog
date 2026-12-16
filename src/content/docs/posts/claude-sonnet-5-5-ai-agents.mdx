@@ -1,6 +1,6 @@
 ---
 title: "Claude Sonnet 5.5: Faster Everyday Work at Sonnet 5's Price"
-description: "Anthropic's Sonnet 5.5 keeps the same published rates as Sonnet 5 ($2 / MTok in, $10 / MTok out), runs faster, and uses fewer tokens on scoped tasks. Call it through the Vectoree Model Gateway once the catalog lists the slug."
+description: "Anthropic's Sonnet 5.5 keeps the same published rates as Sonnet 5 ($2 / MTok in, $10 / MTok out), runs faster, and uses fewer tokens on scoped tasks. Use anthropic/claude-sonnet-5.5 on the Vectoree Model Gateway."
 cover: /covers/claude-sonnet-5-5-ai-agents.svg
 category: evaluate
 tags:
@@ -21,7 +21,7 @@ faq:
   - question: What is Claude Sonnet 5.5?
     answer: Anthropic's everyday model in the Claude 5.5 family, for scoped tasks such as a bug with a repro, a document, a sheet, or a screen pass. Published rates match Sonnet 5 at $2 per million input tokens and $10 per million output tokens.
   - question: How do I call it?
-    answer: Through the Vectoree Model Gateway, using the slug that `npx @vectoree/cli ai models search sonnet` prints. The Claude API id is claude-sonnet-5-5. If search prints nothing, leave the call on vectoree/auto until a row appears.
+    answer: Model Plaza lists anthropic/claude-sonnet-5.5. Confirm the ID for your project with npx @vectoree/cli ai models search sonnet. The direct Claude API ID is claude-sonnet-5-5.
   - question: When should I use Opus instead?
     answer: For long-horizon or ambiguous work that needs careful judgment. Sonnet 5.5 is the model for work you can already specify.
 links:
@@ -31,7 +31,7 @@ links:
     href: /posts/vectoree-v1-backend-for-ai-agents/
 hero:
   title: "Claude Sonnet 5.5: Faster Everyday Work at Sonnet 5's Price"
-  tagline: "Anthropic has introduced Claude Sonnet 5.5, the second model in the Claude 5.5 family.Positioned between high-end reasoning models and faster, more cost-efficient models.Call it through the Vectoree Model Gateway once the catalog lists the slug."
+  tagline: "Anthropic has introduced Claude Sonnet 5.5, the second model in the Claude 5.5 family. Use anthropic/claude-sonnet-5.5 on the Vectoree Model Gateway."
   actions:
     - text: Set up the CLI
       link: https://docs.vectoree.ai/quickstart
@@ -62,16 +62,16 @@ It is a chat model. It returns text: a patch, a draft, a cleaned table, a rewrit
 
 ### Where it sits in the family
 
-![In the Claude 5.5 family, Opus is for careful long work at $4 and $20, Sonnet 5.5 is for scoped everyday tasks at $2 and $10, and Haiku 5.5 is not released yet.](/posts/claude-sonnet-5-5-ai-agents/01-family-position.svg)
+![At the Sonnet 5.5 launch, Opus is for careful long work at $4 and $20, Sonnet 5.5 is for scoped everyday tasks at $2 and $10, and Haiku 5.5 had not yet launched.](/posts/claude-sonnet-5-5-ai-agents/01-family-position.svg)
 
 
-| Model | What Anthropic positions it for | Published price |
+| Model | What Anthropic positions it for | Published price at Sonnet 5.5 launch |
 | --- | --- | --- |
 | Opus 5.5 | Complex work that needs careful judgment | $4 / MTok in, $20 / MTok out |
 | Sonnet 5.5 | Well-scoped everyday tasks | $2 / MTok in, $10 / MTok out |
-| Haiku 5.5 | High-volume, cost-sensitive work | Not released yet |
+| Haiku 5.5 | High-volume, cost-sensitive work | Not yet released at launch |
 
-Haiku 5.5 is due in the coming weeks. Until it appears in a catalog, it is not a route you can call.
+As of 16 December 2026, Vectoree lists both [Sonnet 5.5](https://vectoree.ai/models/anthropic/claude-sonnet-5.5) and [Haiku 5.5](https://vectoree.ai/models/anthropic/claude-haiku-5.5). The table above shows Anthropic’s launch prices, not Vectoree rates.
 
 ### The spec that matters in an agent
 
@@ -151,7 +151,7 @@ Pass the source in the prompt, and ask for no figures beyond that source. Genera
 
 Anthropic credits Sonnet 5.5 with a strong eye for design: spacing and type on a screen that already works, a diagram that reads more clearly than the paragraph it replaced, slides that follow the template closely enough to need little editing.
 
-Send a screenshot only when the catalog says this slug accepts images. Otherwise describe the screen in text, or downscale the shot. Detail you do not need is tokens you do pay for.
+Send a screenshot only when the catalog says this slug accepts images. For a text-only model, describe the screen in words. Detail you do not need is tokens you do pay for.
 
 ### 4. Repeat one well-defined agent step
 
@@ -177,7 +177,7 @@ This is where the release shows up in a bill. Output more than 30% faster means 
 
 `npx @vectoree/cli link` writes a project key (`sk-ve-v1-…`) under `.vectoree/`. That key calls chat, Tool Hub, and the project database. Vectoree attaches the upstream credential per request. Keep the key on the server. It does not belong in a browser bundle, and it does not belong behind `NEXT_PUBLIC_`.
 
-The price this project pays is the one in Model Plaza, not a copy of Anthropic's card pasted into a comment. Billing comes from the organization wallet, topped up with Stripe, with no monthly plan.
+The price this project pays is the one in Model Plaza, not a copy of Anthropic's card pasted into a comment. Gateway usage draws from the organization wallet. [Pay as you go](https://vectoree.ai/) requires no subscription. Pro is optional.
 
 ### Find the slug, then send the brief
 
@@ -186,7 +186,7 @@ npx skills add VectoreeAI/vectoree-skills
 npx @vectoree/cli login
 npx @vectoree/cli link
 npx @vectoree/cli ai models search sonnet
-npx @vectoree/cli ai chat "ping" --model <slug-from-search>
+npx @vectoree/cli ai chat "ping" --model anthropic/claude-sonnet-5.5
 ```
 
 Use the slug search prints. `claude-sonnet-5-5` is the id on the Claude API, on Bedrock as `anthropic.claude-sonnet-5-5`, and on Google Cloud and Microsoft Foundry. If search prints nothing, this project is not calling Sonnet 5.5 yet. Leave the branch on `vectoree/auto` until a row appears.
@@ -201,7 +201,7 @@ client = OpenAI(
 )
 
 # Printed by: npx @vectoree/cli ai models search sonnet
-SONNET = os.environ["VECTOREE_SONNET_SLUG"]
+SONNET = os.getenv("VECTOREE_SONNET_SLUG", "anthropic/claude-sonnet-5.5")
 
 def draft(brief: str) -> str:
     resp = client.chat.completions.create(
@@ -219,13 +219,15 @@ def draft(brief: str) -> str:
         ],
     )
     usage = resp.usage
-    record(SONNET, usage.prompt_tokens, usage.completion_tokens)
+    if usage is not None:
+        print(SONNET, usage.prompt_tokens, usage.completion_tokens)
     return resp.choices[0].message.content
 ```
 
 The JavaScript client is the same idea: `new OpenAI({ baseURL: "https://vectoree.ai/api/v1", apiKey })`.
 
 ### Get the page, then put it in the brief
+
 If the brief needs a page, fetch it with [Tool Hub](https://docs.vectoree.ai/api-reference/tool-hub/web-search). Search and extract use the same project key. Cut the result down, and put only that text in the brief.
 ```bash
 npx @vectoree/cli tools snippet --write --replace-search
