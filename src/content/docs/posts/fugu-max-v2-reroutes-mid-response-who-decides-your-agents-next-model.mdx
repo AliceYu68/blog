@@ -1,0 +1,172 @@
+---
+title: "Fugu Max v2 Re-routes Mid-Response. Who Decides Your Agent's Next Model?"
+description: "Fugu Max v2 schedules each piece of work and can re-route mid-response, and the worker model stays off the bill. Name the slug, limit employee keys with the allowlist, and read which catalog model was charged."
+cover: /covers/fugu-max-v2-reroutes-mid-response-who-decides-your-agents-next-model.svg
+category: challenge
+tags:
+  - gateway
+  - models
+  - agents
+pubDate: 2026-12-16
+sidebar:
+  label: "Who Picks the Next Model"
+  order: 5
+nav:
+  "The worker model stays off the score": "What can you see in an orchestration score?"
+  "Write the slug on the step": "How do you name the model for a step?"
+  "Read the model on the bill": "Where does the billed model show up?"
+  "A trained router can beat a stale card": "What is the strongest case against this post?"
+  "Which step names its model?": "Which step names its model?"
+  "Where to go from here": "Where do I go from here?"
+faq:
+  - question: Is Fugu Max v2 on the Vectoree catalog?
+    answer: No. On 16 December 2026 the HTML at https://vectoree.ai/models and https://vectoree.ai/product/model-plaza contained no "fugu" and no "sakana". This post does not give a Vectoree slug for Fugu.
+  - question: What does Fugu Max v2 publish about routing and price?
+    answer: Sakana's 15 December 2026 post prices Fugu Max v2 at $1.0 input, $4.5 output, and $0.1 cached tokens per million. The Fugu pricing page lists the same card for fugu-max-v2.0 as $1 input, $4.50 output, and $0.10 cached input per million, fixed regardless of context length. The post says requests are re-routed mid-response when outages or terminal failures occur. The Fugu FAQ says the specific models selected for a query are not exposed.
+  - question: How does a team on Vectoree choose and audit a model?
+    answer: Call https://vectoree.ai/api/v1 with a project key. Set model to a catalog slug, or omit it / send vectoree/auto, which routes by cost or availability among catalog models. Admins limit employee keys with a model allowlist, one name per line. Organization > Usage shows model, token count, and cost. Vectoree Cloud 1.0.7 (8 December 2026) adds per-call model bills and a per-model usage export under Organization → Billing. The public docs do not describe mid-response re-routing.
+  - question: Can an orchestration model pick a better worker than a hand-written card?
+    answer: It can. Sakana's own runs, averaged over three repetitions and compared with third-party numbers, are the evidence they publish, and a card you wrote by hand goes stale. The open question is who can see the choice, constrain it, and account for it afterwards. Fugu's FAQ says the worker models are not exposed. A gateway bill names the catalog slug that was charged.
+links:
+  - label: Which model gets which step?
+    href: /posts/which-model-gets-which-step/
+  - label: Why is a flagship default a tax?
+    href: /posts/flagship-models-are-a-tax/
+  - label: What else moves when the slug changes?
+    href: /posts/the-real-cost-of-switching-models/
+  - label: How do you evaluate a gateway?
+    href: /posts/how-to-evaluate-an-llm-gateway/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+On 15 December 2026 Sakana AI published [Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents](https://sakana.ai/sakana-code-release/). Sakana Code is an open-source coding agent. The core engine and CLI are on GitHub under the Apache 2.0 license. A macOS desktop app, and a CLI for macOS and Linux, ship with Fugu Max v2 as the default model. The post says Sakana Code is "designed around Fugu and Sakana AI's models" and custom-tuned, from system instructions to output handling, to fit how Fugu orchestrates its agents.
+
+The price in that post is $1.0 / $4.5 / $0.1 per million input, output, and cached tokens. The [Fugu pricing page](https://sakana.ai/fugu/) lists the same card for `fugu-max-v2.0` as $1 input, $4.50 output, and $0.10 cached input per million tokens, fixed regardless of context length. On that page, `web_search` and `web_fetch` are $0.007 per call. The model description is the part a routing change will repeat: Fugu Max v2 "brings together a diverse set of open, closed, and customized models, trained end-to-end to schedule each piece of work to the most suitable model." One listed improvement is adaptive mid-response re-routing. "When outages or terminal failures occur, requests are re-routed mid-response, eliminating reliance on any single provider."
+
+In a harness the team configures, those two choices live in the agent's config. Fugu Max v2 puts both inside the model id the harness calls.
+
+I requested the public Vectoree catalog on 16 December 2026. The HTML at [https://vectoree.ai/models](https://vectoree.ai/models) and [https://vectoree.ai/product/model-plaza](https://vectoree.ai/product/model-plaza) contains no `fugu` and no `sakana`. There is no Vectoree slug for this model. What follows is how a team names an allowed model before the run and reads that name on the bill afterwards.
+
+<CtaRow />
+
+## The worker model stays off the score
+
+[Sakana Fugu](https://sakana.ai/fugu/) answers the question operators ask before they care about a benchmark. "Can I see which underlying models Fugu used for each query?" The answer on that page is no. "The specific models Fugu selects and how it coordinates them are proprietary, so this routing information is not exposed by design."
+
+A second answer says who may shrink the pool. For the base Fugu model, the console settings menu can opt specific models out. Fugu Max "must consider both cost and performance when optimizing its orchestration, so its pool is also fixed." Fugu Ultra's pool is fixed too. Enterprise customers can ask for a custom configuration. The Max model Sakana Code uses by default does not offer the opt-out the base model documents.
+
+The same FAQ says token usage and cost are reported per request, so a Fugu customer can watch spend. The rate they watch is the Fugu card. The worker that produced the tokens is the field the page withholds.
+
+Sakana's benchmark table is their own runs, averaged over three repetitions of every task. Scores and costs for other models are taken from OpenRouter, Artificial Analysis, and Zapier, each under that source's settings. The three rows below are the ones this post uses. I did not re-run them.
+
+| Benchmark | Fugu Max v2, Sakana's runs | Compared model, third-party number | Source Sakana cites |
+| --- | --- | --- | --- |
+| Terminal-Bench 4.0 | 72.2 (xhigh), $1.53 per task | Kimi K3.1 Pro 68.8 (max), $3.90 | OpenRouter |
+| DeepSWE | 85.0 (high), $0.56 per task | Gemini 4 Carbon 79.6 (high), $6.15 | OpenRouter |
+| Terminal-Bench-Science 0.1 | 69.0 (high), $1.48 per task | GPT-6.2 Astra 78.6 (xhigh), $6.27 | Artificial Analysis |
+
+Fugu's cost per task is computed from recorded token usage at $1.00, $4.50, and $0.10 per million input, output, and cached input tokens. Effort labels do not match on every row. On Terminal-Bench-Science 0.1 the compared model scores higher. An orchestration result can post one number while several models did the work. This table does not name them.
+
+[Sakana Code](https://sakana.ai/code/) is the harness built around that behavior. "Fugu Max orchestrates a pool of expert models for each step. Sakana Code is the harness tuned to that system." The current release supports Fugu Max and Namazu. Fugu Max is the default. The same page says that, depending on the task, requests may be processed by other model providers under their own policies. The harness is open. The schedule inside the default model is not.
+
+![Left: Fugu Max v2 as one model id. The worker pool is not on the response, and an outage re-routes mid-response, at $1 / $4.50 / $0.10 per million tokens. Right: a gateway call where the caller writes a catalog slug, an allowlist bounds employee keys, a missing channel returns HTTP 503, and the bill names that slug.](/posts/fugu-max-v2-reroutes-mid-response-who-decides-your-agents-next-model/01-named-slug-or-hidden-pool.svg)
+
+## Write the slug on the step
+
+The [Model Gateway docs](https://docs.vectoree.ai/models) describe one OpenAI-compatible endpoint, `https://vectoree.ai/api/v1`, and one project key. The `model` field is a catalog slug. Omit it, or send `vectoree/auto`, and the gateway routes by cost or availability. The docs' label for that slug is "智能路由 — 选择便宜或可用的目录模型": choose a cheaper or available catalog model. The choice is among rows the plaza lists. On 16 December 2026 Fugu is not one of those rows.
+
+[Model Plaza](https://vectoree.ai/product/model-plaza) says switching models means changing the highlighted model line. The [homepage](https://vectoree.ai/) says Claude Code and Codex can keep their harness and point at the gateway, with one-click scripts: one key for models from many providers, and switching models only means changing the model name.
+
+Employee keys are a separate credential from the project key a service uses. The homepage's team AI section says an admin opens a seat and issues an employee key per person, and that the seat and key go with them when someone leaves. The [Employee AI docs](https://docs.vectoree.ai/employee-ai) are the mechanism. In Configuration, a Model allowlist takes one model name per line. Leave it empty to allow every model. A request for a name that is not on the list returns HTTP 403, the same status the docs use when Employee AI is off or the seat is off. Daily and monthly caps, in USD, sit on that same configuration. Spend comes out of the organization wallet. I did not log in to the console. Those sentences are the public pages.
+
+The docs I read do not describe mid-response re-routing. When no channel can serve the request, the gateway returns HTTP 503 and the code `GATEWAY_NO_AVAILABLE_CHANNEL`. `vectoree/auto` can select another catalog model that is cheaper or available when the request starts. A response that has already started is not described as moving to a second model. Fugu documents that move. These pages do not. A team that needs the move is looking at a property of the model they call, and this plaza has no Fugu row to call.
+
+Playground sends the same prompt to several catalog models side by side. Use it before a step is assigned a slug. The docs also say the displayed price can vary by call type, region, and peak or off-peak, and that the bill is tokens the call used times the rate, deducted from the organization wallet. Dashboard Try is billed too. [Billing](https://docs.vectoree.ai/billing) says Organization > Usage shows every call: model, token count, and cost. The plaza card is the public list. The Usage line is the charge.
+
+The sheet below is a hypothetical assignment for a coding agent that already calls the gateway. It is a scenario for how a team might name steps. It is not a benchmark, and it is not a claim that these three slugs are the right split for your repo. Prices are the public plaza card on 16 December 2026.
+
+| Step | Slug on the call | Plaza card, per 1M tokens |
+| --- | --- | --- |
+| Label a ticket as bug, question, or change | `deepseek/deepseek-v4.1-flash` | input $0.18, output $0.72, cache read $0.0112 |
+| A scoped edit that already has a failing test | `openai/gpt-6.2-sol` | input $1.6, output $8, cache read $0.08, cache write $2 |
+| Review the diff before merge | `openai/gpt-6.2-astra` | input $6.4, output $32, cache read $0.32, cache write $8 |
+
+Above 272,000 input tokens the Astra row on that page prices the whole request at $12.8 input and $48 output per million, with cache read $0.64 and cache write $16. The official comparison printed beside Astra's short-context card is $8 input and $40 output. Sol's official comparison is $2 and $10. Flash's is $0.30 and $1.20. Copy the Usage line after a real run. The plaza discount is not a promise about region or time of day.
+
+A call that omits `model`, or sends `vectoree/auto`, does not fill this sheet in advance. The slug on the bill is whichever catalog model the route picked. Pin a slug once the step has a reason to show a particular name.
+
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://vectoree.ai/api/v1",
+    api_key="sk-ve-v1-your-key",
+)
+
+# Hypothetical. This step names a plaza slug. The key is a placeholder.
+ticket = client.chat.completions.create(
+    model="deepseek/deepseek-v4.1-flash",
+    messages=[
+        {
+            "role": "user",
+            "content": "Label this ticket: bug, question, or change.",
+        }
+    ],
+)
+```
+
+Keep the real project key on the server. The docs say the same thing about browser bundles.
+
+<PostLink href="/posts/which-model-gets-which-step/">Which model gets which step?</PostLink>
+
+<PostLink href="/posts/flagship-models-are-a-tax/">Why is a flagship default a tax?</PostLink>
+
+<PostLink href="/posts/the-real-cost-of-switching-models/">What else moves when the slug changes?</PostLink>
+
+## Read the model on the bill
+
+[Vectoree Cloud 1.0.7](https://docs.vectoree.ai/changelog), dated 2026-12-08, is the changelog entry for the bill a finance review can open. Under Organization → Billing you can open per-call model bills, export statements for the tenant, including PDF, and export usage per model. The entry says exports can include savings and clearer model-level line items. Organization > Usage remains the per-call view: model, token count, and cost.
+
+The homepage adds the person axis. Per-person audit tracks spend by member and by model. Monthly and daily caps sit on the employee key. Turning a seat off stops that key. None of those screens can reconstruct a worker the request never named. They can show the slug the gateway billed.
+
+If the step sent `vectoree/auto`, the export shows the catalog model that ran. If the step sent `openai/gpt-6.2-sol`, the export should show that slug. A mismatch between the name in the agent config and the name on the export is the audit. A matching name is the record that the allowlist, the call, and the charge were the same model.
+
+![A hypothetical per-model bill after the run. Three plaza slugs from 16 December 2026, with input and output prices per million tokens, and a note that Organization → Billing can export usage per model as of Vectoree Cloud 1.0.7 on 8 December 2026. Above 272,000 input tokens the Astra row is $12.8 / $48.](/posts/fugu-max-v2-reroutes-mid-response-who-decides-your-agents-next-model/02-per-model-bill.svg)
+
+<PostLink href="/posts/why-we-stopped-wiring-providers-one-by-one/">Why stop wiring each provider by hand?</PostLink>
+
+<PostLink href="/posts/how-to-evaluate-an-llm-gateway/">How do you evaluate a gateway?</PostLink>
+
+<PostLink href="/posts/vectoree-vs-openrouter/">When is a model router enough?</PostLink>
+
+## A trained router can beat a stale card
+
+The strong objection is that a model trained to schedule work will beat a card a person maintains.
+
+Sakana's table is the evidence they offer for that. On their runs, Fugu Max v2 at xhigh scores 72.2 on Terminal-Bench 4.0 at $1.53 per task, beside a third-party Kimi K3.1 Pro figure of 68.8 (max) at $3.90. DeepSWE is 85.0 (high) at $0.56, beside a third-party Gemini 4 Carbon figure of 79.6 (high) at $6.15. I am not treating those rows as an independent leaderboard. They are Sakana's measurement of their system, placed next to other organizations' measurements, under those organizations' settings. Read that way, a learned schedule can spend less per task than the single model named in the comparison.
+
+Mid-response re-routing is a reliability feature. A provider that dies in the middle of a long tool loop is a common way an agent run ends as a partial trace. The Vectoree pages above answer a narrower failure: no channel available, HTTP 503, code `GATEWAY_NO_AVAILABLE_CHANNEL`. The caller retries, changes the slug, or had sent `vectoree/auto` and received whatever catalog model was available when the request began. That is a smaller promise than a re-route that continues a response already in flight. A half-finished tool loop is the failure mid-response re-routing is built for. The 503 stops the call.
+
+A routing card goes stale. Sakana's FAQ says that when a new frontier model is released publicly, they expect roughly two weeks of training and evaluation before an updated Fugu rolls out. A list of slugs pasted into an allowlist last month does not do that. It keeps saying yes to names you have stopped wanting, and no to names you have started wanting, until someone edits the lines. The routing card on this blog tells you to confirm the live slug before you pin it, because the catalog moves. The card stays wrong until that edit lands.
+
+Both of those can be true on the same afternoon. A trained orchestrator can pick a better worker for a task than the card in the repo. A hand-maintained allowlist can lag the catalog. Fugu Max v2 still answers the audit in one way: one model id, one rate card, worker models withheld. The base Fugu model lets a customer opt providers out, and the FAQ still says the models that ran a given query are not shown. Per-request tokens and cost are shown. The worker name is not.
+
+A Vectoree line item answers a smaller question, and the name is on it. The slug on the request is the slug on the charge, unless the call asked `vectoree/auto` to choose, in which case the charge names the catalog model it chose. The allowlist is a list of names an admin can read. The 503 is a failure the client can see, and it does not complete the response on another provider.
+
+Call the orchestrator on Sakana's API when one hidden pool is the product you want, in a harness tuned for it. Call a named slug when the team has to allow the model before the run and show the model after it. This plaza does not offer Fugu Max v2 as a way to do the second thing.
+
+<PostLink href="/posts/muse-ember-1-1-ran-the-port-alone/">When does a planner still earn its tokens?</PostLink>
+
+## Which step names its model?
+
+Some steps in a coding agent write the model name. Some accept whatever the default session already has.
+
+Which step in your agent writes the name, and which slug does Organization > Usage show for it?
+
+Tell [@VectoreeAI](https://x.com/VectoreeAI) the step and the slug.
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). API and SDK notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
