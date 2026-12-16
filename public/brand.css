@@ -606,6 +606,7 @@ main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-typ
   align-items: center;
   min-height: clamp(15rem, 46vw, 18rem);
   overflow: hidden;
+  background: #101010;
   border-bottom: 3px solid #d8ff00;
   animation: vt-hero-in 0.7s ease-out both;
 }
@@ -688,24 +689,24 @@ main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-typ
 
   main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type::before {
     background: linear-gradient(
-      105deg,
-      rgba(16, 16, 16, 0.95) 0%,
-      rgba(16, 16, 16, 0.88) 46%,
-      rgba(16, 16, 16, 0.66) 100%
+      100deg,
+      rgba(16, 16, 16, 0.97) 0%,
+      rgba(16, 16, 16, 0.9) 38%,
+      rgba(16, 16, 16, 0.2) 60%,
+      rgba(16, 16, 16, 0) 100%
     );
   }
 
   /* Supporting illustration on the right. Contained, so it never outgrows the copy. */
   main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) > section:first-of-type > div > div:last-child {
     inset: 0 0 0 auto;
-    width: 34%;
-    padding: 1rem 2.5rem 1rem 0;
+    width: 42%;
+    padding: 0.75rem 2rem 0.75rem 0;
   }
 
   main:has(img.lotus-splash-image[src="/hero-gateway.svg"]) .lotus-splash-image {
     object-fit: contain;
     object-position: right center;
-    opacity: 0.9;
   }
 }
 
