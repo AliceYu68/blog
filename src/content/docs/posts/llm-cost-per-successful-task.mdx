@@ -1,0 +1,156 @@
+---
+title: "How to Calculate LLM Cost per Successful Task, Including Retries"
+description: "Change a retry outcome in your browser and see what happens to cost per correct ticket. Then run the Python calculator on your Vectoree usage."
+pubDate: 2026-12-17
+cover: /covers/llm-cost-per-successful-task.png
+category: adopt
+tags: [gateway, models, agents]
+sidebar:
+  label: "Cost per successful task"
+  order: 2
+nav:
+  "Price the paired test": "What did each correct recommendation cost?"
+  "Add a retry policy": "Can a higher call price cost less?"
+  "Run the calculator": "How do I check the arithmetic?"
+  "Reconcile a Vectoree run": "Where do the actual dollar amounts come from?"
+  "Build a ledger from your requests": "Which fields do I need?"
+  "Find the retry worth keeping": "Which retries paid off?"
+  "Sources": "Where can I check the method?"
+faq:
+  - question: Do failed calls count toward LLM cost per successful task?
+    answer: Include whatever you were charged for every attempt in the cohort, even on tasks that never succeeded. Only count each successful task once.
+  - question: What if no tasks succeed?
+    answer: Report the spend and zero successes. Cost per success is undefined, so the calculator prints n/a rather than zero.
+  - question: Is this the full cost of running a support team?
+    answer: No. The example measures model spend only. Track human review time, paid tools and infrastructure separately before comparing total operating costs.
+links:
+  - label: How do I grade a route?
+    href: /posts/llm-prompt-regression-test/
+  - label: How do I choose a model per step?
+    href: /posts/which-model-gets-which-step/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import InboxLab from '../../../components/post/InboxLab.astro';
+
+**Inbox Lab · 3 of 3** — [Route tickets](/posts/ai-support-ticket-router/) → [Test the prompt](/posts/llm-prompt-regression-test/) → Price the results
+
+<InboxLab exercise="cost" />
+
+One ticket can take two paid calls to get right. Your ledger has two charges, but the router produced just one correct recommendation. For this pilot, divide **model spend on all attempts for eligible tickets by the number of those tickets with a correct final recommendation**. Include the cost of failures. Otherwise, abandoning a difficult ticket can make the remaining work look cheaper.
+
+[Arize uses this cost-per-success approach in its model benchmark](https://arize.com/blog/cost-per-successful-task-ai-model-benchmark/). The two offline examples below use fictional charges and outcomes, not Vectoree rates or measured model results.
+
+**Starting here?** With Python 3.9+, run `python3 cost.py` for the [standalone retry example](#run-the-calculator). No packages, account or earlier scripts are needed. If you're following the series, first check the two prompts using the eight-row file below.
+
+## Price the paired test
+
+Use `demo-requests.csv` from the [prompt test](/posts/llm-prompt-regression-test/#carry-the-results-into-a-cost-check), or <a href="/posts/llm-cost-per-successful-task/demo-requests.csv" download="demo-requests.csv">download the same fictional ledger</a> here. Put it beside `cost.py` and run:
+
+```bash
+python3 cost.py demo-requests.csv --pilot
+```
+
+```text
+Offline example: fictional charges, not a Vectoree bill.
+baseline: 4 calls, 3/4 correct, $0.012000 total, $0.004000 per correct ticket
+candidate: 4 calls, 3/4 correct, $0.012000 total, $0.004000 per correct ticket
+```
+
+Why four tickets when the original grade was 5/6? Before grading, we designated T01, T02, T03 and T06 as specialist tickets. The other two require human review by design. Both prompts got those two right. Exclude their charges **and** their two successes when measuring automatic routing. Include their charges when reporting total pilot spend.
+
+Each prompt spends $0.012 on the four eligible tickets, including the miss. Divide by three correct recommendations, not four calls. The cost is identical, but the mistakes aren't: the baseline asks a person to sort a sign-in problem (T06), while the candidate sends a duplicate charge to the wrong team (T01).
+
+**Decision:** keep the baseline if a wrong handoff is unacceptable. The candidate saves no model spend and fails that requirement. This concludes the paired experiment. The next example changes the retry policy and uses different fictional outcomes.
+
+## Add a retry policy
+
+Keep the same four eligible tickets. A correct final queue earns one success. A wrong queue, manual handoff or abandoned ticket earns zero. This time every attempt, including a retry, has its own charge.
+
+**Policy A** pays $0.002 per call. It gets two tickets right on the first try. Two need a retry, and only one of those retries works. That makes six calls for three successes.
+
+**Policy B** pays $0.003 per call. It gets all four right on the first try.
+
+```text
+A: 6 × $0.002 = $0.012 spent / 3 correct = $0.004 per success
+B: 4 × $0.003 = $0.012 spent / 4 correct = $0.003 per success
+```
+
+The two totals are identical. B costs 50% more **per call** and 25% less **per correct ticket**. Switching to B would not have reduced model spend on this batch. It would have bought one more correct recommendation for the same spend.
+
+## Run the calculator
+
+Save <a href="/posts/llm-cost-per-successful-task/cost.py" download="cost.py">cost.py</a> and open a terminal in that folder. With no arguments, the calculator loads ten fictional attempts with **one successful retry**. It doesn't read the paired experiment or contact a provider.
+
+```bash
+python3 cost.py
+```
+
+```text
+A: 6 calls, 3/4 correct, $0.012000 total, $0.004000 per correct ticket
+B: 4 calls, 4/4 correct, $0.012000 total, $0.003000 per correct ticket
+```
+
+Export these ten requests to a separate file:
+
+```bash
+python3 cost.py --sample > retries.csv
+python3 cost.py retries.csv
+```
+
+Find request `a5` in `retries.csv`. Change its outcome from `miss` to `correct`, then rerun the second command. A now ties B at $0.003 per success. **One ticket erased B's advantage.** For the original batch, B bought more correct recommendations for the same spend. Test that advantage on fresh tickets before changing production traffic.
+
+## Reconcile a Vectoree run
+
+If you have your own gateway logs, [build a ledger](#build-a-ledger-from-your-requests) and run `python3 cost.py your-requests.csv` after reconciliation. You don't need the other tutorials. Use a separate file for real charges; `demo-` request IDs are reserved for fictional data.
+
+If you completed the [paired Vectoree run](/posts/llm-prompt-regression-test/#compare-two-prompts-on-vectoree), use `pilot-01/requests.csv`. The runner doesn't retry. A complete run has 12 attempts in `trace.jsonl` and eight rows in the specialist ledger: four tickets × two prompts. T04 and T05 account for the other four calls.
+
+1. Open [Organization → Usage](https://docs.vectoree.ai/billing) in the Vectoree dashboard. Use the model, token counts and time window to reconcile the run. Keep the `request_id` values from the trace. If your usage view exposes a matching identifier, use it first. Two calls with the same model and token counts aren't necessarily the same request.
+2. Fill **only** the `usd` column with the confirmed charge for each request. [Chat completions](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) return metered usage, not an upstream `usage.cost`. Don't infer the price from the wallet balance change: [Tool Hub draws from the same wallet](https://docs.vectoree.ai/billing), and [member prices can differ from standard rates](https://docs.vectoree.ai/subscription).
+3. If a row can't be matched, leave it blank and resolve it before comparing policies. Don't allocate a combined charge equally across prompts. If you must use estimates, work in a separate file, label it as estimated and apply the rates for that model and organization. The script checks the file's structure, not the source of your prices.
+
+```bash
+python3 cost.py pilot-01/requests.csv --pilot
+```
+
+`--pilot` checks for the exact two policies, the four expected ticket IDs and eight unique requests. A missing price fails the check; a confirmed zero charge is valid. This run compares **two prompts on one requested model**, not two models or retry strategies. It measures recommendations, not resolved customer problems.
+
+## Build a ledger from your requests
+
+For your own retry policy, omit `--pilot` and use one row per model call. Here's the pair of rows for the successful retry in the fictional example:
+
+```csv
+policy,ticket,request,usd,outcome
+A,T02,a2,0.002,retry
+A,T02,a3,0.002,correct
+```
+
+1. **`policy`** identifies the configuration under test. If you change the model, prompt or retry limit, give the new combination its own name.
+2. **`ticket`** is an opaque ID that stays the same across attempts and policies. Use the same set of tickets for both policies. No customer text belongs in this file.
+3. **`request`** is unique per call. The [Vectoree chat completion reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) identifies the response `id` as a Vectoree request ID. If a timeout leaves you without one, keep a separate local attempt ID while you reconcile the charge.
+4. **`usd`** is the amount charged for that attempt. The [gateway reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says the upstream `usage.cost` field is not returned. Use confirmed amounts where available. If you only have usage and applicable rates, label the whole calculation an estimate. An unknown charge is not a zero.
+5. **`outcome`** is `retry` if another attempt follows, then `correct` or `miss` on the final call. Use an [independent answer key](/posts/llm-prompt-regression-test/) to decide correctness. A successful HTTP response alone earns no credit.
+
+Keep attempts in order within each policy and ticket. The calculator rejects duplicate request IDs, mismatched ticket sets and unfinished retry chains. If a job is still running, close the reporting window later. If the job stopped without a usable result, mark its last attempt `miss`. Reconcile the ticket count against your original batch: a ticket missing from **both** policies can't be detected from the ledger alone.
+
+## Find the retry worth keeping
+
+The [Fireworks browser-agent benchmark](https://fireworks.ai/blog/agent-execution-tax-browser-agent-benchmark) counts calls spent fixing malformed output. You can start with the same question in your inbox: how often does the second call produce something usable?
+
+In the original ten-attempt retry sample, T02 recovered and T03 didn't. Those two extra calls cost $0.004 together and produced one recovery. The next question for T03 is what changed between attempts. If both calls got the same incomplete ticket, a third attempt still won't supply the missing detail.
+
+For a pilot, compare the same tickets with and without one extra attempt. Record recoveries, extra spend and extra waiting time. If an incorrect first answer would have gone straight to a customer, include that risk in the decision too. A cheap route that misses your [quality threshold](/posts/llm-prompt-regression-test/) doesn't belong on the shortlist.
+
+<CtaRow items={[
+  { label: 'Get cost.py', href: '/posts/llm-cost-per-successful-task/cost.py', variant: 'primary' },
+  { label: 'Choose a model per step', href: '/posts/which-model-gets-which-step/', variant: 'secondary' },
+]} />
+
+## Sources
+
+- [Arize: Cost per successful task](https://arize.com/blog/cost-per-successful-task-ai-model-benchmark/)
+- [Fireworks: Measuring extra calls caused by retries](https://fireworks.ai/blog/agent-execution-tax-browser-agent-benchmark)
+- [Vectoree chat completions: response ID and usage](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input)
+- [Vectoree usage and billing](https://docs.vectoree.ai/billing) · [Plan balances and member pricing](https://docs.vectoree.ai/subscription)
+- [Agent templates](https://github.com/VectoreeAI/awesome-ai-agents-templates) · [Vectoree](https://vectoree.ai) · [Developer docs](https://docs.vectoree.ai)

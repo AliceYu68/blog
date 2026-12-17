@@ -39,6 +39,11 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {
 });
 // On days with bulk edits, put guides already linked elsewhere on the page last.
 const guideIds = new Set(['posts/call-models-through-vectoree-gateway', 'posts/vectoree-cli-project-key-workflow']);
+const labActions: Record<string, string> = {
+  'posts/ai-support-ticket-router': 'Route a ticket',
+  'posts/llm-prompt-regression-test': 'Make the release call',
+  'posts/llm-cost-per-successful-task': 'Try the retry calculator',
+};
 const updates = posts
   .filter(({ id }) => !picks.some(({ slug, quiz }) => !quiz && id === `posts/${slug}`))
   .map(({ id, data }) => {
@@ -98,7 +103,10 @@ const limit = 6;
       {updates.map((post, index) => (
         <a class="entry" href={`/${post.id}/`} hidden={index >= limit} data-topic={post.topic} data-home="update">
           <span class="topic">{post.topic ? topics[post.topic] : 'Article'}</span>
-          <span class="headline" lang={/[\u4e00-\u9fff]/.test(post.title) ? 'zh-CN' : undefined}>{post.title}</span>
+          <span class="headline" lang={/[\u4e00-\u9fff]/.test(post.title) ? 'zh-CN' : undefined}>
+            {post.title}
+            {labActions[post.id] && <span class="lab-action">{labActions[post.id]} in your browser →</span>}
+          </span>
           {post.day && <time datetime={post.day}>{dateLabel.format(new Date(post.day))}</time>}
           <span class="arrow" aria-hidden="true">→</span>
         </a>
@@ -288,6 +296,13 @@ const limit = 6;
     font-weight: 640;
     letter-spacing: -0.015em;
     overflow-wrap: anywhere;
+  }
+  .lab-action {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--lotus-text-muted);
   }
   .arrow { font-size: 1.2rem; }
   .more {

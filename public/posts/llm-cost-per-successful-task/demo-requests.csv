@@ -1,0 +1,9 @@
+policy,ticket,request,usd,outcome
+baseline,T01,demo-baseline-T01,0.003,correct
+candidate,T01,demo-candidate-T01,0.003,miss
+baseline,T02,demo-baseline-T02,0.003,correct
+candidate,T02,demo-candidate-T02,0.003,correct
+baseline,T03,demo-baseline-T03,0.003,correct
+candidate,T03,demo-candidate-T03,0.003,correct
+baseline,T06,demo-baseline-T06,0.003,miss
+candidate,T06,demo-candidate-T06,0.003,correct

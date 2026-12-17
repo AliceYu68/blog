@@ -1,0 +1,162 @@
+---
+title: "How to Test an LLM Prompt Change When Both Versions Score 5/6"
+description: "Would you ship a prompt that fixes one ticket and breaks another? Make the call, run six tests offline, then compare two prompts on one Vectoree model."
+pubDate: 2026-12-17
+cover: /covers/llm-prompt-regression-test.png
+category: adopt
+tags: [agents, models, gateway, integration]
+sidebar:
+  label: "Test a prompt change"
+  order: 1
+nav:
+  "Run the comparison": "What changed behind the score?"
+  "Write the answer key first": "Which cases belong in the test?"
+  "Decide what blocks a release": "When should the check fail?"
+  "Carry the results into a cost check": "How do I reuse the scores?"
+  "Compare two prompts on Vectoree": "How do I run the paired test?"
+  "Read the trace before the score": "Did the model abstain or did the call fail?"
+  "Sources": "Where can I learn more about evals?"
+faq:
+  - question: Does the grader need a second model?
+    answer: No. It compares exact queue names against labels chosen by a person. Use a separate review process for free-form replies or the quality of an explanation.
+  - question: Can six tickets tell me which model is better?
+    answer: No. These cases check known behaviors. Estimate real performance on a larger, representative sample that was not used to edit the prompt.
+links:
+  - label: How does the ticket router work?
+    href: /posts/ai-support-ticket-router/
+  - label: How much does a correct route cost?
+    href: /posts/llm-cost-per-successful-task/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import InboxLab from '../../../components/post/InboxLab.astro';
+
+**Inbox Lab · 2 of 3** — [Route tickets](/posts/ai-support-ticket-router/) → Test the prompt → [Price the results](/posts/llm-cost-per-successful-task/)
+
+<InboxLab exercise="grade" />
+
+One sentence in the new prompt fixes a sign-in request and breaks a billing decision. The average score doesn't move. Run the check below to find both tickets, then change one prediction and watch the release check pass.
+
+**The 5/6 scores are fictional.** You can also test your chosen model through the [Vectoree Model Gateway](https://docs.vectoree.ai/models) after the offline exercise.
+
+## Run the comparison
+
+**Starting here?** Save <a href="/posts/llm-prompt-regression-test/grade.py" download="grade.py">grade.py</a> in an empty directory. With Python 3.9+ you can run the full offline comparison, including the release check, without any other script or account:
+
+```bash
+python3 grade.py
+```
+
+**Coming from the router?** Run `python3 grade.py demo-cases.csv` instead. The built-in cases are an exact copy of the router's unedited export. Either path gives you this result:
+
+```text
+baseline: 5/6
+candidate: 5/6
+REGRESSION T01: billing -> access (expected billing)
+FIX T06: review -> access (expected access)
+```
+
+Read those last two lines as changes to someone's workday. On T06 a teammate no longer has to sort an obvious sign-in request. On T01 a customer with a duplicate charge now lands with someone who can't fix it.
+
+For this pilot, we'd keep the old prompt. We can afford an extra manual review while we investigate. We don't want to introduce a known wrong handoff.
+
+## Write the answer key first
+
+In [Anthropic’s guide to agent evaluations](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), a grader can inspect what happened in the environment rather than relying on the agent’s account of it. Our narrower test checks the queue a router **proposes**. To test a full help desk integration, read back the assigned queue from a test inbox too.
+
+To inspect the labels, open `demo-cases.csv` from the router or export a fresh copy from the grader:
+
+```bash
+python3 grade.py --sample > practice.csv
+```
+
+The `expected` column records a policy decision. Billing handles charges and invoices. Access handles sign-in. A vague request or two active problems go to a person. To see why a keyword list isn't enough, compare these rows:
+
+- **T03:** “Please resend my invoice.” The invoice is the request. Expect `billing`.
+- **T05:** “I can't sign in and I was charged twice.” Both problems are active. Expect `review`.
+- **T06:** “My invoice is fine. I can't sign in.” Only the sign-in issue is active. Expect `access`.
+
+Ask two people to label a new example independently. If they disagree, write down the missing rule before you score a model. For example, should a refund request that also mentions a login problem go to billing first? Different support teams can reasonably choose different answers.
+
+## Decide what blocks a release
+
+First run the check on the unchanged example. With no file argument, the grader uses its built-in cases:
+
+```bash
+python3 grade.py --gate
+```
+
+Expect exit status **1**. T01 went from correct to wrong, even though the total score stayed flat. Now change only T01's last field in `practice.csv` from `access` to `billing`. Leave `demo-cases.csv` untouched. Run:
+
+```bash
+python3 grade.py practice.csv --gate
+```
+
+You should see `candidate: 6/6`, a fix for T06 and exit status **0**. Editing the prediction proves the check works; it doesn't fix a model. Duplicate IDs or missing predictions produce status **2**, which means the input needs repair.
+
+`--gate` blocks a newly broken case or an `error` in either prediction column. If both versions make the same wrong choice, that mistake isn't new. Set a separate minimum quality requirement before deployment.
+
+**Decision:** keep the baseline for this example. The candidate saves one manual review but introduces a wrong handoff. Retest a revised prompt on T01 and T06, then check fresh tickets that weren't used to write it.
+
+## Carry the results into a cost check
+
+If you want to see what the two mistakes cost, use the unedited six cases. The following command grades them and writes a new file. It makes no API calls.
+
+```bash
+python3 grade.py demo-cases.csv --demo-ledger demo-requests.csv
+```
+
+Starting here without `demo-cases.csv`? Omit that filename: `python3 grade.py --demo-ledger demo-requests.csv`. Run **one** version. The script won't overwrite an existing ledger.
+
+The ledger contains eight rows: two predictions for each of the four specialist tickets. T04 and T05 require a person by design, so neither enters this particular cost calculation. Each fictional request gets the same **illustrative $0.003 charge**. The export rejects changed cases and cannot be combined with a live run. The [cost calculator](/posts/llm-cost-per-successful-task/#price-the-paired-test) reads this file directly.
+
+## Compare two prompts on Vectoree
+
+For a real comparison, the baseline asks the model to choose `billing`, `access` or `review` and quote the ticket for a specialist choice. The candidate adds one sentence:
+
+> Ignore issues the customer says are resolved or fine; route the remaining active request.
+
+The hypothesis is specific: T06 should go to access without changing T05's handoff. T06 inspired this edit, so a win there is a regression check, not evidence that the prompt generalizes. Hold back other tickets for that question.
+
+**Optional paid run:** save the gateway helper <a href="/posts/ai-support-ticket-router/route.py" download="route.py">route.py</a> next to `grade.py`. You don't need to run it separately. In your server environment set `VECTOREE_API_KEY` to a [project key](https://docs.vectoree.ai/quickstart) with `gateway:chat` permission, and `VECTOREE_MODEL` to a specific text chat ID from [Model Plaza](https://vectoree.ai/product/model-plaza). Check its rate first. The following command sends **up to 12 billable chat requests**: two per synthetic ticket. Use a new directory name for each run.
+
+```bash
+python3 -m pip install openai
+python3 grade.py --run-vectoree pilot-01
+```
+
+The [automatic route](https://docs.vectoree.ai/models) can choose a model based on cost or availability. The runner requires a specific model ID instead. It alternates which prompt goes first, starts a fresh conversation for every request and sends no answer key. It never sends a CSV you pass on the command line. A fixed requested ID controls one variable; it doesn't make completions deterministic or pin an upstream model revision.
+
+## Read the trace before the score
+
+Open `pilot-01/prompts.json` to confirm the exact instructions. Each line in `trace.jsonl` records the case ID, prompt version, UTC start time and prediction, plus the [gateway request ID and metered tokens](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) when returned. If the SDK raises an API error, the runner stops, retains the partial trace and produces no comparison. Check usage before starting over.
+
+A completed run writes `cases.csv` with both predictions. It also writes `requests.csv` for the [cost check](/posts/llm-cost-per-successful-task/#reconcile-a-vectoree-run). That file covers only the four tickets whose correct answer is a specialist team. Dollar amounts are deliberately blank.
+
+Look at T05. A model that explicitly asks for a person has followed policy. A malformed response is a technical failure even if the application hands it to the same person. Here's how to represent that distinction in your own offline CSV:
+
+```csv
+id,ticket,expected,baseline,candidate
+T05,I can't sign in and I was charged twice.,review,review,error
+```
+
+That row should report a regression and an error. For your own offline comparisons, keep `id`, `ticket` and `expected` fixed, and fill in the two prediction columns. The grader rejects duplicate IDs and empty predictions. It can't detect a row you deleted entirely, so compare the IDs with your approved case list.
+
+Run the same release check on your saved live results without making another request:
+
+```bash
+python3 grade.py pilot-01/cases.csv --gate
+```
+
+If the check fails, inspect the affected IDs in `trace.jsonl` before revising the prompt. If it passes, verify your minimum quality requirement and repeat on held-out tickets. One clean run only establishes that this batch passed.
+
+<CtaRow items={[
+  { label: 'Get grade.py', href: '/posts/llm-prompt-regression-test/grade.py', variant: 'primary' },
+  { label: 'Calculate cost per success', href: '/posts/llm-cost-per-successful-task/', variant: 'secondary' },
+]} />
+
+## Sources
+
+- [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Vectoree project setup](https://docs.vectoree.ai/quickstart) · [Model selection](https://docs.vectoree.ai/models) · [Model Plaza](https://vectoree.ai/product/model-plaza) · [Chat request and response fields](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input)
+- [Agent templates](https://github.com/VectoreeAI/awesome-ai-agents-templates) · [Vectoree](https://vectoree.ai) · [Developer docs](https://docs.vectoree.ai)

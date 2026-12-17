@@ -2,7 +2,7 @@
 
 The formatted essays are at https://blog.vectoree.ai. Start the product at https://vectoree.ai. Docs: https://docs.vectoree.ai.
 
-Start with the job in front of you. The full catalog is below.
+**Try Inbox Lab in your browser.** [Route a tricky ticket](https://blog.vectoree.ai/posts/ai-support-ticket-router/#try-it), [decide whether to ship a prompt](https://blog.vectoree.ai/posts/llm-prompt-regression-test/#try-it), or [see how retries affect cost](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/#try-it). No signup, install or API call. [Run the same examples in Python](#adopt).
 
 ## Start here
 
@@ -99,6 +99,24 @@ What Vectoree provides, and why that is worth using.
 - [Moon Sling: A One-File Gravity Game and Its Build Log](https://blog.vectoree.ai/posts/moon-sling-one-file-browser-game/) — Five shots, four hoops, one moon. The prompt and the clock are real. The token bill is not measured.
 - [Vectoree V1 Is Here: Building the Backend for AI Agents](https://blog.vectoree.ai/posts/vectoree-v1-backend-for-ai-agents/) — Vectoree V1 is a new agent-native backend that helps developers build, connect, and ship AI agents with models, authentication, database, and storage.
 - [Ship Your Agent with Vectoree](https://blog.vectoree.ai/posts/ship-your-agent-with-vectoree/) — Vectoree helps AI agents turn working demos into production-ready applications with Models, Auth, Database, Storage, and Deploy. Build with your agent. Ship with Vectoree.
+
+## Adopt
+
+Inbox Lab: run any one script with Python 3.9+ and no arguments for its standalone offline example. No packages or project key required.
+
+- [Build a Support Ticket Router with the Vectoree Model Gateway](https://blog.vectoree.ai/posts/ai-support-ticket-router/) — Validate a quote and distinguish a deliberate handoff from an API failure with [route.py](public/posts/ai-support-ticket-router/route.py).
+- [How to Test an LLM Prompt Change When Both Versions Score 5/6](https://blog.vectoree.ai/posts/llm-prompt-regression-test/) — Run six offline cases in [grade.py](public/posts/llm-prompt-regression-test/grade.py), or use it with `route.py` to compare two prompts on one Vectoree model (up to 12 billable requests).
+- [How to Calculate LLM Cost per Successful Task, Including Retries](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/) — Reconcile request costs with Vectoree Organization Usage and compare the four specialist tickets with [cost.py](public/posts/llm-cost-per-successful-task/cost.py).
+
+To run all three together, save the scripts in a fresh directory and run:
+
+```bash
+python3 route.py --cases > demo-cases.csv
+python3 grade.py demo-cases.csv --demo-ledger demo-requests.csv
+python3 cost.py demo-requests.csv --pilot
+```
+
+Both prompts score 5/6 and cost a fictional $0.004 per correct specialist recommendation. Keep the baseline: the candidate trades a manual review for a wrong handoff. The [sample ledger](public/posts/llm-cost-per-successful-task/demo-requests.csv) reproduces the same calculation without the first two scripts.
 
 Follow new essays with the [RSS feed](https://blog.vectoree.ai/rss.xml). On GitHub, use Watch → Custom → Releases for [VectoreeAI/blog](https://github.com/VectoreeAI/blog/releases).
 

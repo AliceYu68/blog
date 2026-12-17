@@ -1,0 +1,116 @@
+---
+const exercises = {
+  route: {
+    label: 'Ticket T06',
+    question: '“My invoice is fine. I can’t sign in.”',
+    hint: 'Choose the team that can fix the active issue. Use review if both teams are needed.',
+    choices: [
+      ['Billing', '“Invoice” is the tempting keyword, but the customer says it’s fine. Access can fix the sign-in problem.'],
+      ['Access', 'Right. “I can’t sign in” is the only active problem. Try the script below to see how a real quote can still point to the wrong team.'],
+      ['Review', 'Only one team is needed here: Access. If the customer also reported a duplicate charge, a person would need to coordinate both teams.'],
+    ],
+    slug: 'ai-support-ticket-router',
+    file: 'route.py',
+    next: 'Check five replies',
+    anchor: 'run-five-replies-offline',
+  },
+  grade: {
+    label: 'Release decision',
+    question: 'Both prompts scored 5/6. Would you ship the change?',
+    hint: 'The new prompt saves one manual review but sends a duplicate charge to the sign-in team. Your rule: no new wrong handoffs.',
+    choices: [
+      ['Ship the change', 'The score hides a new failure. T06 improved, but T01 lost its correct billing route. That breaks the release rule.'],
+      ['Keep the baseline', 'Right. T01 went from billing to access. Improving T06 doesn’t cancel a new wrong handoff. The Python check below catches both changes.'],
+    ],
+    slug: 'llm-prompt-regression-test',
+    file: 'grade.py',
+    next: 'Run the comparison',
+    anchor: 'run-the-comparison',
+  },
+  cost: {
+    label: 'Retry experiment',
+    question: 'What if one more retry worked?',
+    hint: 'A spends $0.002 per call and B spends $0.003. Both spend $0.012 on four tickets. B gets all four right. A retries two misses. How many retries succeed?',
+    choices: [
+      ['Neither', 'A: $0.012 ÷ 2 = $0.006 per success. That’s twice B’s $0.003, even though A’s individual calls cost less.'],
+      ['One', 'A: $0.012 ÷ 3 = $0.004 per success. B costs 25% less at $0.003 per success. This is the default Python example.'],
+      ['Both', 'A: $0.012 ÷ 4 = $0.003 per success. A and B tie. You changed the outcome of a paid retry, not the number of calls.'],
+    ],
+    slug: 'llm-cost-per-successful-task',
+    file: 'cost.py',
+    next: 'Reproduce the retry test',
+    anchor: 'run-the-calculator',
+  },
+};
+
+interface Props { exercise: keyof typeof exercises }
+const lab = exercises[Astro.props.exercise];
+---
+
+<section class="inbox-lab not-prose" id="try-it" aria-label={lab.label} data-pagefind-ignore>
+  <div class="exercise" hidden>
+    <span class="label">{lab.label} · Try it here</span>
+    <p id="lab-question">{lab.question}</p>
+    <p>{lab.hint}</p>
+    <div class="options" role="group" aria-labelledby="lab-question">
+      {lab.choices.map(([label, explanation]) => (
+        <button type="button" data-feedback={explanation} aria-pressed="false">{label}</button>
+      ))}
+    </div>
+    <p class="feedback" role="status" aria-atomic="true">Fictional example · No login or model call</p>
+  </div>
+  <div class="actions">
+    <a class="vt-cta" href={`/posts/${lab.slug}/${lab.file}`} download={lab.file}>Download {lab.file}</a>
+    <a href={`#${lab.anchor}`}>{lab.next} ↓</a>
+  </div>
+</section>
+
+<script>
+  for (const exercise of document.querySelectorAll<HTMLElement>('.inbox-lab .exercise')) {
+    const feedback = exercise.querySelector<HTMLElement>('.feedback')!;
+    const options = exercise.querySelectorAll('button');
+    for (const button of options) {
+      button.addEventListener('click', () => {
+        for (const option of options) option.setAttribute('aria-pressed', String(option === button));
+        feedback.textContent = button.dataset.feedback!;
+      });
+    }
+    exercise.hidden = false;
+  }
+</script>
+
+<style>
+  .inbox-lab { margin: 1rem 0 1.5rem; scroll-margin-top: 6rem; }
+  .exercise {
+    border: 1px solid var(--lotus-border-muted, #bbb);
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border-left: 5px solid #b1ce00;
+    color: var(--lotus-text-strong);
+    line-height: 1.5;
+  }
+  .label { font: 650 .8rem/1.4 ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; }
+  .exercise p { margin: .6rem 0 0; font-size: 1rem; }
+  #lab-question { font-size: clamp(1.16rem, 3vw, 1.48rem); font-weight: 720; line-height: 1.25; }
+  .options, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: 1rem; }
+  .options button {
+    flex: 1 0 auto;
+    border: 1.5px solid currentColor;
+    background: transparent;
+    color: inherit;
+    padding: .55rem .75rem;
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .options button:hover, .options button[aria-pressed="true"] {
+    background: #d8ff00;
+    color: #101010;
+  }
+  .options button[aria-pressed="true"] { box-shadow: 2px 2px #101010; }
+  .options button:focus-visible { outline: 3px solid var(--lotus-text-strong, #4771df); outline-offset: 3px; }
+  .exercise .feedback { font-size: .95rem; margin-top: 1rem; }
+  .actions { gap: 1rem 1.25rem; font-size: .96rem; }
+</style>
