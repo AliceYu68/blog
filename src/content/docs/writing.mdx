@@ -29,9 +29,8 @@ sidebar:
 ```
 
 `category` is the funnel stage. Set exactly one. The posts index groups by
-these, in this order, and hides a stage that has no posts. The homepage
-shows a short curated start list instead of the full catalog.
-Every listing card shows the label:
+these, in this order, and hides a stage that has no posts.
+Every card on the posts index shows the label:
 
 | `category` | Label | Write this when |
 | --- | --- | --- |
@@ -40,13 +39,18 @@ Every listing card shows the label:
 | `solution` | Solution | The piece is about Vectoree itself: what it provides and why it matters. |
 | `adopt` | Adopt | The piece walks a pilot or the path from a trial to production. |
 
-`tags` are optional and can repeat. They are not primary navigation. Use only
-these slugs: `models`, `gateway`, `agents`, `cli`, `integration`.
+`tags` are optional. Put the main topic first: this is the filter used on
+the homepage. Use only `models`, `gateway`, `agents`, `cli`, `integration`.
 
 Use `sidebar.order` so newer posts can sort how you want in the Blog nav and
-on the posts index (lower numbers appear first). Within a stage, the posts
-index uses the same order. To feature a post on the homepage start list,
-edit `src/components/StartPaths.astro`.
+on the posts index (lower numbers appear first).
+
+The homepage lists six recent updates at a time, sorted by `updatedDate`
+or the last Git change to the article. Same-day updates use `sidebar.order`,
+with the two setup guides linked elsewhere on the page listed last.
+Edit `picks` in `src/components/StartPaths.astro` to feature an article.
+Featured articles are omitted from the update list to avoid duplicate links;
+a standalone quiz and its companion article have separate URLs.
 
 Posts use the default doc template. Do not set `template: splash` on a post.
 Splash drops the right rail, the share row, and the recommendations. The

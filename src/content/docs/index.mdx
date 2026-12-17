@@ -1,55 +1,31 @@
 ---
-title: Notes for builders
-description: Vectoree — one project key for models, CLI, and the agent-native cloud. Guides, quizzes, and shipping notes for builders.
+title: AI Agent Guides, Model Routing and Build Logs
+description: Practical guides from Vectoree on choosing models, connecting an AI gateway and building agents. Explore code examples, interactive experiments and build logs.
 template: splash
 pagefind: false
 sidebar:
   hidden: true
 hero:
-  title: Vectoree
-  tagline: One project key for models, CLI, and the agent-native cloud.
+  title: Vectoree Blog
+  tagline: How we choose models, route requests and build AI agents.
   image:
     file: /hero-gateway.svg
-    alt: App and providers connect through one Vectoree gateway
+    alt: One project key connects an app to chat, speech, image, video and embedding models.
   actions:
-    - text: Call the gateway
+    - text: Gateway quickstart
       link: /posts/call-models-through-vectoree-gateway/
       variant: primary
-      icon: lucide:cable
-    - text: Try the frame quiz
-      link: /posts/threejs-product-animation-vision-review/frame-210.html
+      icon: lucide:arrow-right
+      attrs:
+        data-home: quickstart
+    - text: GitHub examples
+      link: https://github.com/VectoreeAI/blog/tree/main/examples
       variant: secondary
-      icon: lucide:eye
+      icon: lucide:arrow-up-right
+      attrs:
+        data-home: examples
 ---
 
 import StartPaths from '../../components/StartPaths.astro';
-import Faq from '../../components/post/Faq.astro';
-import FaqItem from '../../components/post/FaqItem.astro';
-import Cta from '../../components/post/Cta.astro';
 
 <StartPaths />
-
-<div class="vt-home-faq">
-  <Faq title="Common questions">
-    <FaqItem question="What is Vectoree?">
-      An agent-native backend: model gateway, auth, database, storage, and deploy.
-      One project key calls models and ships the app around them.
-    </FaqItem>
-    <FaqItem question="What is this blog for?">
-      Product narrative, how-tos, comparisons, and launch notes. API reference
-      and SDK guides stay on the [product docs](https://docs.vectoree.ai).
-    </FaqItem>
-    <FaqItem question="Where is the full post list?">
-      On [Posts](/posts/), grouped as Challenge, Evaluate, Solution, and Adopt.
-    </FaqItem>
-    <FaqItem question="How do I try it?">
-      Create a project at [vectoree.ai](https://vectoree.ai) and call the gateway
-      with that key. Or start with the [gateway guide](/posts/call-models-through-vectoree-gateway/).
-    </FaqItem>
-  </Faq>
-</div>
-
-<div class="vt-home-cta">
-  <p>Start with a project key.</p>
-  <Cta href="https://vectoree.ai">Try Vectoree</Cta>
-</div>

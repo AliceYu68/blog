@@ -144,6 +144,7 @@ function inferCtaPosition(anchor: HTMLAnchorElement): string {
   if (explicit) return explicit;
   if (anchor.closest('header, nav[aria-label*="site" i], .lotus-header')) return 'header';
   if (anchor.closest('footer, .lotus-footer')) return 'footer';
+  if (anchor.closest('.vt-home')) return 'home_resources';
   if (anchor.closest('.vt-cta, .vt-cta-row, .vt-pm, .vt-aside')) return 'post_bottom_cta';
   return 'post_inline';
 }
@@ -174,10 +175,19 @@ function bindGlobalClickListenersOnce(): void {
       return;
     }
 
-    // 2. Outbound CTA clicks to vectoree.ai
     const anchor = target.closest<HTMLAnchorElement>('a[href]');
     if (!anchor) return;
 
+    // Distinguish editorial placements without copying query strings or link text.
+    if (meta.page_type === 'home' && anchor.dataset.home) {
+      posthog.capture('blog_home_link_clicked', {
+        site: 'blog',
+        placement: anchor.dataset.home,
+        destination: anchor.hostname + anchor.pathname,
+      });
+    }
+
+    // Outbound CTA clicks to vectoree.ai
     let parsed: URL;
     try {
       parsed = new URL(anchor.href, window.location.origin);

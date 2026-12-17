@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <pattern id="grid" width="32" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.3" fill="#111" opacity=".3"/>
+      <circle cx="17.5" cy="10.5" r="1.3" fill="#111" opacity=".3"/>
+    </pattern>
+    <g id="chip" stroke="#121410" stroke-width="3" stroke-linejoin="round">
+      <path fill="#121410" d="M-63 0 0 35 63 0v18L0 53l-63-35Z"/>
+      <path fill="#fff" d="M-63 0 0-35 63 0 0 35Z"/>
+      <path stroke="#dbff15" d="m-53 13 6 3m4 2 6 3m4 2 6 3"/>
+    </g>
+  </defs>
+  <path fill="#d8ff00" d="M0 0h640v360H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v360H0z"/>
+  <g fill="none" stroke="#121410" stroke-width="4" stroke-linejoin="round">
+    <path d="m-8 119 120 68h125m0 0 188-106h78M237 187h266M237 187l188 106h78"/>
+    <path d="m-8 255 120-68M503 81h145M503 187h145M503 293h145" stroke-dasharray="7 7"/>
+    <path d="M150 178l15 9-15 9m200-83 17 1-8 15m-12 49 15 9-15 9m12 48 8 15-17 1"/>
+  </g>
+  <g fill="#121410">
+    <circle cx="112" cy="187" r="8"/>
+    <path d="M154 168 237 121l83 47v34l-83 47-83-47z"/>
+  </g>
+  <path d="m154 168 83 47 83-47M237 215v34" fill="none" stroke="#d8ff00" stroke-width="3"/>
+  <path d="m199 168 38-22 38 22-38 22z" fill="#d8ff00"/>
+  <use href="#chip" x="494" y="68"/>
+  <use href="#chip" x="494" y="174"/>
+  <use href="#chip" x="494" y="154"/>
+  <use href="#chip" x="494" y="280"/>
+  <use href="#chip" x="494" y="260"/>
+  <use href="#chip" x="494" y="240"/>
+  <g fill="#121410">
+    <ellipse cx="494" cy="68" rx="12" ry="7"/>
+    <path d="m470 154 24-13 24 13-24 13z"/>
+    <path d="m466 240 23-13 33 7-14 19z"/>
+  </g>
+</svg>

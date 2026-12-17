@@ -1,63 +1,329 @@
 ---
-import { CardGrid } from '@prosefly/astro-components';
-import PostCard from './PostCard.astro';
+import { getCollection } from 'astro:content';
+import { tagSlugs, type TagSlug } from '../lib/categories';
+import { isBlogPostId } from '../lib/post-page';
+import { getGitCommitDateForFile } from '../lib/seo';
+import Cta from './post/Cta.astro';
 
-/**
- * Curated entry paths for the homepage. Full catalog lives on /posts/.
- */
-const paths = [
+const posts = await getCollection('docs', ({ id, data }) => isBlogPostId(id) && !data.draft);
+const picks = [
   {
-    href: '/posts/call-models-through-vectoree-gateway/',
-    kicker: 'Gateway',
-    title: 'Call models through one endpoint',
-    summary: 'OpenAI-compatible API, one project key, multiple catalog models.',
-    cover: '/covers/call-models-through-vectoree-gateway.svg',
+    slug: 'which-model-gets-which-step',
+    label: 'Model routing',
+    title: 'Which model gets which step?',
+    summary: 'Use a fast model for triage. Save the bigger one for decisions where a mistake costs more.',
+    image: '/covers/routing-pick.svg',
   },
   {
-    href: '/posts/threejs-product-animation-vision-review/frame-210.html',
-    kicker: 'Try it',
-    title: 'Frame 210: how many words can you read?',
-    summary: 'Local browser quiz — no login, no model call. The article adds an optional gateway blind test.',
-    cover: '/covers/threejs-product-animation-vision-review.jpg',
+    slug: 'threejs-product-animation-vision-review',
+    label: 'Interactive · 中文',
+    title: 'Frame 210: Can you read the label?',
+    summary: 'Test your eyes on two frames from our 3D animation. No login or model call required.',
+    image: '/covers/frame-quiz.webp',
+    quiz: true,
   },
   {
-    href: '/posts/vectoree-cli-project-key-workflow/',
-    kicker: 'CLI',
-    title: 'From zero to a project key',
-    summary: 'Login, link, then chat, tools, db, and storage on the same scoped key.',
-    cover: '/covers/vectoree-cli-project-key-workflow.svg',
+    slug: 'ring-glide-one-file-threejs-game',
+    label: 'Build log',
+    title: 'Building Ring Glide in one HTML file',
+    summary: 'Fly a paper plane through the rings, then see the prompt and the island that blocked the camera.',
+    image: '/covers/ring-glide-pick.svg',
   },
-  {
-    href: 'https://github.com/VectoreeAI/awesome-ai-agents-templates',
-    kicker: 'GitHub',
-    title: 'Agent template list',
-    summary: 'Curated open-source starters by job. Read each upstream repo before you run one.',
-    cover: '/covers/ship-your-agent-with-vectoree.svg',
-  },
-] as const;
+].filter(({ slug }) => posts.some(({ id }) => id === `posts/${slug}`));
+
+const topics: Record<TagSlug, string> = {
+  models: 'Models', agents: 'Agents', gateway: 'Gateway', cli: 'CLI', integration: 'Integration',
+};
+const dateLabel = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+// On days with bulk edits, put guides already linked elsewhere on the page last.
+const guideIds = new Set(['posts/call-models-through-vectoree-gateway', 'posts/vectoree-cli-project-key-workflow']);
+const updates = posts
+  .filter(({ id }) => !picks.some(({ slug, quiz }) => !quiz && id === `posts/${slug}`))
+  .map(({ id, data }) => {
+    const date = data.updatedDate ?? getGitCommitDateForFile(`src/content/docs/${id}.mdx`) ?? data.pubDate;
+    const time = date ? new Date(date).getTime() : NaN;
+    return {
+      id, title: data.title, topic: data.tags?.[0],
+      order: data.sidebar?.order ?? data.order ?? Infinity,
+      day: Number.isFinite(time) ? new Date(time).toISOString().slice(0, 10) : '',
+    };
+  })
+  .sort((a, b) =>
+    b.day.localeCompare(a.day) ||
+    Number(guideIds.has(a.id)) - Number(guideIds.has(b.id)) ||
+    a.order - b.order ||
+    a.title.localeCompare(b.title)
+  );
+const filters = tagSlugs.filter((tag) => updates.some((post) => post.topic === tag));
+const limit = 6;
 ---
 
-<section class="vt-start-paths" aria-labelledby="vt-start-heading">
-  <p class="vt-start-paths__eyebrow">Start here</p>
-  <h2 id="vt-start-heading" class="vt-start-paths__title">Pick a path, then browse the rest</h2>
-  <p class="vt-start-paths__blurb">
-    Gateway call, frame quiz, CLI key, or the template list. The full post
-    catalog stays on <a href="/posts/">Posts</a>.
-  </p>
-  <CardGrid>
-    {
-      paths.map((path) => (
-        <PostCard
-          href={path.href}
-          kicker={path.kicker}
-          title={path.title}
-          summary={path.summary}
-          cover={path.cover}
-        />
-      ))
+<div class="vt-home">
+  {picks.length > 0 && (
+    <section aria-labelledby="picks">
+      <div class="heading">
+        <h2 id="picks">Editor’s picks</h2>
+        <a class="shortcut" href="/rss.xml" data-home="rss">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="4" cy="16" r="1" fill="currentColor" />
+            <path d="M3 10a7 7 0 0 1 7 7M3 4a13 13 0 0 1 13 13" />
+          </svg> RSS feed
+        </a>
+      </div>
+      <div class="picks">
+        {picks.map((pick) => (
+          <a class="pick" href={`/posts/${pick.slug}/${pick.quiz ? 'frame-210.html' : ''}`} data-home="pick" hreflang={pick.quiz ? 'zh-CN' : undefined}>
+            <img src={pick.image} alt="" width="640" height="360" />
+            <span class="topic">{pick.label}</span>
+            <h3>{pick.title}</h3>
+            <p>{pick.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="updates" class="updates" data-limit={limit}>
+    <div class="heading">
+      <h2 id="updates">Recently updated</h2>
+      <a class="shortcut" href="/posts/" data-home="archive">All {posts.length} posts <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="filters" role="group" aria-label="Filter recent updates by topic" hidden>
+      <button type="button" data-filter="" aria-pressed="true">All</button>
+      {filters.map((tag) => <button type="button" data-filter={tag} aria-pressed="false">{topics[tag]}</button>)}
+    </div>
+    <div aria-live="polite" aria-relevant="additions">
+      {updates.map((post, index) => (
+        <a class="entry" href={`/${post.id}/`} hidden={index >= limit} data-topic={post.topic} data-home="update">
+          <span class="topic">{post.topic ? topics[post.topic] : 'Article'}</span>
+          <span class="headline" lang={/[\u4e00-\u9fff]/.test(post.title) ? 'zh-CN' : undefined}>{post.title}</span>
+          {post.day && <time datetime={post.day}>{dateLabel.format(new Date(post.day))}</time>}
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+    <button class="more" type="button" hidden>Show more <span aria-hidden="true">↓</span></button>
+  </section>
+
+  <section class="resources" aria-labelledby="build">
+    <div>
+      <h2 id="build">Build with Vectoree</h2>
+      <div class="links">
+        <a href="/posts/vectoree-cli-project-key-workflow/" data-home="cli">Get a project key</a>
+        <a href="https://docs.vectoree.ai" data-home="docs">Developer docs ↗</a>
+        <a href="https://github.com/VectoreeAI/awesome-ai-agents-templates" data-home="templates">Agent templates ↗</a>
+      </div>
+    </div>
+    <Cta href="https://vectoree.ai">Try Vectoree</Cta>
+  </section>
+</div>
+
+<script>
+  const feed = document.querySelector<HTMLElement>('.vt-home .updates');
+  if (feed) {
+    const filters = feed.querySelector<HTMLElement>('.filters')!;
+    const buttons = filters.querySelectorAll<HTMLButtonElement>('button');
+    const entries = feed.querySelectorAll<HTMLAnchorElement>('.entry');
+    const more = feed.querySelector<HTMLButtonElement>('.more')!;
+    const limit = Number(feed.dataset.limit);
+    let topic = '';
+    let count = limit;
+
+    function render(focusNext = false) {
+      let matched = 0;
+      for (const entry of entries) {
+        const matches = !topic || entry.dataset.topic === topic;
+        entry.hidden = !matches || matched >= count;
+        if (matches) {
+          if (focusNext && matched === count - limit) entry.focus({ preventScroll: true });
+          matched++;
+        }
+      }
+      more.hidden = matched <= count;
     }
-  </CardGrid>
-  <p class="vt-start-paths__more">
-    <a href="/posts/">Browse all posts</a>
-  </p>
-</section>
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        topic = button.dataset.filter ?? '';
+        count = limit;
+        for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+        render();
+      });
+    }
+    more.addEventListener('click', () => {
+      count += limit;
+      render(true);
+    });
+    filters.hidden = buttons.length < 2;
+    render();
+  }
+</script>
+
+<style>
+  .vt-home {
+    --rule: var(--lotus-border-muted, #dededb);
+    color: var(--lotus-text-strong);
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.45;
+  }
+  .vt-home :is(h2, h3, p, section, img) { margin: 0; }
+  .vt-home [hidden] { display: none; }
+  .vt-home h2 {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 750;
+    line-height: 1.16;
+    letter-spacing: -0.04em;
+  }
+  .heading, .resources, .links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+  .heading { margin-bottom: 1.25rem; }
+  .vt-home a:is(.pick, .entry, .shortcut) {
+    color: inherit;
+    text-decoration: none;
+    background: none;
+    font-weight: inherit;
+  }
+  .vt-home a.shortcut {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+  .vt-home a:where(:hover, :focus-visible) :is(h3, .headline),
+  .vt-home a.shortcut:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--lotus-accent);
+    text-decoration-thickness: 0.13em;
+    text-underline-offset: 0.18em;
+  }
+  .vt-home :is(a, button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  .picks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.1rem, 2vw, 2rem);
+  }
+  .vt-home .pick img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 0;
+    margin-bottom: 1rem;
+  }
+  .topic, time {
+    font: 500 0.78rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+    color: var(--lotus-text-muted);
+  }
+  .topic {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 650;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .pick .topic::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    background: var(--lotus-accent);
+  }
+  .vt-home .pick h3 {
+    margin: 0.5rem 0;
+    font-size: clamp(1.18rem, 1.75vw, 1.45rem);
+    line-height: 1.2;
+    font-weight: 720;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .vt-home .pick p {
+    color: var(--lotus-text-muted);
+    font-size: 0.97rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem clamp(0.75rem, 2vw, 1.75rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .vt-home button {
+    cursor: pointer;
+    min-height: 2.75rem;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .filters button {
+    color: var(--lotus-text-muted);
+    border-bottom: 3px solid transparent;
+  }
+  .filters button:is(:hover, [aria-pressed=true]) {
+    color: inherit;
+    border-color: var(--lotus-accent);
+  }
+  .vt-home .entry {
+    display: grid;
+    grid-template-columns: 7rem 1fr auto 1.25rem;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .headline {
+    font-size: 1.1rem;
+    font-weight: 640;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+  .arrow { font-size: 1.2rem; }
+  .more {
+    display: block;
+    margin: 1.25rem auto 0;
+    padding-inline: 1.3rem;
+    border: 1px solid var(--rule);
+  }
+  .more:hover { background: var(--lotus-accent); color: #101010; }
+  .resources {
+    padding: clamp(1.4rem, 3vw, 2.35rem);
+    background: var(--lotus-accent-soft);
+    row-gap: 1.5rem;
+  }
+  .links { justify-content: flex-start; margin-top: 1rem; font-size: 0.95rem; }
+  @media (max-width: 47.99rem) {
+    .picks { grid-template-columns: 1fr; }
+    .pick {
+      display: grid;
+      grid-template-columns: 1fr 32%;
+      column-gap: 1rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1.25rem;
+    }
+    .vt-home .pick img {
+      grid-area: 1 / 2 / 3;
+      margin: 0;
+      align-self: center;
+    }
+    .pick p { grid-column: 1 / -1; }
+    .vt-home .entry {
+      grid-template-columns: auto 1fr;
+      gap: 0.5rem 1rem;
+    }
+    .headline { grid-area: 2 / 1 / 3 / -1; }
+    .arrow { display: none; }
+    .filters button { font-size: 0.86rem; }
+  }
+</style>

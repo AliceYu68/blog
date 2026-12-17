@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#363065" opacity=".35"/>
+    </pattern>
+    <g id="gate" fill="none" transform="rotate(-18)">
+      <ellipse cx="5" cy="3" rx="48" ry="104" stroke="#151422" stroke-width="18"/>
+      <ellipse rx="48" ry="104" stroke="#151422" stroke-width="17"/>
+      <ellipse rx="48" ry="104" stroke="#d8ff00" stroke-width="10"/>
+    </g>
+    <path id="star" d="M0-18 4-4 18 0 4 4 0 18-4 4-18 0-4-4Z"/>
+  </defs>
+  <path fill="#bcb3ff" d="M0 0h640v360H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v360H0z"/>
+  <path fill="#151422" d="M0 334 79 307l93 43 111-17 42 27H0zm640-96-69 36-42-8-133 94h244z"/>
+  <path fill="#9186db" d="m396 360 133-94 42 8-65 38 21 48zM0 334l79-27-42 53H0z"/>
+  <use href="#gate" transform="translate(59 267) scale(.48)"/>
+  <use href="#gate" transform="translate(163 231) scale(.83)"/>
+  <use href="#gate" transform="translate(466 139) scale(1.32)"/>
+  <path d="M-5 289 325 177" stroke="#151422" stroke-width="4" stroke-dasharray="15 10"/>
+  <g stroke="#151422" stroke-width="4" stroke-linejoin="round">
+    <path fill="#151422" d="m306 195 13 69 196-159Z"/>
+    <path fill="white" d="M199 154 515 105 306 195Z"/>
+    <path fill="#eae8ff" d="M330 211 515 105 426 274Z"/>
+    <path fill="#8880ca" d="m319 264 11-53 43 28Z"/>
+  </g>
+  <path stroke="#151422" stroke-width="3" d="m217 99 91-23m-68 33 94-24m-109 187 62-23m-28 31 31-12"/>
+  <use href="#star" x="110" y="78" fill="#fff"/>
+  <use href="#star" x="572" y="154" fill="#fff"/>
+  <use href="#star" x="372" y="307" fill="#d8ff00"/>
+</svg>
