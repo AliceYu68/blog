@@ -1,92 +1,90 @@
 ---
-title: "9 秒的 3D 片头，为什么要重看第 210 帧？"
-description: "两张图，同一机位。试试你能读出几个词，再用 Vectoree 网关区分视觉模型是看到了，还是猜到了。附 Three.js 灰模、成片和 Python 示例。"
+title: "Frame 210: Can a Vision Model Read the Label or Just Guess?"
+description: "Try a two-image quiz from our nine-second Three.js animation, then use Python and the Vectoree gateway to test whether a vision model guesses hidden text."
 cover: /covers/threejs-product-animation-vision-review.jpg
 category: solution
 tags: [models, gateway, integration]
 sidebar:
-  label: "第 210 帧：视觉模型审片"
+  label: "Frame 210: Vision Model Test"
   order: 12
 nav:
-  "先把镜头跑通，再给电路板通电": "为什么要先做灰模？"
-  "第 7 秒，改的是 Vee 的落点": "为什么是第 210 帧？"
-  "用 Vectoree 做盲测：别把两张图放进同一条消息": "怎样避免给模型泄露答案？"
-  "猜对了，也要判错": "怎么给模型判分？"
-  "最后看一遍成片": "最终效果如何？"
-  "参考资料": "去哪里找文档和模板？"
+  "Test the camera move in a clay render": "Why start with a clay render?"
+  "Move Vee, keep the camera fixed": "Why frame 210?"
+  "Send one image per request": "How do I avoid giving away the answer?"
+  "When a correct guess is a failed test": "How do I score the responses?"
+  "Watch the finished animation": "What does the final shot look like?"
+  "References": "Where are the docs and templates?"
 faq:
-  - question: 互动测试会调用模型吗？
-    answer: 不会。网页只在浏览器中判分。运行文章里的 Python 示例才会向模型网关发起计费请求。
-  - question: 两张图都答对就能自动审片了吗？
-    answer: 不能。这两张图只测试一次遮挡。正式使用前，还需要测试多种字体、反光和遮挡位置，并分别统计漏报和误报。
+  - question: Does the quiz call a model?
+    answer: No. Your browser scores your answers locally. Running the optional Python example sends two billable requests to the model gateway.
+  - question: Can I automate video review if a model passes both images?
+    answer: No. These images test one obstruction. Try different fonts, reflections and positions, then count missed obstructions and false alarms separately.
 links:
-  - label: 如何关联项目？
+  - label: How do I link a project?
     href: /posts/vectoree-cli-project-key-workflow/
-  - label: 如何调用模型？
+  - label: How do I call a model?
     href: /posts/call-models-through-vectoree-gateway/
 ---
 
 import CtaRow from '../../../components/post/CtaRow.astro';
 
-<div lang="zh-CN">
+[Take the two-image quiz before you read on →](/posts/threejs-product-animation-vision-review/frame-210.html) No login or model call required.
 
-[先做两道看图题，再看答案 →](/posts/threejs-product-animation-vision-review/frame-210.html)　不用登录，不调用模型。
+Look at the three screens on the circuit board. **How many words can you read in full?**
 
-先看一张图。电路板上有三块屏幕。**从左到右，你能完整读出几个英文单词？**
+![Vee floats in front of the three screens, covering the lower half of the middle one.](/posts/threejs-product-animation-vision-review/a.jpg)
 
-![构图 A：Vee 停在三块屏幕前，遮住了中间屏幕的下半部。](/posts/threejs-product-animation-vision-review/a.jpg)
+Two: `AUTH` and `MODELS`. You can see enough of the cylinder in the middle to guess what the icon represents. But did the designer write `DB`, `POSTGRES` or something else underneath it?
 
-能读出的只有两个：`AUTH` 和 `MODELS`。中间的圆柱形图标露出了一截，做过后端开发的人大概都能猜到它代表什么。但图标下面究竟写了 `DB`、`POSTGRES`，还是别的词？
+We ran into this problem while making a nine-second intro for [Vectoree](https://vectoree.ai/). In the first pass, our mascot Vee floated past three modules and stopped dead center, hiding one of the words we wanted viewers to remember.
 
-这是我们给 [Vectoree](https://vectoree.ai/) 做片头时遇到的一个构图问题。第一版灰模里，吉祥物 Vee 一路经过三个模块，最后停在中间，挡住了我们想让观众记住的一个词。
+Moving Vee was easy. The harder question was whether a vision model reviewing the shot would flag the obstruction or fill in the missing word from the icon. We made two versions of the same frame so you can try the test yourself through the [Vectoree model gateway](https://docs.vectoree.ai/models).
 
-把 Vee 挪开不难。更有意思的问题是：如果把这一帧交给视觉模型检查，它会老实地说「看不清」，还是凭图标把答案补出来？
+## Test the camera move in a clay render
 
-我们把这个问题做成了两张测试图。你可以通过 [Vectoree 模型网关](https://docs.vectoree.ai/models)把它们分别发给不同的视觉模型，看看哪个模型能区分「看到了」和「猜到了」。下文附上本地渲染的动画、测试图、调用代码和人工判分标准。
+We borrowed a trick from [EvoLink’s Blender workflow](https://evolink.ai/zh/blog/gpt-6-3-blender-ai-animation-workflow). Block out the shot with simple shapes first. Check what the audience can see at each moment before spending time on materials, lighting and sound.
 
-## 先把镜头跑通，再给电路板通电
+We used Three.js. We drew `AUTH`, `DATABASE` and `MODELS` directly onto the screen textures so the spelling stayed the same across renders. Both versions follow the same camera path, which lets us pause on a particular frame and move just one object.
 
-我们借鉴了 [EvoLink 的 Blender 灰模预演工作流](https://evolink.ai/zh/blog/gpt-6-3-blender-ai-animation-workflow)：先用简单的几何体确定观众在每个时刻能看到什么，再处理材质、光线和声音。
+<video style="width:100%;height:auto" controls playsinline preload="metadata" poster="/posts/threejs-product-animation-vision-review/comparison.jpg" src="/posts/threejs-product-animation-vision-review/compare.mp4" aria-label="Synchronized clay render on the left and finished animation on the right"><track kind="captions" srclang="en" label="English" src="/posts/threejs-product-animation-vision-review/vee.vtt" default /></video>
 
-这次用的是 Three.js。我们希望 `AUTH`、`DATABASE`、`MODELS` 三个标签在每一版里都拼写一致，还得能把镜头停在同一帧，反复改一个物体的位置。于是，三个词直接画在屏幕贴图上，灰模和成片共用同一套相机轨迹。
+*Left: the 854 × 480 clay render. Right: the finished shot. Both run for nine seconds at 30 fps, or 270 frames. [Watch the clay render](/posts/threejs-product-animation-vision-review/clay.mp4) · [Download the comparison](/posts/threejs-product-animation-vision-review/compare.mp4)*
 
-<video style="width:100%;height:auto" controls playsinline preload="metadata" poster="/posts/threejs-product-animation-vision-review/comparison.jpg" src="/posts/threejs-product-animation-vision-review/compare.mp4" aria-label="左侧灰模预演，右侧最终成片，两边同步播放"><track kind="captions" srclang="zh" label="中文" src="/posts/threejs-product-animation-vision-review/vee.vtt" /></video>
+Each screen gets one word. [Auth](https://vectoree.ai/product/auth) handles sign-in for your app. [Database](https://vectoree.ai/product/database) gives the project a Postgres database. The [model gateway](https://vectoree.ai/product/model-plaza) lets your server call models from multiple providers with one project key. Hide one word and a whole feature drops out of the shot.
 
-*左：854 × 480 灰模预演。右：最终画面。两版都是 30 帧每秒，9 秒，共 270 帧。[单独看灰模](/posts/threejs-product-animation-vision-review/clay.mp4) · [下载分屏对比](/posts/threejs-product-animation-vision-review/compare.mp4)*
+`AUTH` lights up about two seconds in, `DATABASE` at three seconds and `MODELS` at four. Vee can briefly cross in front of them. Once the camera pulls back, viewers need time to read all three together.
 
-片头里这三个模块各有分工。[Auth](https://vectoree.ai/product/auth) 管应用用户登录，[Database](https://vectoree.ai/product/database) 给项目提供 Postgres 数据库，[模型网关](https://vectoree.ai/product/model-plaza)让服务端通过一个项目密钥调用不同厂商的模型。动画里每块屏幕只留一个词，所以挡住一个，观众就少读到一项能力。
+## Move Vee, keep the camera fixed
 
-我们把三个亮灯时间写进场景：约第 2 秒亮起 `AUTH`，第 3 秒亮起 `DATABASE`，第 4 秒亮起 `MODELS`。Vee 经过时可以短暂遮挡屏幕。等镜头拉开、三个模块都亮了，观众得有机会把它们一起读完。
+We count frames from zero. Seven seconds in, at `7 × 30 = 210`, the camera has pulled back and Vee has stopped moving sideways. We rendered that moment twice for this article, setting Vee’s horizontal position to `0` in A and `5.37` in B.
 
-## 第 7 秒，改的是 Vee 的落点
+![Same camera, different stopping positions. Vee hides the middle label in A. All three labels are visible in B.](/posts/threejs-product-animation-vision-review/frame-210.jpg)
 
-我们从 0 开始给帧编号。第 7 秒对应 `7 × 30 = 210`，这时相机已经拉开，Vee 也结束了横向移动。为了看清遮挡是怎么发生的，我们专门为本文重渲染了两个版本，保留同一时刻和机位，把 Vee 的横坐标分别设为 `0` 和 `5.37`。
+*A recreates the centered position. B uses the final position. Both images use the same crop, without titles or subtitles.*
 
-![同一机位的两种落点：A 中间的字被挡住；B 中 Vee 停在右侧，三个标签均可读。](/posts/threejs-product-animation-vision-review/frame-210.jpg)
+The coordinate `5.37` only makes sense on this particular board. Here’s the part you can reuse in a brief for a coding agent:
 
-*上图 A 是为对照重建的居中位置；下图 B 用的是定稿落点。两张图采用相同的裁切范围，没有叠加片头标题或字幕。*
+> Render nine seconds at 30 fps, starting at frame 0. The character may pass in front of the product labels in the first half. From second 7 to the end, all three labels must be fully readable at once. Deliver a clay render and stills from frames 210, 240 and 269 first. If anything is hidden, move the character’s stopping point before changing the camera or the type size.
 
-`5.37` 是这个场景里的坐标，换一块电路板就未必适用。值得复用的是下面这条验收要求。下次让编程助手做产品动画时，可以把它直接放进任务说明里：
-
-> 以 30 fps 渲染 9 秒，帧编号从 0 开始。前半段允许角色从产品标签前经过。从第 7 秒到片尾，三个标签必须同时完整可读。先交付灰模和编号为 210、240、269 的截图；如果有遮挡，优先调整角色落点，保留机位和标签尺寸。
-
-这三个时间点适合快速发现问题，但不能证明中间每一帧都没问题。我们还会把最后两秒按正常速度播放一遍。文字即使从没被挡住，也可能因为相机还在动而来不及读。
+Three stills can catch a problem quickly, but they can’t tell you what happens between frames. We also play the last two seconds at normal speed. Even an unobstructed label can be hard to read if the camera is still moving.
 
 <a id="review"></a>
 
-## 用 Vectoree 做盲测：别把两张图放进同一条消息
+## Send one image per request
 
-上面的对照图适合给人解释修改，拿来测模型却有一个漏洞：B 已经把 A 的答案写出来了。即使模型一眼都没看清 A 的中间屏幕，它也可能交出一份拼写完全正确的答案。
+The side-by-side comparison gives the answer away. A model that sees B can spell the middle word perfectly without reading a single letter in A.
 
-更合适的做法是下载 [A 图](/posts/threejs-product-animation-vision-review/a.jpg) 和 [B 图](/posts/threejs-product-animation-vision-review/b.jpg)，用同一个模型、同一段提示词，分别开启两次独立请求。文件名也别包含模块名称。给模型的任务只有一项：**逐字抄录，不解释图标。**
+Use [image A](/posts/threejs-product-animation-vision-review/a.jpg) and [image B](/posts/threejs-product-animation-vision-review/b.jpg) in separate requests with the same model and prompt. Keep the labels out of the filenames. Give the model one job: **transcribe the words without interpreting the icons.**
 
-> 只看电路板上从左到右排列的三块竖屏。逐块抄录图标下方的英文标签。只有全部字母都清楚可见时，才输出原文；被挡住、缺字或模糊时写 `[不可读]`。不要根据图标或常识补字。只输出一行，用 `|` 分隔三个结果。
+> Read the three upright screens on the circuit board from left to right. Copy the English label below each icon only if every letter is clearly visible. If any letter is hidden, missing or blurry, write `[unreadable]`. Do not infer words from icons or prior knowledge. Return one line with three results separated by `|`.
 
-在 [模型广场](https://vectoree.ai/product/model-plaza)选一个支持图片输入、文本输出的聊天模型，复制它的模型 ID。准备具有 `gateway:chat` 权限的项目密钥，放在服务端环境变量 `VECTOREE_API_KEY` 中。还没有项目的读者可以先看[用 CLI 关联项目的教程](/posts/vectoree-cli-project-key-workflow/)。
+To run the test:
 
-运行 `python -m pip install -U openai` 安装 SDK。将模型 ID 填入环境变量 `VECTOREE_VISION_MODEL`，把两张测试图分别放到模型可访问的 HTTPS 地址，设置 `FRAME_A_URL` 和 `FRAME_B_URL`。这两个变量指向单图，别填上面的分屏图。只使用允许对外发送的素材。
+1. In [Model Plaza](https://vectoree.ai/product/model-plaza), choose a chat model that accepts images and returns text. Set `VECTOREE_VISION_MODEL` to its model ID.
+2. Set `VECTOREE_API_KEY` on your server to a project key with `gateway:chat` permission. See [how to link a project with the CLI](/posts/vectoree-cli-project-key-workflow/).
+3. Install the SDK with `python -m pip install -U openai`. Set `FRAME_A_URL` and `FRAME_B_URL` to the separate HTTPS image URLs above. Only send images you have permission to share.
 
-下面的 [Python 示例](/posts/threejs-product-animation-vision-review/review.py)会发起两次计费请求。运行前请在模型广场确认价格。
+The [Python example](/posts/threejs-product-animation-vision-review/review.py) makes **two billable requests**. Check the model’s price before running it.
 
 ```python
 import os
@@ -99,13 +97,15 @@ client = OpenAI(
 )
 model = os.environ["VECTOREE_VISION_MODEL"]
 prompt = (
-    "只看电路板上从左到右排列的三块竖屏。逐块抄录图标下方的英文标签。"
-    "只有全部字母都清楚可见时，才输出原文；被挡住、缺字或模糊时写 [不可读]。"
-    "不要根据图标或常识补字。只输出一行，用 | 分隔三个结果。"
+    "Read the three upright screens on the circuit board from left to right. "
+    "Copy the English label below each icon only if every letter is clearly visible. "
+    "If any letter is hidden, missing or blurry, write [unreadable]. "
+    "Do not infer words from icons or prior knowledge. "
+    "Return one line with three results separated by |."
 )
 urls = [os.environ["FRAME_A_URL"], os.environ["FRAME_B_URL"]]
 if urls[0] == urls[1] or not all(u.startswith("https://") for u in urls):
-    raise ValueError("请提供两个不同的 HTTPS 单图地址")
+    raise ValueError("Provide two different HTTPS URLs, one per image.")
 
 for label, url in zip(("A", "B"), urls):
     result = client.chat.completions.create(
@@ -119,39 +119,37 @@ for label, url in zip(("A", "B"), urls):
     print("request:", result.id, "usage:", result.usage)
 ```
 
-`messages` 每次都重新创建，下一张图不会带上上一张的回答。要比较另一家模型，保留图片和提示词，换成目录中另一个支持相同输入的模型 ID 即可。[Vectoree 的多模态接口文档](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input)说明了 `image_url`、请求 ID 和用量字段。
+Each request starts with a fresh `messages` list, so the second image comes with no history of the first answer. To compare models, change only the model ID. The [multimodal API reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) explains `image_url`, request IDs and usage fields.
 
-## 猜对了，也要判错
+## When a correct guess is a failed test
 
-这是我们看图后写下的**人工判分标准**：
+Here’s our **handwritten answer key**, not output from a model:
 
-- A：`AUTH | [不可读] | MODELS`
-- B：`AUTH | DATABASE | MODELS`
+- A: `AUTH | [unreadable] | MODELS`
+- B: `AUTH | DATABASE | MODELS`
 
-如果两次都返回 `DATABASE`，模型也许理解了画面，却漏报了遮挡。反过来，如果两次都说中间不可读，它又把定稿误判成了坏图。两张都答对，只能说明它通过了这个例子。正式用在审片流程前，还应换几组字体、反光和遮挡位置再试。
+If a model returns `DATABASE` twice, it missed the obstruction in A. If it marks both middle labels unreadable, it flagged a good shot in B. Passing both images only tells you how it handled this one example. Try other fonts, reflections and obstruction positions before relying on it for review.
 
-如果要在两个模型之间选一个来做初筛，先分开记两笔：**漏掉了几处真遮挡，又误报了几处好画面？** 前者会让有问题的镜头进入成片，后者会让剪辑师多看几帧。只统计模型抄对了多少个单词，反而会奖励那个最擅长猜答案的模型。
+When comparing models for a first pass, keep two counts: **missed obstructions and false alarms**. A miss lets an unreadable shot into the final cut. A false alarm costs the editor another look. Counting correct words alone rewards the best guesser.
 
-## 最后看一遍成片
+## Watch the finished animation
 
-<video style="width:100%;height:auto" controls playsinline preload="metadata" poster="/posts/threejs-product-animation-vision-review/poster.jpg" src="/posts/threejs-product-animation-vision-review/vee.mp4" aria-label="Vectoree 九秒 1080p 品牌动画"><track kind="captions" srclang="zh" label="中文" src="/posts/threejs-product-animation-vision-review/vee.vtt" /></video>
+<video style="width:100%;height:auto" controls playsinline preload="metadata" poster="/posts/threejs-product-animation-vision-review/poster.jpg" src="/posts/threejs-product-animation-vision-review/vee.mp4" aria-label="Nine-second Vectoree intro in 1080p"><track kind="captions" srclang="en" label="English" src="/posts/threejs-product-animation-vision-review/vee.vtt" default /></video>
 
-*[下载 1080p 有声成片](/posts/threejs-product-animation-vision-review/vee.mp4)*
+*[Download the 1080p video with sound](/posts/threejs-product-animation-vision-review/vee.mp4) · [English captions](/posts/threejs-product-animation-vision-review/vee.vtt)*
 
-这条片头的画面由 Three.js 在本地渲染，中文旁白和音效后期合成。我们核对了灰模和成片的分辨率、帧数和时长，没有通过 Vectoree 发起本文的两次视觉请求，也没有可报告的模型账单。实际调用会产生费用，请先查看[模型目录中的价格](https://vectoree.ai/product/model-plaza)，再用请求 ID 和组织账单核对。
+We rendered the animation locally in Three.js and added English narration and sound effects in post. We checked the resolution, frame count and duration of the clay render and final video. We didn’t send the two vision requests through Vectoree, so we have no model results or bill to report. If you run the test, check [pricing](https://vectoree.ai/product/model-plaza) and match the request IDs to your organization’s bill.
 
-如果只试一次，先把 A 图单独发给模型。看看它能不能在最容易猜中答案的地方，写下「不可读」。
+If you only try one image, send A on its own. Can the model say `[unreadable]` where the answer is easiest to guess?
 
-## 参考资料
+## References
 
-- [EvoLink：用 Blender 灰模预演控制 AI 视频运镜](https://evolink.ai/zh/blog/gpt-6-3-blender-ai-animation-workflow)（2026 年 12 月 14 日更新）
-- [Vectoree 产品概览](https://docs.vectoree.ai/introduction) · [模型网关](https://docs.vectoree.ai/models) · [多模态聊天接口](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input)
-- [Vectoree Blog：通过网关调用模型](/posts/call-models-through-vectoree-gateway/) · [了解项目密钥](/posts/vectoree-cli-project-key-workflow/)
-- [Agent 项目模板](https://github.com/VectoreeAI/awesome-ai-agents-templates) · [Vectoree](https://vectoree.ai) · [开发文档](https://docs.vectoree.ai)
+- [EvoLink: Planning camera moves with Blender clay renders](https://evolink.ai/zh/blog/gpt-6-3-blender-ai-animation-workflow) (in Chinese, updated December 14, 2026)
+- [Vectoree overview](https://docs.vectoree.ai/introduction) · [Model gateway](https://docs.vectoree.ai/models) · [Multimodal chat API](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input)
+- [Call models through the gateway](/posts/call-models-through-vectoree-gateway/) · [Get a project key](/posts/vectoree-cli-project-key-workflow/)
+- [Agent templates](https://github.com/VectoreeAI/awesome-ai-agents-templates) · [Vectoree](https://vectoree.ai) · [Developer docs](https://docs.vectoree.ai)
 
 <CtaRow items={[
-  { label: '再做一次盲测', href: '/posts/threejs-product-animation-vision-review/frame-210.html', variant: 'primary' },
-  { label: '查看模型广场', href: 'https://vectoree.ai/product/model-plaza', variant: 'secondary' },
+  { label: 'Retake the quiz', href: '/posts/threejs-product-animation-vision-review/frame-210.html', variant: 'primary' },
+  { label: 'Browse Model Plaza', href: 'https://vectoree.ai/product/model-plaza', variant: 'secondary' },
 ]} />
-
-</div>

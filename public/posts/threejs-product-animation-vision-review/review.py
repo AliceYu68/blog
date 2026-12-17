@@ -8,13 +8,15 @@ client = OpenAI(
 )
 model = os.environ["VECTOREE_VISION_MODEL"]
 prompt = (
-    "只看电路板上从左到右排列的三块竖屏。逐块抄录图标下方的英文标签。"
-    "只有全部字母都清楚可见时，才输出原文；被挡住、缺字或模糊时写 [不可读]。"
-    "不要根据图标或常识补字。只输出一行，用 | 分隔三个结果。"
+    "Read the three upright screens on the circuit board from left to right. "
+    "Copy the English label below each icon only if every letter is clearly visible. "
+    "If any letter is hidden, missing or blurry, write [unreadable]. "
+    "Do not infer words from icons or prior knowledge. "
+    "Return one line with three results separated by |."
 )
 urls = [os.environ["FRAME_A_URL"], os.environ["FRAME_B_URL"]]
 if urls[0] == urls[1] or not all(u.startswith("https://") for u in urls):
-    raise ValueError("请提供两个不同的 HTTPS 单图地址")
+    raise ValueError("Provide two different HTTPS URLs, one per image.")
 
 for label, url in zip(("A", "B"), urls):
     result = client.chat.completions.create(

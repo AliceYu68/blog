@@ -16,7 +16,7 @@ const picks = [
   },
   {
     slug: 'threejs-product-animation-vision-review',
-    label: 'Interactive · 中文',
+    label: 'Interactive quiz',
     title: 'Frame 210: Can you read the label?',
     summary: 'Test your eyes on two frames from our 3D animation. No login or model call required.',
     image: '/covers/frame-quiz.webp',
@@ -74,7 +74,7 @@ const limit = 6;
       </div>
       <div class="picks">
         {picks.map((pick) => (
-          <a class="pick" href={`/posts/${pick.slug}/${pick.quiz ? 'frame-210.html' : ''}`} data-home="pick" hreflang={pick.quiz ? 'zh-CN' : undefined}>
+          <a class="pick" href={`/posts/${pick.slug}/${pick.quiz ? 'frame-210.html' : ''}`} data-home="pick">
             <img src={pick.image} alt="" width="640" height="360" />
             <span class="topic">{pick.label}</span>
             <h3>{pick.title}</h3>

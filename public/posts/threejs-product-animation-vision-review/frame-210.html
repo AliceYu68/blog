@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第 210 帧 · 你能读出几个词？ | Vectoree</title>
+<title>Frame 210: How Many Words Can You Read? | Vectoree</title>
+<meta name="description" content="Try two shots from the same Three.js animation. Count the labels you can read without guessing, then compare the frames.">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#171813;--lime:#d8ff00;--paper:#f7f7ef}
-body{margin:0;font:17px/1.65 system-ui,"PingFang SC",sans-serif;background:var(--paper);color:var(--ink)}
+body{margin:0;font:17px/1.65 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
 header{background:var(--ink);color:white;border-bottom:4px solid var(--lime)}
 header div,main{width:min(92vw,880px);margin:auto}
 header div,nav,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header div{height:58px;font:bold 14px ui-monospace,monospace;letter-spacing:1px}
+header div{min-height:58px;font:bold 14px ui-monospace,monospace;letter-spacing:1px}
 header b{font:900 20px Arial;color:var(--lime)}
 main{padding:clamp(20px,4vh,50px) 0}
-h1{margin:0;font-size:clamp(23px,4.6vw,36px);line-height:1.3;letter-spacing:-.03em}
+h1{margin:0;font-size:clamp(23px,4.6vw,36px);line-height:1.3;letter-spacing:-.03em;flex:1;text-wrap:balance}
 p{margin:12px 0}small{font-size:14px;color:#51534b}
 img{display:block;width:100%;max-height:48vh;object-fit:contain;background:#101010;margin:18px 0}
 button,a{color:inherit;font:inherit;font-weight:650;text-underline-offset:4px;cursor:pointer}
@@ -30,40 +31,40 @@ nav{border-top:1px solid #c0c1b7;padding:18px 0}
 .answer{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;border-top:1px solid #c0c1b7;padding:10px 0}
 .answer img{margin:0}.answer strong{font-size:19px}
 code{font-size:14px;overflow-wrap:anywhere}
-@media(max-width:600px){.answer{display:block}.answer img{margin:8px 0}header div{font-size:12px}body{font-size:16px}}
+@media(max-width:600px){.answer{display:block}.answer img{margin:8px 0}header div{font-size:12px}body{font-size:16px}nav button{width:100%}}
 </style>
 </head>
 <body>
-<header><div><b>VECTOREE</b><span>FRAME 210　/　00:07</span></div></header>
+<header><div><b>VECTOREE</b><span>FRAME 210 / 00:07</span></div></header>
 <main>
   <div class="heading">
-    <h1 tabindex="-1">你能完整读出几个词？</h1>
+    <h1 tabindex="-1">How many words can you read?</h1>
     <span id="count" aria-live="polite">01 / 02</span>
   </div>
   <section id="test">
-    <p>只看三块竖屏上图标下面的英文。看不全的字母不算，哪怕你能猜出整个词。</p>
-    <img id="frame" src="./a.jpg" alt="第一张待检查的电路板画面">
-    <div id="choices" role="group" aria-label="能完整读出的单词数量">
-      <button aria-pressed="false">0 个</button><button aria-pressed="false">1 个</button>
-      <button aria-pressed="false">2 个</button><button aria-pressed="false">3 个</button>
+    <p>Look below the icons on the three screens. Count a word only if you can see every letter, even if you can guess what it says.</p>
+    <img id="frame" src="./a.jpg" alt="First view of the circuit board">
+    <div id="choices" role="group" aria-label="Number of fully readable words">
+      <button aria-pressed="false">0</button><button aria-pressed="false">1</button>
+      <button aria-pressed="false">2</button><button aria-pressed="false">3</button>
     </div>
-    <nav><small>仅本地判分，不上传图片或答案。</small><button class="primary" id="next" disabled>锁定答案，看下一张 →</button></nav>
+    <nav><small>Your browser scores the quiz. No images or answers are uploaded.</small><button class="primary" id="next" disabled>Next image →</button></nav>
   </section>
   <section id="result" hidden>
     <p id="summary"></p>
     <div class="answer">
-      <img src="./a.jpg" alt="A 图的中间标签被 Vee 挡住">
-      <div><strong>A · <span id="a"></span></strong><p>中间的图标还在，但文字被挡住了。即使猜中 DATABASE，也应该标为不可读。</p><code>AUTH | [不可读] | MODELS</code></div>
+      <img src="./a.jpg" alt="Vee blocks the middle label in image A">
+      <div><strong>A · <span id="a"></span></strong><p>You can see part of the middle icon, but Vee hides the word. Even if you guessed DATABASE, the label is unreadable.</p><code>AUTH | [unreadable] | MODELS</code></div>
     </div>
     <div class="answer">
-      <img src="./b.jpg" alt="B 图的三个标签都可读">
-      <div><strong>B · <span id="b"></span></strong><p>机位和时间都没动，只把 Vee 移到右边。这次可以逐字读出中间的标签。</p><code>AUTH | DATABASE | MODELS</code></div>
+      <img src="./b.jpg" alt="All three labels are visible in image B">
+      <div><strong>B · <span id="b"></span></strong><p>Same camera, same moment. We moved Vee to the right, so you can read every letter on the middle screen.</p><code>AUTH | DATABASE | MODELS</code></div>
     </div>
-    <p>你刚才数的是可读的单词。给视觉模型的要求更严格：把两张图分开发送，检查它逐字抄下的内容。</p>
-    <nav><button id="again">再试一次</button><a href="/posts/threejs-product-animation-vision-review/#review">查看提示词和调用示例 →</a></nav>
-    <small>这是两张图的人工判分示例，不是模型实测成绩。</small>
+    <p>You counted readable words. To test a vision model, send each image separately and ask it to transcribe the labels exactly.</p>
+    <nav><button id="again">Try again</button><a href="/posts/threejs-product-animation-vision-review/#review">See the prompt and Python example →</a></nav>
+    <small>We scored your answers against a human answer key, not model output.</small>
   </section>
-  <noscript>请启用 JavaScript 进行盲测，或<a href="/posts/threejs-product-animation-vision-review/">阅读图文版</a>。</noscript>
+  <noscript>Enable JavaScript to take the quiz or <a href="/posts/threejs-product-animation-vision-review/">read the illustrated article</a>.</noscript>
 </main>
 <script>
 const get = id => document.getElementById(id);
@@ -82,9 +83,9 @@ function question(index) {
   select(null);
   get('count').textContent = index ? '02 / 02' : '01 / 02';
   get('frame').src = index ? './b.jpg' : './a.jpg';
-  get('frame').alt = index ? '第二张待检查的电路板画面' : '第一张待检查的电路板画面';
-  next.textContent = index ? '提交，查看对照 →' : '锁定答案，看下一张 →';
-  title.textContent = index ? '这一次，能完整读出几个词？' : '你能完整读出几个词？';
+  get('frame').alt = index ? 'Second view of the circuit board' : 'First view of the circuit board';
+  next.textContent = index ? 'See results →' : 'Next image →';
+  title.textContent = index ? 'How many can you read now?' : 'How many words can you read?';
   title.focus();
 }
 next.addEventListener('click', () => {
@@ -94,12 +95,12 @@ next.addEventListener('click', () => {
   get('test').hidden = true;
   get('result').hidden = false;
   const score = Number(answers[0] === 2) + Number(answers[1] === 3);
-  get('count').textContent = `${score} / 2 正确`;
-  title.textContent = '看见了，还是猜中了？';
-  get('summary').textContent = score === 2 ? '两次都判断对了。两张图里，只有一个单词的可读性变了。' :
-    '两张图都来自第 210 帧。对照着看，中间那块屏幕是关键。';
-  get('a').textContent = `你选了 ${answers[0]} 个，实际可读 2 个`;
-  get('b').textContent = `你选了 ${answers[1]} 个，实际可读 3 个`;
+  get('count').textContent = `${score} / 2`;
+  title.textContent = 'Did you read it or guess it?';
+  get('summary').textContent = score === 2 ? 'Both right. Only one word changed from hidden to readable.' :
+    'Both images show frame 210. Compare the middle screen in each shot.';
+  get('a').textContent = `You chose ${answers[0]}. Answer: 2`;
+  get('b').textContent = `You chose ${answers[1]}. Answer: 3`;
   title.focus();
 });
 get('again').addEventListener('click', () => {
