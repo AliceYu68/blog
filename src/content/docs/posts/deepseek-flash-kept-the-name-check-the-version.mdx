@@ -1,0 +1,165 @@
+---
+title: "DeepSeek Updated Flash Without Changing Its Name or Price. Check Which Version Your Slug Serves"
+description: "On 14 December 2026 DeepSeek shipped V4.1-Flash-1214 behind the unchanged name deepseek-flash and the same price. The public Vectoree catalog does not say whether deepseek/deepseek-v4.1-flash is that checkpoint."
+cover: /covers/deepseek-flash-kept-the-name-check-the-version.svg
+category: challenge
+tags:
+  - models
+  - gateway
+  - agents
+pubDate: "2026-12-15"
+sidebar:
+  label: "Which Flash Version"
+  order: 4
+nav:
+  "What DeepSeek published on 14 December": "What did DeepSeek publish on 14 December?"
+  "The slug stayed, and so did the price": "What stayed the same in the API?"
+  "The strongest case against this post": "What is the strongest case against this post?"
+  "What the public catalog shows": "What does the public catalog show?"
+  "Run the check on one project key": "How do you check the version?"
+  "Which version did the slug serve on the day you scored it?": "Which version did the slug serve that day?"
+  "Where to go from here": "Where do you go from here?"
+faq:
+  - question: Did DeepSeek change the API name or the price for Flash on 14 December 2026?
+    answer: The changelog says the calling method and the price stay the same, and that you still send deepseek-flash to reach the latest model. The pricing page lists that name as DeepSeek-V4.1-Flash-1214. Peak cache-miss rates on that page are $0.30 input and $1.20 output per million tokens. Off-peak is half.
+  - question: What does the asterisk on DeepSeek's OSWorld V2.1 score mean?
+    answer: DeepSeek marks 83.3* as the official offline subset, 82 tasks with no internet access, so the model cannot retrieve answers online. The changelog says the coding-agent scores for V4.1-Flash-1214 were run with the Claude Code harness. THU-ResearchMath is a private set of 65 research-level problems from Tsinghua University.
+  - question: Does a Vectoree response tell me whether deepseek/deepseek-v4.1-flash is 1214 or 1017?
+    answer: The chat completions docs say the response id is a Vectoree request id, and they do not document an upstream version field. On 15 December 2026 the public Model Plaza page listed deepseek/deepseek-v4.1-flash at $0.18 input and $0.72 output per million tokens at peak, with releasedAt 17 October 2026, and the page did not contain 1214 or 1017. That listing does not settle which checkpoint the slug serves.
+  - question: How should I record a version check?
+    answer: Send one fixed prompt in the Playground to the slug, compare the reply with behavior you have already seen, and save the Organization > Usage row with the date, the slug, the token count, and the cost. A matching reply is a clue. The checkpoint name has to come from the provider.
+links:
+  - label: What did the Flash launch post cover?
+    href: /posts/deepseek-v4-1-flash-speeding-up-agentic-ai/
+  - label: What happens when a default model has a shutdown date?
+    href: /posts/your-default-model-has-a-shutdown-date/
+  - label: What else goes stale when the model under a string changes?
+    href: /posts/the-real-cost-of-switching-models/
+  - label: How do you call models through one project key?
+    href: /posts/call-models-through-vectoree-gateway/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+On 14 December 2026 DeepSeek replaced the weights behind `deepseek-flash` with DeepSeek-V4.1-Flash-1214. The [English changelog](https://api-docs.deepseek.com/updates/) says the new model is live on the Web, the App, and the API, and that the calling method and the price stay as they were. You still send `deepseek-flash`. The [Chinese changelog](https://api-docs.deepseek.com/zh-cn/updates) puts the operator line in one sentence: "API 调用方式与价格保持不变，仍使用 `deepseek-flash` 即可访问最新模型。"
+
+A stable name at a stable price is what most callers want. It also means the string in the request no longer tells you which checkpoint ran. DeepSeek's [Computer Use guide](https://api-docs.deepseek.com/guides/computer_use/) says 1214 and later support Computer Use, and that older models, including DeepSeek-V4.1-Flash-1017 and DeepSeek-V4-Pro, were not specifically trained for those tasks and are not recommended. The same page tells anyone off the first-party API to check that the provider serves DeepSeek-V4.1-Flash-1214 or later.
+
+[DeepSeek V4.1 Flash: Speeding Up the Agentic AI Era](/posts/deepseek-v4-1-flash-speeding-up-agentic-ai/) is the launch note for the Flash line. [Your Default Model Has a Shutdown Date](/posts/your-default-model-has-a-shutdown-date/) covers a slug that leaves on a published day. Here the slug stays in the request and the weights under it change. Treat the stable string as a pointer, and check it when you depend on a behavior that moved.
+
+<CtaRow />
+
+## What DeepSeek published on 14 December
+
+I read the changelog, the [pricing page](https://api-docs.deepseek.com/quick_start/pricing), the Computer Use guide, and the [Hugging Face model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) on 15 December 2026.
+
+The changelog says V4.1 Flash was jointly trained on NVIDIA and Ascend 950DT GPUs, and that 1214 is the latest of that line. It compares 1214 with 1017 and prints five scores for the new model. The [model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) prints the same 1214 column and adds a 1017 column. The changelog itself does not print the 1017 numbers. Both pages are DeepSeek's. I did not re-run the benches.
+
+| Benchmark | 1214, changelog and model card | 1017, model card only |
+| --- | --- | --- |
+| Terminal Bench 4.1 | 61.1 | 39.2 |
+| Terminal Bench Science 0.1 | 46.5 | 11.3 |
+| SWE-sweep | 13.1 | 4.9 |
+| OSWorld V2.1 | 83.3\* | 74.9\* |
+| THU-ResearchMath | 65.7 | 42.7 |
+
+The model card hyphenates the first two rows as Terminal-Bench. The note under the changelog says the coding-agent scores for 1214 were run with the Claude Code harness. The asterisk means the official offline subset of OSWorld V2.1: 82 tasks with no internet, so the model cannot look answers up. The model card applies that asterisk to both OSWorld cells, and it says unmarked OSWorld scores on the wider card come from other labs' reports. THU-ResearchMath is a private set of 65 research-level mathematics problems from Tsinghua University.
+
+DeepSeek also says total output length stays similar to the previous version, while parallel tool calls cut the number of waits for tool results and shorten end-to-end task time. That is a behavior change with the slug held still. An eval that counted tool round trips on 1017 is scoring a different policy if the slug now points at 1214.
+
+The weights are in that Hugging Face repo under the MIT license. A self-hosted copy can pin the 1214 files by the repository name. An API name can keep moving after the files are published.
+
+## The slug stayed, and so did the price
+
+The pricing page has a MODEL VERSION row. For `deepseek-flash` it reads DeepSeek-V4.1-Flash-1214. The footnote says to keep using `deepseek-flash`, that this name is now served by 1214, and that the calling method is unchanged. It also says the legacy names `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` are still accepted, the models those names belonged to are retired, and requests under those names are served by 1214 and billed at the Flash price.
+
+A string that looks dated can be an alias too. On this page, `deepseek-v4-flash` means 1214 at the Flash price.
+
+The same table, per million tokens, cache miss: peak input $0.30, peak output $1.20, off-peak half of that ($0.15 and $0.6). DeepSeek says that card did not move with the 14 December update. Peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC, Monday through Friday, excluding Chinese public holidays. Every other hour is off-peak, including weekends and Chinese public holidays in full.
+
+The [chat completion reference](https://api-docs.deepseek.com/api/create-chat-completion) shows an example response whose `model` field is `deepseek-flash`. It describes `system_fingerprint` as the backend configuration the model runs with. The page does not say the fingerprint identifies 1214, 1017, or any other dated checkpoint.
+
+On DeepSeek's own API, the version is a row on the pricing page. The example response still echoes the alias. Off that API, the Computer Use guide tells you to check the provider. The [Hacker News thread](https://news.ycombinator.com/item?id=50889013) for the release shows people making that distinction in public. One comment says a host was still on 1017. Another shows a call through OpenRouter whose slug contains `deepseek-v4.1-flash-1214`. Commenters put the date in the slug. The documented `model` field in the example is still `deepseek-flash`.
+
+![Three facts for one DeepSeek request on 15 December 2026. The slug deepseek-flash is unchanged, and the legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are still accepted and served by 1214. The pricing page MODEL VERSION row reads DeepSeek-V4.1-Flash-1214. Peak cache-miss price is $0.30 input and $1.20 output per million tokens, and off-peak is half. The example response model field is still deepseek-flash, and system_fingerprint is documented as backend configuration.](/posts/deepseek-flash-kept-the-name-check-the-version/01-slug-version-price.svg)
+
+## The strongest case against this post
+
+`deepseek-flash` is supposed to mean the latest Flash, at the price on the card. That is a feature.
+
+Most callers want the newest weights without a deploy. DeepSeek shipped 1017 the same way on 17 October 2026: the calling method and the price stayed put, and `deepseek-flash` meant the new model. A team that bumped a date code on every Flash update would split prefix caches keyed by model name, and it would split eval history across strings that no longer match what production sends. The 14 December footnote routes the old names to 1214. A frozen 1017 name is absent from that page. Providers rarely promise that a model string is a pinned checkpoint, and DeepSeek's first-party API is explicit that this one moves.
+
+Checking costs time. Someone reads the changelog, sends a probe, and writes down the date. For a caller whose requirement is current Flash at this budget, a weekly audit is overhead, and skipping it matches the product they bought.
+
+The cost shows up where you depend on a behavior that moved. Computer Use is the case DeepSeek documents. 1214 and later are the models they tell you to use. 1017 is on the list they do not recommend. If an agent grants desktop control to whatever a gateway currently binds to a Flash slug, and that binding is still 1017, the loop is running a model the vendor says was not trained for the task. Parallel tool calls are the other change they describe: similar output length, fewer waits. A trace you scored on 1017 can keep its old name in the dashboard while the policy under it has changed.
+
+[The Real Cost of Switching Models in Production](/posts/the-real-cost-of-switching-models/) is the checklist for when you change the string on purpose. Context, prompts, and evals stay where they were. When the string stays and the weights move, that same set goes stale with no diff to review.
+
+Keep the stable slug where the requirement is latest Flash at the published price. Record a version, or a dated behavior check, where the requirement is Computer Use, a published score, or a measured tool pattern.
+
+<PostLink href="/posts/your-default-model-has-a-shutdown-date/">What do you watch when the slug is the thing with a shutdown date?</PostLink>
+
+## What the public catalog shows
+
+I read [Model Plaza](https://vectoree.ai/product/model-plaza) on 15 December 2026. The public catalog lists `deepseek/deepseek-v4.1-flash` at $0.18 input and $0.72 output per million tokens at peak. Those rows also show $0.30 and $1.20 as the comparison amounts, which match DeepSeek's peak cache-miss rates. The description reads: "DeepSeek-V4.1-Flash is a multimodal MoE model that natively handles images and text, with a 1M-token context, built for reasoning, coding, and agentic work." `releasedAt` on that entry is 17 October 2026.
+
+The same page's model data includes `deepseek/deepseek-v4-flash-latest`. Its description starts: "DeepSeek-V4-Flash Latest points to the latest DeepSeek-V4-Flash release." The entry then calls it a fast MoE model with a 1M-token context for coding, reasoning, and agentic work. It names no date code, so this post assigns neither 1214 nor 1017 to that slug. The public price on that row is a different card, $0.066 input and $0.66 output per million tokens on a flat window, with `releasedAt` of 1 August 2026. Keep the two rows separate on price alone. The price still does not name a checkpoint.
+
+I searched the public page for "1214" and for "1017". Neither string is there.
+
+17 October 2026 is the day DeepSeek published the 1017 update. A `releasedAt` value records when the listing was marked. The checkpoint that answered the last request is a separate fact, and the public page does not carry it. Public data does not show whether `deepseek/deepseek-v4.1-flash` currently serves 1214 or 1017. Anyone calling the slug can run the check below, and so can the Vectoree team. This post leaves the checkpoint unnamed.
+
+A gateway can make that check easier or harder, depending on what it prints next to the slug.
+
+## Run the check on one project key
+
+The [Model Gateway docs](https://docs.vectoree.ai/models) give you one project key and one OpenAI-compatible base URL, `https://vectoree.ai/api/v1`. Calling another model means changing the model name. Model Plaza says the same thing on the sample client: change the highlighted line. The docs page says the console Model Plaza lists every model with its price, provider, and status, and then: "用 Playground 把同一提示词并排打到多个模型上。" Send the same prompt to several models side by side in the Playground.
+
+`vectoree/auto` is the default route. The [FAQ](https://docs.vectoree.ai/faq) says it routes to a cheap or available catalog model, and that a chat completion with `model` omitted uses it. The [models page](https://docs.vectoree.ai/models) says omitting the model, or sending `vectoree/auto`, routes by cost and availability. That default can move between catalog slugs as prices and availability change. A named slug such as `deepseek/deepseek-v4.1-flash` can still move between upstream checkpoints while the string in your client stays put.
+
+[Organization > Usage](https://docs.vectoree.ai/billing) shows every call with the model, the token count, and the cost. Read that row for the model name the console recorded, including on calls you sent as `vectoree/auto`. The docs call that field the model. They do not call it an upstream checkpoint. [Changelog 1.0.7](https://docs.vectoree.ai/changelog), 8 December 2026, adds per-call model bills and per-model usage exports under Organization, then Billing, including PDF statements and a billing-period preset. Export the row. Write the date on it yourself.
+
+The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says the response `id` is a Vectoree request id, and that this id is separate from the upstream generation id. Usage in that response is Vectoree's meter. The page says upstream cost and provider routing fields are omitted. The [list models reference](https://docs.vectoree.ai/api-reference/gateway/list-models) documents `id`, `created`, a canonical slug, and pricing built from sell rates, and it says upstream channel ids are never exposed. Neither page documents a field for the upstream model version. The checkpoint name has to come from the provider, or from a behavior check you date yourself.
+
+The probe below is hypothetical. I did not send it, and this post has no score for it.
+
+```text
+The browser is open on a blank page.
+Reply with exactly three actions.
+Each action is one of: click, type, scroll.
+For each action, name the screen fact it needs.
+```
+
+Run that text in the Playground against `deepseek/deepseek-v4.1-flash`. If you also hold a DeepSeek API key, send the same text to `deepseek-flash` the same day and keep both transcripts with the date. Compare the shape with behavior you have already seen on 1214 and on 1017. DeepSeek says 1214 was trained for computer use and that 1017 is not the model they recommend for it. A plausible action list is a clue. The checkpoint name still has to come from the provider. A Playground reply also will not show the parallel tool-call waits in the changelog, because those waits need a harness that executes tools.
+
+Then open Usage, or the 1.0.7 per-model export, and keep four fields: the date, the slug, the token count, and the cost. If the two transcripts diverge, ask which checkpoint each slug served that day. If they match, write down that they matched on that date, and run the probe again the next time the changelog moves.
+
+If you already call the gateway from code, the client in [Call Models Through the Vectoree Gateway](/posts/call-models-through-vectoree-gateway/) stays as it is. The key stays in the environment. The line that changes is the model:
+
+```python
+resp = client.chat.completions.create(
+    model="deepseek/deepseek-v4.1-flash",
+    messages=[{"role": "user", "content": probe}],
+)
+```
+
+`probe` is the text above. Store the Vectoree request id, the slug you sent, and the usage the gateway metered. Add the date in your own log. The documented payload has no field for the checkpoint, so the log line is where the date goes.
+
+![A four-step check. Playground sends one prompt to deepseek/deepseek-v4.1-flash. Compare the reply with behavior you already know, marked hypothetical, with no score. Organization Usage and the 1.0.7 export record the date, the slug, the token count, and the cost. The documented response id is a Vectoree request id, and the docs do not include an upstream version field.](/posts/deepseek-flash-kept-the-name-check-the-version/02-log-the-check.svg)
+
+<PostLink href="/posts/call-models-through-vectoree-gateway/">How do you point one project key at the gateway?</PostLink>
+
+## Which version did the slug serve on the day you scored it?
+
+Keep `deepseek-flash` where you want the latest Flash at the published price. Check the version where Computer Use, a frozen eval, or a measured tool pattern is the product. On Vectoree, the public catalog gives you the slug, the peak price, the description, and a release date. It does not give you 1214 or 1017. Playground plus the usage export is the check the docs support. The field the schema leaves out is the upstream version.
+
+Which version does your gateway slug serve today, and where did you read it? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway, Playground, and billing notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />

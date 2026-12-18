@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080" role="img" font-family="Inter, Liberation Sans, Arial, sans-serif">
+  <title>Log a dated check of the Flash slug</title>
+  <desc>Four-step check. Playground sends one prompt to deepseek/deepseek-v4.1-flash. Compare the reply with known behavior. The comparison is hypothetical and has no score. Organization Usage and the 1.0.7 export store the date, slug, token count, and cost. The documented response id is a Vectoree request id. The docs do not include an upstream version field.</desc>
+  <rect width="1600" height="1080" fill="#F6F3EA"/>
+
+  <text x="64" y="72" fill="#29755C" font-size="24" font-weight="800" letter-spacing="2.6">A CHECK YOU CAN LOG</text>
+  <text x="64" y="128" fill="#172522" font-size="36" font-weight="800">Same prompt. Dated row. No version field.</text>
+
+  <rect x="64" y="180" width="700" height="340" rx="24" fill="#29755C"/>
+  <text x="100" y="236" fill="#D7EBE2" font-size="22" font-weight="700" letter-spacing="2">1  PLAYGROUND</text>
+  <text x="100" y="310" fill="#F6F3EA" font-size="32" font-weight="800">One prompt, one slug</text>
+  <text x="100" y="368" fill="#F6F3EA" font-size="26" font-weight="600">deepseek/deepseek-v4.1-flash</text>
+  <text x="100" y="430" fill="#D7EBE2" font-size="22" font-weight="600">Same text on deepseek-flash</text>
+  <text x="100" y="468" fill="#D7EBE2" font-size="22" font-weight="600">if you hold a DeepSeek key</text>
+
+  <rect x="836" y="180" width="700" height="340" rx="24" fill="#F3E6D4" stroke="#BE7835" stroke-width="6"/>
+  <text x="872" y="236" fill="#8A5A28" font-size="22" font-weight="700" letter-spacing="2">2  COMPARE</text>
+  <text x="872" y="310" fill="#172522" font-size="32" font-weight="800">Behavior you know</text>
+  <text x="872" y="372" fill="#172522" font-size="26" font-weight="600">Hypothetical. No score.</text>
+  <text x="872" y="440" fill="#5C5348" font-size="22" font-weight="600">A matching reply is a clue.</text>
+  <text x="872" y="478" fill="#5C5348" font-size="22" font-weight="600">The provider names the checkpoint.</text>
+
+  <rect x="64" y="556" width="700" height="340" rx="24" fill="#172522"/>
+  <text x="100" y="612" fill="#7DCFB0" font-size="22" font-weight="700" letter-spacing="2">3  USAGE EXPORT</text>
+  <text x="100" y="686" fill="#F6F3EA" font-size="32" font-weight="800">Write the date yourself</text>
+  <text x="100" y="750" fill="#F6F3EA" font-size="26" font-weight="600">slug, tokens, cost</text>
+  <text x="100" y="810" fill="#D5E4DC" font-size="22" font-weight="600">Organization, then Usage</text>
+  <text x="100" y="848" fill="#D5E4DC" font-size="22" font-weight="600">1.0.7 per-model export</text>
+
+  <rect x="836" y="556" width="700" height="340" rx="24" fill="#BE7835"/>
+  <text x="872" y="612" fill="#F3E6D4" font-size="22" font-weight="700" letter-spacing="2">4  WHAT IS MISSING</text>
+  <text x="872" y="690" fill="#F6F3EA" font-size="32" font-weight="800">No version field</text>
+  <text x="872" y="752" fill="#F6F3EA" font-size="26" font-weight="600">Response id is a Vectoree</text>
+  <text x="872" y="796" fill="#F6F3EA" font-size="26" font-weight="600">request id</text>
+  <text x="872" y="858" fill="#F3E6D4" font-size="22" font-weight="600">Ask the provider which checkpoint.</text>
+
+  <text x="64" y="980" fill="#172522" font-size="24" font-weight="700">Repeat the probe the next time the changelog moves.</text>
+</svg>

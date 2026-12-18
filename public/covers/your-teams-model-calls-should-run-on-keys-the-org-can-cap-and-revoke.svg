@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>329 provider keys. Keys the org can stop.</title>
+  <desc>Cover. PostHog's 11 December 2026 write-up says an attacker took 329 third-party AI provider keys sent in plain text. A personal provider key has no org cap. An employee key can be capped, limited by model, rotated, and switched off.</desc>
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.15" fill="#d8ff00"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#101010"/>
+  <polygon points="1180,0 1600,0 1600,300" fill="url(#dots)"/>
+  <rect x="0" y="0" width="18" height="900" fill="#d8ff00"/>
+
+  <text x="80" y="86" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="3">CHALLENGE</text>
+  <text x="1520" y="86" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="end">POSTHOG, 11 DEC 2026</text>
+
+  <text x="80" y="200" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="68" font-weight="700">329 keys, plain text.</text>
+  <text x="80" y="284" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="68" font-weight="700">Issue keys you can stop.</text>
+  <text x="80" y="348" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="500">Team model calls can run on a key the organization can cap and switch off.</text>
+
+  <rect x="80" y="400" width="680" height="340" fill="#2a2a2a"/>
+  <rect x="80" y="400" width="16" height="340" fill="#6a6a62"/>
+  <text x="128" y="458" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">PERSONAL PROVIDER KEY</text>
+  <text x="128" y="530" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">In the tool, the prompt, or SQL</text>
+  <text x="128" y="592" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">Bill stays on that account</text>
+  <text x="128" y="654" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">No seat switch in the org console</text>
+
+  <rect x="840" y="400" width="680" height="340" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
+  <text x="888" y="458" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">EMPLOYEE KEY ek-ve-v1-</text>
+  <text x="888" y="530" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">Monthly and daily cap, then 429</text>
+  <text x="888" y="592" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">Model allowlist on the seat</text>
+  <text x="888" y="654" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700">Seat off stops the key now</text>
+
+  <text x="80" y="820" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500">Google 250, OpenAI 26, Anthropic 25, Groq 13, OpenRouter 12, xAI 3.</text>
+</svg>

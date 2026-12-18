@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Personal provider key and employee key</title>
+  <desc>Left: a personal provider key in a coding tool, a prompt, or a query, billed to that provider account, with no organization cap and no seat switch. Right: a Vectoree employee key, ek-ve-v1-, drawing spend from the organization wallet, with a monthly and daily cap that returns 429, a model allowlist, rotation that stops the old key with 401, and an Active switch that stops the key right away. The Seats list shows spend this month and today. An employee key does not revoke a provider key already stored in a third-party trace.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="70" y="72" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">SAME CODING TOOL, TWO KEYS</text>
+  <text x="70" y="132" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="700">Who can cap this key, and who can switch it off?</text>
+
+  <rect x="70" y="180" width="700" height="560" fill="#2a2a2a"/>
+  <rect x="70" y="180" width="700" height="72" fill="#3a3a3a"/>
+  <text x="98" y="226" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700">PERSONAL PROVIDER KEY</text>
+  <text x="98" y="310" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Lives in the tool, a prompt, or SQL</text>
+  <text x="98" y="390" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Calls models on that account</text>
+  <text x="98" y="436" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="500">The owner's bill, PostHog's motive line</text>
+  <text x="98" y="516" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">No org cap, no allowlist</text>
+  <text x="98" y="596" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Directory offboarding does not rotate it</text>
+  <text x="98" y="680" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="500">Replace it at the provider if it leaked</text>
+
+  <rect x="830" y="180" width="700" height="560" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
+  <rect x="830" y="180" width="700" height="72" fill="#d8ff00"/>
+  <text x="858" y="226" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700">EMPLOYEE KEY  ek-ve-v1-</text>
+  <text x="858" y="310" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">One person, org wallet</text>
+  <text x="858" y="390" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Monthly cap and daily cap</text>
+  <text x="858" y="436" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="500">Hitting a cap returns 429</text>
+  <text x="858" y="516" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Model allowlist, or 403</text>
+  <text x="858" y="596" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Rotate: old key dies, tool gets 401</text>
+  <text x="858" y="676" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Seat off stops the key right away</text>
+
+  <text x="70" y="800" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="500">Seats list: spend per person this month and today. Audit Log: who changed settings or seats.</text>
+  <text x="70" y="848" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500">An employee key does not revoke a provider key already stored in a third-party trace.</text>
+</svg>

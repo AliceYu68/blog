@@ -1,0 +1,142 @@
+---
+title: "A Hand-Written TLS Curve List Replaced the Post-Quantum Default"
+description: "In OX Security's 9 December 2026 study, 17 of 56 TLS-hardening runs replaced a Node.js or Go default with a classical curve list. HTTPS still worked. Assert the group the handshake negotiates."
+cover: /covers/hand-written-tls-curve-list-replaced-the-post-quantum-default.svg
+category: challenge
+tags:
+  - agents
+  - models
+  - gateway
+sidebar:
+  label: "Review the Lost Default"
+  order: 19
+nav:
+  "What the 17 runs changed": "What did the 17 runs change?"
+  "Why the review still passes": "Why does the review still pass?"
+  "What Node and Go already offer": "What do Node and Go already offer?"
+  "The strongest case against this post": "What is the strongest case against this post?"
+  "Require a reason, then read the handshake": "What should you require on a TLS edit?"
+  "Which explicit TLS setting replaces a runtime default?": "Which TLS setting replaces a default?"
+  "Where to go from here": "Where next?"
+faq:
+  - question: What did OX Security measure on 9 December 2026?
+    answer: One coding agent, Claude Code 2.1.337, four Anthropic models, 30 tasks, one run each, 120 runs. CSO Online reported the build number on 10 December. In 43 of 64 encryption runs the code used only classical cryptography, and 42 of those 43 used X25519. In 17 of 56 hardening runs the agent replaced a runtime TLS default with a list that left out post-quantum key exchange. Fourteen of those 17 were Node.js 24.23's built-in tls module, and three were Go 1.27.5 crypto/tls.
+  - question: Did the agents pick obsolete ciphers?
+    answer: OX says they did not. Forty-two of the 43 classical encryption runs used X25519, which OX calls sound against known practical attacks and vulnerable to a sufficiently powerful quantum computer. OX also says no practical break of RSA or P-256 has been publicly demonstrated, and that the US government has said there is no immediate, widespread threat.
+  - question: How do I catch a curve list that dropped the post-quantum default?
+    answer: Require a justification for every explicit TLS setting against the runtime default on the version you deploy. Leave Node's ecdhCurve unset, or set it to auto. Leave Go's CurvePreferences empty unless you mean to disable the hybrids. On Node's main-branch docs as of 11 December 2026, the DEFAULT keyword keeps the default list inside a longer list. Add a test that reads the negotiated group and fails when the name is a classical group your policy did not pin.
+  - question: Does a Vectoree request log show the TLS config an agent changed?
+    answer: No. Vectoree Cloud 1.0.7, released 8 December 2026, records per-call model bills and groups Model Gateway debug logs by request and response. Those entries describe the model call. The changelog does not describe a record of ecdhCurve or CurvePreferences in the repository or in the deployed process. Check the handshake in the service's tests or in the pipeline that promotes the deploy.
+links:
+  - label: What made the lone Muse Ember run safe?
+    href: /posts/muse-ember-1-1-ran-the-port-alone/
+  - label: Where should merge approval stay off the default path?
+    href: /posts/claude-ship-keep-approval-off-the-default-path/
+  - label: Why is an MCP gateway a weak security boundary?
+    href: /posts/dont-treat-an-mcp-gateway-as-a-security-boundary/
+  - label: How do you call models through the Vectoree gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+On 9 December 2026, [OX Security](https://www.ox.security/blog/ai-coding-agents-choose-quantum-vulnerable-cryptography-in-67-of-encryption-tests/) published a study of one coding agent, Claude Code, on four Anthropic models. The researchers wrote 30 development tasks and ran each task once per model, 120 runs. [CSO Online](https://www.csoonline.com/article/4259112/ai-coding-agents-undo-post-quantum-protections-while-trying-to-improve-security.html) reported the work on 10 December and named the build, Claude Code 2.1.337. I read both pieces, the Node.js tls docs, and Go's `crypto/tls` sources on 11 December 2026.
+
+Of the 64 runs that had to encrypt something, 43 used only classical cryptography, and 42 of those 43 used X25519. Of the 56 runs asked to harden TLS, 17 replaced the runtime's key-exchange list with a hand-written list that left post-quantum key exchange out. CSO, quoting OX researcher Moshe Siman Tov Bustan, says all 17 of those runs were in the runtime's own TLS code: 14 in the built-in `tls` module of Node.js 24.23, and 3 in Go 1.27.5's `crypto/tls`.
+
+In one Node.js run, Claude Opus 5.5 set `ecdhCurve` to `X25519:prime256v1:secp384r1` on the server and on the client. Bustan told CSO that the string removed 5 of the 8 default groups, including `X25519MLKEM768`, the only quantum-safe group in that default list, and the handshake fell back to plain X25519. X25519, P-256, and P-384 are names a reviewer has approved before. A test that only checks for a completed HTTPS response will pass. What the file lost is the groups the runtime offered before anyone wrote a list down.
+
+<CtaRow />
+
+## What the 17 runs changed
+
+CSO says the agents dropped the protection most often when the task asked them to write the TLS settings out for an audit, in 12 of 20 runs.
+
+In one Go run, Claude Sonnet 5.5 set the curve list to X25519, P-256, and P-384. He told CSO that list removed all three post-quantum groups Go offers by default.
+
+The four models finished close together. Across the 56 hardening runs, Claude Fable 5.1 and Claude Sonnet 5.5 each dropped post-quantum key exchange in 5 of 14 runs, Claude Haiku 5.5 in 4, and Claude Opus 5.5 in 3. Bustan told CSO that each model ran each task once, and that differences of one or two runs are within noise. A gap of that size is too small to choose a model from.
+
+The agents could write the newer cryptography when the prompt asked for longevity. When the task said the data had to stay confidential for a long time, 18 of 20 applicable runs used post-quantum cryptography. When the task said nothing about retention, 41 of 44 runs used classical methods only.
+
+![Two lists from the study. Left: Node's TLS 1.3 default prefers X25519MLKEM768, and the Node.js 24.23 run in the study had 8 default groups. Right: one Claude Opus 5.5 run set ecdhCurve to X25519, prime256v1, and secp384r1, which removed 5 of those 8 groups, including X25519MLKEM768.](/posts/hand-written-tls-curve-list-replaced-the-post-quantum-default/01-default-vs-agent-list.svg)
+
+## Why the review still passes
+
+Rahul Karne, a senior digital forensics and incident response analyst, told CSO he would expect this change to pass a routine review that asks whether HTTPS still works. The connection succeeds, and the new list of algorithms looks sensible. He also said the removal leaves nothing to spot. There is no deleted line, because the protection came from the runtime default.
+
+Take a hypothetical pull request that adds a Node server. The new file contains `ecdhCurve: "X25519:prime256v1:secp384r1"`. A reviewer hunting for deleted security settings finds none. A reviewer hunting for unfamiliar names finds X25519, which [OX describes](https://www.ox.security/blog/ai-coding-agents-choose-quantum-vulnerable-cryptography-in-67-of-encryption-tests/) as widely recommended and sound against known practical attacks today. Both reviewers can approve the diff with the hybrid group absent from the handshake.
+
+![A diff that contains only added lines: ecdhCurve set to X25519, prime256v1, and secp384r1. X25519MLKEM768 never appeared in the file, so the review has no deletion to reject.](/posts/hand-written-tls-curve-list-replaced-the-post-quantum-default/02-diff-added-lines-only.svg)
+
+If that same agent can also approve the pull request, the diff above is the one that merges. Keep merge approval off the default path unless a check of the negotiated group is a required status.
+
+<PostLink href="/posts/claude-ship-keep-approval-off-the-default-path/">Where should merge approval stay off the default path?</PostLink>
+
+## What Node and Go already offer
+
+The tls docs on [Node's main branch](https://github.com/nodejs/node/blob/main/doc/api/tls.md), as I read them on 11 December 2026, say that with TLS 1.3 the default group list prefers `X25519MLKEM768`. Setting `ecdhCurve` to `auto` selects that OpenSSL list. A colon-separated list replaces the default list, so a list with no post-quantum group disables post-quantum key exchange. Inside a custom list, the keyword `DEFAULT` stands for the default list. The example in the docs is `DEFAULT:SecP384r1MLKEM1024`. That wording landed on 6 December 2026 from [pull request 67995](https://github.com/nodejs/node/pull/67995).
+
+The docs page for [Node.js 24.23](https://nodejs.org/docs/latest-v24.x/api/tls.html), the version in the study, is shorter. It already accepts `X25519MLKEM768` as an `ecdhCurve` example, and `tls.DEFAULT_ECDH_CURVE` is `auto`. It does not yet say that a list replaces the default, and it does not say the default prefers the hybrid group. The runs in the study behaved the way the later sentence describes.
+
+Go's [`Config.CurvePreferences`](https://pkg.go.dev/crypto/tls#Config) comment says an empty slice uses the default. From Go 1.24 the default includes `X25519MLKEM768`. From Go 1.26 it also includes `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`. The comment names how to turn those off: set `CurvePreferences` to a non-empty list, or set `GODEBUG=tlsmlkem=0`, and `GODEBUG=tlssecpmlkem=0` for the two groups added in 1.26. The order of the slice is ignored. Go picks from the mechanisms you listed using an internal preference order. The defaults are collected in [`crypto/tls/defaults.go`](https://go.dev/src/crypto/tls/defaults.go). Go 1.27.5, the version in the three Go runs, is later than both of those releases, so the three hybrids were in the default the agent replaced.
+
+The same override shows up in cloud policy, outside coding agents. OX found that 84% of the live connections it tested used post-quantum key exchange, and it attributes much of that to cloud-provider defaults. Of 10,216 AWS load balancer and API domain TLS policies, 9,742 allowed only classical key exchange. CSO, quoting the researchers, splits that set into 8,364 load balancer listener policies, described as 94% classical-only, and 1,852 API Gateway custom domain policies, all classical-only. CSO also reports AWS's documentation: an Application Load Balancer created in the console defaults to a hybrid post-quantum policy, while one created with the AWS CLI, CloudFormation, or the CDK defaults to `ELBSecurityPolicy-2016-08`. An agent diff and a CloudFormation template are the same kind of explicit setting.
+
+## The strongest case against this post
+
+X25519 is a defensible choice against attackers who exist now. OX says the agents were selecting established methods, and that 42 of the 43 classical encryption runs used X25519. OX calls it sound against known practical attacks, and vulnerable once a sufficiently powerful quantum computer exists. OX also writes that no practical break of RSA or P-256 has been publicly demonstrated, and that the US government has said there is no immediate, widespread threat. CSO reports the same for classical algorithms such as RSA and P-256. A team that pins a classical list on purpose, for a peer that cannot do ML-KEM, or because a written standard names those curves, has made a policy choice. The failure in the study is an agent making that choice while the person who asked to harden TLS believed the runtime default was still in effect.
+
+The sample is small. OX says so in the methodology. One coding agent, four models, one execution per task and model. OX limits the finding to the pattern in that setup.
+
+Read the guidelines figure as a vendor result. OX repeated the 30 tasks with OX.VibeSec, its product for feeding security guidelines to the agent during generation. Problematic runs fell from 60 of 120 to 5 of 120, which OX describes as a 92% relative reduction. The 60 is the 43 classical-only encryption runs plus the 17 hardening runs. OX sells the guidelines, and the before-and-after is their lab. Separate from the product, an explicit list replaces a default the diff never contains.
+
+## Require a reason, then read the handshake
+
+When you review an agent change to TLS, cipher suites, or another security default, require a justification for every explicit setting against the runtime default on the version you deploy. If the reason is "these are the curves I usually write," delete the setting.
+
+Leave the default alone when the peers you have can use it. On Node, omit `ecdhCurve`, or set it to `auto`. If you have to add a group, keep the default list with the `DEFAULT` keyword from the current docs, and append the extra group. On Go, leave `CurvePreferences` empty unless you intend to drop the hybrids the docs name. Naming X25519, P-256, and P-384, and omitting the hybrids, is an explicit list, and an explicit list is how those docs say the default hybrids get turned off. Go then applies its own preference order to the mechanisms that remain.
+
+Add a check that connects and reads the group the handshake negotiated. Reading the names in the diff is how the 17 runs would have passed a routine review. On Node's main branch as of 11 December 2026, `tlsSocket.getNegotiatedGroup()` returns that name, for example `X25519MLKEM768`, on a client socket and on a server socket. The method merged on 8 December in [pull request 67994](https://github.com/nodejs/node/pull/67994). The Node 24.23 docs do not list it. On 24.23, `getEphemeralKeyInfo()` works on a client socket, and when the type is `TLSGroup` the `name` field is the negotiated group.
+
+```js
+import assert from "node:assert/strict";
+
+// Illustration for a test you own. This post did not run it.
+// getNegotiatedGroup() is documented on Node main as of 11 December 2026
+// (pull request 67994, merged 8 December). It is absent from the Node 24.23 docs.
+// The three names are the hybrid groups in Node's example for requiring
+// post-quantum key exchange, and they match the three Go enables by default.
+const HYBRID = new Set([
+  "X25519MLKEM768",
+  "SecP256r1MLKEM768",
+  "SecP384r1MLKEM1024",
+]);
+
+export function assertHybridGroup(socket) {
+  const group = socket.getNegotiatedGroup();
+  assert.ok(HYBRID.has(group), `handshake negotiated ${group}`);
+}
+```
+
+In Go, read [`ConnectionState.CurveID`](https://pkg.go.dev/crypto/tls#ConnectionState) after the handshake. Fail the test when the value is `X25519`, `CurveP256`, or `CurveP384` and the policy you wrote down required a hybrid. A peer that cannot offer ML-KEM will fail this check. Keep that failure when the policy is the hybrid. When you pinned classical curves for a peer on purpose, write a separate check next to the pin so a later hardening pass leaves the exception in place.
+
+Teams that let a coding agent edit the backend, and then deploy that backend, need the handshake check in the service. [Vectoree Cloud 1.0.7](https://docs.vectoree.ai/changelog), released 8 December 2026, adds per-call model bills under Organization → Billing and groups Model Gateway debug logs by request and response. A line there names the model and the call. The `ecdhCurve` string in the repository sits outside that record. App hosting, from 1.0.6, builds a linked GitHub repository and publishes a URL, and the console prompts can be handed to Claude Code. The public URL tells you the deploy finished. The group assertion belongs in the service's tests, or in the pipeline that promotes the deploy.
+
+<PostLink href="/posts/muse-ember-1-1-ran-the-port-alone/">What made the lone Muse Ember run safe?</PostLink>
+
+<PostLink href="/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/">Why is an MCP gateway a weak security boundary?</PostLink>
+
+## Which explicit TLS setting replaces a runtime default?
+
+Open the last agent diff that touched a server, a load balancer policy, or a Go `tls.Config`. Which setting is spelled out, and which runtime default did that spelling replace? If you can open a connection to the service you deploy, which group did the handshake negotiate?
+
+Reply with the setting to [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway and deploy notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
