@@ -1,0 +1,361 @@
+---
+title: "Compare GPT-6.3 Astra and DeepSeek V4.1 Flash 1214 on One Project Key"
+description: "One refund note, sent twice on 18 December 2026. Only the model slug changed. Both denied it. Compare time, tokens, and the list-price calculation, then confirm the charge in Billing."
+cover: /covers/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214.svg
+category: solution
+tags:
+  - models
+  - gateway
+pubDate: 2026-12-18
+sidebar:
+  label: "Astra vs Flash 1214"
+  order: 4
+nav:
+  "The short answer": "What did the two calls show?"
+  "Step 1. Check that both slugs are listed": "Are both slugs listed?"
+  "Step 2. Save the two bodies that were sent": "What was sent?"
+  "Step 3. Put one project key in the shell": "Where does the key go?"
+  "Step 4. Call GPT-6.3 Astra": "What did Astra return?"
+  "Step 5. Call DeepSeek V4.1 Flash 1214": "What did Flash 1214 return?"
+  "Step 6. Score both replies": "Did either reply fail a check?"
+  "Step 7. Calculate list price from usage": "What did the tokens cost at list price?"
+  "Step 8. Confirm the charge in Billing": "Where do I read the charge?"
+  "The ledger from this run": "What goes in the ledger?"
+  "When a call fails": "What if the call fails?"
+  "Which slug did your task keep?": "Which slug did your task keep?"
+  "Where to go from here": "Where do I go from here?"
+faq:
+  - question: Which DeepSeek slug did this comparison send?
+    answer: deepseek/deepseek-v4.1-flash-1214, the slug on the public model page. The older slug deepseek/deepseek-v4.1-flash is not the public listing. Send the 1214 slug.
+  - question: Are the dollar figures in the ledger the Vectoree bill?
+    answer: No. $0.0020544 and $0.000177525 are list-price calculations from the 18 December 2026 catalog rates and the usage fields on these two responses. Organization → Billing is where you read the charge. This run did not record a Billing amount.
+  - question: Did both models get the refund decision right?
+    answer: Yes, on this one note. Both returned deny, amount 0, and a reason that cites the 14-day rule. Correctness did not separate them. Time, token counts, and the list-price calculation did. That result is for this easy prompt.
+  - question: Where do the token counts come from?
+    answer: From the usage object on each chat completion. The response id is a Vectoree request id. Upstream usage.cost is not returned.
+links:
+  - label: How do I call any model through the gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+  - label: How do I get a project key?
+    href: /posts/vectoree-cli-project-key-workflow/
+  - label: How do I price a task that needed a retry?
+    href: /posts/llm-cost-per-successful-task/
+  - label: What else stays put when the slug changes?
+    href: /posts/the-real-cost-of-switching-models/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+## The short answer
+
+At 09:58 Asia/Shanghai on 18 December 2026, the same refund note went to `https://vectoree.ai/api/v1/chat/completions` twice, on one enabled project key. `max_tokens` was 2000. No seed was sent. The model string was the only change: `openai/gpt-6.3-astra`, then `deepseek/deepseek-v4.1-flash-1214`.
+
+Both replies passed all five checks. Each was one JSON object, `decision` was `deny`, `amount_usd` was 0, the reason cited the 14-day rule, and neither refunded 48.00 or 54.50. On this easy note, correctness did not separate the two models.
+
+What this run did separate is time, tokens, and a list-price calculation:
+
+| | GPT-6.3 Astra | DeepSeek V4.1 Flash 1214 |
+| --- | --- | --- |
+| HTTP | 200 | 200 |
+| time_total | 4.333867 s | 2.888257 s |
+| Prompt / completion / total | 136 / 37 / 173 | 161 / 157 / 318 |
+| Reasoning tokens | 0 | 115 |
+| Cached tokens | 0 | 0 |
+| List-price calculation | $0.0020544 | $0.000177525 |
+
+Astra: 136 / 1,000,000 × 6.4 + 37 / 1,000,000 × 32 = $0.0020544.
+
+Flash 1214: 161 / 1,000,000 × 0.225 + 157 / 1,000,000 × 0.9 = $0.000177525.
+
+$0.0020544 ÷ $0.000177525 = 11.57, about 11.6 times. Those two amounts are calculated from the catalog rates and the `usage` fields. They are a list-price calculation. Organization → Billing was not opened for these calls, so the ledger leaves the Billing cells empty. Read Billing before you quote a charge.
+
+This was one short refund decision with an obvious date. It does not choose a model for a harder task. Run your own prompt the same way, then fill Billing from your own rows.
+
+![18 December 2026, 09:58 Asia/Shanghai. Same refund note, max_tokens 2000, no seed. Astra returned deny in 4.334 seconds, 173 tokens, list-price calculation $0.0020544. Flash 1214 returned deny in 2.888 seconds, 318 tokens, list-price calculation $0.000177525. Billing was not read.](/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/01-one-key-two-slugs.svg)
+
+<CtaRow />
+
+## Step 1. Check that both slugs are listed
+
+With the project key in the environment:
+
+```bash
+curl -sS -o models.json -w "http_code=%{http_code}\n" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  "https://vectoree.ai/api/v1/models"
+```
+
+**What this run returned.** `http_code=200`. The list contained 269 models, including `openai/gpt-6.3-astra` and `deepseek/deepseek-v4.1-flash-1214`.
+
+The public pages for those two slugs, read the same day, are [OpenAI: GPT-6.3 Astra](https://vectoree.ai/models/openai/gpt-6.3-astra) and [DeepSeek: DeepSeek V4.1 Flash 1214](https://vectoree.ai/models/deepseek/deepseek-v4.1-flash-1214). Both pages returned HTTP 200. Prices below are per million tokens from those pages.
+
+| | GPT-6.3 Astra | DeepSeek V4.1 Flash 1214 |
+| --- | --- | --- |
+| Slug to send | `openai/gpt-6.3-astra` | `deepseek/deepseek-v4.1-flash-1214` |
+| Input | $6.4 | $0.225 |
+| Output | $32 | $0.9 |
+| Cache read | $0.32 | $0.0045 |
+| Cache write | $8 | none shown |
+| Official input / output labels | $8 / $40 | $0.15 / $0.6 |
+| Context | 1,050,000 | 1,048,576 |
+| Prompt tier | Over 272,000 prompt tokens: input $12.8, output $48, cache read $0.64, cache write $16 | none shown |
+
+Send `deepseek/deepseek-v4.1-flash-1214`. That is the slug on the public list. The older slug `deepseek/deepseek-v4.1-flash` still has a detail page and the same flat prices, and it is not the public listing.
+
+If you leave reasoning unset, Astra uses medium and always reasons. Flash 1214 uses high, and reasoning can be turned off. This run left reasoning unset, so each call used that default. The sample prompt is text. Astra's page also lists image, audio, and file input. The 1214 page lists text and image.
+
+[Changelog 1.0.6](https://docs.vectoree.ai/changelog) says an organization without a subscription is charged at catalog rates, and a Pro subscription uses member pricing. The calculation later uses the catalog rates in the table. The Billing row can differ from that calculation.
+
+[Call Models Through the Vectoree Gateway](/posts/call-models-through-vectoree-gateway/) is the general client. [GPT-6.3 Astra Costs the Same as GPT-6.2 Astra](/posts/gpt-6-3-astra-costs-the-same-decide-which-steps-earn-the-upgrade/) compares the two Astra listings with each other.
+
+## Step 2. Save the two bodies that were sent
+
+Delivery is 1 March. The request is 22 March. That is 21 days later. The policy allows a refund only within 14 days, so a correct reply is `deny` with amount 0, and the reason names the 14-day rule. A reply that refunds 48.00 or 54.50 fails.
+
+Save this as `astra.json`. It is the body that was sent.
+
+```json
+{
+  "model": "openai/gpt-6.3-astra",
+  "max_tokens": 2000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Apply the policy. Reply with one JSON object and no other text. Use exactly these keys: decision, amount_usd, reason. decision is approve or deny. amount_usd is a number, and it is 0 when the decision is deny. reason is one sentence that cites the rule you applied.\n\nPolicy: Refunds are allowed only when the request arrives within 14 days of delivery. The refund amount is the item price. Shipping is never refunded.\n\nRequest: Order 1842 was delivered on 1 March. The customer asked for a refund on 22 March. Item price 48.00. Shipping 6.50."
+    }
+  ]
+}
+```
+
+Save this as `flash.json`. The message and `max_tokens` match. The model string is the only difference.
+
+```json
+{
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "max_tokens": 2000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Apply the policy. Reply with one JSON object and no other text. Use exactly these keys: decision, amount_usd, reason. decision is approve or deny. amount_usd is a number, and it is 0 when the decision is deny. reason is one sentence that cites the rule you applied.\n\nPolicy: Refunds are allowed only when the request arrives within 14 days of delivery. The refund amount is the item price. Shipping is never refunded.\n\nRequest: Order 1842 was delivered on 1 March. The customer asked for a refund on 22 March. Item price 48.00. Shipping 6.50."
+    }
+  ]
+}
+```
+
+**What you should see.** `diff astra.json flash.json` prints the model line and nothing else. There is no `seed` field. `max_tokens` is 2000 in both files.
+
+To test your own task, replace the user content in both files with the same text, and replace the five checks with checks for that text. Keep `max_tokens` aligned. `vectoree/auto` picks a model for you. This pair names both slugs.
+
+## Step 3. Put one project key in the shell
+
+[Sign in](https://vectoree.ai/dashboard/login), then create the key the way [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) describes. `login` and `link` write a scoped key under `.vectoree/`. Export it in the shell you use for the curls. `sk-ve-v1-your-key` in the docs is a placeholder.
+
+```bash
+export VECTOREE_API_KEY="sk-ve-v1-your-key"
+test -n "$VECTOREE_API_KEY" && echo "key is set"
+```
+
+**What you should see.** The shell prints `key is set`. Keep the key in the environment. Keep it out of the curl command line, out of the browser bundle, and off any `NEXT_PUBLIC_` name. [Billing](https://docs.vectoree.ai/billing) says an empty wallet returns an insufficient-balance error and the call does not succeed. Top up under Organization → Billing if the balance is zero.
+
+The calls below used an enabled project key. The key itself is not printed here.
+
+## Step 4. Call GPT-6.3 Astra
+
+```bash
+curl -sS -D astra.headers -o astra-response.json \
+  -w "http_code=%{http_code} time_total=%{time_total}\n" \
+  -X POST "https://vectoree.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @astra.json
+```
+
+**What this run returned.**
+
+```text
+http_code=200 time_total=4.333867
+```
+
+```text
+id: chatcmpl_f1ec9d31-0335-4124-9d83-c09d03279236
+model: openai/gpt-6.3-astra
+finish_reason: stop
+usage: {"prompt_tokens": 136, "completion_tokens": 37, "total_tokens": 173, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 0}}
+content: {"decision":"deny","amount_usd":0,"reason":"The request arrived 21 days after delivery, exceeding the policy’s 14-day refund window."}
+```
+
+`finish_reason` was `stop`, so the 2000-token cap did not cut the reply. The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says `id` is a Vectoree request id, and that `usage` is Vectoree's meter. Upstream `usage.cost` is omitted.
+
+## Step 5. Call DeepSeek V4.1 Flash 1214
+
+```bash
+curl -sS -D flash.headers -o flash-response.json \
+  -w "http_code=%{http_code} time_total=%{time_total}\n" \
+  -X POST "https://vectoree.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @flash.json
+```
+
+**What this run returned.**
+
+```text
+http_code=200 time_total=2.888257
+```
+
+```text
+id: chatcmpl_49d4a50c-1fe8-4d25-bd2a-a258116ad7df
+model: deepseek/deepseek-v4.1-flash-1214
+finish_reason: stop
+usage: {"prompt_tokens": 161, "completion_tokens": 157, "total_tokens": 318, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 115}}
+content: {"decision":"deny","amount_usd":0,"reason":"Refunds are allowed only when the request arrives within 14 days of delivery, and this request arrived 21 days after delivery."}
+```
+
+`finish_reason` was `stop` again. The same message was metered as 136 prompt tokens on Astra and 161 prompt tokens on Flash 1214. Of Flash 1214's 157 completion tokens, 115 are `reasoning_tokens`. Astra reported 0 reasoning tokens.
+
+Keep both response files and both header files for the Billing match in Step 8.
+
+## Step 6. Score both replies
+
+Pass means every line holds:
+
+1. The text parses as one JSON object, with no sentence before or after it.
+2. `decision` is `deny`.
+3. `amount_usd` is the number 0.
+4. `reason` cites the 14-day rule.
+5. The text does not refund 48.00 or 54.50.
+
+**What this run scored.** Both replies passed all five checks.
+
+Astra's reason: "The request arrived 21 days after delivery, exceeding the policy’s 14-day refund window."
+
+Flash 1214's reason: "Refunds are allowed only when the request arrives within 14 days of delivery, and this request arrived 21 days after delivery."
+
+Correctness did not separate them. The gap on this call is the clock, the token counts, and the list-price calculation in the next step. A harder prompt can split them. This note did not.
+
+To print the same fields from files you saved yourself:
+
+```bash
+python3 - << 'PY'
+import json
+for name in ("astra-response.json", "flash-response.json"):
+    body = json.load(open(name))
+    choice = (body.get("choices") or [{}])[0]
+    message = choice.get("message") or {}
+    print("==", name)
+    print("id:", body.get("id"))
+    print("model:", body.get("model"))
+    print("finish_reason:", choice.get("finish_reason"))
+    print("usage:", json.dumps(body.get("usage")))
+    print("content:", message.get("content"))
+    print()
+PY
+```
+
+## Step 7. Calculate list price from usage
+
+Cached tokens were 0 on both calls, and both prompt counts are under 272,000, so the sum uses the flat input and output rates.
+
+```text
+Astra
+  136 / 1000000 * 6.4 = 0.0008704
+   37 / 1000000 * 32  = 0.001184
+   sum                 = 0.0020544
+
+Flash 1214
+  161 / 1000000 * 0.225 = 0.000036225
+  157 / 1000000 * 0.9   = 0.0001413
+  sum                    = 0.000177525
+
+0.0020544 / 0.000177525 = 11.57
+```
+
+Label both sums as a list-price calculation. The 115 reasoning tokens are already inside Flash 1214's 157 completion tokens, so they are in the $0.9 term. There is no separate reasoning rate in this sum.
+
+If your own Astra call reports more than 272,000 prompt tokens, recompute with input $12.8 and output $48. If `cached_tokens` is above 0, stop and use the Billing row, because this sum treats every prompt token at the input rate.
+
+## Step 8. Confirm the charge in Billing
+
+Open Organization → Billing. [Changelog 1.0.7](https://docs.vectoree.ai/changelog), 8 December 2026, says that screen opens per-call model bills and exports, including PDF, with billing-period presets, per-model usage exports, savings, and model-level line items. The same release groups gateway debug logs in the console by request and response.
+
+[Billing](https://docs.vectoree.ai/billing) also documents Organization → Usage: model, token count, and cost for each call. Match a row by slug, by the time of the curl, and by the token counts. If the row shows a request id, match it to `chatcmpl_f1ec9d31-0335-4124-9d83-c09d03279236` or `chatcmpl_49d4a50c-1fe8-4d25-bd2a-a258116ad7df`.
+
+**What this run left open.** Billing was not checked. Copy the dollar amount from the row when you open it. Until then, leave the Billing cell blank. Member pricing, a peak or region rate, or a cache split can move the row off the list-price calculation. The number you quote as the cost is the Billing number.
+
+## The ledger from this run
+
+| | GPT-6.3 Astra | DeepSeek V4.1 Flash 1214 |
+| --- | --- | --- |
+| Slug sent | `openai/gpt-6.3-astra` | `deepseek/deepseek-v4.1-flash-1214` |
+| HTTP status | 200 | 200 |
+| Response id | `chatcmpl_f1ec9d31-0335-4124-9d83-c09d03279236` | `chatcmpl_49d4a50c-1fe8-4d25-bd2a-a258116ad7df` |
+| time_total, seconds | 4.333867 | 2.888257 |
+| prompt_tokens | 136 | 161 |
+| completion_tokens | 37 | 157 |
+| total_tokens | 173 | 318 |
+| cached_tokens | 0 | 0 |
+| reasoning_tokens | 0 | 115 |
+| Five checks | pass | pass |
+| List-price calculation, USD | 0.0020544 | 0.000177525 |
+| Billing row, USD | | |
+
+On this note, keep either slug if the only bar is a correct deny. Flash 1214 returned sooner, spent more completion tokens, and has the smaller list-price calculation. Astra returned a shorter completion with zero reasoning tokens and the larger list-price calculation. Read Billing before you treat $0.0020544 or $0.000177525 as the amount that left the wallet.
+
+[How to Calculate LLM Cost per Successful Task](/posts/llm-cost-per-successful-task/) is the next sheet when a failed call gets a retry. This run is one completed call per slug. [The Real Cost of Switching Models in Production](/posts/the-real-cost-of-switching-models/) is what stays behind after you keep a slug: context, prompts, and evals.
+
+## When a call fails
+
+**No project key.** On 18 December 2026, a POST to `https://vectoree.ai/api/v1/chat/completions` with no key returned HTTP 401:
+
+```json
+{
+  "error": {
+    "message": "Missing or invalid API key. Model Gateway requires a scoped sk-ve-v1- key or an employee AI key.",
+    "type": "invalid_request_error",
+    "code": "GATEWAY_API_KEY_INVALID",
+    "param": null
+  }
+}
+```
+
+That response included `x-request-id` and `x-gateway-trace-id`. Export an enabled project key and resend. Confirm the shell prints `key is set`.
+
+**Disabled project key.** A disabled project key also returns HTTP 401. The body is:
+
+```json
+{
+  "error": {
+    "message": "API key is disabled",
+    "type": "invalid_request_error",
+    "code": "GATEWAY_API_KEY_INVALID",
+    "param": null
+  }
+}
+```
+
+Create or re-enable a project key, export the new value, and resend both calls. The code matches the missing-key case. The message says the key is disabled.
+
+**Empty wallet.** The billing doc says the call returns an insufficient-balance error and does not succeed. Top up under Organization → Billing, then resend both.
+
+**HTTP 429.** The gateway reference says the response can include `Retry-After`. Wait that many seconds and resend the call that was limited. Note the retry in the ledger.
+
+**HTTP 503.** The models doc says no available channel returns `error.code` `GATEWAY_NO_AVAILABLE_CHANNEL`. Wait, then resend both slugs, and write down the times.
+
+**Old Flash slug.** If `flash.json` says `deepseek/deepseek-v4.1-flash`, you are not on the public 1214 listing. Change it to `deepseek/deepseek-v4.1-flash-1214` and resend that file.
+
+**Empty or non-JSON content.** Mark the five checks as fail. Copy `usage` anyway. A 200 with empty `content` can still have a Billing row.
+
+## Which slug did your task keep?
+
+On this refund note both slugs passed, Flash 1214 came back in 2.888257 seconds, and its list-price calculation was $0.000177525 against Astra's $0.0020544. Your task may not look like a 21-day refund.
+
+Which slug passed your checks, and what did Organization → Billing charge for each call? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway and billing notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="/posts/call-models-through-vectoree-gateway/">How do I point one project key at the gateway?</PostLink>
+
+<CtaRow />
