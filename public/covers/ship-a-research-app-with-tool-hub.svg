@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Ship a research app</title>
+  <desc>One Vectoree project key runs Tool Hub search, stores a finding per signed-in user, and deploys the page to a vectoree.site address.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <polygon points="1180,0 1600,0 1600,220" fill="#1c1c1c"/>
+  <circle cx="1488" cy="72" r="6" fill="#d8ff00"/>
+  <circle cx="1516" cy="72" r="6" fill="#d8ff00"/>
+  <circle cx="1544" cy="72" r="6" fill="#d8ff00"/>
+  <text x="72" y="78" fill="#9a9a92" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.4">SOLUTION  ·  FOLLOW ALONG</text>
+  <text x="72" y="168" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700">Connect the tool.</text>
+  <text x="72" y="244" fill="#d8ff00" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700">Ship the research app.</text>
+  <rect x="72" y="320" width="280" height="150" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
+  <text x="96" y="378" fill="#d8ff00" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">01  SEARCH</text>
+  <text x="96" y="428" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="600">Tool Hub</text>
+  <rect x="376" y="320" width="280" height="150" fill="#161616" stroke="#3a3a3a" stroke-width="4"/>
+  <text x="400" y="378" fill="#9a9a92" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">02  STORE</text>
+  <text x="400" y="428" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="600">Postgres row</text>
+  <rect x="680" y="320" width="280" height="150" fill="#161616" stroke="#3a3a3a" stroke-width="4"/>
+  <text x="704" y="378" fill="#9a9a92" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">03  LOGIN</text>
+  <text x="704" y="428" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="600">Email code</text>
+  <rect x="984" y="320" width="280" height="150" fill="#161616" stroke="#3a3a3a" stroke-width="4"/>
+  <text x="1008" y="378" fill="#9a9a92" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">04  FILE</text>
+  <text x="1008" y="428" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="600">Private bucket</text>
+  <rect x="1288" y="320" width="240" height="150" fill="#d8ff00"/>
+  <text x="1312" y="378" fill="#101010" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">05  SHIP</text>
+  <text x="1312" y="428" fill="#101010" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700">vectoree.site</text>
+  <text x="72" y="560" fill="#9a9a92" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="600">One project key. The person who searched sees their own row.</text>
+  <text x="72" y="640" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="650">npx @vectoree/cli</text>
+  <text x="72" y="700" fill="#9a9a92" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28">login  ·  link  ·  tools search  ·  db create  ·  deploy</text>
+</svg>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Two accounts, two lists</title>
+  <desc>The server keeps the project key and returns each signed-in user only the findings stored with their user id. A second login is the check.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="72" y="88" fill="#9a9a92" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2">THE CHECK</text>
+  <text x="72" y="160" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="48" font-weight="700">Two logins. Two lists.</text>
+  <rect x="72" y="230" width="680" height="420" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
+  <text x="104" y="300" fill="#d8ff00" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700">Account A</text>
+  <text x="104" y="370" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28">Sees the row saved</text>
+  <text x="104" y="418" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28">with A's user id.</text>
+  <rect x="104" y="470" width="520" height="110" fill="#101010"/>
+  <text x="128" y="536" fill="#d8ff00" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26">title · url · query</text>
+  <rect x="848" y="230" width="680" height="420" fill="#161616" stroke="#3a3a3a" stroke-width="4"/>
+  <text x="880" y="300" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700">Account B</text>
+  <text x="880" y="370" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28">Does not see A's row.</text>
+  <text x="880" y="418" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28">An empty list is the pass.</text>
+  <rect x="880" y="470" width="520" height="110" fill="#101010"/>
+  <text x="904" y="536" fill="#9a9a92" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26">no finding yet</text>
+  <text x="72" y="760" fill="#f3f3ec" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28">The project key is the administrator. The page filters with the session.</text>
+  <text x="72" y="820" fill="#9a9a92" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24">CLI query can show every row. That view is not the user's list.</text>
+</svg>

@@ -1,0 +1,346 @@
+---
+title: "Beyond Connecting an MCP Server: Ship a Research App with Tool Hub, Postgres, Auth, and Deploy"
+description: "Connect Vectoree Tool Hub, store each search under the signed-in user, add email login, and deploy the page to a vectoree.site address."
+cover: /covers/ship-a-research-app-with-tool-hub.svg
+pubDate: 2026-12-18
+category: solution
+tags:
+  - agents
+  - cli
+  - integration
+sidebar:
+  label: "Ship a research app"
+  order: 4
+nav:
+  "What you finish with": "What will I have running?"
+  "Open the project and install the skill": "Where do I start?"
+  "Link this directory": "How do I get the project key?"
+  "Call Tool Hub once": "How do I run a search?"
+  "Store one row per signed-in user": "Where does the finding go?"
+  "Add email login": "How do app users sign in?"
+  "Hand the page to the agent": "What do I paste for the agent?"
+  "Keep the raw extract in a private bucket": "Where do I put the file?"
+  "Publish the GitHub repo": "How do I get a public address?"
+  "When a command stops": "What do I do when a step fails?"
+  "Where to go from here": "Where do I go from here?"
+faq:
+  - question: Is Vectoree only an MCP server?
+    answer: Tool Hub is the hosted MCP catalog on a Vectoree project. The same project has Postgres, app login, object storage, and Deploy. One project key, created by vectoree link, is what the server uses.
+  - question: Which login is for the people using the research app?
+    answer: App Auth. Email and an 8-digit code are on by default. npx @vectoree/cli login is the Cloud login for you and the CLI. Do not create a users table. Store the app JWT sub in user_id.
+  - question: Can one project key call Similarweb or Semrush?
+    answer: Tool Hub hosts marketing and social lookups such as Similarweb, Semrush, and X / Twitter, with no separate vendor account. The live names, parameters, and prices are on the tool you open in Dashboard → Tool Hub. Search and extract are the tools the CLI probes.
+  - question: What address does Deploy print?
+    answer: A public address on vectoree.site. The product page shows the shape rt-••••••••.vectoree.site. Open the Address line the CLI prints. Later deploys of the same project keep that address.
+links:
+  - label: How do I get a project key?
+    href: /posts/vectoree-cli-project-key-workflow/
+  - label: How do I call models with that key?
+    href: /posts/call-models-through-vectoree-gateway/
+  - label: What is the last mile after a demo?
+    href: /posts/ship-your-agent-with-vectoree/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+You can leave this with a small research app on a public address. One Vectoree project key calls Tool Hub. The page stores each result on a `findings` row whose `user_id` is the signed-in person. A second login does not see the first person's row. Deploy prints a `vectoree.site` address for that same project.
+
+The MCP argument this week is only the door. [Microsoft's MCP Server for IT Admins](https://i10x.ai/news/microsoft-mcp-server-for-it-admins-entra-write-actions-endpoint-migration-clients) can read Entra and, after a confirmation, write users, groups, and apps. That write path is what people are arguing about on [the X trend](https://x.com/i/trending/2132812315112132930). Connecting a server answers a different question from shipping the app that keeps the answer.
+
+<CtaRow />
+
+![One project key reaches Tool Hub, Postgres, app login, and Deploy. The public address is on vectoree.site.](/posts/ship-a-research-app-with-tool-hub/01-one-key-five-steps.svg)
+
+## What you finish with
+
+Work in an empty git repo, or in an app repo you already have. By the last step you have:
+
+1. A linked Vectoree project and a project key under `.vectoree/`.
+2. Tool Hub on `https://vectoree.ai/mcp`, and one billed search you ran yourself.
+3. A `findings` table. The page writes `user_id` from the app session and lists only that user's rows.
+4. Email login with an 8-digit code, through your own server. Cloud login stays on vectoree.ai.
+5. A private bucket if you keep the extracted page.
+6. A public address from `npx @vectoree/cli deploy`.
+
+The commands match `@vectoree/cli` 0.3.1 (`npx @vectoree/cli --version`) and the current docs. Search bills the organization wallet. Deploy publishes the GitHub repo. Top up under Organization → Billing before the search.
+
+[Pin the MCP playbook](/posts/skills-over-mcp-pin-the-playbook/) is about reviewing a skill that updates with a server. [Don't treat an MCP gateway as a security boundary](/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/) is about a self-hosted gateway process. This walkthrough stays on the Vectoree console: tool, row, login, URL.
+
+## Open the project and install the skill
+
+Open [vectoree.ai](https://vectoree.ai), sign in with Google or email, and confirm you have an organization.
+
+On the machine that runs Cursor, Claude Code, or Codex:
+
+```bash
+npx skills add VectoreeAI/vectoree-skills
+```
+
+That copies the skill from [VectoreeAI/vectoree-skills](https://github.com/VectoreeAI/vectoree-skills). The file the agent should follow is [https://vectoree.ai/SKILL.md](https://vectoree.ai/SKILL.md).
+
+**You should see** the installer finish without an error. If an agent chat is already open, start a new one so it loads the skill.
+
+## Link this directory
+
+From the app repo:
+
+```bash
+npx @vectoree/cli login
+npx @vectoree/cli link
+npx @vectoree/cli whoami
+npx @vectoree/cli current
+npx @vectoree/cli ai chat "ping"
+```
+
+`login` opens a browser (PKCE). `link` asks you to pick or create a project. You do not pass a project id unless you already know it: `npx @vectoree/cli link --project PROJECT_ID`. The key is written under `.vectoree/`. Add that directory to `.gitignore` before you commit.
+
+`whoami` on CLI 0.3.1 is an alias of `current`. Both should print the linked project. `ai chat "ping"` is the setup check. It uses `vectoree/auto` and should return a short text reply.
+
+Headless machines: `npx @vectoree/cli login --use-device-code`, or set `VECTOREE_API_KEY` and skip login. Production origin is `https://vectoree.ai`.
+
+**If it stops.** Run `login` before `link`. Run both in the repo you mean to bind. A 401 on a later command means the key is missing, incomplete, deleted, or for another project. Run `link` again, or create a key under Dashboard → API Keys and keep the full value. The full key is shown once.
+
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">How do I get from an empty account to a project key?</PostLink>
+
+## Call Tool Hub once
+
+Tool Hub is the catalog at [vectoree.ai/dashboard/tools](https://vectoree.ai/dashboard/tools), in the project sidebar under Build. Search (`search`) and extract (`extract`) are the tools agents can rely on. The catalog also hosts marketing and social lookups such as Similarweb, Semrush, and X / Twitter. Open the tool you want and read its name, parameters, and price there. Listings change without a docs deploy. A Try on that page uses your dashboard session and bills the wallet. A try that reached the runtime still bills the listed price when it fails.
+
+The CLI writes the MCP config:
+
+```bash
+npx @vectoree/cli tools status
+npx @vectoree/cli tools snippet --write --replace-search
+```
+
+`--write` targets Cursor (`.cursor/mcp.json`). Claude Code gets `.mcp.json` with `--client claude`. VS Code gets `.vscode/mcp.json` with `--client vscode`. `--replace-search` removes Tavily, Brave, and Exa-style search servers. Restart the editor after the write. The CLI prints that reminder.
+
+For Codex, add this to the config and keep the existing provider block. Put the key in the header. Do not commit the file if the key is in it.
+
+```toml
+[mcp_servers.vectoree]
+url = "https://vectoree.ai/mcp"
+
+[mcp_servers.vectoree.http_headers]
+Authorization = "Bearer sk-ve-v1-..."
+```
+
+The same block, for any client that takes JSON:
+
+```json
+{
+  "mcpServers": {
+    "vectoree": {
+      "type": "http",
+      "url": "https://vectoree.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer sk-ve-v1-..."
+      }
+    }
+  }
+}
+```
+
+Probe search yourself. This bills the organization wallet:
+
+```bash
+npx @vectoree/cli tools search "Microsoft MCP Server for IT Admins" --max-results 5
+```
+
+**You should see** a JSON result for that query. Use a title and a URL from it in the next step. `--max-results` must be an integer from 1 to 20. The default is 5.
+
+The app should call the current REST path, from the server, with the project key:
+
+```bash
+curl -sS -X POST "https://vectoree.ai/api/tools/v1/vectoree.search/run" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"action":"search","query":"Microsoft MCP Server for IT Admins","max_results":5}'
+```
+
+`action` is `search` or `extract`. Extract takes `urls` (an array) or `url`. `npx @vectoree/cli tools extract` accepts at most five URLs. Publishable keys (`pk_...`) and master keys are rejected. A key created before Tool Hub needs a fresh `link` so it includes `tools:*`.
+
+An empty wallet returns an insufficient-balance error. Stop retrying. Top up under Organization → Billing. `npx @vectoree/cli ai status` reports connectivity and the wallet balance.
+
+## Store one row per signed-in user
+
+The Database page shows an older create example (`--name`, and a column type `text`). CLI 0.3.1 does not use that shape. `db create --help` takes a positional table name and `--columns` as a JSON array. Types are `string`, `integer`, `float`, `boolean`, `uuid`, `date`, `datetime`, and `json`.
+
+`id` is the primary key. `created_at` and `updated_at` are reserved. Passing `--columns` replaces the default columns, so include `id` plus at least one column of your own.
+
+```bash
+npx @vectoree/cli db create findings --columns '[
+  {"columnName":"id","type":"uuid","isPrimaryKey":true,"isNullable":false,"isUnique":true,"defaultValue":"gen_random_uuid()"},
+  {"columnName":"user_id","type":"uuid","isNullable":false,"isUnique":false},
+  {"columnName":"query","type":"string","isNullable":false,"isUnique":false},
+  {"columnName":"title","type":"string","isNullable":false,"isUnique":false},
+  {"columnName":"url","type":"string","isNullable":true,"isUnique":false},
+  {"columnName":"excerpt","type":"string","isNullable":true,"isUnique":false}
+]'
+npx @vectoree/cli db schema findings
+```
+
+**You should see** `Created table findings`, then a schema that includes `user_id`, `query`, `title`, `url`, and `excerpt`.
+
+Do not `CREATE TABLE users`. App users live in `auth.users`. On `findings`, `user_id` is the app JWT `sub`.
+
+Read this before you wire the page. It is what `npx @vectoree/cli docs get db-sdk` returns:
+
+- `GET /api/database/records/findings?limit=20` reads rows. `POST /api/database/records/findings` inserts them. The insert body is a JSON array.
+- A project key on that route is an administrator. It does not carry the person who logged into the app.
+- The server checks the session, writes `user_id` from the JWT `sub`, and returns only rows for that id. Filter with the documented query form, `user_id=eq.USER_ID`.
+- `db create` turns row-level security on for the new table. The database SDK still says the default table has no per-user policy. The SDK tells you to add a policy that checks ownership, and it does not print the policy statement. Do not paste a policy from another product. If a later `docs get db-sdk` includes the statement, read it, then run it with `npx @vectoree/cli db sql` after you confirm.
+
+`npx @vectoree/cli db query findings --limit 20` is your operator view. It can show every row. The check that matters is two accounts on the page.
+
+![Account A sees the finding stored with A's user id. Account B sees an empty list. The project key remains the administrator credential.](/posts/ship-a-research-app-with-tool-hub/02-two-accounts.svg)
+
+## Add email login
+
+Cloud login and app login are two products.
+
+| | You and the CLI | People using the research app |
+| --- | --- | --- |
+| Command | `npx @vectoree/cli login` | `npx @vectoree/cli auth status` |
+| Where | vectoree.ai/dashboard/login | Your page, then your server |
+| API | `/api/system/auth/*` | `/api/auth/users`, `/sessions`, `/email/*` |
+| Users | `system.users` | `auth.users` for this project |
+
+```bash
+npx @vectoree/cli auth status
+npx @vectoree/cli auth snippet --rest --lang ts
+```
+
+**You should see** email listed, an 8-digit code, and whether verification is required. OAuth prints the providers you configured, or tells you none are set. Google or GitHub need your own Client ID and Secret under [Authentication → Auth methods](https://vectoree.ai/dashboard/authentication/auth-methods). `npx @vectoree/cli auth open` opens that page. Do not reuse the Cloud OAuth client, and do not commit the secret.
+
+The server holds `VECTOREE_API_KEY` (scope `auth:*` for these routes, `tools:*` for search, `database:*` for rows). The browser talks to your server. Auth routes do not take `X-Project-Id`. Never call `POST /api/system/auth/signup` from the app.
+
+Register from the server. The auth SDK uses `client_type=server` on this call:
+
+```bash
+curl -sS -X POST "https://vectoree.ai/api/auth/users?client_type=server" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"person@example.com","password":"YOUR_PASSWORD"}'
+```
+
+**You should see** `requireEmailVerification: true` and no session yet. The register call already emails the 8-digit code. Call `POST /api/auth/email/send-verification` only when the person asks for another code. A second send right after register delivers two codes.
+
+```bash
+curl -sS -X POST "https://vectoree.ai/api/auth/email/verify?client_type=server" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"person@example.com","otp":"EIGHT_DIGIT_CODE"}'
+```
+
+**You should see** a user and an `accessToken`. Later logins are `POST /api/auth/sessions` with email and password. The token's `aud` is `app`. That token is not a Cloud session, and a Cloud token is not an app user.
+
+`auth snippet --ui` prints a page that posts to your server. Prefer `--rest` when you are writing the route yourself. `npx @vectoree/cli docs get auth-sdk` is the short version of the same routes.
+
+## Hand the page to the agent
+
+Paste this after the table exists and `auth status` has run. It is a request, not a claim that a particular framework came back.
+
+```text
+Build a research page in this repo. Follow https://vectoree.ai/SKILL.md
+and, if you need a playbook, the database, auth, tool-hub, and storage
+scenarios next to that file. Do not invent CLI commands. Read
+`npx @vectoree/cli docs get db-sdk` and `docs get auth-sdk` before writing routes.
+
+The page has three parts:
+1. Email and password register, then an 8-digit code. The browser calls this
+   server only. This server calls Vectoree Auth with VECTOREE_API_KEY.
+   Register with POST /api/auth/users?client_type=server. Verify with
+   POST /api/auth/email/verify and body fields email and otp.
+   Do not call /api/system/auth/* . Do not CREATE TABLE users.
+2. A query box. This server calls
+   POST https://vectoree.ai/api/tools/v1/vectoree.search/run
+   with {"action":"search","query":"...","max_results":5}
+   and Authorization: Bearer the project key.
+3. Save one findings row per result the person keeps. user_id is the app
+   JWT sub. Insert with POST /api/database/records/findings and a JSON array.
+   List with GET /api/database/records/findings?user_id=eq.USER_ID&limit=20.
+   The project key is an administrator. Filter every read and write with the
+   verified session. Do not paste an RLS policy from another product.
+   If docs get db-sdk prints a policy, show it to me before db sql.
+
+Keep VECTOREE_API_KEY in the server environment. Add .vectoree/ and .env to
+.gitignore. If .cursor/mcp.json or .mcp.json contains a key, ignore that file too.
+If this repo has no Dockerfile and no Compose file, add one Dockerfile at the
+root, or one Compose file, not a second copy of either.
+Do not run vectoree deploy. Stop when I can register, verify, search, and see
+only my rows.
+```
+
+**You should see** a page you can open locally: email, the code field, a query box, and a list. Register two addresses. Search as the first. The first list shows the title and URL you saved. The second list does not include that row. An empty list for the second account is the pass. If the second account sees the first row, the route is using the administrator key and skipping the `user_id` filter.
+
+## Keep the raw extract in a private bucket
+
+Skip this if the row's title, URL, and excerpt are enough. A private bucket is the place for the extracted page. Public is the wrong default for that file.
+
+```bash
+npx @vectoree/cli storage buckets list
+npx @vectoree/cli storage buckets create extracts
+npx @vectoree/cli storage upload extracts ./extract.txt --key findings/a.txt
+npx @vectoree/cli storage ls extracts
+```
+
+**You should see** `Created bucket extracts`, then the object key in the list. Omit `--public`. Anyone with the URL can read a public bucket. CLI 0.3.1 has list, create, ls, and upload. It has no `storage url` command. For a signed download, use `npx @vectoree/cli docs get storage-sdk` and the Storage tab. Store the object key on the finding if the page needs to find the file later.
+
+## Publish the GitHub repo
+
+Deploy reads a GitHub repo. One project deploys one app. The repo needs a Compose file (`compose.yaml`, `compose.yml`, `docker-compose.yaml`, or `docker-compose.yml`, at the root or up to two folders down) or a Dockerfile at the root. Keep a single Compose file. The repo must be at most 200 MB, 10 MB per file, and 20 folders deep.
+
+Commit, push, and make sure `git status` is clean. `origin` must be the GitHub repo you will authorize. `deploy` refuses uncommitted changes and commits that are not on GitHub.
+
+```bash
+npx @vectoree/cli github
+npx @vectoree/cli deploy
+```
+
+`github` opens GitHub and associates the repo. It does not deploy. `deploy` runs `github` first if GitHub is not connected yet. The product page shows the lines the command prints while it works: Reading the repository, Building, Deploying, then "Congratulations, your agent deployed this successfully!" with an Address and a Repository. The address is on `vectoree.site`. The sample on the product page looks like `rt-••••••••.vectoree.site`. Open the Address line you get.
+
+The first deploy has to exist before environment variables. Set the key with the value typed hidden, then deploy again so the running app receives it:
+
+```bash
+npx @vectoree/cli env set VECTOREE_API_KEY
+npx @vectoree/cli env list
+npx @vectoree/cli deploy
+```
+
+`env list` prints names, not values. You cannot change variables while a deploy is running. A later `deploy` updates the same address. If that update fails, the previous address keeps serving.
+
+Dashboard Deploy is [vectoree.ai/dashboard/runtime-apps](https://vectoree.ai/dashboard/runtime-apps). The page has the same three steps: link, authorize GitHub, deploy. Its deploy prompt tells an agent to add a Dockerfile or Compose file if the repo has neither, and not to start a second app.
+
+**You should see** the Address open in a browser, then the same register, code, search, and per-user list you already checked locally.
+
+## When a command stops
+
+| What you see | What to do |
+| --- | --- |
+| Not logged in | `npx @vectoree/cli login` |
+| This directory is not linked | `npx @vectoree/cli link` in the repo you mean |
+| Tool Hub 401 or 403 | `link` again so the key has `tools:*`. `pk_...` keys are rejected |
+| Insufficient balance, or a wallet 402 | Organization → Billing. Then `ai status`. Do not retry the search in a loop |
+| `db create` rejects `--name` or type `text` | Use the positional name and the JSON columns in the store step. Check `db create --help` |
+| Table already exists | Pick another name, or `db schema` the one you have and keep going |
+| No verification email | Check spam. `auth status` shows whether verification is on |
+| This directory is X, but Y is bound | Run deploy in the bound repo |
+| GitHub is not connected, or the authorization expired | `npx @vectoree/cli github` |
+| Building failed | `npx @vectoree/cli logs`, then `logs DEPLOYMENT_ID`, fix, push, deploy |
+| The deploy quota is full | Free includes one deployed app, Pro includes three. Updating this project still deploys. A new app needs a free slot or another organization |
+| A deploy is already in progress | Run `deploy` again. It resumes that task |
+| Deploy is not enabled for this project | The organization cannot deploy yet. The docs name this case directly |
+
+`deploy` prints a plain reason. Build limits in the docs are 10 builds an hour and 10 a day per organization, one build at a time, 15 minutes per service, and 30 minutes for the whole build. When a limit hits, the new deploy does not start and an address you already have keeps working.
+
+Which row would you refuse to save until a second account had signed in and confirmed the list was empty? Reply with that check to [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Starter repos and other agent templates are in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). The same console, including Templates, Tool Hub, and Deploy, is at [vectoree.ai](https://vectoree.ai). Command and API notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
