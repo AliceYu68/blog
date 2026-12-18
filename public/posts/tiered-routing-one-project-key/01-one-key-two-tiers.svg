@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>One project key, two tiers</title>
+  <desc>One project key posts triage, patch, and note to https://vectoree.ai/api/v1/chat/completions. Triage and note use DeepSeek V4.1 Flash 1214. Patch uses that slug for a one-file routine ticket and GPT-6.3 Astra when the ticket is hard or names more than one file. Organization Billing holds the per-call model bill. Console debug logs group the request and the response.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+
+  <text x="80" y="78" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.4">ROUTE IN CODE, THEN CALL</text>
+
+  <rect x="80" y="110" width="1440" height="100" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="110" y="152" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">One project key</text>
+  <text x="110" y="186" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Authorization: Bearer sk-ve-v1-…</text>
+  <text x="860" y="170" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">POST /api/v1/chat/completions</text>
+
+  <rect x="80" y="250" width="440" height="280" fill="#d8ff00"/>
+  <text x="108" y="298" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1.6">1  TRIAGE</text>
+  <text x="108" y="360" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700">Flash 1214</text>
+  <text x="108" y="410" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Every ticket.</text>
+  <text x="108" y="448" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">One sentence. No code.</text>
+
+  <rect x="580" y="250" width="440" height="280" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="608" y="298" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1.6">2  PATCH</text>
+  <text x="608" y="360" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700">Flash 1214</text>
+  <text x="608" y="398" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">One file, tier routine</text>
+  <text x="608" y="460" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700">GPT-6.3 Astra</text>
+  <text x="608" y="498" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">Tier hard, or two files</text>
+
+  <rect x="1080" y="250" width="440" height="280" fill="#d8ff00"/>
+  <text x="1108" y="298" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1.6">3  NOTE</text>
+  <text x="1108" y="360" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700">Flash 1214</text>
+  <text x="1108" y="410" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Every ticket.</text>
+  <text x="1108" y="448" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">Three review bullets.</text>
+
+  <rect x="80" y="580" width="700" height="220" fill="#161616"/>
+  <text x="110" y="640" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.4">RESPONSE</text>
+  <text x="110" y="696" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="600">Request id and usage</text>
+  <text x="110" y="746" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Usage is the meter. The charge is the Billing row.</text>
+
+  <rect x="820" y="580" width="700" height="220" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="850" y="640" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.4">CONSOLE</text>
+  <text x="850" y="696" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="600">Billing names the model</text>
+  <text x="850" y="746" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Debug logs group request and response.</text>
+</svg>
