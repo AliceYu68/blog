@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>DeepSeek API name and the Vectoree slug</title>
+  <desc>DeepSeek's API name stays deepseek-flash. Its pricing page MODEL VERSION row reads DeepSeek-V4.1-Flash-1214. Peak cache-miss rates there are $0.30 input and $1.20 output. Vectoree's public slug is deepseek/deepseek-v4.1-flash-1214 at catalog $0.225 and $0.9.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="80" y="78" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2" text-anchor="start">TWO CARDS</text>
+<rect x="80" y="140" width="700" height="520" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="116" y="210" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="start">DEEPSEEK API</text>
+  <text x="116" y="300" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" text-anchor="start">deepseek-flash</text>
+  <text x="116" y="370" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">MODEL VERSION</text>
+  <text x="116" y="420" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">DeepSeek-V4.1-Flash-1214</text>
+  <text x="116" y="510" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Peak cache miss</text>
+  <text x="116" y="570" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" text-anchor="start">$0.30 in    $1.20 out</text>
+  <text x="116" y="620" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start">Off-peak is half. Pricing page, 18 Dec 2026.</text>
+<rect x="820" y="140" width="700" height="520" fill="#d8ff00"/>
+  <text x="856" y="210" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="start">VECTOREE CATALOG</text>
+  <text x="856" y="300" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" text-anchor="start">…flash-1214</text>
+  <text x="856" y="370" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">PUBLIC SLUG</text>
+  <text x="856" y="430" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">deepseek/deepseek-</text>
+  <text x="856" y="470" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">v4.1-flash-1214</text>
+  <text x="856" y="560" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" text-anchor="start">$0.225    $0.9</text>
+  <text x="856" y="620" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" text-anchor="start">Catalog input and output, per million.</text>
+  <text x="80" y="740" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">Official labels on the Vectoree page were $0.15 and $0.6, the off-peak DeepSeek row.</text>
+  <text x="80" y="810" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">Multiply Vectoree calls by the Vectoree amounts. Read Billing for the charge.</text>
+</svg>
