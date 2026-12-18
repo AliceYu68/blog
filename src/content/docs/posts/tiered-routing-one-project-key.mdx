@@ -1,6 +1,6 @@
 ---
 title: "Multi-Model Routing Without Key Sprawl"
-description: "Send triage and the reviewer note to DeepSeek V4.1 Flash 1214 and the hard patch to GPT-6.3 Astra, through one Vectoree project key, then copy each charge from Billing."
+description: "Six HTTP 200 calls on one project key: Flash 1214 for routine steps, GPT-6.3 Astra for the hard patch, with list-price arithmetic from the 18 December 2026 token counts."
 cover: /covers/tiered-routing-one-project-key.svg
 category: solution
 tags:
@@ -12,28 +12,28 @@ sidebar:
   label: "One key, two tiers"
   order: 4
 nav:
-  "The run you finish with": "What do I have at the end?"
+  "What the six calls returned": "What did the six calls return?"
   "Step 1. Confirm the two slugs": "Which slugs do I send?"
   "Step 2. Save the router": "Where are the routing rules?"
   "Step 3. Dry-run the rules": "What does the dry run print?"
   "Step 4. Export one project key": "Where does the project key go?"
-  "Step 5. Send the routine ticket": "What comes back from the routine ticket?"
-  "Step 6. Send the hard ticket": "What comes back from the hard ticket?"
-  "Step 7. Price the list card": "How do I price the list card?"
+  "Step 5. Send the routine ticket": "What came back from the routine ticket?"
+  "Step 6. Send the hard ticket": "What came back from the hard ticket?"
+  "Step 7. Price the list card": "How does the list price add up?"
   "Step 8. Match each call in Billing": "Where is the charge?"
-  "Step 9. Fill the ledger": "What goes in the ledger?"
+  "Step 9. Fill the ledger": "What is in the ledger?"
   "When a call fails": "What if a call fails?"
   "Which step did Billing charge to Astra?": "Which step did Billing charge to Astra?"
   "Where to go from here": "Where do I go from here?"
 faq:
   - question: Can one project key call two models?
-    answer: Yes. Point the client at https://vectoree.ai/api/v1 and set model to a catalog slug on each call. This tutorial sends deepseek/deepseek-v4.1-flash-1214 for triage and the note, and openai/gpt-6.3-astra for a hard patch.
-  - question: Where do I read which model ran, and what it cost?
-    answer: The chat response id is a Vectoree request id, and usage is the meter. Upstream cost is omitted. Organization → Billing opens per-call model bills. Organization → Usage lists model, token count, and cost. Console 1.0.7 groups gateway debug logs by request and response.
-  - question: Are the dollar figures in the worked example a Vectoree bill?
-    answer: No. They multiply the model-page rates by round token counts so the arithmetic can be checked. The charge for your call is the Billing row.
+    answer: Yes. The six calls on 18 December 2026 used one project key at https://vectoree.ai/api/v1. Five sent deepseek/deepseek-v4.1-flash-1214. The hard patch sent openai/gpt-6.3-astra. Each response model matched the slug that was sent.
+  - question: What did those six calls cost at list price?
+    answer: Calculated from Model Plaza rates and the prompt and completion counts in this post, the six calls come to $0.00366055. Flash 1214 is $0.225 input and $0.9 output per million tokens. GPT-6.3 Astra is $6.4 input and $32 output. Copy the Organization Billing charge from the console.
+  - question: Where do I read which model ran?
+    answer: On the response, read model and id. Organization Billing opens per-call model bills, and Organization Usage lists model, token count, and cost. Console 1.0.7 groups gateway debug logs by request and response.
   - question: Does this tutorial call Fugu?
-    answer: No. The script names openai/gpt-6.3-astra and deepseek/deepseek-v4.1-flash-1214. Those are the slugs on the model pages linked in Step 1.
+    answer: The six calls used openai/gpt-6.3-astra and deepseek/deepseek-v4.1-flash-1214, the slugs on the model pages in Step 1.
 links:
   - label: How do I call any model through the gateway?
     href: /posts/call-models-through-vectoree-gateway/
@@ -46,38 +46,40 @@ links:
 import CtaRow from '../../../components/post/CtaRow.astro';
 import PostLink from '../../../components/post/PostLink.astro';
 
-One Vectoree project key can run a three-step coding agent whose steps do not share a model. Triage and the reviewer note go to `deepseek/deepseek-v4.1-flash-1214`. The hard patch goes to `openai/gpt-6.3-astra`. Every call is `POST https://vectoree.ai/api/v1/chat/completions`. The function `route()` picks the slug before the request is built.
+On 18 December 2026, from 10:03:17 to 10:03:40 Asia/Shanghai, one Vectoree project key sent the six chat completions in this script. All six returned HTTP 200, and every finish reason was `stop`. Five steps used `deepseek/deepseek-v4.1-flash-1214`. The hard patch used `openai/gpt-6.3-astra`. On every response, `model` matched the slug `route()` had already chosen. The routine patch raises `ValueError` when `lo` is greater than `hi`. The hard patch names `cache.py`, `db.py`, and the failure that remains if the database write succeeds and the cache update does not. Calculated from the Model Plaza list prices, the six calls come to $0.00366055.
 
-You finish with a dry-run plan, one JSON file per step, and a ledger. Token counts and dollars start blank. You copy `usage` from each response and the charge from Organization → Billing.
-
-On 18 December 2026 the public timeline included Sakana's open-source coding agent and Fugu Max v2, a multi-model orchestrator ([the trend](https://x.com/i/trending/2132718722129527115)). The walkthrough below is the Vectoree project: two catalog slugs, one project key, rules you can read.
+That morning's public timeline included Sakana's open-source coding agent and Fugu Max v2 ([the trend](https://x.com/i/trending/2132718722129527115)). The steps below are the script, these six responses, and the list-price lines.
 
 ![One project key posts triage, patch, and note to the chat completions endpoint. Triage and the note stay on DeepSeek V4.1 Flash 1214. The patch stays on that slug for a one-file routine ticket and moves to GPT-6.3 Astra when the ticket is hard or names two files. Billing holds the per-call charge. Debug logs group the request and the response.](/posts/tiered-routing-one-project-key/01-one-key-two-tiers.svg)
 
 <CtaRow />
 
-## The run you finish with
+## What the six calls returned
 
-Two local tickets, three steps each:
+| Call | Model on the response | Prompt | Completion | Total | Cached | Reasoning | List price |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Routine triage | `deepseek/deepseek-v4.1-flash-1214` | 94 | 102 | 196 | 0 | 75 | $0.00011295 |
+| Routine patch | `deepseek/deepseek-v4.1-flash-1214` | 94 | 175 | 269 | 0 | 134 | $0.00017865 |
+| Routine note | `deepseek/deepseek-v4.1-flash-1214` | 142 | 301 | 443 | 0 | 232 | $0.00030285 |
+| Hard triage | `deepseek/deepseek-v4.1-flash-1214` | 99 | 92 | 191 | 0 | 53 | $0.000105075 |
+| Hard patch | `openai/gpt-6.3-astra` | 87 | 65 | 152 | 0 | 0 | $0.0026368 |
+| Hard note | `deepseek/deepseek-v4.1-flash-1214` | 169 | 318 | 487 | 0 | 237 | $0.000324225 |
+| Six calls | | | | | | | $0.00366055 |
 
-| Step | Routine ticket, one file | Hard ticket, two files |
-| --- | --- | --- |
-| Triage | DeepSeek V4.1 Flash 1214 | DeepSeek V4.1 Flash 1214 |
-| Patch | DeepSeek V4.1 Flash 1214 | GPT-6.3 Astra |
-| Note | DeepSeek V4.1 Flash 1214 | DeepSeek V4.1 Flash 1214 |
+Prompt plus completion equals total on every row. Cached is 0. The list price multiplies prompt by the input rate and completion by the output rate. Reasoning sits beside those counts and is not added a second time. The arithmetic is in Step 7. Copy each console charge next to its response id in Step 8.
 
-The routine ticket asks for a `ValueError` when `clamp` is called with `lo` greater than `hi`. The hard ticket asks for a short plan when a cache write lands before a database write that can fail. The note step writes three review bullets from the previous answer. Triage text is for you to read. It does not choose the next slug.
+The routine ticket asks `clamp` to raise `ValueError` when `lo` is greater than `hi`. The hard ticket asks for a short plan when a cache write lands before a database write that can fail. Triage text is for you to read. `route()` selects the slug before the request is built.
 
-[Call Models Through the Vectoree Gateway](/posts/call-models-through-vectoree-gateway/) is the general client. [Which Model Gets Which Step](/posts/which-model-gets-which-step/) is the card. This post is the code that pins two slugs and the console pages that show the charge.
+[Call Models Through the Vectoree Gateway](/posts/call-models-through-vectoree-gateway/) is the general client. [Which Model Gets Which Step](/posts/which-model-gets-which-step/) is the card. This post is the script, the six responses, and the list-price lines.
 
 ## Step 1. Confirm the two slugs
 
-Open the model pages and check the id and the rates. Both pages returned HTTP 200 on 18 December 2026.
+Open the model pages and check the id and the rates used above. Both pages returned HTTP 200 on 18 December 2026.
 
 - [OpenAI: GPT-6.3 Astra](https://vectoree.ai/models/openai/gpt-6.3-astra)
 - [DeepSeek: DeepSeek V4.1 Flash 1214](https://vectoree.ai/models/deepseek/deepseek-v4.1-flash-1214)
 
-Rates below are per million tokens, from those pages that day. The summary line on each page prints input, output, and cache. Astra's page also lists a cache-write rate, and a second card once the prompt is over 272,000 tokens.
+Rates below are per million tokens, from those pages that day. The summary line on each page prints input, output, and cache. Astra's page also lists a cache-write rate, and a second card once the prompt is over 272,000 tokens. Every prompt in this run was between 87 and 169 tokens, so the short-context rates apply. Cached tokens were 0, so the cache rates stay out of the list price.
 
 | | GPT-6.3 Astra | DeepSeek V4.1 Flash 1214 |
 | --- | --- | --- |
@@ -90,17 +92,17 @@ Rates below are per million tokens, from those pages that day. The summary line 
 | Input the page lists | text, image, audio, file | text, image |
 | Output the page lists | text | text |
 
-Astra's long-prompt card, above 272,000 prompt tokens: input $12.8, output $48, cache read $0.64, cache write $16. The tickets in this tutorial sit under that line. If you paste a longer ticket, recompute the Astra step with that card.
+Astra's long-prompt card, above 272,000 prompt tokens: input $12.8, output $48, cache read $0.64, cache write $16.
 
-[Changelog 1.0.6](https://docs.vectoree.ai/changelog) says an organization without a subscription is debited at catalog rates, and Pro uses member pricing. [Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak. The Flash 1214 lines on the page that day were one input rate, one output rate, and one cache rate. If the page shows a peak window when you open it, use that rate in the list-price column. The Billing row is the charge.
+[Changelog 1.0.6](https://docs.vectoree.ai/changelog) says an organization without a subscription is debited at catalog rates, and Pro uses member pricing. [Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak. The Flash 1214 lines on the page that day were one input rate, one output rate, and one cache rate. If the page shows a peak window when you open it, use that rate when you recompute. The Billing row is the charge for a call on your account.
 
-These tickets are text. Leave audio and file input for a different task. The script sets `model` on every call. Omit `model`, or send `vectoree/auto`, and the gateway picks a catalog model by cost and availability. That is a different route from the one in `route()`.
+These tickets are text. The script sets `model` on every call. Omit `model`, or send `vectoree/auto`, and the gateway picks a catalog model by cost and availability. That choice is separate from `route()`.
 
 **What you should see.** Two pages, the display names above, and rates that match the table or that you have written down because the card moved.
 
 ## Step 2. Save the router
 
-In an empty directory, save this file as `tiered_route.py`. It uses the Python standard library. `route()` is the whole policy: triage and the note always use Flash 1214, and the patch uses Astra when `tier` is `hard` or the ticket names more than one file.
+In an empty directory, save this file as `tiered_route.py`. It uses the Python standard library. `route()` is the whole policy: triage and the note always use Flash 1214, and the patch uses Astra when `tier` is `hard` or the ticket names more than one file. The six calls used this file unchanged.
 
 ```python
 #!/usr/bin/env python3
@@ -308,7 +310,7 @@ if __name__ == "__main__":
     raise SystemExit(main())
 ```
 
-`max_tokens` is 400, which caps the completion the request asks for. The note step sends the previous answer in the prompt, so the three calls on one ticket have to stay in order. A non-200 stops the ticket. Later steps are not sent.
+`max_tokens` is 400, which caps the completion the request asks for. The note step sends the previous answer in the prompt, so the three calls on one ticket stay in order. A non-200 stops the ticket. Later steps are not sent. On this run every status was 200, so each ticket wrote three files.
 
 The same HTTP call, if you want to see one body on its own, is the chat completions request in the [gateway reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input): `Authorization: Bearer` with a project key, `Content-Type: application/json`, and `model` plus `messages`. The script is the path that keeps the three steps in order.
 
@@ -320,7 +322,7 @@ The same HTTP call, if you want to see one body on its own, is the chat completi
 python3 tiered_route.py --dry-run
 ```
 
-**What you should see.** Exit 0, and this plan. `http_calls=0` means the process returned before it opened a socket.
+**What you should see.** Exit 0, and this plan. The dry run printed the same plan, then `http_calls=0`.
 
 ```text
 ticket=routine id=clamp-bounds
@@ -346,7 +348,7 @@ test -n "$VECTOREE_API_KEY" && echo "key is set"
 npx @vectoree/cli ai status
 ```
 
-`sk-ve-v1-your-key` is a placeholder. Replace it with the key you just created. The shell should print `key is set` and nothing of the key itself. [Billing](https://docs.vectoree.ai/billing) says `ai status` shows gateway connectivity and the wallet balance. Top up under Organization → Billing when the balance is zero. A project key stays on the server. Do not commit it, do not paste it into a chat, and do not put it in `NEXT_PUBLIC_` or `VITE_`.
+`sk-ve-v1-your-key` is a placeholder. Replace it with your key. The shell should print `key is set` and nothing of the key itself. The six calls used an enabled project key in that variable. [Billing](https://docs.vectoree.ai/billing) says `ai status` shows gateway connectivity and the wallet balance. Top up under Organization → Billing when the balance is zero. A project key stays on the server. Keep it out of the repository, out of chat, and out of `NEXT_PUBLIC_` or `VITE_`.
 
 **What you should see.** `key is set`, then the CLI's connectivity line and a wallet balance. An empty `VECTOREE_API_KEY` makes Step 5 print the plan and exit 2 with `VECTOREE_API_KEY is empty.` No file is written under `runs/`.
 
@@ -360,9 +362,34 @@ python3 tiered_route.py --ticket routine
 
 The script prints the plan, then sends triage, patch, and note, in that order, all on Flash 1214. Each call waits for the previous response. [Subscription plans](https://docs.vectoree.ai/subscription) put a free organization at Tier 0: one gateway request at a time, and three requests per minute. Three sequential calls can fill that minute.
 
-**What you should see.** Three files, `runs/routine-triage.json`, `runs/routine-patch.json`, and `runs/routine-note.json`. For each step the terminal prints `http_status=200`, an `id`, `sent=deepseek/deepseek-v4.1-flash-1214`, `model` when the JSON includes it, a `usage` object, and `content_starts` with the opening of the reply. `id` is a Vectoree request id. The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says `usage` is Vectoree's meter and that upstream cost is left out of the response.
+**What you should see.** Three files, `runs/routine-triage.json`, `runs/routine-patch.json`, and `runs/routine-note.json`, and a terminal line per step with `http_status`, `id`, `sent`, `model`, `usage`, and `content_starts`. `id` is a Vectoree request id. The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says `usage` counts the tokens Vectoree records, and the response leaves out upstream cost.
 
-Open `runs/routine-patch.json` and read `body.choices[0].message.content`. The ask was a `clamp` function that raises `ValueError` when `lo` is greater than `hi`. Write pass or fail in the ledger from that text. A 200 with an empty `content` is a step that may still have a Billing row.
+The routine ticket returned:
+
+**Triage.** HTTP 200. `chatcmpl_d21e3331-ea05-4730-8648-5cb7f6c7a1ae`. Model `deepseek/deepseek-v4.1-flash-1214`. Finish reason `stop`. Prompt 94, completion 102, total 196, cached 0, reasoning 75.
+
+```text
+The bug is that clamp does not validate the bounds and therefore returns a value instead of raising ValueError when lo is greater than hi.
+```
+
+**Patch.** HTTP 200. `chatcmpl_84cd3ed8-b24e-4107-9df8-b88b39808fe6`. Model `deepseek/deepseek-v4.1-flash-1214`. Finish reason `stop`. Prompt 94, completion 175, total 269, cached 0, reasoning 134.
+
+```python
+def clamp(n, lo, hi):
+    if lo > hi:
+        raise ValueError("lo must be less than or equal to hi")
+    return max(lo, min(hi, n))
+```
+
+Pass. When `lo` is greater than `hi`, the function raises `ValueError` before it returns a number.
+
+**Note.** HTTP 200. `chatcmpl_ea2f6fe0-95ea-47ee-a228-6228cf12ec57`. Model `deepseek/deepseek-v4.1-flash-1214`. Finish reason `stop`. Prompt 142, completion 301, total 443, cached 0, reasoning 232.
+
+```text
+- Call `clamp` with `lo > hi` and confirm it raises `ValueError`.
+- Confirm the `lo > hi` check happens before the clamp calculation, so invalid bounds never return a number.
+- Confirm that when `lo <= hi`, the function still returns `max(lo, min(hi, n))`.
+```
 
 ## Step 6. Send the hard ticket
 
@@ -372,11 +399,37 @@ Wait out the Tier 0 minute if Step 5 ended in a 429, then:
 python3 tiered_route.py --ticket hard
 ```
 
-**What you should see.** The plan, with the patch line on `openai/gpt-6.3-astra`, then three more files: `runs/hard-triage.json`, `runs/hard-patch.json`, `runs/hard-note.json`. Triage and note print `sent=deepseek/deepseek-v4.1-flash-1214`. Patch prints `sent=openai/gpt-6.3-astra`. When `model` is present it matches `sent`. The patch reply is a short plan that names `cache.py` and `db.py`. Write pass or fail from that text. The triage sentence is still a label for you. The slug was already chosen.
+**What you should see.** The plan, with the patch line on `openai/gpt-6.3-astra`, then `runs/hard-triage.json`, `runs/hard-patch.json`, and `runs/hard-note.json`. Triage and note print the Flash 1214 slug. Patch prints the Astra slug. When `model` is present it matches `sent`.
+
+The hard ticket returned:
+
+**Triage.** HTTP 200. `chatcmpl_0275323b-c820-44f1-8ca6-0d9f10c61fef`. Model `deepseek/deepseek-v4.1-flash-1214`. Finish reason `stop`. Prompt 99, completion 92, total 191, cached 0, reasoning 53.
+
+```text
+The bug is a cache-before-database write ordering violation: if `db.write` fails, the cache retains a row the database never stored, causing later reads to return phantom data.
+```
+
+**Patch.** HTTP 200. `chatcmpl_49dd9857-3c62-4432-9173-f4e3739c0d4b`. Model `openai/gpt-6.3-astra`. Finish reason `stop`. Prompt 87, completion 65, total 152, cached 0, reasoning 0.
+
+```text
+- **cache.py:** Move `cache.put(row.id, row)` after `db.write(row)` succeeds.
+- **db.py:** Ensure `write()` propagates failures to the caller.
+- **Remaining failure:** If the database write succeeds but the cache update fails, the cache may retain stale data.
+```
+
+Pass. The plan names `cache.py` and `db.py`, and it names the remaining failure when the database write succeeds and the cache update fails.
+
+**Note.** HTTP 200. `chatcmpl_03e492b6-8652-4709-b9d2-03d47a658e76`. Model `deepseek/deepseek-v4.1-flash-1214`. Finish reason `stop`. Prompt 169, completion 318, total 487, cached 0, reasoning 237.
+
+```text
+- Verify `cache.py` calls `cache.put(row.id, row)` only after `db.write(row)` returns successfully.
+- Verify `db.py` lets `write()` propagate failures to the caller instead of swallowing them.
+- Check that the change does not claim to solve the remaining case: if `db.write(row)` succeeds but the cache update fails, stale data may remain in the cache.
+```
 
 ## Step 7. Price the list card
 
-This reads the files you saved. It does not call the gateway.
+This reads files from a run you start yourself. It does not call the gateway.
 
 ```bash
 python3 - << 'PY'
@@ -392,39 +445,58 @@ for path in sorted(Path("runs").glob("*.json")):
 PY
 ```
 
-**What you should see.** One block per file. Copy `prompt_tokens` and `completion_tokens` when those names are present. If a name is absent, leave that ledger cell blank. If `usage` contains a cache field, copy the field name and the number into the cache cell.
-
-List-price estimate, for a call under 272,000 prompt tokens whose `usage` has no cache field:
+List price, for a call under 272,000 prompt tokens with cached tokens at 0:
 
 ```text
-list_usd = (prompt_tokens / 1000000) * input_rate
-         + (completion_tokens / 1000000) * output_rate
+list_usd = (prompt / 1000000) * input_rate
+         + (completion / 1000000) * output_rate
 ```
 
-Use input $6.4 and output $32 for Astra. Use input $0.225 and output $0.9 for Flash 1214. Label the result list price. The Billing column is the charge.
-
-Worked arithmetic for round counts, so you can check the formula. These counts are an example. They are calculated from the catalog rates.
-
-One step at 2,000 prompt tokens and 200 completion tokens, no cache:
+Flash 1214 input is $0.225 and output is $0.9. Astra input is $6.4 and output is $32. The figures below are calculated from those catalog rates. Copy the console charge into Billing.
 
 ```text
-Flash 1214 = (2000 / 1000000) * 0.225 + (200 / 1000000) * 0.9
-           = 0.00045 + 0.00018
-           = 0.00063
+Routine triage  (94 / 1000000) * 0.225 + (102 / 1000000) * 0.9
+                = 0.00002115 + 0.0000918
+                = 0.00011295
 
-Astra      = (2000 / 1000000) * 6.4 + (200 / 1000000) * 32
-           = 0.0128 + 0.0064
-           = 0.0192
+Routine patch   (94 / 1000000) * 0.225 + (175 / 1000000) * 0.9
+                = 0.00002115 + 0.0001575
+                = 0.00017865
+
+Routine note    (142 / 1000000) * 0.225 + (301 / 1000000) * 0.9
+                = 0.00003195 + 0.0002709
+                = 0.00030285
+
+Hard triage     (99 / 1000000) * 0.225 + (92 / 1000000) * 0.9
+                = 0.000022275 + 0.0000828
+                = 0.000105075
+
+Hard patch      (87 / 1000000) * 6.4 + (65 / 1000000) * 32
+                = 0.0005568 + 0.00208
+                = 0.0026368
+
+Hard note       (169 / 1000000) * 0.225 + (318 / 1000000) * 0.9
+                = 0.000038025 + 0.0002862
+                = 0.000324225
+
+Five Flash      0.00011295 + 0.00017865 + 0.00030285
+                + 0.000105075 + 0.000324225
+                = 0.00102375
+
+Six calls       0.00102375 + 0.0026368
+                = 0.00366055
 ```
 
-| Plan, at those counts | List price |
-| --- | --- |
-| Routine ticket, three Flash steps | 3 × 0.00063 = $0.00189 |
-| Hard ticket: Flash, Astra, Flash | 0.00063 + 0.0192 + 0.00063 = $0.02046 |
-| Both tickets on this split | $0.00189 + $0.02046 = $0.02235 |
-| The same six calls if every step used Astra | 6 × 0.0192 = $0.1152 |
-
-Your tokens will differ. Replace 2,000 and 200 with the counts from `usage`, and replace a Flash or Astra rate if the model page has moved. When Astra's `prompt_tokens` are over 272,000, use the long-prompt card from Step 1. When `usage` includes cache tokens, skip this sum until you can see whether those tokens are already inside `prompt_tokens`. Astra's cache rate on the summary line is $0.32 per million, and the page also lists cache write at $8 per million. Flash 1214's cache rate is $0.0045 per million. The request sets no cache parameter. A cache field can still appear.
+| Call | Prompt term | Completion term | List price |
+| --- | --- | --- | --- |
+| Routine triage | $0.00002115 | $0.0000918 | $0.00011295 |
+| Routine patch | $0.00002115 | $0.0001575 | $0.00017865 |
+| Routine note | $0.00003195 | $0.0002709 | $0.00030285 |
+| Hard triage | $0.000022275 | $0.0000828 | $0.000105075 |
+| Hard patch | $0.0005568 | $0.00208 | $0.0026368 |
+| Hard note | $0.000038025 | $0.0002862 | $0.000324225 |
+| Five Flash calls | | | $0.00102375 |
+| Six calls | | | $0.00366055 |
 
 ## Step 8. Match each call in Billing
 
@@ -432,26 +504,25 @@ Open the console at Organization → Billing. [Changelog 1.0.7](https://docs.vec
 
 [Billing](https://docs.vectoree.ai/billing) documents Organization → Usage as the view of every call with the model, the token count, and the cost. `npx @vectoree/cli ai status` shows the wallet balance from the CLI.
 
-Match a row to a file by the slug, the time you sent the ticket, and the token counts from `usage`. If the row shows a request id, match it to `id` in the file. Open the debug log for that request and response when you want the pair side by side. Copy the dollar amount from Billing into the ledger. That amount is the charge. It can differ from the list-price column when the organization is on member pricing, when a peak or region rate applied, when cache tokens were billed on their own rate, or when Billing counted tokens differently from the fields you multiplied.
+Match a row to a call by the response id, the slug, and the token counts. The six ids are in Step 9. Open the debug log for that request and response when you want the pair side by side. Write the dollar amount from Billing into the ledger. That amount is the charge for the call. It can differ from the list-price column when the organization is on member pricing, when a peak or region rate applied, or when Billing counted tokens differently from the prompt and completion counts above.
 
-**What you should see.** Six charges if both tickets returned 200 on every step: five for `deepseek/deepseek-v4.1-flash-1214` and one for `openai/gpt-6.3-astra`. The Astra row is the hard patch. A missing row is a reason to widen the billing-period preset to the day you called, then check the debug log for that request. A failed HTTP call can still have a row. Copy it, and leave the quality cell as fail.
+**What you should see.** A bill you can point at for each id. For a repeat of this script, five rows for `deepseek/deepseek-v4.1-flash-1214` and one row for `openai/gpt-6.3-astra`. The Astra id from this run is `chatcmpl_49dd9857-3c62-4432-9173-f4e3739c0d4b`. A missing row is a reason to widen the billing-period preset to the day of the call, then check the debug log for that request.
 
 ## Step 9. Fill the ledger
 
-Copy this table into a note. The slug cells are filled because `route()` chose them. Every other cell starts blank.
+Slug, HTTP status, response id, token counts, the two quality checks, and list price come from the run above. Write the console amount in Billing.
 
-| Ticket | Step | Slug sent | HTTP | Response id | prompt tokens | completion tokens | Cache fields, if any | Quality | List price, USD | Billing, USD |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| routine | triage | `deepseek/deepseek-v4.1-flash-1214` | | | | | | | | |
-| routine | patch | `deepseek/deepseek-v4.1-flash-1214` | | | | | | | | |
-| routine | note | `deepseek/deepseek-v4.1-flash-1214` | | | | | | | | |
-| hard | triage | `deepseek/deepseek-v4.1-flash-1214` | | | | | | | | |
-| hard | patch | `openai/gpt-6.3-astra` | | | | | | | | |
-| hard | note | `deepseek/deepseek-v4.1-flash-1214` | | | | | | | | |
+| Ticket | Step | Slug | HTTP | Response id | Prompt | Completion | Total | Cached | Reasoning | Quality | List price, USD | Billing, USD |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| routine | triage | `deepseek/deepseek-v4.1-flash-1214` | 200 | `chatcmpl_d21e3331-ea05-4730-8648-5cb7f6c7a1ae` | 94 | 102 | 196 | 0 | 75 | | $0.00011295 | |
+| routine | patch | `deepseek/deepseek-v4.1-flash-1214` | 200 | `chatcmpl_84cd3ed8-b24e-4107-9df8-b88b39808fe6` | 94 | 175 | 269 | 0 | 134 | pass | $0.00017865 | |
+| routine | note | `deepseek/deepseek-v4.1-flash-1214` | 200 | `chatcmpl_ea2f6fe0-95ea-47ee-a228-6228cf12ec57` | 142 | 301 | 443 | 0 | 232 | | $0.00030285 | |
+| hard | triage | `deepseek/deepseek-v4.1-flash-1214` | 200 | `chatcmpl_0275323b-c820-44f1-8ca6-0d9f10c61fef` | 99 | 92 | 191 | 0 | 53 | | $0.000105075 | |
+| hard | patch | `openai/gpt-6.3-astra` | 200 | `chatcmpl_49dd9857-3c62-4432-9173-f4e3739c0d4b` | 87 | 65 | 152 | 0 | 0 | pass | $0.0026368 | |
+| hard | note | `deepseek/deepseek-v4.1-flash-1214` | 200 | `chatcmpl_03e492b6-8652-4709-b9d2-03d47a658e76` | 169 | 318 | 487 | 0 | 237 | | $0.000324225 | |
+| | | | | | | | | | | | $0.00366055 | |
 
-**What you should see.** Twelve measurement cells filled on each row that returned, from `runs/*.json` and from Billing. Quality is your check of the text: the routine patch raises `ValueError` when `lo` is greater than `hi`, and the hard patch names both files and one remaining failure. Sum the Billing column. That sum is what this pair of tickets cost. The list-price column is the cross-check against the model pages.
-
-A retry writes another row. Keep the failed attempt in the ledger so the sum includes it. [How to Calculate LLM Cost per Successful Task](/posts/llm-cost-per-successful-task/) is the next sheet when you start counting retries as part of the task.
+**What you should see.** The list-price column matches Step 7. Quality is pass on the routine patch and the hard patch. After you copy the six console amounts, sum the Billing column. A retry writes another row. Keep the failed attempt in the ledger so the sum includes it. [How to Calculate LLM Cost per Successful Task](/posts/llm-cost-per-successful-task/) is the next sheet when you start counting retries as part of the task.
 
 ## When a call fails
 
@@ -477,9 +548,9 @@ The script prints the plan, saves the failed step under `runs/`, and exits 1. Fi
 
 ## Which step did Billing charge to Astra?
 
-The hard patch is the step `route()` sends to `openai/gpt-6.3-astra`. The other five steps stay on `deepseek/deepseek-v4.1-flash-1214`. Your ledger is the check: one Astra row, five Flash 1214 rows, and a Billing amount on each.
+The hard patch is the Astra call. Its id is `chatcmpl_49dd9857-3c62-4432-9173-f4e3739c0d4b`, and its model is `openai/gpt-6.3-astra`. The other five models are `deepseek/deepseek-v4.1-flash-1214`.
 
-Which step did your Billing screen charge to Astra, and what was that row? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+What did the Billing row for that Astra id charge? Tell [@VectoreeAI](https://x.com/VectoreeAI).
 
 ## Where to go from here
 
