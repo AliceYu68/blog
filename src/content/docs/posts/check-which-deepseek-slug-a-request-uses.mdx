@@ -50,7 +50,7 @@ On 14 December 2026 DeepSeek shipped DeepSeek-V4.1-Flash-1214 behind the API nam
 
 Vectoree's public catalog uses a different string. On 18 December 2026, [DeepSeek: DeepSeek V4.1 Flash 1214](https://vectoree.ai/models/deepseek/deepseek-v4.1-flash-1214) returned HTTP 200. The slug to send is `deepseek/deepseek-v4.1-flash-1214`. The page data lists input $0.225 and output $0.9 per million tokens. That is the same slug and the same catalog rates as [Compare GPT-6.3 Astra and DeepSeek V4.1 Flash 1214 on One Project Key](/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/).
 
-The check is three strings. The model in the request file. The `model` field on the response. The model column in Organization > Usage. I did not send a chat completion for this post. Steps 1 through 4 are page reads and a local print. Step 5 is the call you run when you mean to spend.
+The check is three strings: the model in the request file, the `model` field on the response, and the model column in Organization > Usage. A recorded response for this slug is in [Compare GPT-6.3 Astra and DeepSeek V4.1 Flash 1214 on One Project Key](/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/). That record used a refund note, so its token counts stay with that note. Step 5 is where you send `flash.json`.
 
 <CtaRow />
 
@@ -70,14 +70,13 @@ Open [https://vectoree.ai/models/deepseek/deepseek-v4.1-flash-1214](https://vect
 | Input | $0.225 per million tokens |
 | Output | $0.9 per million tokens |
 | Cache read | $0.0045 per million tokens |
-| Official input / output labels | $0.15 / $0.6 |
 | Context | 1,048,576 |
 | Input modalities | text, image |
 | Output modality | text |
 
 The same payload still contains `deepseek/deepseek-v4.1-flash`, with `showOnPublic` false, `releasedAt` 2026-10-17, and the same flat input, output, and cache-read amounts. Its detail page, [https://vectoree.ai/models/deepseek/deepseek-v4.1-flash](https://vectoree.ai/models/deepseek/deepseek-v4.1-flash), also returned HTTP 200. Send the 1214 slug. The comparison tutorial treats the undated slug as a detail page that is not the public listing. These flags match that.
 
-The price lines in that payload were flat, one input amount and one output amount, and the object also had `hasPeakPricing` true. I did not see a second peak amount on those lines. [Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak. If the page shows a window when you open it, write that rate down and use it when you recompute. [Changelog 1.0.6](https://docs.vectoree.ai/changelog) says an organization without a subscription is charged at catalog rates, and a Pro subscription uses member pricing. The Billing row can differ from the catalog arithmetic.
+Those price lines were one flat input amount and one flat output amount. The same object had `hasPeakPricing` set to true, with no second peak amount on the lines. [Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak. If the page shows a window when you open it, write that rate down and use it when you recompute. [Changelog 1.0.6](https://docs.vectoree.ai/changelog) says an organization without a subscription is charged at catalog rates, and a Pro subscription uses member pricing. The Billing row can differ from the catalog arithmetic.
 
 **What you should see.** A page whose slug is `deepseek/deepseek-v4.1-flash-1214`. If the rates differ from the table, keep the numbers on the screen. The table is the page data from 18 December 2026.
 
@@ -85,7 +84,7 @@ The price lines in that payload were flat, one input amount and one output amoun
 
 DeepSeek's pricing page, read the same day, is a different card. For `deepseek-flash` the MODEL VERSION row reads DeepSeek-V4.1-Flash-1214. The footnote says to keep using `deepseek-flash`, that this name is now served by 1214, and that the calling method is unchanged. It also says the legacy names `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` are still accepted, the models those names belonged to are retired, and requests under those names are served by 1214 and billed at the Flash price.
 
-Per million tokens, cache miss, on that page: peak input $0.30, peak output $1.20, off-peak half of that ($0.15 and $0.6). Peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC, Monday through Friday, excluding Chinese public holidays. Every other hour is off-peak. The official labels on the Vectoree page, $0.15 and $0.6, match the off-peak cache-miss row. The amounts you multiply for a Vectoree call are the Vectoree amounts in Step 1, $0.225 and $0.9 on that date, unless the page you open shows different ones.
+These are DeepSeek's prices, per million tokens, cache miss, on that page: peak input $0.30, peak output $1.20, off-peak half of that ($0.15 and $0.6). Peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC, Monday through Friday, excluding Chinese public holidays. Every other hour is off-peak. A Vectoree call uses the catalog rates in Step 1, $0.225 input and $0.9 output on 18 December 2026, unless the page you open shows different Vectoree amounts.
 
 ![DeepSeek's API name stays deepseek-flash. The pricing page MODEL VERSION row reads DeepSeek-V4.1-Flash-1214. Vectoree's public slug is deepseek/deepseek-v4.1-flash-1214, at catalog $0.225 and $0.9 on 18 December 2026.](/posts/check-which-deepseek-slug-a-request-uses/02-two-cards.svg)
 
@@ -151,9 +150,19 @@ curl -sS -D flash.headers -o flash-response.json \
 python3 -c 'import json; r=json.load(open("flash-response.json")); print(r.get("model")); print(r.get("id")); print(r.get("usage"))'
 ```
 
-**What you should see.** `http_code=200` when the call is accepted, then a `model` line equal to `deepseek/deepseek-v4.1-flash-1214`, a request id, and a `usage` object. The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says `id` is a Vectoree request id, separate from the upstream generation id, and that `usage` is Vectoree's meter. Upstream cost is omitted.
+**What you should see.** `http_code=200` when the call is accepted, then `model` equal to `deepseek/deepseek-v4.1-flash-1214`, a request id, and a `usage` object. The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says `id` is a Vectoree request id, separate from the upstream generation id, and that `usage` is Vectoree's meter. Upstream cost is omitted.
 
-This post has no response body to paste. I did not send the request. The comparison tutorial did send this slug, on one enabled project key, at 09:58 Asia/Shanghai on 18 December 2026. Its Flash response recorded `model: deepseek/deepseek-v4.1-flash-1214`. Copy your own `id`, `model`, and `usage`. Do not copy that post's token counts onto this prompt. The prompts differ, and `max_tokens` differs.
+**Recorded response to compare.** [Compare GPT-6.3 Astra and DeepSeek V4.1 Flash 1214 on One Project Key](/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/) sent this slug at 09:58 Asia/Shanghai on 18 December 2026. The body was that post's refund note, with `max_tokens` 2000. The Flash response recorded:
+
+```text
+http_code=200 time_total=2.888257
+id: chatcmpl_49d4a50c-1fe8-4d25-bd2a-a258116ad7df
+model: deepseek/deepseek-v4.1-flash-1214
+finish_reason: stop
+usage: {"prompt_tokens": 161, "completion_tokens": 157, "total_tokens": 318, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 115}}
+```
+
+The same run's Astra response recorded `model: openai/gpt-6.3-astra` and id `chatcmpl_f1ec9d31-0335-4124-9d83-c09d03279236`. Compare your `model` line with `deepseek/deepseek-v4.1-flash-1214`. Your `id` and `usage` belong to `flash.json`. The 161 and 157 token counts, and the list-price figure $0.000177525 in that post, belong to the refund note.
 
 An empty wallet returns an insufficient-balance error. Top up under Organization → Billing. A 401 means the key is missing, incomplete, or for another project.
 
@@ -167,9 +176,9 @@ Write four fields into a note: the date, the model string, the prompt and comple
 prompt_tokens / 1000000 * 0.225 + completion_tokens / 1000000 * 0.9
 ```
 
-Use the rates on the page if they have moved. That product is a list-price calculation. Organization → Billing is the charge. [Changelog 1.0.7](https://docs.vectoree.ai/changelog) adds per-call model bills and a per-model usage export there, including PDF. This post did not open Billing, so it has no Billing amount.
+Use the rates on the page if they have moved. That product is a list-price calculation from your `usage`. Organization → Billing is the charge. [Changelog 1.0.7](https://docs.vectoree.ai/changelog) adds per-call model bills and a per-model usage export there, including PDF.
 
-The comparison tutorial's Flash line, for its own prompt, was 161 prompt tokens and 157 completion tokens, and its list-price calculation at these rates was $0.000177525. That number belongs to that refund note. Recompute from your `usage`.
+The comparison post's Flash line, 161 prompt tokens and 157 completion tokens, comes to $0.000177525 at these rates. That figure is for the refund note. Recompute from the `usage` object on your response.
 
 <PostLink href="/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/">What did the measured Astra and Flash 1214 pair return?</PostLink>
 

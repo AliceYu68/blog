@@ -16,10 +16,10 @@ nav:
   "Step 2. Search the repo for an explicit list": "How do I find a curve list?"
   "Step 3. Read the setting against that version's docs": "What does a colon list do?"
   "Step 4. Negotiate on localhost and read the client": "What did getEphemeralKeyInfo return?"
-  "Step 5. Write the group next to the Vectoree model row": "Where does Vectoree fit?"
+  "Step 5. Fail the Vectoree build on a classical default": "How does Deploy run the check?"
   "What a classical name leaves open": "What does a classical name leave open?"
   "If the file is Go": "What do I read in Go?"
-  "Which group did your Node print?": "Which group did your Node print?"
+  "Which group did the build log print?": "Which group did the build log print?"
   "Where to go from here": "Where do I go from here?"
 faq:
   - question: Which API works on Node.js 24.23?
@@ -29,7 +29,7 @@ faq:
   - question: What did OX and CSO report, and what did NSA say on 2 December 2026?
     answer: OX says 17 of 56 TLS-hardening runs replaced a runtime default with a list that left out post-quantum key exchange, and that no practical break of RSA or P-256 has been publicly demonstrated. CSO's report of that study says that on 2 December the NSA told US national security systems to accelerate the move to post-quantum cryptography, and that companion guidance says to flag elliptic curves other than P-384 and P-521. CSO says X25519 falls into that group.
   - question: Does a Vectoree usage row show the TLS group?
-    answer: Organization > Usage shows the model, the token count, and the cost. Changelog 1.0.7 groups gateway debug logs by request and response. Neither record describes ecdhCurve. Run the handshake check in the repo before deploy.
+    answer: Organization > Usage shows the model, the token count, and the cost. It does not show the TLS group. Put check-group.mjs in the root Dockerfile. Deploy builds that file, the build log prints the group, and the build fails when the default name is not X25519MLKEM768.
 links:
   - label: How do I issue an employee key for the coding agent?
     href: /posts/issue-cap-and-switch-off-an-employee-key/
@@ -48,9 +48,9 @@ import PostLink from '../../../components/post/PostLink.astro';
 
 On 9 December 2026 [OX Security](https://www.ox.security/blog/ai-coding-agents-choose-quantum-vulnerable-cryptography-in-67-of-encryption-tests/) reported that, in 17 of 56 TLS-hardening runs, a coding agent replaced a Node.js or Go default with a hand-written curve list that left post-quantum key exchange out. [CSO Online](https://www.csoonline.com/article/4259112/ai-coding-agents-undo-post-quantum-protections-while-trying-to-improve-security.html) reported the work on 10 December and named the build, Claude Code 2.1.337. Fourteen of those 17 runs were in Node.js 24.23's `tls` module. One of them set `ecdhCurve` to `X25519:prime256v1:secp384r1`.
 
-The check that matches those Node versions is `getEphemeralKeyInfo()` on the client socket. `getNegotiatedGroup()` is the wrong call there. Node's [v27.0.0-alpha.0.3.0](https://nodejs.org/en/blog/release/v27.0.0-alpha.0.3.0) notes, 9 December 2026, add it. I searched the [v24.23.0 docs](https://nodejs.org/dist/v24.23.0/docs/api/tls.html) and the [latest-v24 docs](https://nodejs.org/docs/latest-v24.x/api/tls.html). On 18 December 2026 the latest-v24 page was titled Node.js v24.24.0, and neither page contained `getNegotiatedGroup`.
+The check that matches those Node versions is `getEphemeralKeyInfo()` on the client socket. `getNegotiatedGroup()` is the wrong call there. Node's [v27.0.0-alpha.0.3.0](https://nodejs.org/en/blog/release/v27.0.0-alpha.0.3.0) notes, 9 December 2026, add it. On 18 December 2026 the [v24.23.0 docs](https://nodejs.org/dist/v24.23.0/docs/api/tls.html) and the [latest-v24 docs](https://nodejs.org/docs/latest-v24.x/api/tls.html) were both open. The latest-v24 page was titled Node.js v24.24.0. Neither page contained `getNegotiatedGroup`.
 
-I ran the script in Step 4 that day against a localhost certificate.
+The script in Step 4, run that day on a localhost certificate, returned:
 
 | Node | OpenSSL | Server `ecdhCurve` | Protocol | `getEphemeralKeyInfo()` |
 | --- | --- | --- | --- | --- |
@@ -64,9 +64,9 @@ I ran the script in Step 4 that day against a localhost certificate.
 
 `getNegotiatedGroup` was not a function on any of the three binaries. v24.23.0 and v24.24.0 were the official linux-x64 tarballs from nodejs.org. v22.24.0 was the Node already on the machine. The peer was another process of the same binary, on 127.0.0.1, with a one-day self-signed RSA-2048 certificate, CN=localhost, and `rejectUnauthorized: false`.
 
-An empty object on v22.24.0 means that API did not name a group. It is not a reading that the hybrid was absent, and it is not a reading of `X25519MLKEM768`.
+An empty object on v22.24.0 means `getEphemeralKeyInfo()` returned no group name. Treat that row as unnamed.
 
-If a coding agent edited the server, the Vectoree row for that session names the model. It does not name this group. Organization > Usage is the model. The script is the group. Run the script before [deploy](https://docs.vectoree.ai/deploy) publishes the repo.
+[Deploy](https://docs.vectoree.ai/deploy) builds the GitHub repository. Step 5 puts this script in the root Dockerfile, so the image build prints the group and fails when the default name is not `X25519MLKEM768`. Organization > Usage still lists the model, the token count, and the cost. It does not list the group.
 
 <CtaRow />
 
@@ -110,7 +110,7 @@ Write the file path and the string next to the Node version from Step 1. If the 
 
 On the v24.23.0 and v24.24.0 pages, `ecdhCurve` is a named curve, a TLS group, or a colon-separated list. The examples include `X25519MLKEM768`. The default is `tls.DEFAULT_ECDH_CURVE`, which those pages define as `auto`. Leaving the option out, or setting `auto`, is how you keep that default.
 
-I fetched [main's `doc/api/tls.md`](https://github.com/nodejs/node/blob/main/doc/api/tls.md) on 18 December 2026. That file says that with TLS 1.3 the default group list prefers `X25519MLKEM768`, that a list replaces the default list, and that the keyword `DEFAULT` stands for the default list inside a longer list. The example there is `DEFAULT:SecP384r1MLKEM1024`. Those sentences were not on the v24.23.0 page and not on the v24.24.0 page when I searched them. Do not paste `DEFAULT` into a Node 24.23 file and expect the 24.23 docs to describe it. On 24.23 and 24.24, omit `ecdhCurve`, or set it to `auto`, unless you mean to offer only the groups you wrote down.
+On 18 December 2026, [main's `doc/api/tls.md`](https://github.com/nodejs/node/blob/main/doc/api/tls.md) says that with TLS 1.3 the default group list prefers `X25519MLKEM768`, that a list replaces the default list, and that the keyword `DEFAULT` stands for the default list inside a longer list. The example there is `DEFAULT:SecP384r1MLKEM1024`. Those sentences are absent from the v24.23.0 page and from the v24.24.0 page. On 24.23 and 24.24, omit `ecdhCurve`, or set it to `auto`, unless you mean to offer only the groups you wrote down. Leave `DEFAULT` for a Node build whose docs include that keyword.
 
 The v24.24.0 page also does not say the default list prefers the hybrid. The handshake in Step 4 is the reading for these binaries: unset and `auto` negotiated `X25519MLKEM768`.
 
@@ -199,7 +199,7 @@ node check-group.mjs
 
 **What v24.24.0 returned.** The same four results, with `node` `v24.24.0` and OpenSSL 3.5.10.
 
-**What v22.24.0 returned, for the two cases I ran on it.** The default handshake returned `"ephemeral": {}`. The classical list returned `X25519` with size 253. I did not run `server-auto` or `server-hybrid-only` on v22.24.0.
+**What v22.24.0 returned.** The recorded rows are the default handshake and the classical list. The default returned `"ephemeral": {}`. The classical list returned `X25519` with size 253. The v22.24.0 record has no `auto` row and no hybrid-only row.
 
 Call `getEphemeralKeyInfo()` on the client. The v24.23.0 and v24.24.0 docs say a server socket returns `null`. The script reads the client, which is the socket those pages say can return the group.
 
@@ -207,20 +207,51 @@ A finished HTTPS response, with no read of `ephemeral.name`, would pass for both
 
 This is two Node processes on loopback. A peer that does not offer `X25519MLKEM768` will negotiate a group both sides share. Re-run the script on the Node version you deploy, and re-run it against that peer when the policy is about production traffic. CSO's count of eight default groups, and of five groups removed, is OX's description of the study run, quoted by CSO. This script prints the negotiated name. It does not print the length of the default list.
 
-## Step 5. Write the group next to the Vectoree model row
+## Step 5. Fail the Vectoree build on a classical default
 
-The agent that edited the server, if it calls models through Vectoree, shows up as a model row. [Organization > Usage](https://docs.vectoree.ai/billing) lists the model, the token count, and the cost. [Vectoree Cloud 1.0.7](https://docs.vectoree.ai/changelog), 8 December 2026, opens per-call model bills under Organization → Billing and groups Model Gateway debug logs by request and response. Those entries describe the model call. They do not describe `ecdhCurve`.
+[Deploy](https://docs.vectoree.ai/deploy) builds the app from its GitHub repository and prints a public address when the build finishes. One project is one app. The repository needs a Compose file or a `Dockerfile` at the root. With no Compose file, Deploy uses the root Dockerfile. `deploy` runs only when the directory is clean, the commits are on GitHub, and `origin` is that repository.
 
-[App hosting](https://docs.vectoree.ai/changelog), from Vectoree Cloud 1.0.6 on 23 November 2026, builds a linked GitHub repository and publishes a URL when the deploy finishes. From the repo, the sequence on that page is `login`, `link`, `github`, and `deploy`. The repo needs a Compose file or a root Dockerfile. The URL means the build finished. It does not mean the handshake negotiated `X25519MLKEM768`.
+Vectoree does not report the TLS group. [Organization > Usage](https://docs.vectoree.ai/billing) lists the model, the token count, and the cost. [Changelog 1.0.7](https://docs.vectoree.ai/changelog) groups gateway debug logs by request and response. Those rows describe the model call. The group shows up because the Dockerfile runs `check-group.mjs` and the build log keeps that output. The [Deploy](https://docs.vectoree.ai/deploy) page says a build log is available with `npx @vectoree/cli logs` and `npx @vectoree/cli logs DEPLOYMENT_ID`, up to 5 MB per build. "Building failed" means read that log, fix, push, and deploy again. If an update fails, the previous address keeps serving.
 
-Before `npx @vectoree/cli deploy`:
+Save this as `Dockerfile` next to `check-group.mjs` when the repo has no Dockerfile yet. If the app already has one, add the `openssl` and `node check-group.mjs` lines and keep the existing `CMD`. `node:24.24.0-bookworm` is the image tag for the Node version in the v24.24.0 row of the table. The recorded binaries were the official linux-x64 tarballs. Match the `node` line in the build log to a row before you treat the name as the same result.
 
-1. Keep the `node --version` line from Step 1.
-2. Keep the `rg` hits from Step 2, or the note that there were none.
-3. Keep `ephemeral.name` from Step 4 for the setting the server file actually uses. If the file sets no `ecdhCurve`, the `both-default` row is the one that matches.
-4. On Organization > Usage, copy the model from the session that edited the file, when that session used a Vectoree key.
+```dockerfile
+FROM node:24.24.0-bookworm
+WORKDIR /app
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends openssl \
+  && rm -rf /var/lib/apt/lists/*
+COPY check-group.mjs ./
+RUN openssl req -x509 -newkey rsa:2048 \
+      -keyout key.pem -out cert.pem -days 1 -nodes -subj "/CN=localhost" \
+  && node check-group.mjs | tee group.json \
+  && node --input-type=module -e "import fs from 'node:fs'; const row = JSON.parse(fs.readFileSync('group.json','utf8')).results.find((r) => r.case === 'both-default'); const name = row && row.ephemeral && row.ephemeral.name; if (name !== 'X25519MLKEM768') { console.error('default group', name || row); process.exit(1); }"
+CMD ["node", "server.js"]
+```
 
-A required check on the negotiated name belongs in the service tests, or in the pipeline that promotes the deploy. [Keep merge approval off the default path](/posts/claude-ship-keep-approval-off-the-default-path/) when the same agent can also approve the pull request. The diff of an added `ecdhCurve` line is not that check.
+`tee` writes the JSON to the build log. The next command exits 1 when `both-default` is not `X25519MLKEM768`. On the v24.23.0 and v24.24.0 rows, that is the name the default handshake returned. On v22.24.0 the default returned an empty object, so this Dockerfile fails on that runtime. A classical `ecdhCurve` in the server file is still Step 2. This image build checks the default inside the image Node.
+
+Replace `CMD` with the command the app already runs. `CMD` is not executed during the build. The check is the `RUN` line.
+
+From the app repository, after the files are committed and pushed:
+
+```bash
+npx @vectoree/cli login
+npx @vectoree/cli link
+npx @vectoree/cli github
+npx @vectoree/cli deploy
+```
+
+**What the Deploy docs say you should see.** The CLI prints the public address when the build finishes. Then:
+
+```bash
+npx @vectoree/cli logs
+npx @vectoree/cli logs DEPLOYMENT_ID
+```
+
+**What you should see in the log.** A JSON object whose `both-default` result has `"name": "X25519MLKEM768"` when the image Node matches the v24.23.0 or v24.24.0 rows. `Building failed` with `default group` in the log means the image Node negotiated something else, or negotiated no name. Fix the image tag or the `ecdhCurve` in the server, push, and run `deploy` again. The docs say a second `deploy` resumes an unfinished task.
+
+[Keep merge approval off the default path](/posts/claude-ship-keep-approval-off-the-default-path/) when the same agent can also approve the pull request. An added `ecdhCurve` line in the diff is not this check. The build log is.
 
 ## What a classical name leaves open
 
@@ -238,15 +269,15 @@ The sample is the one OX states: one coding agent, four models, one execution pe
 
 CSO says 3 of the 17 runs were in Go 1.27.5 `crypto/tls`, and that one of them set the curve list to X25519, P-256, and P-384.
 
-[`Config.CurvePreferences`](https://pkg.go.dev/crypto/tls#Config), as of the pkg.go.dev page I read on 18 December 2026, says an empty slice uses the default, and that the order of the slice is ignored. From Go 1.24 the default includes `X25519MLKEM768`. From Go 1.26 it also includes `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`. Setting `CurvePreferences` to a non-empty list, or `GODEBUG=tlsmlkem=0`, is how that comment says you turn the hybrid off. `GODEBUG=tlssecpmlkem=0` is the switch for the two groups added in 1.26.
+[`Config.CurvePreferences`](https://pkg.go.dev/crypto/tls#Config) says an empty slice uses the default, and that the order of the slice is ignored. From Go 1.24 the default includes `X25519MLKEM768`. From Go 1.26 it also includes `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`. Setting `CurvePreferences` to a non-empty list, or `GODEBUG=tlsmlkem=0`, is how that comment says you turn the hybrid off. `GODEBUG=tlssecpmlkem=0` is the switch for the two groups added in 1.26.
 
-After the handshake, [`ConnectionState.CurveID`](https://pkg.go.dev/crypto/tls#ConnectionState) is the key exchange. The Go docs list `X25519MLKEM768` as 4588, `X25519` as 29, `CurveP256` as 23, and `CurveP384` as 24. This post did not compile a Go program, so it has no Go output. On a Node service, Step 4 is the run.
+After the handshake, [`ConnectionState.CurveID`](https://pkg.go.dev/crypto/tls#ConnectionState) is the key exchange. The Go docs list `X25519MLKEM768` as 4588, `X25519` as 29, `CurveP256` as 23, and `CurveP384` as 24. The recorded run is the Node script. For a Go service, print `CurveID` from the service and compare it with those ids.
 
-## Which group did your Node print?
+## Which group did the build log print?
 
-Run `check-group.mjs` with the Node you deploy. Copy `node`, the `both-default` name, and the name for the `ecdhCurve` string your repo actually sets.
+Open the deploy build log from Step 5. Copy `node` and the `both-default` name.
 
-Which group did your Node print, and which model does Organization > Usage show for the session that edited the file? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+Which group did that log print, and which model does Organization > Usage show for the same project? Tell [@VectoreeAI](https://x.com/VectoreeAI).
 
 ## Where to go from here
 

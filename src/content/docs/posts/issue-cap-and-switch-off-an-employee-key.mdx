@@ -50,7 +50,7 @@ On 11 December 2026 the PostHog Security Team published [PostHog got attacked. H
 
 A team call on Vectoree can use a different credential. [Employee AI](https://docs.vectoree.ai/employee-ai) gives each seated member a key that starts with `ek-ve-v1-`. Spend comes from the organization wallet. An owner or admin can set a monthly cap and a daily cap, limit the model names, and turn the seat off. The member can rotate the key in My AI. Turning the seat off, or rotating, stops that Vectoree key. It does not rotate an OpenAI, Anthropic, or Google key that is already sitting in someone else's trace.
 
-This walkthrough follows that docs page. I did not sign in to a Vectoree console to click through it. Where a step has a file you can save, the commands below are the ones I ran on a fixture, and the fixture token is the placeholder `ek-ve-v1-example`.
+The console steps follow the [Employee AI](https://docs.vectoree.ai/employee-ai) docs. The file check uses the placeholder token `ek-ve-v1-example`.
 
 <CtaRow />
 
@@ -181,13 +181,11 @@ Save this fixture as `settings-fixture.json`. The token is the placeholder `ek-v
 }
 ```
 
-On 18 December 2026 I ran the checker against that fixture.
-
 ```bash
 CLAUDE_SETTINGS=settings-fixture.json node check-employee-key.mjs
 ```
 
-**What this run printed.**
+**What the fixture prints.**
 
 ```text
 base_url=https://vectoree.ai/api
@@ -198,7 +196,7 @@ token_length=16
 
 Point `CLAUDE_SETTINGS` at your real `~/.claude/settings.json` when you want to check your own file. `token_prefix=ek-ve-v1-` means the value has the employee-key prefix from the docs. `token_prefix=sk-ve-v1-` means the file holds a project key. `token_prefix=other` means some other string, which is the shape of a personal provider key. The length of a real key will differ from 16. Do not paste the file into chat.
 
-If the path is missing, Node throws before it prints `base_url`. This environment had no `~/.claude/settings.json`.
+If the path is missing, Node throws before it prints `base_url`.
 
 ## Step 7. Read spend, then read 401, 403, and 429
 

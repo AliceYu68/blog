@@ -48,9 +48,9 @@ import PostLink from '../../../components/post/PostLink.astro';
 
 On 15 December 2026 Sakana published Fugu Max v2. The [Fugu page](https://sakana.ai/fugu/) says the model schedules each piece of work across a pool, and that when outages or terminal failures occur, requests are re-routed mid-response. The same page says the specific models selected for a query are not exposed, and that Fugu Max's pool is fixed. The listed card for `fugu-max-v2.0` is $1 input, $4.50 output, and $0.10 cached input per million tokens, fixed regardless of context length. `web_search` and `web_fetch` are $0.007 per call.
 
-That product answers a different question from a Vectoree call. On Vectoree you write a catalog slug, or you send `vectoree/auto` and then read which catalog model was charged. The response `model` field and Organization > Usage are the record. I searched the public Model Plaza HTML on 18 December 2026. It contained no `fugu` and no `sakana`. There is no Vectoree slug for Fugu in that payload.
+On Vectoree you write a catalog slug, or you send `vectoree/auto` and then read which catalog model was charged. The response `model` field and Organization > Usage are the record. On 18 December 2026 the public Model Plaza HTML contained no `fugu` and no `sakana`. There is no Vectoree slug for Fugu in that payload.
 
-[Multi-Model Routing Without Key Sprawl](/posts/tiered-routing-one-project-key/) already sent six chat completions on one project key and recorded `model` matching the slug each call sent. This post does not repeat that router, those tickets, or that list-price total. It is the smaller check: one named body, one `vectoree/auto` body, and the place you read the result.
+[Multi-Model Routing Without Key Sprawl](/posts/tiered-routing-one-project-key/) recorded six responses whose `model` matched the slug each call sent. The steps below are two files and that same field. The six tickets and their list-price total stay in that post.
 
 <CtaRow />
 
@@ -130,9 +130,16 @@ curl -sS -o named-response.json \
 python3 -c 'import json; r=json.load(open("named-response.json")); print("model="+str(r.get("model"))); print("id="+str(r.get("id")))'
 ```
 
-**What you should see.** `http_code=200`, then `model=deepseek/deepseek-v4.1-flash-1214`, then a Vectoree request id. I did not send this request, so this post has no id and no usage object for it.
+**What you should see.** `http_code=200`, then `model=deepseek/deepseek-v4.1-flash-1214`, then a Vectoree request id.
 
-The measured example of a match is the other tutorial. On 18 December 2026 its six responses each had `model` equal to the slug that call had sent: five `deepseek/deepseek-v4.1-flash-1214` and one `openai/gpt-6.3-astra`. Copy your own id. Do not copy those token counts onto this one-word prompt.
+**Recorded responses to compare.** [Multi-Model Routing Without Key Sprawl](/posts/tiered-routing-one-project-key/) sent six chat completions on one project key from 10:03:17 to 10:03:40 Asia/Shanghai on 18 December 2026. All six returned HTTP 200 and `finish_reason` `stop`. On every response, `model` matched the slug that call sent. Two of those rows:
+
+| Call in that post | Response `model` | Response id |
+| --- | --- | --- |
+| Routine triage | `deepseek/deepseek-v4.1-flash-1214` | `chatcmpl_d21e3331-ea05-4730-8648-5cb7f6c7a1ae` |
+| Hard patch | `openai/gpt-6.3-astra` | `chatcmpl_49dd9857-3c62-4432-9173-f4e3739c0d4b` |
+
+Those prompts are that post's tickets. The routine triage row metered 94 prompt tokens and 102 completion tokens. The hard patch metered 87 and 65. The six calls' list-price total in that post is $0.00366055. None of those counts is the result of `named.json`. Compare your `model` line with `deepseek/deepseek-v4.1-flash-1214`. Keep your own id.
 
 The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says `id` is a Vectoree request id and `usage` is Vectoree's meter. Upstream `usage.cost` is omitted.
 
@@ -150,7 +157,9 @@ curl -sS -o auto-response.json \
 python3 -c 'import json; r=json.load(open("auto-response.json")); print("model="+str(r.get("model"))); print("id="+str(r.get("id")))'
 ```
 
-**What you should see.** `http_code=200`, then `model=` followed by a catalog slug. That slug can differ from the string `vectoree/auto` you sent. Write down the slug on the response. That is the model the route charged. I did not send this request either, so I am not naming a slug it would have picked.
+**What you should see.** `http_code=200`, then `model=` followed by a catalog slug. That slug can differ from `vectoree/auto`. Write it down. That is the model the route charged.
+
+The comparison tutorial and the routing tutorial both sent named slugs. Neither recorded a `vectoree/auto` response, so there is no catalog slug here to copy for this call. The value to keep is the `model` your response prints.
 
 Open Organization > Usage and find both request ids. [Billing](https://docs.vectoree.ai/billing) says that view shows the model, the token count, and the cost. [Vectoree Cloud 1.0.7](https://docs.vectoree.ai/changelog), 8 December 2026, adds per-call model bills under Organization → Billing, plus a per-model usage export. The named call's row should show `deepseek/deepseek-v4.1-flash-1214`. The auto call's row should show the catalog model printed above, which is the one to reconcile.
 
@@ -162,9 +171,7 @@ A project key is for the app. An employee key is for Codex, Claude Code, or Curs
 
 Put the slugs you are willing to see on a bill onto that list, one per line, and save. The next employee-key call for any other name should be the 403. The project-key calls in Steps 3 and 4 are not that allowlist. The project-key page does not describe a model allowlist on `sk-ve-v1-` keys.
 
-**What the docs say you should see.** 403 on an employee-key request whose model is off the list. 200 on a name that is on the list, subject to the cap and the wallet.
-
-I did not log in and flip an allowlist. The clicks and the 403 are the Employee AI page.
+**What the Employee AI docs say you should see.** 403 on an employee-key request whose model is off the list. 200 on a name that is on the list, subject to the cap and the wallet. The clicks and the 403 are that page: [Employee AI](https://docs.vectoree.ai/employee-ai).
 
 ## Step 6. Treat HTTP 503 as a stopped call
 
@@ -174,7 +181,7 @@ The models page says that when no channel can serve the request, the gateway ret
 {"error": {"code": "GATEWAY_NO_AVAILABLE_CHANNEL"}}
 ```
 
-The call stops. The docs I read do not describe taking a response that has already started and finishing it on another model. `vectoree/auto` can select another catalog model when the request starts. That selection is visible afterwards as `model` on the response.
+The call stops. The models page does not describe taking a response that has already started and finishing it on another model. `vectoree/auto` can select another catalog model when the request starts. That selection shows up afterwards as `model` on the response.
 
 Fugu's page describes the other behavior: re-routing mid-response when an outage or a terminal failure happens, and not exposing the worker. Those are properties of Fugu, and Fugu is not a plaza row in the HTML from Step 1.
 

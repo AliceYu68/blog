@@ -19,5 +19,5 @@
   <text x="856" y="640" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" text-anchor="start">type ECDH, size 253</text>
   <text x="856" y="680" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">X25519:prime256v1:secp384r1</text>
   <text x="80" y="790" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">getNegotiatedGroup was not a function on these binaries.</text>
-  <text x="80" y="834" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Usage names the model. This script names the group.</text>
+  <text x="80" y="834" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Deploy's build log prints the group. Usage names the model.</text>
 </svg>
