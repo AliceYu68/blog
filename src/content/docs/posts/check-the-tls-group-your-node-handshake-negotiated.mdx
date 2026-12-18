@@ -16,7 +16,7 @@ nav:
   "Step 2. Search the repo for an explicit list": "How do I find a curve list?"
   "Step 3. Read the setting against that version's docs": "What does a colon list do?"
   "Step 4. Negotiate on localhost and read the client": "What did getEphemeralKeyInfo return?"
-  "Step 5. Fail the Vectoree build on a classical default": "How does Deploy run the check?"
+  "Step 5. Fail the Vectoree build on the server file's group": "How does Deploy run the check?"
   "What a classical name leaves open": "What does a classical name leave open?"
   "If the file is Go": "What do I read in Go?"
   "Which group did the build log print?": "Which group did the build log print?"
@@ -29,7 +29,7 @@ faq:
   - question: What did OX and CSO report, and what did NSA say on 2 December 2026?
     answer: OX says 17 of 56 TLS-hardening runs replaced a runtime default with a list that left out post-quantum key exchange, and that no practical break of RSA or P-256 has been publicly demonstrated. CSO's report of that study says that on 2 December the NSA told US national security systems to accelerate the move to post-quantum cryptography, and that companion guidance says to flag elliptic curves other than P-384 and P-521. CSO says X25519 falls into that group.
   - question: Does a Vectoree usage row show the TLS group?
-    answer: Organization > Usage shows the model, the token count, and the cost. It does not show the TLS group. Put check-group.mjs in the root Dockerfile. Deploy builds that file, the build log prints the group, and the build fails when the default name is not X25519MLKEM768.
+    answer: Organization > Usage shows the model, the token count, and the cost. It does not show the TLS group. check-server-group.mjs reads the server file's ecdhCurve and the image build fails when the handshake name is not X25519MLKEM768. Deploy prints that output in the build log.
 links:
   - label: How do I issue an employee key for the coding agent?
     href: /posts/issue-cap-and-switch-off-an-employee-key/
@@ -66,7 +66,7 @@ The script in Step 4, run that day on a localhost certificate, returned:
 
 An empty object on v22.24.0 means `getEphemeralKeyInfo()` returned no group name. Treat that row as unnamed.
 
-[Deploy](https://docs.vectoree.ai/deploy) builds the GitHub repository. Step 5 puts this script in the root Dockerfile, so the image build prints the group and fails when the default name is not `X25519MLKEM768`. Organization > Usage still lists the model, the token count, and the cost. It does not list the group.
+[Deploy](https://docs.vectoree.ai/deploy) builds the GitHub repository. Step 5 runs `check-server-group.mjs` against the server file during that image build. The build fails when the file's `ecdhCurve` negotiates a name other than `X25519MLKEM768`, including `X25519`. Organization > Usage still lists the model, the token count, and the cost. It does not list the group.
 
 <CtaRow />
 
@@ -114,7 +114,7 @@ On 18 December 2026, [main's `doc/api/tls.md`](https://github.com/nodejs/node/bl
 
 The v24.24.0 page also does not say the default list prefers the hybrid. The handshake in Step 4 is the reading for these binaries: unset and `auto` negotiated `X25519MLKEM768`.
 
-![Search hits an ecdhCurve line or it does not. Unset or auto keeps the default the handshake names. A colon list is what the client then reports. Usage names the model that edited the file. The script names the group.](/posts/check-the-tls-group-your-node-handshake-negotiated/02-list-then-group.svg)
+![Search hits an ecdhCurve line or it does not. Unset or auto negotiated X25519MLKEM768 on Node 24.23 and 24.24. The list X25519:prime256v1:secp384r1 negotiated X25519. The image build reads the server file and fails on that classical name. Usage lists the model.](/posts/check-the-tls-group-your-node-handshake-negotiated/02-list-then-group.svg)
 
 ## Step 4. Negotiate on localhost and read the client
 
@@ -205,15 +205,121 @@ Call `getEphemeralKeyInfo()` on the client. The v24.23.0 and v24.24.0 docs say a
 
 A finished HTTPS response, with no read of `ephemeral.name`, would pass for both the default and the classical list. Both handshakes above completed as TLSv1.3.
 
-This is two Node processes on loopback. A peer that does not offer `X25519MLKEM768` will negotiate a group both sides share. Re-run the script on the Node version you deploy, and re-run it against that peer when the policy is about production traffic. CSO's count of eight default groups, and of five groups removed, is OX's description of the study run, quoted by CSO. This script prints the negotiated name. It does not print the length of the default list.
+This is two Node processes on loopback. A peer that does not offer `X25519MLKEM768` will negotiate a group both sides share. CSO's count of eight default groups, and of five groups removed, is OX's description of the study run, quoted by CSO. This script prints the negotiated name. It does not print the length of the default list. Step 5 takes the `ecdhCurve` string from the server file in the repository and fails the Deploy image build when that string negotiates a classical name.
 
-## Step 5. Fail the Vectoree build on a classical default
+## Step 5. Fail the Vectoree build on the server file's group
 
-[Deploy](https://docs.vectoree.ai/deploy) builds the app from its GitHub repository and prints a public address when the build finishes. One project is one app. The repository needs a Compose file or a `Dockerfile` at the root. With no Compose file, Deploy uses the root Dockerfile. `deploy` runs only when the directory is clean, the commits are on GitHub, and `origin` is that repository.
+[Deploy](https://docs.vectoree.ai/deploy) builds the app from its GitHub repository and prints a public address when the build finishes. One project is one app. The repository needs a Compose file (`compose.yaml`, `compose.yml`, `docker-compose.yaml`, or `docker-compose.yml`, at the root or up to two folders deep) or a `Dockerfile` at the root. Keep one Compose file. If there is no Compose file, Deploy uses the root Dockerfile. `deploy` runs only when the directory is clean, the commits are on GitHub, and `origin` is that repository.
 
-Vectoree does not report the TLS group. [Organization > Usage](https://docs.vectoree.ai/billing) lists the model, the token count, and the cost. [Changelog 1.0.7](https://docs.vectoree.ai/changelog) groups gateway debug logs by request and response. Those rows describe the model call. The group shows up because the Dockerfile runs `check-group.mjs` and the build log keeps that output. The [Deploy](https://docs.vectoree.ai/deploy) page says a build log is available with `npx @vectoree/cli logs` and `npx @vectoree/cli logs DEPLOYMENT_ID`, up to 5 MB per build. "Building failed" means read that log, fix, push, and deploy again. If an update fails, the previous address keeps serving.
+Vectoree does not report the TLS group. [Organization > Usage](https://docs.vectoree.ai/billing) lists the model, the token count, and the cost. [Changelog 1.0.7](https://docs.vectoree.ai/changelog) groups gateway debug logs by request and response. Those rows describe the model call. The group is in the build log because the image build runs the check below. The Deploy page says to read a failed build with `npx @vectoree/cli logs` and `npx @vectoree/cli logs DEPLOYMENT_ID`. The log kept per build is up to 5 MB. "Building failed" means read that log, fix, push, and deploy again. If an update fails, the previous address keeps serving.
 
-Save this as `Dockerfile` next to `check-group.mjs` when the repo has no Dockerfile yet. If the app already has one, add the `openssl` and `node check-group.mjs` lines and keep the existing `CMD`. `node:24.24.0-bookworm` is the image tag for the Node version in the v24.24.0 row of the table. The recorded binaries were the official linux-x64 tarballs. Match the `node` line in the build log to a row before you treat the name as the same result.
+Where the check runs:
+
+- A Compose file is present. Deploy uses that file. Put the `RUN` in the Dockerfile that the Compose service builds. A root Dockerfile that the Compose file does not build is not the file Deploy runs. A service that only sets `image:` and has no build does not compile an image in this deploy, so this `RUN` does not execute there.
+- No Compose file. Deploy uses the root Dockerfile. Put the `RUN` there.
+
+Save `check-server-group.mjs` in the repository. It reads one static `ecdhCurve` string from the server file you pass. No `ecdhCurve` in that file means the Node default. A literal list is passed to `tls.createServer`. The process exits 0 only when `getEphemeralKeyInfo().name` is `X25519MLKEM768`. `X25519` exits 1.
+
+```js
+import tls from "node:tls";
+import fs from "node:fs";
+
+const serverFile = process.argv[2];
+if (!serverFile) {
+  console.error("usage: node check-server-group.mjs <server-file>");
+  process.exit(2);
+}
+const source = fs.readFileSync(serverFile, "utf8");
+const literal = /ecdhCurve\s*[:=]\s*(["'])([^"']*)\1/g;
+const found = [...source.matchAll(literal)];
+const mentions = /ecdhCurve/.test(source);
+
+let mode;
+let curve;
+if (!mentions) {
+  mode = "absent";
+  curve = null;
+} else if (found.length !== 1 || /ecdhCurve\s*[:=]\s*`/.test(source)) {
+  console.error("ecdhCurve is not one static string literal. The build cannot read a variable, a template, or more than one assignment.");
+  process.exit(2);
+} else {
+  mode = "literal";
+  curve = found[0][2];
+}
+
+const key = fs.readFileSync(process.env.KEY_PEM || "key.pem");
+const cert = fs.readFileSync(process.env.CERT_PEM || "cert.pem");
+const serverOptions = { key, cert };
+if (curve !== null) serverOptions.ecdhCurve = curve;
+
+const server = tls.createServer(serverOptions, (socket) => socket.end("ok\n"));
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const port = server.address().port;
+const info = await new Promise((resolve, reject) => {
+  const socket = tls.connect(
+    { port, host: "127.0.0.1", rejectUnauthorized: false },
+    () => {
+      const ephemeral = socket.getEphemeralKeyInfo();
+      socket.end();
+      resolve(ephemeral);
+    },
+  );
+  socket.on("error", reject);
+});
+await new Promise((resolve) => server.close(resolve));
+
+const name = info && info.name ? info.name : null;
+console.log(JSON.stringify({
+  file: serverFile,
+  mode,
+  curve,
+  node: process.version,
+  openssl: process.versions.openssl,
+  name,
+  ephemeral: info,
+}));
+if (name !== "X25519MLKEM768") {
+  console.error("negotiated " + (name || "(no name)"));
+  process.exit(1);
+}
+```
+
+A variable, a template string, two assignments, or a value loaded from another file exits 2 with `ecdhCurve is not one static string literal`. A comment that contains `ecdhCurve: "..." ` is read as a setting. The script does not parse Go. For Go, use the `CurveID` read in the next section.
+
+**Recorded on Node 24, outside Docker.** Docker was not available, and Vectoree deploy was not run. The command was `node check-server-group.mjs <file>` with the official linux-x64 binaries, after `openssl req` wrote `key.pem` and `cert.pem` in the working directory.
+
+`default-server.js` contains `tls.createServer({})` and no `ecdhCurve`. v24.24.0 exited 0:
+
+```text
+{"file":"default-server.js","mode":"absent","curve":null,"node":"v24.24.0","openssl":"3.5.10","name":"X25519MLKEM768","ephemeral":{"type":"TLSGroup","name":"X25519MLKEM768"}}
+```
+
+v24.23.0 exited 0 with the same name and `"openssl":"3.5.9"`.
+
+`classical-server.js` contains `ecdhCurve: "X25519:prime256v1:secp384r1"`. v24.24.0 exited 1:
+
+```text
+{"file":"classical-server.js","mode":"literal","curve":"X25519:prime256v1:secp384r1","node":"v24.24.0","openssl":"3.5.10","name":"X25519","ephemeral":{"type":"ECDH","name":"X25519","size":253}}
+negotiated X25519
+```
+
+v24.23.0 exited 1 with the same name and `"openssl":"3.5.9"`. A file that sets `ecdhCurve` from a variable exited 2 on both binaries.
+
+The app's Dockerfile already exists. Leave its `COPY` lines and its `CMD` or `ENTRYPOINT` in place. After the `COPY` that includes the TLS server file, add:
+
+```dockerfile
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends openssl \
+  && rm -rf /var/lib/apt/lists/*
+RUN openssl req -x509 -newkey rsa:2048 \
+      -keyout /tmp/key.pem -out /tmp/cert.pem -days 1 -nodes -subj "/CN=localhost" \
+  && KEY_PEM=/tmp/key.pem CERT_PEM=/tmp/cert.pem \
+     node check-server-group.mjs server.js
+```
+
+Change `server.js` to the path of the file that creates the TLS server. Skip the `apt-get` line when that image already has `openssl`.
+
+No Dockerfile and no Compose file. This file is complete for an app whose start command is `node server.js` and whose TLS options are in `server.js`. `COPY . .` is what puts the application in the image. Change `server.js` in both places if the app uses another file or another start command. `node:24.24.0-bookworm` is a published Node image tag; the handshake numbers above are from the linux-x64 tarballs, so compare the `node` field in the log with those rows.
 
 ```dockerfile
 FROM node:24.24.0-bookworm
@@ -221,19 +327,15 @@ WORKDIR /app
 RUN apt-get update \
   && apt-get install -y --no-install-recommends openssl \
   && rm -rf /var/lib/apt/lists/*
-COPY check-group.mjs ./
+COPY . .
 RUN openssl req -x509 -newkey rsa:2048 \
-      -keyout key.pem -out cert.pem -days 1 -nodes -subj "/CN=localhost" \
-  && node check-group.mjs | tee group.json \
-  && node --input-type=module -e "import fs from 'node:fs'; const row = JSON.parse(fs.readFileSync('group.json','utf8')).results.find((r) => r.case === 'both-default'); const name = row && row.ephemeral && row.ephemeral.name; if (name !== 'X25519MLKEM768') { console.error('default group', name || row); process.exit(1); }"
+      -keyout /tmp/key.pem -out /tmp/cert.pem -days 1 -nodes -subj "/CN=localhost" \
+  && KEY_PEM=/tmp/key.pem CERT_PEM=/tmp/cert.pem \
+     node check-server-group.mjs server.js
 CMD ["node", "server.js"]
 ```
 
-`tee` writes the JSON to the build log. The next command exits 1 when `both-default` is not `X25519MLKEM768`. On the v24.23.0 and v24.24.0 rows, that is the name the default handshake returned. On v22.24.0 the default returned an empty object, so this Dockerfile fails on that runtime. A classical `ecdhCurve` in the server file is still Step 2. This image build checks the default inside the image Node.
-
-Replace `CMD` with the command the app already runs. `CMD` is not executed during the build. The check is the `RUN` line.
-
-From the app repository, after the files are committed and pushed:
+From the app repository, after `check-server-group.mjs` and the Dockerfile change are committed and pushed:
 
 ```bash
 npx @vectoree/cli login
@@ -249,9 +351,9 @@ npx @vectoree/cli logs
 npx @vectoree/cli logs DEPLOYMENT_ID
 ```
 
-**What you should see in the log.** A JSON object whose `both-default` result has `"name": "X25519MLKEM768"` when the image Node matches the v24.23.0 or v24.24.0 rows. `Building failed` with `default group` in the log means the image Node negotiated something else, or negotiated no name. Fix the image tag or the `ecdhCurve` in the server, push, and run `deploy` again. The docs say a second `deploy` resumes an unfinished task.
+**What you should see in the log.** A JSON line with `"name":"X25519MLKEM768"` for a server file that leaves the default, on an image Node that matches the v24.23.0 or v24.24.0 rows above. `Building failed` and `negotiated X25519` means the server file's list negotiated the classical group. Delete that `ecdhCurve`, or set a hybrid the image Node offers, then push and run `deploy` again. Exit 2 means the setting was not one static string, so the build stopped rather than guessing. If `deploy` stops before the build finishes, run it again. The docs say that run picks up the same deploy task.
 
-[Keep merge approval off the default path](/posts/claude-ship-keep-approval-off-the-default-path/) when the same agent can also approve the pull request. An added `ecdhCurve` line in the diff is not this check. The build log is.
+[Keep merge approval off the default path](/posts/claude-ship-keep-approval-off-the-default-path/) when the same agent can also approve the pull request. The build log is the record of the group. Usage is the record of the model.
 
 ## What a classical name leaves open
 
@@ -275,9 +377,9 @@ After the handshake, [`ConnectionState.CurveID`](https://pkg.go.dev/crypto/tls#C
 
 ## Which group did the build log print?
 
-Open the deploy build log from Step 5. Copy `node` and the `both-default` name.
+Open the deploy build log from Step 5. Copy `file`, `curve`, `node`, and `name`.
 
-Which group did that log print, and which model does Organization > Usage show for the same project? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+Which group did the server file negotiate in that log, and which model does Organization > Usage show for the same project? Tell [@VectoreeAI](https://x.com/VectoreeAI).
 
 ## Where to go from here
 
