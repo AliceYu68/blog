@@ -1,36 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
-  <title>One project key, two chat completions, then a blank ledger</title>
-  <desc>The same chat body goes to https://vectoree.ai/api/v1/chat/completions twice. Only the model string changes. The reader scores each reply and copies usage and the Organization Billing charge into an empty ledger.</desc>
+  <title>Measured refund calls: both denied, Flash 1214 used more tokens and less list-price</title>
+  <desc>18 December 2026, 09:58 Asia/Shanghai. Same refund note, max_tokens 2000, no seed. GPT-6.3 Astra: 4.334 seconds, 173 tokens, list-price calculation $0.0020544. DeepSeek V4.1 Flash 1214: 2.888 seconds, 318 tokens, list-price calculation $0.000177525. Both denied the refund. Billing was not read.</desc>
   <rect width="1600" height="900" fill="#101010"/>
-  <text x="80" y="88" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.4">ONE KEY · TWO CALLS · YOUR NUMBERS</text>
+  <text x="80" y="88" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2">18 DEC 2026 · 09:58 ASIA/SHANGHAI</text>
 
   <rect x="70" y="140" width="430" height="560" fill="#161616"/>
   <text x="102" y="196" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">1 · SAME BODY</text>
   <text x="102" y="270" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700">Refund note</text>
-  <text x="102" y="330" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">messages stay identical</text>
-  <text x="102" y="390" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">max_tokens 400</text>
-  <text x="102" y="450" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">seed 7</text>
-  <text x="102" y="530" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Reasoning effort stays unset.</text>
-  <text x="102" y="572" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Each model keeps its default.</text>
+  <text x="102" y="340" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">messages identical</text>
+  <text x="102" y="400" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">max_tokens 2000</text>
+  <text x="102" y="460" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">no seed</text>
+  <text x="102" y="540" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Reasoning effort left unset.</text>
+  <text x="102" y="582" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Each model used its default.</text>
 
   <rect x="560" y="140" width="480" height="560" fill="#d8ff00"/>
   <text x="592" y="196" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">2 · MODEL LINE</text>
-  <text x="592" y="270" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700">POST /api/v1/chat/completions</text>
+  <text x="592" y="270" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">POST /chat/completions</text>
   <text x="592" y="360" fill="#101010" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700">openai/gpt-6.3-astra</text>
   <text x="592" y="430" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">then the same body with</text>
   <text x="592" y="490" fill="#101010" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700">deepseek/deepseek-v4.1-flash-1214</text>
   <text x="592" y="580" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">One project key on both.</text>
 
   <rect x="1100" y="140" width="430" height="560" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
-  <text x="1132" y="196" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">3 · YOUR LEDGER</text>
-  <text x="1132" y="270" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">HTTP status</text>
-  <text x="1132" y="330" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">usage tokens</text>
-  <text x="1132" y="390" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">checks passed</text>
-  <text x="1132" y="450" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">list-price math</text>
-  <text x="1132" y="530" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Billing row</text>
-  <text x="1132" y="590" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Cells start empty.</text>
+  <text x="1132" y="196" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">3 · THIS RUN</text>
+  <text x="1132" y="260" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">ASTRA · deny</text>
+  <text x="1132" y="302" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">4.334 s · 173 tokens</text>
+  <text x="1132" y="340" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">$0.0020544 list</text>
+  <text x="1132" y="410" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">FLASH 1214 · deny</text>
+  <text x="1132" y="452" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">2.888 s · 318 tokens</text>
+  <text x="1132" y="490" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">$0.000177525 list</text>
+  <text x="1132" y="570" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">Billing row not read.</text>
 
-  <text x="80" y="790" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">Score the reply against the policy. Take the dollars from Organization → Billing.</text>
-  <text x="80" y="844" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">This diagram has no measured reply, token count, or charge.</text>
+  <text x="80" y="790" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">Both passed this refund note. List price is calculated from catalog rates.</text>
+  <text x="80" y="844" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Confirm the charge under Organization → Billing before you quote a dollar cost.</text>
 </svg>
