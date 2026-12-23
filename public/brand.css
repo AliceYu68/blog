@@ -413,6 +413,26 @@ button.vt-cta:focus-visible {
   padding-top: 0.5rem;
 }
 
+.vt-source {
+  margin: 0;
+  color: var(--lotus-text-muted, #78716c);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.vt-source a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #d8ff00;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.18em;
+}
+
+.vt-source a:hover {
+  color: var(--lotus-text-strong, #101010);
+}
+
 .vt-footer-ctas .vt-cta-row {
   margin-top: 0;
 }
