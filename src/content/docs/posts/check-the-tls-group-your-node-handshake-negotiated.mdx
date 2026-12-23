@@ -218,18 +218,58 @@ Where the check runs:
 - A Compose file is present. Deploy uses that file. Put the `RUN` in the Dockerfile that the Compose service builds. A root Dockerfile that the Compose file does not build is not the file Deploy runs. A service that only sets `image:` and has no build does not compile an image in this deploy, so this `RUN` does not execute there.
 - No Compose file. Deploy uses the root Dockerfile. Put the `RUN` there.
 
-Save `check-server-group.mjs` in the repository. It reads one static `ecdhCurve` string from the server file you pass. No `ecdhCurve` in that file means the Node default. A literal list is passed to `tls.createServer`. The process exits 0 only when `getEphemeralKeyInfo().name` is `X25519MLKEM768`. `X25519` exits 1.
+Save `check-server-group.mjs` in the repository. It reads one static `ecdhCurve` string from the server file you pass. `//` line comments and `/* ... */` block comments are ignored, so a commented-out curve list is not an active setting. No `ecdhCurve` left after that means the Node default. A literal list is passed to `tls.createServer`. The process exits 0 only when `getEphemeralKeyInfo().name` is `X25519MLKEM768`. `X25519` exits 1.
 
 ```js
 import tls from "node:tls";
 import fs from "node:fs";
+
+function stripComments(src) {
+  let out = "";
+  let i = 0;
+  let quote = null;
+  let escaped = false;
+  while (i < src.length) {
+    const c = src[i];
+    const n = src[i + 1];
+    if (quote) {
+      out += c;
+      if (escaped) escaped = false;
+      else if (c === "\\") escaped = true;
+      else if (c === quote) quote = null;
+      i += 1;
+      continue;
+    }
+    if (c === "'" || c === '"' || c === "`") {
+      quote = c;
+      out += c;
+      i += 1;
+      continue;
+    }
+    if (c === "/" && n === "/") {
+      i += 2;
+      while (i < src.length && src[i] !== "\n") i += 1;
+      continue;
+    }
+    if (c === "/" && n === "*") {
+      i += 2;
+      while (i < src.length && !(src[i] === "*" && src[i + 1] === "/")) i += 1;
+      i += 2;
+      out += " ";
+      continue;
+    }
+    out += c;
+    i += 1;
+  }
+  return out;
+}
 
 const serverFile = process.argv[2];
 if (!serverFile) {
   console.error("usage: node check-server-group.mjs <server-file>");
   process.exit(2);
 }
-const source = fs.readFileSync(serverFile, "utf8");
+const source = stripComments(fs.readFileSync(serverFile, "utf8"));
 const literal = /ecdhCurve\s*[:=]\s*(["'])([^"']*)\1/g;
 const found = [...source.matchAll(literal)];
 const mentions = /ecdhCurve/.test(source);
@@ -284,9 +324,9 @@ if (name !== "X25519MLKEM768") {
 }
 ```
 
-A variable, a template string, two assignments, or a value loaded from another file exits 2 with `ecdhCurve is not one static string literal`. A comment that contains `ecdhCurve: "..." ` is read as a setting. The script does not parse Go. For Go, use the `CurveID` read in the next section.
+A variable, a template string, two assignments, or a value loaded from another file exits 2 with `ecdhCurve is not one static string literal`. The script does not parse Go. For Go, use the `CurveID` read in the next section.
 
-**Recorded on Node 24, outside Docker.** Docker was not available, and Vectoree deploy was not run. The command was `node check-server-group.mjs <file>` with the official linux-x64 binaries, after `openssl req` wrote `key.pem` and `cert.pem` in the working directory.
+**Recorded on Node 24, outside Docker.** These handshake results were measured by running Node directly, outside a Docker image. The command was `node check-server-group.mjs <file>` with the official linux-x64 binaries, after `openssl req` wrote `key.pem` and `cert.pem` in the working directory. Vectoree deploy was not part of this measurement.
 
 `default-server.js` contains `tls.createServer({})` and no `ecdhCurve`. v24.24.0 exited 0:
 
@@ -303,7 +343,21 @@ v24.23.0 exited 0 with the same name and `"openssl":"3.5.9"`.
 negotiated X25519
 ```
 
-v24.23.0 exited 1 with the same name and `"openssl":"3.5.9"`. A file that sets `ecdhCurve` from a variable exited 2 on both binaries.
+v24.23.0 exited 1 with the same name and `"openssl":"3.5.9"`.
+
+A file that sets `ecdhCurve` from a variable exited 2 on both binaries:
+
+```text
+ecdhCurve is not one static string literal. The build cannot read a variable, a template, or more than one assignment.
+```
+
+`commented-server.js` is the default server plus `// old setting ecdhCurve: "X25519:prime256v1:secp384r1"` and `/* ecdhCurve: "X25519:prime256v1:secp384r1" */`. v24.24.0 exited 0:
+
+```text
+{"file":"commented-server.js","mode":"absent","curve":null,"node":"v24.24.0","openssl":"3.5.10","name":"X25519MLKEM768","ephemeral":{"type":"TLSGroup","name":"X25519MLKEM768"}}
+```
+
+v24.23.0 exited 0 with the same name and `"openssl":"3.5.9"`.
 
 The app's Dockerfile already exists. Leave its `COPY` lines and its `CMD` or `ENTRYPOINT` in place. After the `COPY` that includes the TLS server file, add:
 
@@ -317,9 +371,9 @@ RUN openssl req -x509 -newkey rsa:2048 \
      node check-server-group.mjs server.js
 ```
 
-Change `server.js` to the path of the file that creates the TLS server. Skip the `apt-get` line when that image already has `openssl`.
+Change `server.js` to the path of the file that creates the TLS server. Skip the install line when that image already has `openssl`. On an Alpine base image, `apt-get` is not available. Use `RUN apk add --no-cache openssl` instead of the `apt-get` lines.
 
-No Dockerfile and no Compose file. This file is complete for an app whose start command is `node server.js` and whose TLS options are in `server.js`. `COPY . .` is what puts the application in the image. Change `server.js` in both places if the app uses another file or another start command. `node:24.24.0-bookworm` is a published Node image tag; the handshake numbers above are from the linux-x64 tarballs, so compare the `node` field in the log with those rows.
+No Dockerfile and no Compose file. This file is complete for an app whose start command is `node server.js` and whose TLS options are in `server.js`. `COPY . .` is what puts the application in the image. Change `server.js` in both places if the app uses another file or another start command. `node:24.24.0-bookworm` is a published Node image tag. On an Alpine tag such as `node:24.24.0-alpine`, replace the `apt-get` lines with `RUN apk add --no-cache openssl`. The handshake numbers above were measured on Node directly, so compare the `node` field in the log with those rows.
 
 ```dockerfile
 FROM node:24.24.0-bookworm
