@@ -1,0 +1,210 @@
+---
+title: "Read the Catalog Model a Vectoree Call Charged"
+description: "Fugu Max v2 can re-route mid-response and does not name the worker. On Vectoree, write the slug, then read model on the response and in Usage."
+cover: /covers/read-the-catalog-model-a-call-charged.svg
+category: solution
+tags:
+  - gateway
+  - models
+pubDate: 2026-12-18
+sidebar:
+  label: "Read the charged model"
+  order: 3
+nav:
+  "The short answer": "Where do I read the model that was charged?"
+  "Step 1. Confirm the catalog slug, and that Fugu is not on it": "Is Fugu on the catalog?"
+  "Step 2. Save a named body and an auto body": "What is in the two files?"
+  "Step 3. Send the named slug": "What should the response model be?"
+  "Step 4. Send vectoree/auto and read the model it picked": "What does auto put on the bill?"
+  "Step 5. Keep a disallowed name off the employee key": "How does the allowlist stop a name?"
+  "Step 6. Treat HTTP 503 as a stopped call": "What does 503 mean?"
+  "When you wanted the hidden pool": "When is the Fugu card the product?"
+  "Which model did Usage name?": "Which model did Usage name?"
+  "Where to go from here": "Where do I go from here?"
+faq:
+  - question: Is Fugu on the Vectoree catalog?
+    answer: On 18 December 2026 the Model Plaza HTML contained no "fugu" and no "sakana". This post does not give a Vectoree slug for Fugu.
+  - question: What does Fugu publish about routing?
+    answer: Sakana's Fugu page says Fugu Max v2 re-routes requests mid-response when outages or terminal failures occur. The same page says the specific models selected for a query are not exposed, and that Fugu Max's pool is fixed. fugu-max-v2.0 is listed at $1 input, $4.50 output, and $0.10 cached input per million tokens.
+  - question: Where does Vectoree show the model that ran?
+    answer: On the chat completion, read model and id. Organization > Usage lists model, token count, and cost. Organization → Billing opens per-call model bills as of Vectoree Cloud 1.0.7. A named slug should come back as that slug. vectoree/auto comes back as the catalog model the route picked.
+  - question: Does this repeat the six-call routing tutorial?
+    answer: No. That tutorial sent six calls, five to deepseek/deepseek-v4.1-flash-1214 and one to openai/gpt-6.3-astra, and recorded a model match on each response. This post is the two-file check for a named slug and for vectoree/auto.
+links:
+  - label: Where is the six-call routing run?
+    href: /posts/tiered-routing-one-project-key/
+  - label: How do I cap an employee key?
+    href: /posts/issue-cap-and-switch-off-an-employee-key/
+  - label: Which model gets which step?
+    href: /posts/which-model-gets-which-step/
+  - label: How do I call any model through the gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+## The short answer
+
+On 15 December 2026 Sakana published Fugu Max v2. The [Fugu page](https://sakana.ai/fugu/) says the model schedules each piece of work across a pool, and that when outages or terminal failures occur, requests are re-routed mid-response. The same page says the specific models selected for a query are not exposed, and that Fugu Max's pool is fixed. The listed card for `fugu-max-v2.0` is $1 input, $4.50 output, and $0.10 cached input per million tokens, fixed regardless of context length. `web_search` and `web_fetch` are $0.007 per call.
+
+On Vectoree you write a catalog slug, or you send `vectoree/auto` and then read which catalog model was charged. The response `model` field and Organization > Usage are the record. On 18 December 2026 the public Model Plaza HTML contained no `fugu` and no `sakana`. There is no Vectoree slug for Fugu in that payload.
+
+[Multi-Model Routing Without Key Sprawl](/posts/tiered-routing-one-project-key/) recorded six responses whose `model` matched the slug each call sent. The steps below are two files and that same field. The six tickets and their list-price total stay in that post.
+
+<CtaRow />
+
+![A named slug and vectoree/auto both go to https://vectoree.ai/api/v1/chat/completions on one project key. Usage names the catalog model that was charged. Fugu is not a row on the plaza payload from 18 December 2026.](/posts/read-the-catalog-model-a-call-charged/01-named-or-auto.svg)
+
+## Step 1. Confirm the catalog slug, and that Fugu is not on it
+
+Open the model you intend to name. For a cheap text call, the public page on 18 December 2026 was [DeepSeek: DeepSeek V4.1 Flash 1214](https://vectoree.ai/models/deepseek/deepseek-v4.1-flash-1214), slug `deepseek/deepseek-v4.1-flash-1214`, input $0.225 and output $0.9 per million tokens. [Check which DeepSeek slug a request uses](/posts/check-which-deepseek-slug-a-request-uses/) is the page-read for that slug. If you name a different model, write down the slug on its page before you continue.
+
+Search the plaza page for the word you hoped to call. On 18 December 2026 a fetch of `https://vectoree.ai/product/model-plaza` returned HTTP 200, and the HTML had zero matches for `fugu` and zero matches for `sakana`.
+
+**What you should see.** A catalog slug you can put in `model`, and no Fugu row to select.
+
+[Model Gateway](https://docs.vectoree.ai/models) is one OpenAI-compatible endpoint, `https://vectoree.ai/api/v1`, and one project key. The homepage says switching models means changing the model name. The key for an application is a project key, `sk-ve-v1-...`. A coding tool on a person's laptop uses an employee key. Those are different credentials. [Issue, cap, and switch off a Vectoree employee key](/posts/issue-cap-and-switch-off-an-employee-key/) is the seat, the cap, and the allowlist.
+
+## Step 2. Save a named body and an auto body
+
+In an empty directory, save `named.json`.
+
+```json
+{
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "max_tokens": 32,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Reply with the single word pong."
+    }
+  ]
+}
+```
+
+Save `auto.json` with one difference.
+
+```json
+{
+  "model": "vectoree/auto",
+  "max_tokens": 32,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Reply with the single word pong."
+    }
+  ]
+}
+```
+
+```bash
+diff named.json auto.json
+```
+
+**What this run printed.**
+
+```text
+2c2
+<   "model": "deepseek/deepseek-v4.1-flash-1214",
+---
+>   "model": "vectoree/auto",
+```
+
+The message and `max_tokens` match. Neither file has a `seed`. This diff does not call the API.
+
+`vectoree/auto` is the default route. The models page says omitting `model`, or sending `vectoree/auto`, routes by cost and availability among catalog models. A named slug is the row you already opened.
+
+## Step 3. Send the named slug
+
+Export a project key in the shell. The placeholder is `sk-ve-v1-your-key`. This call spends from the organization wallet when it succeeds.
+
+```bash
+export VECTOREE_API_KEY="sk-ve-v1-your-key"
+curl -sS -o named-response.json \
+  -w "http_code=%{http_code}\n" \
+  -X POST "https://vectoree.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @named.json
+python3 -c 'import json; r=json.load(open("named-response.json")); print("model="+str(r.get("model"))); print("id="+str(r.get("id")))'
+```
+
+**What you should see.** `http_code=200`, then `model=deepseek/deepseek-v4.1-flash-1214`, then a Vectoree request id.
+
+**Recorded responses to compare.** [Multi-Model Routing Without Key Sprawl](/posts/tiered-routing-one-project-key/) sent six chat completions on one project key from 10:03:17 to 10:03:40 Asia/Shanghai on 18 December 2026. All six returned HTTP 200 and `finish_reason` `stop`. On every response, `model` matched the slug that call sent. Two of those rows:
+
+| Call in that post | Response `model` | Response id |
+| --- | --- | --- |
+| Routine triage | `deepseek/deepseek-v4.1-flash-1214` | `chatcmpl_d21e3331-ea05-4730-8648-5cb7f6c7a1ae` |
+| Hard patch | `openai/gpt-6.3-astra` | `chatcmpl_49dd9857-3c62-4432-9173-f4e3739c0d4b` |
+
+Those prompts are that post's tickets. The routine triage row metered 94 prompt tokens and 102 completion tokens. The hard patch metered 87 and 65. The six calls' list-price total in that post is $0.00366055. None of those counts is the result of `named.json`. Compare your `model` line with `deepseek/deepseek-v4.1-flash-1214`. Keep your own id.
+
+The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says `id` is a Vectoree request id and `usage` is Vectoree's meter. Upstream `usage.cost` is omitted.
+
+<PostLink href="/posts/tiered-routing-one-project-key/">What did the six-call routing run record?</PostLink>
+
+## Step 4. Send vectoree/auto and read the model it picked
+
+```bash
+curl -sS -o auto-response.json \
+  -w "http_code=%{http_code}\n" \
+  -X POST "https://vectoree.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @auto.json
+python3 -c 'import json; r=json.load(open("auto-response.json")); print("model="+str(r.get("model"))); print("id="+str(r.get("id")))'
+```
+
+**What you should see.** `http_code=200`, then `model=` followed by a catalog slug. That slug can differ from `vectoree/auto`. Write it down. That is the model the route charged.
+
+The comparison tutorial and the routing tutorial both sent named slugs. Neither recorded a `vectoree/auto` response, so there is no catalog slug here to copy for this call. The value to keep is the `model` your response prints.
+
+Open Organization > Usage and find both request ids. [Billing](https://docs.vectoree.ai/billing) says that view shows the model, the token count, and the cost. [Vectoree Cloud 1.0.7](https://docs.vectoree.ai/changelog), 8 December 2026, adds per-call model bills under Organization → Billing, plus a per-model usage export. The named call's row should show `deepseek/deepseek-v4.1-flash-1214`. The auto call's row should show the catalog model printed above, which is the one to reconcile.
+
+A list-price calculation is your prompt tokens times the input rate, plus your completion tokens times the output rate, using the rates on the model page for the slug Usage named. The Billing row is the charge. Pro member pricing can differ from the catalog rate, per changelog 1.0.6.
+
+## Step 5. Keep a disallowed name off the employee key
+
+A project key is for the app. An employee key is for Codex, Claude Code, or Cursor. In Employee AI → Configuration, the model allowlist is one catalog name per line. Leave it empty to allow every model. A name that is not on the list returns HTTP 403, the same status the [Employee AI](https://docs.vectoree.ai/employee-ai) page uses when Employee AI is off or the seat is off.
+
+Put the slugs you are willing to see on a bill onto that list, one per line, and save. The next employee-key call for any other name should be the 403. The project-key calls in Steps 3 and 4 are not that allowlist. The project-key page does not describe a model allowlist on `sk-ve-v1-` keys.
+
+**What the Employee AI docs say you should see.** 403 on an employee-key request whose model is off the list. 200 on a name that is on the list, subject to the cap and the wallet. The clicks and the 403 are that page: [Employee AI](https://docs.vectoree.ai/employee-ai).
+
+## Step 6. Treat HTTP 503 as a stopped call
+
+The models page says that when no channel can serve the request, the gateway returns HTTP 503 and this JSON shape:
+
+```json
+{"error": {"code": "GATEWAY_NO_AVAILABLE_CHANNEL"}}
+```
+
+The call stops. The models page does not describe taking a response that has already started and finishing it on another model. `vectoree/auto` can select another catalog model when the request starts. That selection shows up afterwards as `model` on the response.
+
+Fugu's page describes the other behavior: re-routing mid-response when an outage or a terminal failure happens, and not exposing the worker. Those are properties of Fugu, and Fugu is not a plaza row in the HTML from Step 1.
+
+![Named slug and vectoree/auto both leave a catalog model on the Usage row. An allowlist miss is HTTP 403. No channel is HTTP 503, code GATEWAY_NO_AVAILABLE_CHANNEL. The Fugu page describes a mid-response re-route and does not expose the worker.](/posts/read-the-catalog-model-a-call-charged/02-status-and-the-bill.svg)
+
+Playground can send one prompt to several catalog models side by side before you pin a slug. Dashboard Try bills the wallet too. An empty wallet returns an insufficient-balance error. Stop retrying and top up under Organization → Billing.
+
+## When you wanted the hidden pool
+
+Call `fugu-max-v2.0` on Sakana's API when one rate card and a hidden worker pool are the product you want. The page says token usage and cost are reported per request, and the worker name is not. Fugu Max does not offer the provider opt-out the base Fugu model documents.
+
+Call a named Vectoree slug when the team has to allow the model before the run and show the model after it. Send `vectoree/auto` when you want the gateway to pick a cheaper or available catalog model, and then read which one Usage named. The six-call tutorial is the place that picks Flash 1214 or GPT-6.3 Astra by ticket shape. This post stops at the field that says which of those, or which other catalog model, was charged.
+
+## Which model did Usage name?
+
+Send `named.json` and `auto.json` on one project key. Copy both response ids and both `model` values into Usage.
+
+Which catalog model did Usage name for the `vectoree/auto` call? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway and billing notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Status codes and the bill</title>
+  <desc>A matching slug is on the Usage row. An employee-key allowlist miss is HTTP 403. No available channel is HTTP 503 with code GATEWAY_NO_AVAILABLE_CHANNEL. The Fugu page describes mid-response re-routing and does not expose the worker model.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="80" y="78" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" text-anchor="start">WHAT THE RESPONSE IS ALLOWED TO SAY</text>
+<rect x="80" y="140" width="460" height="340" fill="#d8ff00"/>
+  <text x="108" y="210" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" text-anchor="start">200</text>
+  <text x="108" y="280" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">Usage names</text>
+  <text x="108" y="330" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">a catalog slug.</text>
+  <text x="108" y="420" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start">Named slug, or the auto pick.</text>
+<rect x="570" y="140" width="460" height="340" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="598" y="210" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" text-anchor="start">403</text>
+  <text x="598" y="290" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">Allowlist,</text>
+  <text x="598" y="340" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">seat, or off.</text>
+  <text x="598" y="420" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start">Employee key. One name per line.</text>
+<rect x="1060" y="140" width="460" height="340" fill="#161616"/>
+  <text x="1088" y="210" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" text-anchor="start">503</text>
+  <text x="1088" y="290" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">No channel.</text>
+  <text x="1088" y="350" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" text-anchor="start">The call stops.</text>
+  <text x="1088" y="420" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="start">GATEWAY_NO_AVAILABLE_CHANNEL</text>
+<rect x="80" y="530" width="1440" height="240" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="110" y="600" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1.6" text-anchor="start">FUGU PAGE, NOT A PLAZA ROW</text>
+  <text x="110" y="670" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">Mid-response re-route. Worker models not exposed.</text>
+  <text x="110" y="720" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">Plaza HTML on 18 December 2026: fugu 0, sakana 0.</text>
+</svg>

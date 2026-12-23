@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Node version and the group API</title>
+  <desc>latest-v24 on 18 December 2026 was Node.js v24.24.0. v24.23.0 is the version in the CSO report. Both docs pages include getEphemeralKeyInfo and do not include getNegotiatedGroup, which the v27.0.0-alpha.0.3.0 notes add.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="80" y="78" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" text-anchor="start">OPEN THE DOCS FOR THE BINARY YOU RUN</text>
+<rect x="80" y="140" width="700" height="280" fill="#d8ff00"/>
+  <text x="112" y="210" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" text-anchor="start">v24.23.0</text>
+  <text x="112" y="270" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">Study runtime, CSO 10 Dec 2026</text>
+  <text x="112" y="340" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">OpenSSL 3.5.9 on the linux-x64 tarball</text>
+  <text x="112" y="380" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">getEphemeralKeyInfo on the client</text>
+<rect x="820" y="140" width="700" height="280" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="852" y="210" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" text-anchor="start">v24.24.0</text>
+  <text x="852" y="270" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">latest-v24 page title that day</text>
+  <text x="852" y="340" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">OpenSSL 3.5.10 on the linux-x64 tarball</text>
+  <text x="852" y="380" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">Same four handshake results</text>
+<rect x="80" y="470" width="1440" height="280" fill="#161616"/>
+  <text x="110" y="540" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1.6" text-anchor="start">NOT ON THOSE TWO DOC PAGES</text>
+  <text x="110" y="620" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start">getNegotiatedGroup()</text>
+  <text x="110" y="680" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">Added in v27.0.0-alpha.0.3.0, 9 December 2026. Main docs describe it.</text>
+</svg>

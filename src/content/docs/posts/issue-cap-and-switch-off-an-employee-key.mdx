@@ -1,0 +1,258 @@
+---
+title: "Issue, Cap, and Switch Off a Vectoree Employee Key"
+description: "Create an employee key, set a monthly and daily cap, limit models, rotate the key, and turn the seat off. The clicks are the ones on the Employee AI docs."
+cover: /covers/issue-cap-and-switch-off-an-employee-key.svg
+category: solution
+tags:
+  - gateway
+  - agents
+pubDate: 2026-12-18
+sidebar:
+  label: "Employee key controls"
+  order: 3
+nav:
+  "The short answer": "What can an admin do with an employee key?"
+  "Step 1. Open Employee AI": "Where is Employee AI?"
+  "Step 2. Confirm the seat and set the caps": "How do I set a cap?"
+  "Step 3. Limit the models": "How do I limit models?"
+  "Step 4. Create the key in My AI": "Where does the member get the key?"
+  "Step 5. Put the key in the coding tool": "What do I paste into the tool?"
+  "Step 6. Check the local file without printing the key": "How do I check the file?"
+  "Step 7. Read spend, then read 401, 403, and 429": "What do 401, 403, and 429 mean?"
+  "Step 8. Rotate the key, or turn the seat off": "How do I stop the key?"
+  "What an employee key does not replace": "What still has to be rotated at the provider?"
+  "Which seat still has an empty cap?": "Which seat still has an empty cap?"
+  "Where to go from here": "Where do I go from here?"
+faq:
+  - question: What did PostHog report on 11 December 2026?
+    answer: The PostHog Security Team wrote that between 6 December and 8 December an attacker took 329 third-party AI provider keys that had been sent to PostHog in plain text, including LLM traces, AI chats, and SQL queries. The provider counts are Google 250, OpenAI 26, Anthropic 25, Groq 13, OpenRouter 12, and xAI 3.
+  - question: What can an organization do with a Vectoree employee key?
+    answer: Employee AI docs say a member with a seat creates a key starting with ek-ve-v1-. Spend comes from the organization wallet. An admin can set a monthly cap and a daily cap in USD, limit models with an allowlist, and turn the seat off, which stops that person's employee key right away. Rotate key in My AI stops the old key right away.
+  - question: Which status codes does the Employee AI page name?
+    answer: 401 means the key is wrong or was rotated and the tool still has the old value. 403 means Employee AI is off, the seat is off, or the model is outside the allowlist. 429, limit reached, means the key works and the monthly or daily cap stopped the call.
+  - question: Does an employee key remove a provider key already stored in a trace?
+    answer: No control on the Employee AI page does that. PostHog tells you to replace a secret in the service it belongs to. PostHog also says it cannot revoke encrypted keys saved in AI Observability settings, so those customers replace them.
+links:
+  - label: Where does a project key live?
+    href: /posts/vectoree-cli-project-key-workflow/
+  - label: How do I call models with a project key?
+    href: /posts/call-models-through-vectoree-gateway/
+  - label: Whose plan pays for the coding agent?
+    href: /posts/your-teams-coding-agent-is-signed-in-with-someones-personal-ultra-plan/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+## The short answer
+
+On 11 December 2026 the PostHog Security Team published [PostHog got attacked. Here's what we're doing about it](https://posthog.com/blog/posthog-attack-dec-2026). Between 6 December and 8 December, an attacker took 329 third-party AI provider keys that had been sent to PostHog in plain text. Those keys call the provider on the owner's account.
+
+A team call on Vectoree can use a different credential. [Employee AI](https://docs.vectoree.ai/employee-ai) gives each seated member a key that starts with `ek-ve-v1-`. Spend comes from the organization wallet. An owner or admin can set a monthly cap and a daily cap, limit the model names, and turn the seat off. The member can rotate the key in My AI. Turning the seat off, or rotating, stops that Vectoree key. It does not rotate an OpenAI, Anthropic, or Google key that is already sitting in someone else's trace.
+
+The console steps follow the [Employee AI](https://docs.vectoree.ai/employee-ai) docs. The file check uses the placeholder token `ek-ve-v1-example`.
+
+<CtaRow />
+
+![Five Employee AI controls from the docs: create a key that starts with ek-ve-v1-, a monthly and daily cap in USD, a model allowlist, Rotate key, and the seat Active switch. 429 is the cap, 403 is the allowlist or a seat that is off, 401 is a rotated key.](/posts/issue-cap-and-switch-off-an-employee-key/01-five-controls.svg)
+
+## Step 1. Open Employee AI
+
+Sign in at [vectoree.ai](https://vectoree.ai). The [Employee AI](https://docs.vectoree.ai/employee-ai) page says only an organization owner or admin can change these settings.
+
+1. Click the organization name at the top of the console.
+2. Click the first menu item. It reads Manage, followed by the organization name.
+3. Open Employee AI in the left menu (`/dashboard/organization/employee-ai`).
+4. Click Configuration at the top right.
+5. Leave Enable employee AI on. The page says it is on by default. Click Save after any change.
+
+**What the page says you should see.** Owners, admins, and developers get a seat automatically once Employee AI is on. Someone who joins as a member gets a seat automatically only while Auto-seat new members is on. That switch is on by default too.
+
+The application uses a different key. The [project key](https://docs.vectoree.ai/project-key) page says a project key looks like `sk-ve-v1-...`, belongs in a server environment variable, and is what the app uses for the gateway, auth, database, storage, and Tool Hub. The same page says people using models from Cursor, Claude Code, or Codex need an employee key. The caps and the allowlist below are the controls on the Employee AI page.
+
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">How do I get a project key for the app?</PostLink>
+
+## Step 2. Confirm the seat and set the caps
+
+On the Employee AI page, the Seats list is the per-person record.
+
+1. If the person is an owner, admin, or developer, the page says the seat is already there.
+2. For a member who does not have one, click Grant seat, pick the person, and set a monthly cap and a daily cap in USD on that form.
+3. In Configuration, fill Default monthly cap (USD) and Default daily cap (USD) when new seats should start limited. New seats start with those values.
+4. To change one person later, click the edit button at the end of that row.
+
+Leave a cap empty when you mean no per-person limit. The page says that once the person reaches a cap, their requests are blocked.
+
+Employee AI spend comes out of the organization wallet, one shared balance. Top that wallet up under Billing. [Billing](https://docs.vectoree.ai/billing) says an empty wallet returns an insufficient-balance error and the call does not succeed. `npx @vectoree/cli ai status` prints gateway connectivity and the wallet balance.
+
+**What the page says you should see.** Each seat row has an Active switch, and the list shows how much that person has spent this month and today.
+
+## Step 3. Limit the models
+
+In Configuration, fill Model allowlist with one model name per line. Use the catalog slug, for example `anthropic/claude-sonnet-5.5` or `deepseek/deepseek-v4.1-flash-1214`. Leave the allowlist empty to allow every model.
+
+Save.
+
+**What the page says you should see.** A request for a name that is not on the list is one of the cases that returns 403, together with Employee AI being off and the seat being off.
+
+The allowlist is a list of names. It is the control you edit when a coding tool should stop being able to call a model. [Read the catalog model a call charged](/posts/read-the-catalog-model-a-call-charged/) is the check on the response after a call is allowed.
+
+## Step 4. Create the key in My AI
+
+The member does this part, on their own login.
+
+1. Click the organization name, then Manage and the organization name.
+2. Open My AI.
+3. If the page says Employee AI is not enabled, or that there is no active seat, an owner or admin has to finish Steps 1 and 2.
+4. Click Create key and copy it then. The page says it is shown only this once.
+
+**What the page says you should see.** The value starts with `ek-ve-v1-`. The docs say not to paste it into a chat, a document, or a code repository.
+
+## Step 5. Put the key in the coding tool
+
+The same employee key goes in Codex, Claude Code, or Cursor. The base URLs are different. Copy them as written.
+
+Codex, in `~/.codex/config.toml`, inside `[model_providers.vectoree]`. Keep the trailing slash on `base_url`.
+
+```toml
+[model_providers.vectoree]
+name = "Vectoree"
+base_url = "https://vectoree.ai/api/v1/"
+wire_api = "responses"
+experimental_bearer_token = "<your employee key>"
+```
+
+The docs also offer a one-click script from Integrate with Codex. Choose employee key, then the organization. The page says the script reuses a key already saved on that machine, creates one when there is none, and never revokes existing keys. `--force-new-key` creates another key and writes it into the config. In PowerShell the docs say to set `$env:VECTOREE_FORCE_NEW_KEY='1'` before that re-run. That flag still does not revoke the old key. Revocation is Step 8.
+
+Claude Code, in `~/.claude/settings.json`. Keep any other settings. `ANTHROPIC_BASE_URL` has no `/v1` on the end. Quit Claude Code and open it again after you save.
+
+```json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://vectoree.ai/api",
+    "ANTHROPIC_AUTH_TOKEN": "<your employee key>",
+    "ANTHROPIC_MODEL": "anthropic/claude-sonnet-5.5"
+  }
+}
+```
+
+`anthropic/claude-sonnet-5.5` is the example on the Employee AI page. Replace it with a slug from Model Plaza, and with a name that is on the allowlist if you filled one in.
+
+Cursor has no script on that page. In Settings, open Models, paste the employee key into OpenAI API Key, turn on Override OpenAI Base URL, and set it to `https://vectoree.ai/api/v1`. Add a model with its full catalog name and check it. The page's example name is `openai/gpt-6-sol`. Send one message. A reply means the tool reached the gateway.
+
+![Three base URLs for one employee key. Codex uses https://vectoree.ai/api/v1/ with the trailing slash. Claude Code uses https://vectoree.ai/api with no /v1. Cursor uses https://vectoree.ai/api/v1. The app's project key is a separate sk-ve-v1- value.](/posts/issue-cap-and-switch-off-an-employee-key/02-three-base-urls.svg)
+
+## Step 6. Check the local file without printing the key
+
+Save this as `check-employee-key.mjs`. It prints the base URL, the model, the key prefix, and the key length. It does not print the key.
+
+```js
+import fs from "node:fs";
+
+const p = process.env.CLAUDE_SETTINGS;
+if (!p) {
+  console.error("Set CLAUDE_SETTINGS to the settings.json path.");
+  process.exit(1);
+}
+const env = JSON.parse(fs.readFileSync(p, "utf8")).env || {};
+const token = env.ANTHROPIC_AUTH_TOKEN || "";
+const prefix = token.startsWith("ek-ve-v1-")
+  ? "ek-ve-v1-"
+  : token.startsWith("sk-ve-v1-")
+    ? "sk-ve-v1-"
+    : token
+      ? "other"
+      : "(missing)";
+console.log("base_url=" + (env.ANTHROPIC_BASE_URL || "(missing)"));
+console.log("model=" + (env.ANTHROPIC_MODEL || "(missing)"));
+console.log("token_prefix=" + prefix);
+console.log("token_length=" + token.length);
+```
+
+Save this fixture as `settings-fixture.json`. The token is the placeholder `ek-ve-v1-example`, not a real key.
+
+```json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://vectoree.ai/api",
+    "ANTHROPIC_AUTH_TOKEN": "ek-ve-v1-example",
+    "ANTHROPIC_MODEL": "anthropic/claude-sonnet-5.5"
+  }
+}
+```
+
+```bash
+CLAUDE_SETTINGS=settings-fixture.json node check-employee-key.mjs
+```
+
+**What the fixture prints.**
+
+```text
+base_url=https://vectoree.ai/api
+model=anthropic/claude-sonnet-5.5
+token_prefix=ek-ve-v1-
+token_length=16
+```
+
+Point `CLAUDE_SETTINGS` at your real `~/.claude/settings.json` when you want to check your own file. `token_prefix=ek-ve-v1-` means the value has the employee-key prefix from the docs. `token_prefix=sk-ve-v1-` means the file holds a project key. `token_prefix=other` means some other string, which is the shape of a personal provider key. `token_length=16` is the length of the placeholder `ek-ve-v1-example`. Do not paste the file into chat.
+
+If the path is missing, Node throws before it prints `base_url`.
+
+## Step 7. Read spend, then read 401, 403, and 429
+
+After a few calls from the tool, the admin reads that person's row on the Seats list: spend this month and today. The member sees the same totals, plus the monthly cap and the daily cap, on My AI. Only an admin can change the caps.
+
+[Organization > Usage](https://docs.vectoree.ai/billing) shows every call with the model, the token count, and the cost. [Vectoree Cloud 1.0.7](https://docs.vectoree.ai/changelog), released 8 December 2026, adds per-call model bills and per-model usage exports under Organization → Billing. The Seats list is the per-person total. Usage and Billing are the per-call record. Audit Log records who changed settings or turned seats on or off. The Employee AI page does not describe a per-call audit row for each person.
+
+The troubleshooting table on the Employee AI page:
+
+| What you see | What the page says |
+| --- | --- |
+| 401, invalid key | The key is wrong, or it was rotated and the tool still has the old value. |
+| 403 | Employee AI is off, the seat is off, or the model is not on the allowlist. |
+| 429, limit reached | The key works. The monthly or daily cap stopped the call. |
+| Nothing changed after editing | Quit the tool and open it again. |
+| The tool will not start | The config file has a formatting mistake. Check brackets, quotes, and commas. |
+
+A 429 here is the person's cap. Raising the cap, or leaving the block in place, is an admin edit on that row. Leaving the cap empty removes the per-person ceiling the page defines, and the seat can draw the organization wallet until the balance is gone or someone reads the Seats list.
+
+## Step 8. Rotate the key, or turn the seat off
+
+When the employee key leaks and the person can still sign in, they click Rotate key in My AI. The page says the old key stops working right away, and any tool still using it shows a 401. Then replace the token in the tool: `experimental_bearer_token` in Codex, `ANTHROPIC_AUTH_TOKEN` in Claude Code, or the OpenAI API Key field in Cursor. Run the checker in Step 6 again after the Claude Code edit. The prefix should still be `ek-ve-v1-`, and the length should change if the new key is a different string.
+
+When the person leaves, an admin turns that row's Active switch off. The page says that stops the person's employee key right away.
+
+The Codex one-click script does not do this. `--force-new-key` creates another key and leaves the earlier ones in place until someone rotates or turns the seat off.
+
+## What an employee key does not replace
+
+PostHog's counts, from the same write-up, sum to 329.
+
+| Provider | Keys |
+| --- | --- |
+| Google | 250 |
+| OpenAI | 26 |
+| Anthropic | 25 |
+| Groq | 13 |
+| OpenRouter | 12 |
+| xAI | 3 |
+
+PostHog says those keys came from plain text it already held: keys pasted into the setup wizard or SQL queries, keys inside LLM traces customer products sent, and PostHog's own copy of traces when its AI features summarized or grouped them. The write-up says PostHog worked with each provider to revoke the inference keys it listed, and that it cannot revoke encrypted keys customers had saved in AI Observability settings. Those customers replace them. PostHog's guidance for everyone, emailed or not, includes this line: "Never put a secret in a prompt, an event, or a trace." If you did, replace that secret in the service it belongs to.
+
+Steps 7 and 8 stop a Vectoree employee key. They leave a provider key that already sits in a trace until that key is replaced at the provider. The Employee AI page also says not to paste the employee key into a chat, a document, or a repository. If someone does, turn the seat off or rotate, and the copy in the other product remains until that product deletes it.
+
+Check the defaults before you treat every seat as limited. Enable employee AI is on by default, and Auto-seat new members is on by default. An empty default cap means a new seat has no per-person limit. An empty allowlist allows every model. The Active switch still stops a key once someone uses it.
+
+## Which seat still has an empty cap?
+
+Open the Seats list. For each person who has a coding agent, write down the key prefix in their tool config, the monthly cap, and the daily cap.
+
+Which seat still has an empty cap, and is the string in the tool an `ek-ve-v1-` key? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project, and open Employee AI, at [vectoree.ai](https://vectoree.ai). Employee keys, project keys, and billing are in [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />

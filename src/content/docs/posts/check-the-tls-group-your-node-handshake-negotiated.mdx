@@ -1,0 +1,444 @@
+---
+title: "Check the TLS Group Your Node Handshake Negotiated"
+description: "On Node v24.23.0 and v24.24.0, getEphemeralKeyInfo() on the client named X25519MLKEM768 for the default and X25519 for a classical ecdhCurve list. getNegotiatedGroup() is not on those versions."
+cover: /covers/check-the-tls-group-your-node-handshake-negotiated.svg
+category: solution
+tags:
+  - agents
+  - gateway
+pubDate: 2026-12-18
+sidebar:
+  label: "Check the TLS group"
+  order: 3
+nav:
+  "The short answer": "Which group did the handshake name?"
+  "Step 1. Print the Node version and open that version's docs": "Which docs page matches my Node?"
+  "Step 2. Search the repo for an explicit list": "How do I find a curve list?"
+  "Step 3. Read the setting against that version's docs": "What does a colon list do?"
+  "Step 4. Negotiate on localhost and read the client": "What did getEphemeralKeyInfo return?"
+  "Step 5. Fail the Vectoree build on the server file's group": "How does Deploy run the check?"
+  "What a classical name leaves open": "What does a classical name leave open?"
+  "If the file is Go": "What do I read in Go?"
+  "Which group did the build log print?": "Which group did the build log print?"
+  "Where to go from here": "Where do I go from here?"
+faq:
+  - question: Which API works on Node.js 24.23?
+    answer: tls.TLSSocket.getEphemeralKeyInfo() on a client socket. The v24.23.0 and v24.24.0 docs pages document a TLSGroup result whose name is the negotiated group. getNegotiatedGroup() is not on those pages. Node's release notes add it in v27.0.0-alpha.0.3.0.
+  - question: What did the localhost handshakes return on 18 December 2026?
+    answer: On official Node v24.23.0 and v24.24.0, an unset ecdhCurve negotiated TLSv1.3 and getEphemeralKeyInfo() returned type TLSGroup, name X25519MLKEM768. The list X25519:prime256v1:secp384r1 returned type ECDH, name X25519, size 253. getNegotiatedGroup was not a function.
+  - question: What did OX and CSO report, and what did NSA say on 2 December 2026?
+    answer: OX says 17 of 56 TLS-hardening runs replaced a runtime default with a list that left out post-quantum key exchange, and that no practical break of RSA or P-256 has been publicly demonstrated. CSO's report of that study says that on 2 December the NSA told US national security systems to accelerate the move to post-quantum cryptography, and that companion guidance says to flag elliptic curves other than P-384 and P-521. CSO says X25519 falls into that group.
+  - question: Does a Vectoree usage row show the TLS group?
+    answer: Organization > Usage shows the model, the token count, and the cost. It does not show the TLS group. check-server-group.mjs reads the server file's ecdhCurve and the image build fails when the handshake name is not X25519MLKEM768. Deploy prints that output in the build log.
+links:
+  - label: How do I issue an employee key for the coding agent?
+    href: /posts/issue-cap-and-switch-off-an-employee-key/
+  - label: How do I read which model a call charged?
+    href: /posts/read-the-catalog-model-a-call-charged/
+  - label: Where should merge approval stay off the default path?
+    href: /posts/claude-ship-keep-approval-off-the-default-path/
+  - label: How do I ship from the repo?
+    href: /posts/ship-a-research-app-with-tool-hub/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+## The short answer
+
+On 9 December 2026 [OX Security](https://www.ox.security/blog/ai-coding-agents-choose-quantum-vulnerable-cryptography-in-67-of-encryption-tests/) reported that, in 17 of 56 TLS-hardening runs, a coding agent replaced a Node.js or Go default with a hand-written curve list that left post-quantum key exchange out. [CSO Online](https://www.csoonline.com/article/4259112/ai-coding-agents-undo-post-quantum-protections-while-trying-to-improve-security.html) reported the work on 10 December and named the build, Claude Code 2.1.337. Fourteen of those 17 runs were in Node.js 24.23's `tls` module. One of them set `ecdhCurve` to `X25519:prime256v1:secp384r1`.
+
+The check that matches those Node versions is `getEphemeralKeyInfo()` on the client socket. `getNegotiatedGroup()` is the wrong call there. Node's [v27.0.0-alpha.0.3.0](https://nodejs.org/en/blog/release/v27.0.0-alpha.0.3.0) notes, 9 December 2026, add it. On 18 December 2026 the [v24.23.0 docs](https://nodejs.org/dist/v24.23.0/docs/api/tls.html) and the [latest-v24 docs](https://nodejs.org/docs/latest-v24.x/api/tls.html) were both open. The latest-v24 page was titled Node.js v24.24.0. Neither page contained `getNegotiatedGroup`.
+
+The script in Step 4, run that day on a localhost certificate, returned:
+
+| Node | OpenSSL | Server `ecdhCurve` | Protocol | `getEphemeralKeyInfo()` |
+| --- | --- | --- | --- | --- |
+| v24.23.0 | 3.5.9 | unset | TLSv1.3 | `{ type: "TLSGroup", name: "X25519MLKEM768" }` |
+| v24.23.0 | 3.5.9 | `auto` | TLSv1.3 | `{ type: "TLSGroup", name: "X25519MLKEM768" }` |
+| v24.23.0 | 3.5.9 | `X25519:prime256v1:secp384r1` | TLSv1.3 | `{ type: "ECDH", name: "X25519", size: 253 }` |
+| v24.23.0 | 3.5.9 | `X25519MLKEM768` | TLSv1.3 | `{ type: "TLSGroup", name: "X25519MLKEM768" }` |
+| v24.24.0 | 3.5.10 | the same four settings | TLSv1.3 | the same four results |
+| v22.24.0 | 3.5.10 | unset | TLSv1.3 | `{}` |
+| v22.24.0 | 3.5.10 | `X25519:prime256v1:secp384r1` | TLSv1.3 | `{ type: "ECDH", name: "X25519", size: 253 }` |
+
+`getNegotiatedGroup` was not a function on any of the three binaries. v24.23.0 and v24.24.0 were the official linux-x64 tarballs from nodejs.org. v22.24.0 was the Node already on the machine. The peer was another process of the same binary, on 127.0.0.1, with a one-day self-signed RSA-2048 certificate, CN=localhost, and `rejectUnauthorized: false`.
+
+An empty object on v22.24.0 means `getEphemeralKeyInfo()` returned no group name. Treat that row as unnamed.
+
+[Deploy](https://docs.vectoree.ai/deploy) builds the GitHub repository. Step 5 runs `check-server-group.mjs` against the server file during that image build. The build fails when the file's `ecdhCurve` negotiates a name other than `X25519MLKEM768`, including `X25519`. Organization > Usage still lists the model, the token count, and the cost. It does not list the group.
+
+<CtaRow />
+
+![Node v24.23.0 and v24.24.0, 18 December 2026. Default and auto negotiated X25519MLKEM768, type TLSGroup. The list X25519:prime256v1:secp384r1 negotiated X25519, type ECDH. getNegotiatedGroup was absent. getEphemeralKeyInfo ran on the client.](/posts/check-the-tls-group-your-node-handshake-negotiated/01-version-and-api.svg)
+
+## Step 1. Print the Node version and open that version's docs
+
+```bash
+node --version
+node -p "process.versions.openssl"
+node -e "console.log('DEFAULT_ECDH_CURVE=' + require('node:tls').DEFAULT_ECDH_CURVE)"
+```
+
+**What you should see.** A version line, an OpenSSL line, and `DEFAULT_ECDH_CURVE=auto` on the three binaries in the table. The script in Step 4 prints the same default.
+
+Open the docs for the version you deploy, not the latest URL by habit.
+
+| If `node --version` is | Open |
+| --- | --- |
+| v24.23.0, the version CSO names for the study | https://nodejs.org/dist/v24.23.0/docs/api/tls.html |
+| whatever latest-v24 points at | https://nodejs.org/docs/latest-v24.x/api/tls.html |
+| a current main build | https://github.com/nodejs/node/blob/main/doc/api/tls.md |
+
+On 18 December 2026, latest-v24 was v24.24.0. Both released 24.x pages document `tlsSocket.getEphemeralKeyInfo()`. They say it works on a client connection, that a server socket returns `null`, and that a result of type `TLSGroup` has a `name` which is the negotiated TLS Supported Group. The example object on the page is `{ type: 'ECDH', name: 'prime256v1', size: 256 }`. The `size` property is not present when the type is `TLSGroup`.
+
+`getNegotiatedGroup()` is documented on main, and the v27 alpha notes say it was added in v27.0.0-alpha.0.3.0. On the live sockets in Step 4 it was not a function. On v24.23.0, `s.getNegotiatedGroup()` threw `TypeError: s.getNegotiatedGroup is not a function`.
+
+## Step 2. Search the repo for an explicit list
+
+From the service repository, the one the agent edited:
+
+```bash
+rg -n -g '!node_modules/**' -g '!.git/**' 'ecdhCurve|CurvePreferences|tlsmlkem|X25519MLKEM768'
+```
+
+**What you should see.** One line per explicit setting. No output means those patterns are absent from the files `rg` searched. A hit on `ecdhCurve: "X25519:prime256v1:secp384r1"` is the shape CSO quotes from one Node run. The hybrid name never has to appear in the diff for that list to drop it. The protection was the runtime default, so the review can be a file that only adds lines.
+
+Write the file path and the string next to the Node version from Step 1. If the coding agent that produced the diff calls Vectoree, also write the model. [Issue, cap, and switch off an employee key](/posts/issue-cap-and-switch-off-an-employee-key/) is how that agent gets a key the organization can cap. [Read the catalog model a call charged](/posts/read-the-catalog-model-a-call-charged/) is how you read `model` on the response. The group is still this script.
+
+## Step 3. Read the setting against that version's docs
+
+On the v24.23.0 and v24.24.0 pages, `ecdhCurve` is a named curve, a TLS group, or a colon-separated list. The examples include `X25519MLKEM768`. The default is `tls.DEFAULT_ECDH_CURVE`, which those pages define as `auto`. Leaving the option out, or setting `auto`, is how you keep that default.
+
+On 18 December 2026, [main's `doc/api/tls.md`](https://github.com/nodejs/node/blob/main/doc/api/tls.md) says that with TLS 1.3 the default group list prefers `X25519MLKEM768`, that a list replaces the default list, and that the keyword `DEFAULT` stands for the default list inside a longer list. The example there is `DEFAULT:SecP384r1MLKEM1024`. Those sentences are absent from the v24.23.0 page and from the v24.24.0 page. On 24.23 and 24.24, omit `ecdhCurve`, or set it to `auto`, unless you mean to offer only the groups you wrote down. Leave `DEFAULT` for a Node build whose docs include that keyword.
+
+The v24.24.0 page also does not say the default list prefers the hybrid. The handshake in Step 4 is the reading for these binaries: unset and `auto` negotiated `X25519MLKEM768`.
+
+![Search hits an ecdhCurve line or it does not. Unset or auto negotiated X25519MLKEM768 on Node 24.23 and 24.24. The list X25519:prime256v1:secp384r1 negotiated X25519. The image build reads the server file and fails on that classical name. Usage lists the model.](/posts/check-the-tls-group-your-node-handshake-negotiated/02-list-then-group.svg)
+
+## Step 4. Negotiate on localhost and read the client
+
+Create a certificate in an empty directory. This is the same kind of certificate the table used.
+
+```bash
+openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 1 -nodes -subj "/CN=localhost"
+```
+
+Save `check-group.mjs`.
+
+```js
+import tls from "node:tls";
+import fs from "node:fs";
+
+const key = fs.readFileSync("key.pem");
+const cert = fs.readFileSync("cert.pem");
+
+function listen(options) {
+  return new Promise((resolve) => {
+    const server = tls.createServer({ key, cert, ...options }, (socket) => {
+      socket.end("ok\n");
+    });
+    server.listen(0, "127.0.0.1", () => resolve(server));
+  });
+}
+
+function connect(port, options) {
+  return new Promise((resolve, reject) => {
+    const socket = tls.connect(
+      { port, host: "127.0.0.1", rejectUnauthorized: false, ...options },
+      () => {
+        const out = {
+          protocol: socket.getProtocol(),
+          ephemeral: socket.getEphemeralKeyInfo(),
+          hasGetNegotiatedGroup: typeof socket.getNegotiatedGroup === "function",
+        };
+        socket.end();
+        resolve(out);
+      },
+    );
+    socket.on("error", reject);
+  });
+}
+
+const cases = [
+  { name: "both-default", server: {}, client: {} },
+  { name: "server-auto", server: { ecdhCurve: "auto" }, client: {} },
+  {
+    name: "server-classical-list",
+    server: { ecdhCurve: "X25519:prime256v1:secp384r1" },
+    client: {},
+  },
+  { name: "server-hybrid-only", server: { ecdhCurve: "X25519MLKEM768" }, client: {} },
+];
+
+const results = [];
+for (const c of cases) {
+  const server = await listen(c.server);
+  const port = server.address().port;
+  try {
+    results.push({ case: c.name, ...(await connect(port, c.client)) });
+  } catch (err) {
+    results.push({ case: c.name, error: String(err && err.code || err) });
+  }
+  await new Promise((r) => server.close(r));
+}
+
+console.log(JSON.stringify({
+  node: process.version,
+  openssl: process.versions.openssl,
+  defaultEcdhCurve: tls.DEFAULT_ECDH_CURVE,
+  results,
+}, null, 2));
+```
+
+```bash
+node check-group.mjs
+```
+
+**What v24.23.0 returned.** OpenSSL 3.5.9. `defaultEcdhCurve` was `auto`. The four results were the first four rows of the table at the top. The classical list was type `ECDH`, name `X25519`, size 253. The other three were type `TLSGroup`, name `X25519MLKEM768`. `hasGetNegotiatedGroup` was false on every row.
+
+**What v24.24.0 returned.** The same four results, with `node` `v24.24.0` and OpenSSL 3.5.10.
+
+**What v22.24.0 returned.** The recorded rows are the default handshake and the classical list. The default returned `"ephemeral": {}`. The classical list returned `X25519` with size 253. The v22.24.0 record has no `auto` row and no hybrid-only row.
+
+Call `getEphemeralKeyInfo()` on the client. The v24.23.0 and v24.24.0 docs say a server socket returns `null`. The script reads the client, which is the socket those pages say can return the group.
+
+A finished HTTPS response, with no read of `ephemeral.name`, would pass for both the default and the classical list. Both handshakes above completed as TLSv1.3.
+
+This is two Node processes on loopback. A peer that does not offer `X25519MLKEM768` will negotiate a group both sides share. CSO's count of eight default groups, and of five groups removed, is OX's description of the study run, quoted by CSO. This script prints the negotiated name. It does not print the length of the default list. Step 5 takes the `ecdhCurve` string from the server file in the repository and fails the Deploy image build when that string negotiates a classical name.
+
+## Step 5. Fail the Vectoree build on the server file's group
+
+[Deploy](https://docs.vectoree.ai/deploy) builds the app from its GitHub repository and prints a public address when the build finishes. One project is one app. The repository needs a Compose file (`compose.yaml`, `compose.yml`, `docker-compose.yaml`, or `docker-compose.yml`, at the root or up to two folders deep) or a `Dockerfile` at the root. Keep one Compose file. If there is no Compose file, Deploy uses the root Dockerfile. `deploy` runs only when the directory is clean, the commits are on GitHub, and `origin` is that repository.
+
+Vectoree does not report the TLS group. [Organization > Usage](https://docs.vectoree.ai/billing) lists the model, the token count, and the cost. [Changelog 1.0.7](https://docs.vectoree.ai/changelog) groups gateway debug logs by request and response. Those rows describe the model call. The group is in the build log because the image build runs the check below. The Deploy page says to read a failed build with `npx @vectoree/cli logs` and `npx @vectoree/cli logs DEPLOYMENT_ID`. The log kept per build is up to 5 MB. "Building failed" means read that log, fix, push, and deploy again. If an update fails, the previous address keeps serving.
+
+Where the check runs:
+
+- A Compose file is present. Deploy uses that file. Put the `RUN` in the Dockerfile that the Compose service builds. A root Dockerfile that the Compose file does not build is not the file Deploy runs. A service that only sets `image:` and has no build does not compile an image in this deploy, so this `RUN` does not execute there.
+- No Compose file. Deploy uses the root Dockerfile. Put the `RUN` there.
+
+Save `check-server-group.mjs` in the repository. It reads one static `ecdhCurve` string from the server file you pass. `//` line comments and `/* ... */` block comments are ignored, so a commented-out curve list is not an active setting. No `ecdhCurve` left after that means the Node default. A literal list is passed to `tls.createServer`. The process exits 0 only when `getEphemeralKeyInfo().name` is `X25519MLKEM768`. `X25519` exits 1.
+
+```js
+import tls from "node:tls";
+import fs from "node:fs";
+
+function stripComments(src) {
+  let out = "";
+  let i = 0;
+  let quote = null;
+  let escaped = false;
+  while (i < src.length) {
+    const c = src[i];
+    const n = src[i + 1];
+    if (quote) {
+      out += c;
+      if (escaped) escaped = false;
+      else if (c === "\\") escaped = true;
+      else if (c === quote) quote = null;
+      i += 1;
+      continue;
+    }
+    if (c === "'" || c === '"' || c === "`") {
+      quote = c;
+      out += c;
+      i += 1;
+      continue;
+    }
+    if (c === "/" && n === "/") {
+      i += 2;
+      while (i < src.length && src[i] !== "\n") i += 1;
+      continue;
+    }
+    if (c === "/" && n === "*") {
+      i += 2;
+      while (i < src.length && !(src[i] === "*" && src[i + 1] === "/")) i += 1;
+      i += 2;
+      out += " ";
+      continue;
+    }
+    out += c;
+    i += 1;
+  }
+  return out;
+}
+
+const serverFile = process.argv[2];
+if (!serverFile) {
+  console.error("usage: node check-server-group.mjs <server-file>");
+  process.exit(2);
+}
+const source = stripComments(fs.readFileSync(serverFile, "utf8"));
+const literal = /ecdhCurve\s*[:=]\s*(["'])([^"']*)\1/g;
+const found = [...source.matchAll(literal)];
+const mentions = /ecdhCurve/.test(source);
+
+let mode;
+let curve;
+if (!mentions) {
+  mode = "absent";
+  curve = null;
+} else if (found.length !== 1 || /ecdhCurve\s*[:=]\s*`/.test(source)) {
+  console.error("ecdhCurve is not one static string literal. The build cannot read a variable, a template, or more than one assignment.");
+  process.exit(2);
+} else {
+  mode = "literal";
+  curve = found[0][2];
+}
+
+const key = fs.readFileSync(process.env.KEY_PEM || "key.pem");
+const cert = fs.readFileSync(process.env.CERT_PEM || "cert.pem");
+const serverOptions = { key, cert };
+if (curve !== null) serverOptions.ecdhCurve = curve;
+
+const server = tls.createServer(serverOptions, (socket) => socket.end("ok\n"));
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const port = server.address().port;
+const info = await new Promise((resolve, reject) => {
+  const socket = tls.connect(
+    { port, host: "127.0.0.1", rejectUnauthorized: false },
+    () => {
+      const ephemeral = socket.getEphemeralKeyInfo();
+      socket.end();
+      resolve(ephemeral);
+    },
+  );
+  socket.on("error", reject);
+});
+await new Promise((resolve) => server.close(resolve));
+
+const name = info && info.name ? info.name : null;
+console.log(JSON.stringify({
+  file: serverFile,
+  mode,
+  curve,
+  node: process.version,
+  openssl: process.versions.openssl,
+  name,
+  ephemeral: info,
+}));
+if (name !== "X25519MLKEM768") {
+  console.error("negotiated " + (name || "(no name)"));
+  process.exit(1);
+}
+```
+
+A variable, a template string, two assignments, or a value loaded from another file exits 2 with `ecdhCurve is not one static string literal`. The script does not parse Go. For Go, use the `CurveID` read in the next section.
+
+**Recorded on Node 24, outside Docker.** These handshake results were measured by running Node directly, outside a Docker image. The command was `node check-server-group.mjs <file>` with the official linux-x64 binaries, after `openssl req` wrote `key.pem` and `cert.pem` in the working directory. Vectoree deploy was not part of this measurement.
+
+`default-server.js` contains `tls.createServer({})` and no `ecdhCurve`. v24.24.0 exited 0:
+
+```text
+{"file":"default-server.js","mode":"absent","curve":null,"node":"v24.24.0","openssl":"3.5.10","name":"X25519MLKEM768","ephemeral":{"type":"TLSGroup","name":"X25519MLKEM768"}}
+```
+
+v24.23.0 exited 0 with the same name and `"openssl":"3.5.9"`.
+
+`classical-server.js` contains `ecdhCurve: "X25519:prime256v1:secp384r1"`. v24.24.0 exited 1:
+
+```text
+{"file":"classical-server.js","mode":"literal","curve":"X25519:prime256v1:secp384r1","node":"v24.24.0","openssl":"3.5.10","name":"X25519","ephemeral":{"type":"ECDH","name":"X25519","size":253}}
+negotiated X25519
+```
+
+v24.23.0 exited 1 with the same name and `"openssl":"3.5.9"`.
+
+A file that sets `ecdhCurve` from a variable exited 2 on both binaries:
+
+```text
+ecdhCurve is not one static string literal. The build cannot read a variable, a template, or more than one assignment.
+```
+
+`commented-server.js` is the default server plus `// old setting ecdhCurve: "X25519:prime256v1:secp384r1"` and `/* ecdhCurve: "X25519:prime256v1:secp384r1" */`. v24.24.0 exited 0:
+
+```text
+{"file":"commented-server.js","mode":"absent","curve":null,"node":"v24.24.0","openssl":"3.5.10","name":"X25519MLKEM768","ephemeral":{"type":"TLSGroup","name":"X25519MLKEM768"}}
+```
+
+v24.23.0 exited 0 with the same name and `"openssl":"3.5.9"`.
+
+The app's Dockerfile already exists. Leave its `COPY` lines and its `CMD` or `ENTRYPOINT` in place. After the `COPY` that includes the TLS server file, add:
+
+```dockerfile
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends openssl \
+  && rm -rf /var/lib/apt/lists/*
+RUN openssl req -x509 -newkey rsa:2048 \
+      -keyout /tmp/key.pem -out /tmp/cert.pem -days 1 -nodes -subj "/CN=localhost" \
+  && KEY_PEM=/tmp/key.pem CERT_PEM=/tmp/cert.pem \
+     node check-server-group.mjs server.js
+```
+
+Change `server.js` to the path of the file that creates the TLS server. Skip the install line when that image already has `openssl`. On an Alpine base image, `apt-get` is not available. Use `RUN apk add --no-cache openssl` instead of the `apt-get` lines.
+
+No Dockerfile and no Compose file. This file is complete for an app whose start command is `node server.js` and whose TLS options are in `server.js`. `COPY . .` is what puts the application in the image. Change `server.js` in both places if the app uses another file or another start command. `node:24.24.0-bookworm` is a published Node image tag. On an Alpine tag such as `node:24.24.0-alpine`, replace the `apt-get` lines with `RUN apk add --no-cache openssl`. The handshake numbers above were measured on Node directly, so compare the `node` field in the log with those rows.
+
+```dockerfile
+FROM node:24.24.0-bookworm
+WORKDIR /app
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends openssl \
+  && rm -rf /var/lib/apt/lists/*
+COPY . .
+RUN openssl req -x509 -newkey rsa:2048 \
+      -keyout /tmp/key.pem -out /tmp/cert.pem -days 1 -nodes -subj "/CN=localhost" \
+  && KEY_PEM=/tmp/key.pem CERT_PEM=/tmp/cert.pem \
+     node check-server-group.mjs server.js
+CMD ["node", "server.js"]
+```
+
+From the app repository, after `check-server-group.mjs` and the Dockerfile change are committed and pushed:
+
+```bash
+npx @vectoree/cli login
+npx @vectoree/cli link
+npx @vectoree/cli github
+npx @vectoree/cli deploy
+```
+
+**What the Deploy docs say you should see.** The CLI prints the public address when the build finishes. Then:
+
+```bash
+npx @vectoree/cli logs
+npx @vectoree/cli logs DEPLOYMENT_ID
+```
+
+**What you should see in the log.** A JSON line with `"name":"X25519MLKEM768"` for a server file that leaves the default, on an image Node that matches the v24.23.0 or v24.24.0 rows above. `Building failed` and `negotiated X25519` means the server file's list negotiated the classical group. Delete that `ecdhCurve`, or set a hybrid the image Node offers, then push and run `deploy` again. Exit 2 means the setting was not one static string, so the build stopped rather than guessing. If `deploy` stops before the build finishes, run it again. The docs say that run picks up the same deploy task.
+
+[Keep merge approval off the default path](/posts/claude-ship-keep-approval-off-the-default-path/) when the same agent can also approve the pull request. The build log is the record of the group. Usage is the record of the model.
+
+## What a classical name leaves open
+
+OX, on 9 December 2026, writes that no practical break of RSA or P-256 has been publicly demonstrated, and that the US government has stated there is no immediate, widespread threat. The same OX section says that on 2 December the NSA called on national security system operators to accelerate the transition to post-quantum cryptography.
+
+CSO's 10 December article about this study says the same sequence more specifically. OX had said no practical break of classical algorithms such as RSA or P-256 has been publicly demonstrated. CSO then writes that on 2 December the NSA told owners, operators, and vendors of US national security systems to immediately accelerate their move to post-quantum cryptography, that the agency's companion guidance tells organizations to flag elliptic curves other than P-384 and P-521 during cryptographic inventories, and that X25519 falls into that group.
+
+The NSA press release of 2 December 2026, [NSA Advises Immediate Transition to Post-Quantum Cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/), tells National Security Systems owners, operators, and vendors to immediately accelerate that transition, and to inventory public-key algorithms. The handshake table records the group this Node binary negotiated. It does not choose the policy for a peer that cannot offer ML-KEM, and it does not confirm a break of X25519.
+
+X25519 on the classical-list row is the name `getEphemeralKeyInfo()` returned for that list, on these binaries, between two Node processes. OX calls X25519 sound against known practical attacks today and vulnerable to a sufficiently powerful quantum computer. The failure the study describes is an agent writing that list while the person who asked to harden TLS still believed the runtime default was in effect.
+
+The sample is the one OX states: one coding agent, four models, one execution per task and model. OX repeated the tasks with OX.VibeSec and reported problematic runs falling from 60 of 120 to 5 of 120. That before-and-after is their lab, and they sell the guidelines. The script above does not depend on it. An explicit list is readable in the file. The negotiated name is readable on the client socket.
+
+## If the file is Go
+
+CSO says 3 of the 17 runs were in Go 1.27.5 `crypto/tls`, and that one of them set the curve list to X25519, P-256, and P-384.
+
+[`Config.CurvePreferences`](https://pkg.go.dev/crypto/tls#Config) says an empty slice uses the default, and that the order of the slice is ignored. From Go 1.24 the default includes `X25519MLKEM768`. From Go 1.26 it also includes `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`. Setting `CurvePreferences` to a non-empty list, or `GODEBUG=tlsmlkem=0`, is how that comment says you turn the hybrid off. `GODEBUG=tlssecpmlkem=0` is the switch for the two groups added in 1.26.
+
+After the handshake, [`ConnectionState.CurveID`](https://pkg.go.dev/crypto/tls#ConnectionState) is the key exchange. The Go docs list `X25519MLKEM768` as 4588, `X25519` as 29, `CurveP256` as 23, and `CurveP384` as 24. The recorded run is the Node script. For a Go service, print `CurveID` from the service and compare it with those ids.
+
+## Which group did the build log print?
+
+Open the deploy build log from Step 5. Copy `file`, `curve`, `node`, and `name`.
+
+Which group did the server file negotiate in that log, and which model does Organization > Usage show for the same project? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway, billing, and deploy notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
