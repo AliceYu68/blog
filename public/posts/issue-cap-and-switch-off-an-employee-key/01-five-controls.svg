@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Five employee-key controls</title>
+  <desc>Create key, monthly and daily caps, model allowlist, Rotate key, and the seat Active switch. 429 is the cap. 403 is the allowlist or a seat that is off. 401 is a key that was rotated.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="80" y="78" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.4" text-anchor="start">EMPLOYEE AI PAGE</text>
+<rect x="80" y="120" width="1440" height="90" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="110" y="174" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" text-anchor="start">Key prefix ek-ve-v1-  ·  Organization wallet  ·  Shown once in My AI</text>
+<rect x="80" y="250" width="270" height="220" fill="#d8ff00"/>
+  <text x="104" y="310" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">1</text>
+  <text x="104" y="370" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">Create</text>
+  <text x="104" y="420" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">My AI</text>
+<rect x="380" y="250" width="270" height="220" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="404" y="310" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">2</text>
+  <text x="404" y="370" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">Caps</text>
+  <text x="404" y="420" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">USD</text>
+<rect x="680" y="250" width="270" height="220" fill="#d8ff00"/>
+  <text x="704" y="310" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">3</text>
+  <text x="704" y="370" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">Allowlist</text>
+  <text x="704" y="420" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">403</text>
+<rect x="980" y="250" width="270" height="220" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="1004" y="310" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">4</text>
+  <text x="1004" y="370" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">Rotate</text>
+  <text x="1004" y="420" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">401</text>
+<rect x="1280" y="250" width="240" height="220" fill="#161616"/>
+  <text x="1304" y="310" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">5</text>
+  <text x="1304" y="370" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">Seat off</text>
+  <text x="1304" y="420" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" text-anchor="start">stops now</text>
+<rect x="80" y="520" width="1440" height="250" fill="#161616"/>
+  <text x="110" y="590" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">429, limit reached</text>
+  <text x="110" y="640" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">The key works. The monthly or daily cap stopped the call.</text>
+  <text x="110" y="700" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">Seats list shows spend this month and today. Usage shows model, tokens, and cost.</text>
+</svg>

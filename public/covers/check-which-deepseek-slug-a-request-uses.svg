@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Check which DeepSeek slug a request uses</title>
+  <desc>Cover. Public Vectoree slug deepseek/deepseek-v4.1-flash-1214 on 18 December 2026, input $0.225 and output $0.9 per million tokens. DeepSeek's own API name remains deepseek-flash. Check the file, the response model, and Usage.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="80" y="88" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3" text-anchor="start">VECTOREE MODEL PAGE</text>
+  <text x="1520" y="88" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="end">18 DEC 2026</text>
+  <text x="80" y="200" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" text-anchor="start">Send the 1214 slug.</text>
+  <text x="80" y="280" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="700" text-anchor="start">Then read it back.</text>
+  <text x="80" y="350" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="500" text-anchor="start">deepseek/deepseek-v4.1-flash-1214</text>
+<rect x="80" y="420" width="700" height="300" fill="#d8ff00"/>
+  <text x="116" y="490" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" text-anchor="start">CATALOG RATE</text>
+  <text x="116" y="580" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" text-anchor="start">$0.225</text>
+  <text x="420" y="580" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" text-anchor="start">$0.9</text>
+  <text x="116" y="640" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">input</text>
+  <text x="420" y="640" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">output</text>
+  <text x="116" y="680" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">per million tokens, public page</text>
+<rect x="820" y="420" width="700" height="300" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
+  <text x="856" y="490" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" text-anchor="start">DEEPSEEK API NAME</text>
+  <text x="856" y="570" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" text-anchor="start">deepseek-flash</text>
+  <text x="856" y="640" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">MODEL VERSION row</text>
+  <text x="856" y="680" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">DeepSeek-V4.1-Flash-1214</text>
+  <text x="80" y="790" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">HTTP 200 on the dotted model URL. List price is not the Billing row.</text>
+  <text x="80" y="834" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">https://vectoree.ai/api/v1/chat/completions</text>
+</svg>
