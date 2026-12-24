@@ -34,7 +34,11 @@ const TUTORIAL_ORDER = [
   'jev',
   'tiered-routing-one-project-key',
   'compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214',
+  'check-which-deepseek-slug-a-request-uses',
+  'read-the-catalog-model-a-call-charged',
+  'issue-cap-and-switch-off-an-employee-key',
   'ship-a-research-app-with-tool-hub',
+  'check-the-tls-group-your-node-handshake-negotiated',
   'threejs-product-animation-vision-review',
   'ai-support-ticket-router',
   'llm-prompt-regression-test',
@@ -65,6 +69,22 @@ const TUTORIAL_META = {
   'compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214': {
     capability: 'Model Gateway',
     outcome: 'The same refund note sent to two slugs, with time, tokens, list-price math, and a Billing check.',
+  },
+  'check-which-deepseek-slug-a-request-uses': {
+    capability: 'Model Gateway',
+    outcome: 'The DeepSeek 1214 slug read on the request, the response, and Usage.',
+  },
+  'read-the-catalog-model-a-call-charged': {
+    capability: 'Model Gateway',
+    outcome: 'A named call and a `vectoree/auto` call, with the catalog model read from the response and Usage.',
+  },
+  'issue-cap-and-switch-off-an-employee-key': {
+    capability: 'Employee keys',
+    outcome: 'An employee key with daily and monthly caps, a model allowlist, rotation, and a switched-off seat.',
+  },
+  'check-the-tls-group-your-node-handshake-negotiated': {
+    capability: 'Deploy',
+    outcome: 'The TLS group from a Node handshake, plus a Deploy check that fails a classical curve list.',
   },
   'ship-a-research-app-with-tool-hub': {
     capability: 'Tool Hub, Postgres, Auth, Deploy',

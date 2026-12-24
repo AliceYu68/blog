@@ -3,7 +3,7 @@
 The formatted essays are at https://blog.vectoree.ai. Start the product at https://vectoree.ai. Docs: https://docs.vectoree.ai.
 
 <!-- AUTO:POST_COUNT -->
-**53 published posts**, including **11 follow-along tutorials**. Follow new essays with the [RSS feed](https://blog.vectoree.ai/rss.xml). Typo fixes and post proposals: [CONTRIBUTING.md](CONTRIBUTING.md).
+**57 published posts**, including **15 follow-along tutorials**. Follow new essays with the [RSS feed](https://blog.vectoree.ai/rss.xml). Typo fixes and post proposals: [CONTRIBUTING.md](CONTRIBUTING.md).
 <!-- /AUTO:POST_COUNT -->
 
 **Try Inbox Lab in your browser.** [Route a tricky ticket](https://blog.vectoree.ai/posts/ai-support-ticket-router/#try-it), [decide whether to ship a prompt](https://blog.vectoree.ai/posts/llm-prompt-regression-test/#try-it), or [see how retries affect cost](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/#try-it). No signup, install or API call. [Run the same examples in Python](#adopt).
@@ -56,11 +56,15 @@ Step-by-step Vectoree walkthroughs. Each row links to the live post.
 | 4 | [Jev makes the call. Vectoree does the rest.](https://blog.vectoree.ai/posts/jev/) | Model Gateway, Tool Hub, Postgres, Auth | A typed Jev decision on the project key, then a draft, search, or stored result on that same key. |
 | 5 | [Multi-Model Routing Without Key Sprawl](https://blog.vectoree.ai/posts/tiered-routing-one-project-key/) | Model Gateway and routing | Six billed calls on one key: Flash 1214 for routine steps, GPT-6.3 Astra for the hard patch, plus a ledger. |
 | 6 | [Compare GPT-6.3 Astra and DeepSeek V4.1 Flash 1214 on One Project Key](https://blog.vectoree.ai/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/) | Model Gateway | The same refund note sent to two slugs, with time, tokens, list-price math, and a Billing check. |
-| 7 | [Beyond Connecting an MCP Server: Ship a Research App with Tool Hub, Postgres, Auth, and Deploy](https://blog.vectoree.ai/posts/ship-a-research-app-with-tool-hub/) | Tool Hub, Postgres, Auth, Deploy | A research page that stores each search for the signed-in user and deploys to a `vectoree.site` address. |
-| 8 | [Frame 210: Can a Vision Model Read the Label or Just Guess?](https://blog.vectoree.ai/posts/threejs-product-animation-vision-review/) | Model Gateway | A two-image quiz score, plus a Python check of whether a vision model reads or guesses hidden text. |
-| 9 | [Build a Support Ticket Router with the Vectoree Model Gateway](https://blog.vectoree.ai/posts/ai-support-ticket-router/) | Model Gateway | A ticket router that validates quotes and separates a deliberate handoff from an API failure. |
-| 10 | [How to Test an LLM Prompt Change When Both Versions Score 5/6](https://blog.vectoree.ai/posts/llm-prompt-regression-test/) | Model Gateway | A six-case prompt comparison that shows when two versions both score 5/6 and which one to keep. |
-| 11 | [How to Calculate LLM Cost per Successful Task, Including Retries](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/) | Model Gateway and billing | A cost-per-successful-task ledger that includes retries and matches Vectoree Organization Usage. |
+| 7 | [Check Which DeepSeek Slug a Request Uses](https://blog.vectoree.ai/posts/check-which-deepseek-slug-a-request-uses/) | Model Gateway | The DeepSeek 1214 slug read on the request, the response, and Usage. |
+| 8 | [Read the Catalog Model a Vectoree Call Charged](https://blog.vectoree.ai/posts/read-the-catalog-model-a-call-charged/) | Model Gateway | A named call and a `vectoree/auto` call, with the catalog model read from the response and Usage. |
+| 9 | [Issue, Cap, and Switch Off a Vectoree Employee Key](https://blog.vectoree.ai/posts/issue-cap-and-switch-off-an-employee-key/) | Employee keys | An employee key with daily and monthly caps, a model allowlist, rotation, and a switched-off seat. |
+| 10 | [Beyond Connecting an MCP Server: Ship a Research App with Tool Hub, Postgres, Auth, and Deploy](https://blog.vectoree.ai/posts/ship-a-research-app-with-tool-hub/) | Tool Hub, Postgres, Auth, Deploy | A research page that stores each search for the signed-in user and deploys to a `vectoree.site` address. |
+| 11 | [Check the TLS Group Your Node Handshake Negotiated](https://blog.vectoree.ai/posts/check-the-tls-group-your-node-handshake-negotiated/) | Deploy | The TLS group from a Node handshake, plus a Deploy check that fails a classical curve list. |
+| 12 | [Frame 210: Can a Vision Model Read the Label or Just Guess?](https://blog.vectoree.ai/posts/threejs-product-animation-vision-review/) | Model Gateway | A two-image quiz score, plus a Python check of whether a vision model reads or guesses hidden text. |
+| 13 | [Build a Support Ticket Router with the Vectoree Model Gateway](https://blog.vectoree.ai/posts/ai-support-ticket-router/) | Model Gateway | A ticket router that validates quotes and separates a deliberate handoff from an API failure. |
+| 14 | [How to Test an LLM Prompt Change When Both Versions Score 5/6](https://blog.vectoree.ai/posts/llm-prompt-regression-test/) | Model Gateway | A six-case prompt comparison that shows when two versions both score 5/6 and which one to keep. |
+| 15 | [How to Calculate LLM Cost per Successful Task, Including Retries](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/) | Model Gateway and billing | A cost-per-successful-task ledger that includes retries and matches Vectoree Organization Usage. |
 <!-- AUTO:TUTORIALS_TABLE:END -->
 
 ## Start here
