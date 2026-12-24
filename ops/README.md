@@ -16,6 +16,8 @@ Deep essays prefer postmortems, architecture comparisons, and multi-model routin
 
 The RSS feed at https://blog.vectoree.ai/rss.xml is built from `src/content/docs/posts/*.mdx` on that deploy. `posts/index.mdx` is the listing page and is not an item. There is no feed file to edit, and CI does not create the Release.
 
+After a post lands on `main`, `scripts/sync-readme.mjs` refreshes the published-post count and the follow-along tutorials table in the repository README. Run `node scripts/sync-readme.mjs` locally, or `node scripts/sync-readme.mjs --check` to fail when those blocks are stale.
+
 Do not edit theme or CI for a normal article. The on-site guide is https://blog.vectoree.ai/writing/.
 
 ## Develop

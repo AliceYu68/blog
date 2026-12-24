@@ -5,6 +5,7 @@ import CtaRow from '../post/CtaRow.astro';
 import Faq from '../post/Faq.astro';
 import KeepReading from '../post/KeepReading.astro';
 import Share from '../post/Share.astro';
+import SourceLink from '../post/SourceLink.astro';
 import { getPostPage } from '../../lib/post-page';
 
 type Props = ComponentProps<typeof LotusPageMeta>;
@@ -21,6 +22,7 @@ const props = Astro.props;
       </div>
       {page.faq.length > 0 && <Faq items={page.faq} />}
       <Share category={page.category} slug={page.slug} title={page.title} url={page.pageUrl} />
+      <SourceLink slug={page.slug} />
       <KeepReading posts={page.related} />
     </div>
   )

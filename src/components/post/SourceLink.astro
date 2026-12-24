@@ -1,0 +1,12 @@
+---
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const href = `https://github.com/VectoreeAI/blog/blob/main/src/content/docs/posts/${slug}.mdx`;
+---
+
+<p class="vt-source">
+  <a href={href} rel="noopener noreferrer" target="_blank">View source on GitHub</a>
+</p>
