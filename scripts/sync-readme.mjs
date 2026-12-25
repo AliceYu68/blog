@@ -32,6 +32,7 @@ const TUTORIAL_ORDER = [
   'call-models-through-vectoree-gateway',
   'call-gpt-6-2-through-vectoree-gateway',
   'gpt-6-astra-developers-ai-model',
+  'ai-agents-vs-ai-assistants',
   'jev',
   'tiered-routing-one-project-key',
   'compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214',
@@ -63,6 +64,10 @@ const TUTORIAL_META = {
   'gpt-6-astra-developers-ai-model': {
     capability: 'Model Gateway',
     outcome: 'The GPT-6 Astra, GPT-6.2 Astra, and GPT-6.3 Astra slugs checked on the public pages, then one slug sent on one project key.',
+  },
+  'ai-agents-vs-ai-assistants': {
+    capability: 'Model Gateway and Tool Hub',
+    outcome: 'One assistant chat completion that returns text, then a tool call, a Tool Hub search, and a second completion on the same project key.',
   },
   jev: {
     capability: 'Model Gateway, Tool Hub, Postgres, Auth',
