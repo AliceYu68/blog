@@ -1,138 +1,340 @@
 ---
-title: "GPT-6 Astra: What Developers Need to Know About the New AI Model"
-description: "Explore GPT-6 Astra and what its advances in coding, computer use, reasoning, and AI agents mean for developers."
+title: "Call GPT-6 Astra on One Vectoree Project Key"
+description: "GPT-6 Astra, GPT-6.2 Astra, and GPT-6.3 Astra are three models. On 25 December 2026 Vectoree listed openai/gpt-6-astra, openai/gpt-6.2-astra, and openai/gpt-6.3-astra. Check the page, then send one project key to the gateway."
 cover: /covers/gpt-6-astra-developers-ai-model.svg
-category: evaluate
+category: solution
 tags:
   - models
+  - gateway
+  - integration
+updatedDate: 2026-12-25
 sidebar:
-  order: 91
+  label: "Call GPT-6 Astra"
+  order: 5
+nav:
+  the-short-answer: "Which Astra slug do I send?"
+  step-1-open-the-three-astra-model-pages: "What do the Astra pages list?"
+  step-2-keep-openai-api-ids-on-the-openai-card: "What names does the OpenAI API use?"
+  step-3-sign-in-and-put-one-project-key-in-the-shell: "Where does the key go?"
+  step-4-list-the-catalog-with-that-key: "How do I confirm the slug?"
+  step-5-save-the-request-body: "What goes in the JSON file?"
+  step-6-print-the-model-before-you-send: "How do I read the file?"
+  step-7-call-the-gateway-when-you-mean-to-spend: "What do I look for on the response?"
+  step-8-match-the-slug-in-usage: "Where is the charge?"
+  when-the-strings-disagree: "What if the slug is wrong?"
+  which-astra-slug-did-usage-store: "Which Astra slug did Usage store?"
+  where-to-go-from-here: "Where do I go from here?"
+faq:
+  - question: Which Vectoree slug is GPT-6 Astra?
+    answer: openai/gpt-6-astra. On 25 December 2026 that public model page returned HTTP 200. The page data marked showOnPublic false. GPT-6.2 Astra is openai/gpt-6.2-astra. GPT-6.3 Astra is openai/gpt-6.3-astra. Those two pages marked showOnPublic true.
+  - question: Are GPT-6 Astra, GPT-6.2 Astra, and GPT-6.3 Astra the same model?
+    answer: They are three models. OpenAI's API ids are gpt-6-astra, gpt-6.2-astra, and gpt-6.3-astra. Vectoree lists each generation under its own openai/ slug. Send the slug for the generation you mean.
+  - question: Does this post include a measured chat completion?
+    answer: This post records the public model pages, the public catalog payload, and a 401 from GET /api/v1/models with no key. A recorded GPT-6.3 Astra chat call is in the comparison tutorial. Read Billing on your own account before you quote a charge.
+  - question: Where do I get the project key?
+    answer: Sign in at https://vectoree.ai/dashboard/login, then run npx @vectoree/cli login and npx @vectoree/cli link. The samples use the placeholder sk-ve-v1-your-key. Keep the real key on the server.
+links:
+  - label: How do I call GPT-6.2 Astra and Sol?
+    href: /posts/call-gpt-6-2-through-vectoree-gateway/
+  - label: Where is the measured GPT-6.3 Astra pair?
+    href: /posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/
+  - label: How do I call Claude 5.6 on one key?
+    href: /posts/call-claude-5-6-on-one-vectoree-project-key/
+  - label: How do I get a project key?
+    href: /posts/vectoree-cli-project-key-workflow/
 ---
 
-OpenAI [released GPT-6 Astra on September 3, 2026](https://developers.openai.com/api/docs/changelog/) for tasks that combine coding, computer use, research, reasoning, and document creation.
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
 
-The release marks another step in the evolution of AI from simple conversational assistants toward **AI agents** that can understand goals, use tools, interact with software, and complete tasks with less human supervision.
+## The short answer
 
-For developers building AI-powered applications, coding agents, and autonomous workflows, GPT-6 Astra introduces new possibilities for turning advanced model capabilities into practical software.
+OpenAI released [GPT-6 Astra on 3 September 2026](https://openai.com/index/gpt-6-astra/). The API id is [`gpt-6-astra`](https://developers.openai.com/api/docs/models/gpt-6-astra). Later flagships kept the Astra name and changed the id: [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) on 17 November 2026, then [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra) on 11 December 2026. Those three ids are three models.
 
-![GPT-6 Astra is positioned for coding, computer use, reasoning, and multi-step agent work.](/posts/gpt-6-astra-developers-ai-model/01-four-jobs.svg)
+On [Vectoree](https://vectoree.ai/) you call them with one project key and one base URL, `https://vectoree.ai/api/v1`. You change the slug. On 25 December 2026 the public pages listed:
 
+- GPT-6 Astra: Vectoree slug `openai/gpt-6-astra`, OpenAI API id `gpt-6-astra`
+- GPT-6.2 Astra: Vectoree slug `openai/gpt-6.2-astra`, OpenAI API id `gpt-6.2-astra`
+- GPT-6.3 Astra: Vectoree slug `openai/gpt-6.3-astra`, OpenAI API id `gpt-6.3-astra`
 
-## What Is GPT-6 Astra?
+Send `openai/gpt-6-astra` when you mean the September model. Send `openai/gpt-6.3-astra` when you mean the current flagship. Check the page and the catalog list before you send either string.
 
-GPT-6 Astra is designed to carry a task from an initial request to a finished result using the context and tools the application provides.
+[Call Models Through the Vectoree Gateway](/posts/call-models-through-vectoree-gateway/) is the endpoint and the key. [Call GPT-6.2 Astra and Sol Through the Vectoree Gateway](/posts/call-gpt-6-2-through-vectoree-gateway/) is the 6.2 pair. [Compare GPT-6.3 Astra and DeepSeek V4.1 Flash 1214 on One Project Key](/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/) is a recorded 6.3 call. [Call Claude Opus 5.6 and Sonnet 5.6 on One Vectoree Project Key](/posts/call-claude-5-6-on-one-vectoree-project-key/) is the same slug check on another family.
 
-The model brings improvements across several areas, including:
+<CtaRow />
 
-- Computer and browser use
-- Software engineering
-- Coding and codebase understanding
-- Scientific research
-- Cybersecurity
-- Complex reasoning
-- Multi-step professional workflows
+![Three Astra generations, three Vectoree slugs. GPT-6 Astra is openai/gpt-6-astra. GPT-6.2 Astra is openai/gpt-6.2-astra. GPT-6.3 Astra is openai/gpt-6.3-astra. One project key calls the slug you checked.](/posts/gpt-6-astra-developers-ai-model/01-three-astra-slugs.svg)
 
-One of the most important developments is its ability to work directly with software environments.
+## Step 1. Open the three Astra model pages
 
-Instead of simply explaining how to complete a task, AI systems powered by GPT-6 Astra can increasingly **take action and complete the task themselves**.
+Open [OpenAI: GPT-6 Astra](https://vectoree.ai/models/openai/gpt-6-astra), [OpenAI: GPT-6.2 Astra](https://vectoree.ai/models/openai/gpt-6.2-astra), and [OpenAI: GPT-6.3 Astra](https://vectoree.ai/models/openai/gpt-6.3-astra). Write down the slug, the input rate, the output rate, and the cache-read rate before you send anything.
 
-This opens the door to more capable AI agents that can navigate applications, work with documents, analyze information, interact with tools, and perform software development tasks.
+**What this check returned, on 25 December 2026.** All three URLs returned HTTP 200. `https://vectoree.ai/models` returned HTTP 301 to `/product/model-plaza`. The public catalog path `/api/public/models` returned HTTP 200 and 145 models, including all three Astra slugs. The page data for each slug:
 
-## From AI Assistants to AI Agents
+**GPT-6 Astra, page data on 25 December 2026**
 
-![An assistant explains how to do the task. An Astra-class agent is expected to take the action and finish it.](/posts/gpt-6-astra-developers-ai-model/02-explain-versus-finish.svg)
+- Slug: `openai/gpt-6-astra`
+- showOnPublic: false
+- Input $8 / M tokens, output $40 / M tokens
+- Cache read $0.8 / M tokens, cache write $10 / M tokens
+- Official input $10 / M tokens, official output $50 / M tokens
+- Context 1,050,000, max output 128,000
+- Input modalities: text, image, file
+- Default reasoning: medium
 
+**GPT-6.2 Astra, page data on 25 December 2026**
 
-GPT-6 Astra also highlights a broader shift taking place across the AI industry.
+- Slug: `openai/gpt-6.2-astra`
+- showOnPublic: true
+- Input $6.4 / M tokens, output $32 / M tokens
+- Cache read $0.32 / M tokens, cache write $8 / M tokens
+- Official input $8 / M tokens, official output $40 / M tokens
+- Context 1,050,000, max output 128,000
+- Input modalities: text, image, file
+- Default reasoning: medium
 
-Traditional AI applications often follow a simple pattern:
+**GPT-6.3 Astra, page data on 25 December 2026**
 
-> Prompt → Model → Response
+- Slug: `openai/gpt-6.3-astra`
+- showOnPublic: true
+- Input $6.4 / M tokens, output $32 / M tokens
+- Cache read $0.32 / M tokens, cache write $8 / M tokens
+- Official input $8 / M tokens, official output $40 / M tokens
+- Context 1,050,000, max output 128,000
+- Input modalities: text, image, audio, file
+- Default reasoning: medium
 
-Agentic AI follows a more complex workflow:
+Over 272,000 prompt tokens, the same payload listed long-context rates for the whole request: GPT-6 Astra input $16 and output $60; GPT-6.2 Astra and GPT-6.3 Astra input $12.8 and output $48.
 
-> Goal → Reasoning → Tools → Execution → Feedback → Result
+`showOnPublic` false on `openai/gpt-6-astra` means the plaza grid that day was built around the later Astra rows. The detail page still returned HTTP 200, and the public catalog payload still included the slug. Confirm the slug with your project key in Step 4 before you send it.
 
-An AI agent needs to understand an objective, break it into multiple steps, interact with external tools, maintain context, handle unexpected situations, and continue working until the task is completed.
+**What you should see.** Three pages whose slugs are `openai/gpt-6-astra`, `openai/gpt-6.2-astra`, and `openai/gpt-6.3-astra`. If the rates differ from these lists, keep the numbers on the screen. The lists are the page data from 25 December 2026.
 
-This makes capabilities such as reasoning, computer use, coding, long-context understanding, and tool integration increasingly important.
+[Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak. [Changelog 1.0.6](https://docs.vectoree.ai/changelog) says an organization without a subscription is charged at catalog rates, and a Pro subscription uses member pricing. The Billing row can differ from the catalog arithmetic.
 
-GPT-6 Astra is designed for exactly these types of workflows.
+## Step 2. Keep OpenAI API ids on the OpenAI card
 
-## Why GPT-6 Matters for Developers
+OpenAI's model pages, read the same day, use the bare ids. Vectoree's pages use the `openai/` prefix.
 
-For developers, the significance of GPT-6 Astra goes beyond generating better text or code snippets.
+**GPT-6 Astra on OpenAI's page:** id `gpt-6-astra`, input $10, output $50, cached input $1.00, knowledge cutoff Apr 30, 2026.
 
-Modern AI applications increasingly require models that can work across entire workflows.
+**GPT-6.2 Astra on OpenAI's page:** id `gpt-6.2-astra`, input $8, output $40, cached input $0.40, knowledge cutoff May 18, 2026.
 
-For example, a coding agent may need to:
+**GPT-6.3 Astra on OpenAI's page:** id `gpt-6.3-astra`, input $8, output $40, cached input $0.40, knowledge cutoff May 18, 2026.
 
-1. Understand an existing codebase
-2. Identify the required changes
-3. Modify multiple files
-4. Run tests
-5. Analyze errors
-6. Fix problems
-7. Repeat the process until the task is complete
+Those dollar figures are OpenAI's published standard card. A Vectoree call uses the catalog rates in Step 1. GPT-6.3 Astra's OpenAI page lists audio input. GPT-6 Astra and GPT-6.2 Astra list text and image input. Vectoree's 6.3 page also lists audio. The sample in Step 5 is text.
 
-This is fundamentally different from asking an AI assistant to generate a single function.
+OpenAI's GPT-6 Astra page lists Chat Completions and the Responses API. Tools such as computer use, apply patch, and hosted shell sit on the Responses API. A short text check can use Chat Completions against `https://vectoree.ai/api/v1`. A repo job that needs apply-patch stays on Codex pointed at the gateway. The setup is [Integrate with Codex](https://docs.vectoree.ai/codex).
 
-As models become better at these multi-step tasks, developers can build applications that delegate more complex work to AI.
+GPT-6.3 Astra keeps GPT-6.2 Astra's OpenAI token prices. The Vectoree catalog rates for those two slugs also matched on 25 December 2026, at $6.4 input and $32 output. [GPT-6.3 Astra Costs the Same as GPT-6.2 Astra](/posts/gpt-6-3-astra-costs-the-same-decide-which-steps-earn-the-upgrade/) is the upgrade decision. This tutorial is the slug check.
 
-## GPT-6 and Coding Agents
+![OpenAI's API ids stay gpt-6-astra, gpt-6.2-astra, and gpt-6.3-astra. Vectoree's slugs add the openai/ prefix. One project key posts the Vectoree slug to https://vectoree.ai/api/v1.](/posts/gpt-6-astra-developers-ai-model/02-openai-id-vectoree-slug.svg)
 
-Software development is one of the areas where more capable AI agents can have an immediate impact.
+## Step 3. Sign in and put one project key in the shell
 
-Coding agents need to do more than generate code. They need to understand repositories, modify files, run development tools, debug errors, and iterate on their work.
+[Sign in](https://vectoree.ai/dashboard/login), then create the key the way [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) describes. [CLI setup](https://docs.vectoree.ai/quickstart) is `login` and `link`. Link writes a scoped key under `.vectoree/`. [Changelog 1.0.6](https://docs.vectoree.ai/changelog) splits the $5 welcome credit into three claim steps. An empty wallet cannot call the gateway. Top up under Organization > Billing.
 
-GPT-6 Astra's improvements in coding, reasoning, and computer use make it well suited to this type of workflow.
+```bash
+npx skills add VectoreeAI/vectoree-skills
+npx @vectoree/cli login
+npx @vectoree/cli link
+```
 
-Potential applications include:
+Export the key in the shell you use for the curls. `sk-ve-v1-your-key` is a placeholder. Keep the real key out of the command line, out of the browser bundle, and off any `NEXT_PUBLIC_` name. [Project key](https://docs.vectoree.ai/project-key) is the server-only rule.
 
-- Autonomous coding agents
-- AI-powered software engineering
-- Automated testing and debugging
-- Codebase analysis
-- Developer productivity tools
-- AI research assistants
-- End-to-end software development
+```bash
+export VECTOREE_API_KEY="sk-ve-v1-your-key"
+test -n "$VECTOREE_API_KEY" && echo "key is set"
+```
 
-The result is a shift from **AI that helps developers write code** toward **AI that can participate directly in the software development process**.
+**What you should see.** The shell prints `key is set`.
 
-## Building AI Agents with Vectoree
+[Model Gateway](https://docs.vectoree.ai/models) is one OpenAI-compatible endpoint, `https://vectoree.ai/api/v1`, and one project key. Switching Astra generations is a change of the `model` string.
 
-As frontier AI models become more powerful, developers face another challenge:
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">How do I mint that project key with the CLI?</PostLink>
 
-**How can new models be integrated into production AI applications without rebuilding the entire infrastructure every time a model is released?**
+## Step 4. List the catalog with that key
 
-This is where **Vectoree** comes in.
+[List models](https://docs.vectoree.ai/api-reference/gateway/list-models) is `GET https://vectoree.ai/api/v1/models`. The docs require a scoped project key.
 
-[Vectoree](https://vectoree.ai/) is designed for developers building and shipping AI agents. It provides an infrastructure layer that helps connect modern AI capabilities with agent workflows, allowing developers to focus on building their products rather than repeatedly rebuilding the underlying model integration layer.
+```bash
+curl -sS -o models.json \
+  -w "http_code=%{http_code}\n" \
+  "https://vectoree.ai/api/v1/models" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY"
+python3 -c '
+import json
+body = json.load(open("models.json"))
+rows = body.get("data") or []
+ids = [item["id"] for item in rows]
+wanted = [
+  "openai/gpt-6-astra",
+  "openai/gpt-6.2-astra",
+  "openai/gpt-6.3-astra",
+]
+print("count", body.get("count", len(ids)))
+for slug in wanted:
+    print(slug, "present" if slug in ids else "missing")
+    item = next((row for row in rows if row.get("id") == slug), None)
+    if item:
+        print(" pricing", item.get("pricing"))
+'
+```
 
-A modern agent development workflow can be as simple as:
+**What you should see.** `http_code=200`, then each slug you plan to send printed as `present`, plus a `pricing` object.
 
-> Choose a model → Connect your agent → Build the workflow → Ship
+**What this check returned, on 25 December 2026.** A request with no key returned HTTP 401 and `GATEWAY_API_KEY_INVALID`. This post leaves the keyed list for you to send. Run the curl with your own key and write down which of the three slugs printed `present`. If `openai/gpt-6-astra` is missing from your list, leave that slug unsent. Use a slug the list printed, or `vectoree/auto`.
 
-As GPT-6 Astra and other frontier models continue to evolve, this flexibility becomes increasingly important.
+`npx @vectoree/cli ai models search astra` is the same catalog from the terminal. Copy the slug the search prints.
 
-Developers should be able to experiment with new models and capabilities without completely redesigning their applications.
+## Step 5. Save the request body
 
-## The Future of AI Is Agent-Native
+Save this as `astra.json`. The model string is the September GPT-6 Astra slug from Step 1. Change that one line when you mean GPT-6.2 Astra or GPT-6.3 Astra.
 
-GPT-6 Astra is more than another model upgrade.
+```json
+{
+  "model": "openai/gpt-6-astra",
+  "max_tokens": 32,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Reply with the single word pong."
+    }
+  ]
+}
+```
 
-It represents the industry's continued movement toward **agent-native software**.
+**What you should see.** The file has one `model` line, `max_tokens` 32, and no `seed`. The reply text is only there so the call stays small. The slug check is the `model` field on the response.
 
-Future AI applications will increasingly be able to understand goals, use tools, operate computers, write software, conduct research, and complete complex workflows with minimal human intervention.
+To call the current flagship, copy the file to `astra-63.json` and set `"model"` to `"openai/gpt-6.3-astra"`. To call GPT-6.2 Astra, use `"openai/gpt-6.2-astra"`. Keep the rest of the body the same.
 
-For developers, the key question is no longer only:
+A recorded GPT-6.3 Astra chat call, with a refund note and `max_tokens` 2000, is in [Compare GPT-6.3 Astra and DeepSeek V4.1 Flash 1214 on One Project Key](/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/). That post's token counts stay with that note.
 
-> Which AI model can generate the best answer?
+## Step 6. Print the model before you send
 
-It is becoming:
+This prints the model from the file.
 
-> How quickly can I turn advanced AI capabilities into a reliable agent that actually ships?
+```bash
+python3 -c 'import json; print(json.load(open("astra.json"))["model"])'
+```
 
-As frontier models continue to improve, the infrastructure connecting **models, agents, tools, and applications** will become increasingly important.
+**What this run printed, from the file above.**
 
-**Build with frontier models. Build your agents. Ship with Vectoree.**
+```text
+openai/gpt-6-astra
+```
+
+If the line is `gpt-6-astra`, `openai/gpt-6.2-astra`, `openai/gpt-6.3-astra`, or `vectoree/auto`, you are sending a different string from the September slug. `vectoree/auto` lets the gateway pick a catalog model by cost and availability. [Read the catalog model a call charged](/posts/read-the-catalog-model-a-call-charged/) is that case.
+
+## Step 7. Call the gateway when you mean to spend
+
+This call spends from the organization wallet when it succeeds. This post leaves the billed call for you to send.
+
+```bash
+curl -sS -D astra.headers -o astra-response.json \
+  -w "http_code=%{http_code}\n" \
+  -X POST "https://vectoree.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @astra.json
+python3 -c '
+import json
+r = json.load(open("astra-response.json"))
+print("model=" + str(r.get("model")))
+print("id=" + str(r.get("id")))
+print("content=" + str(r["choices"][0]["message"].get("content")))
+print("usage=" + str(r.get("usage")))
+'
+grep -i "^x-vectoree-model:" astra.headers
+```
+
+**What you should see.** `http_code=200` when the call is accepted, then `model=openai/gpt-6-astra`, a Vectoree request id, a `usage` object, and `x-vectoree-model: openai/gpt-6-astra`. If you sent `astra-63.json`, those two model fields should read `openai/gpt-6.3-astra`.
+
+The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says `id` is a Vectoree request id, separate from the upstream generation id, and that `usage` is Vectoree's meter. Upstream cost is omitted.
+
+The same call from an OpenAI SDK keeps the key in the environment:
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://vectoree.ai/api/v1",
+    api_key=os.environ["VECTOREE_API_KEY"],
+)
+
+resp = client.chat.completions.create(
+    model="openai/gpt-6-astra",
+    messages=[{"role": "user", "content": "Reply with the single word pong."}],
+    max_tokens=32,
+)
+print(resp.model)
+print(resp.choices[0].message.content)
+```
+
+An empty wallet returns an insufficient-balance error. Top up under Organization > Billing. A 401 means the gateway rejected the key. Use the current project key.
+
+**Recorded GPT-6.3 Astra response to compare.** The comparison tutorial sent `openai/gpt-6.3-astra` at 09:58 Asia/Shanghai on 18 December 2026. The body was that post's refund note. The response recorded `model: openai/gpt-6.3-astra` and id `chatcmpl_f1ec9d31-0335-4124-9d83-c09d03279236`. Compare your `model` line with the slug in your file. Your `id` and `usage` belong to your call.
+
+## Step 8. Match the slug in Usage
+
+Open Organization > Usage. Find the row for the request id you printed. [Billing](https://docs.vectoree.ai/billing) says that view shows the model, the token count, and the cost.
+
+Write four fields into a note: the date, the model string, the prompt and completion counts from `usage`, and the cost on the Usage row. Then compute a list price from the Step 1 rates and your counts. For `openai/gpt-6-astra`, using the 25 December 2026 rates:
+
+```text
+prompt_tokens / 1000000 * 8 + completion_tokens / 1000000 * 40
+```
+
+For `openai/gpt-6.2-astra` or `openai/gpt-6.3-astra`, the same day's rates were $6.4 and $32:
+
+```text
+prompt_tokens / 1000000 * 6.4 + completion_tokens / 1000000 * 32
+```
+
+Use the rates on the page if they have moved. That product is a list-price calculation from your `usage`. Organization > Billing is the charge. [Changelog 1.0.7](https://docs.vectoree.ai/changelog) adds per-call model bills and a per-model usage export there, including PDF.
+
+**Hypothetical list price, labelled as such.** If a later call reported 1,000 prompt tokens and 100 completion tokens, with 0 cached tokens and fewer than 272,000 prompt tokens, the 25 December 2026 GPT-6 Astra rates would come to $0.012. The same token counts on GPT-6.3 Astra would come to $0.0096. Those figures are arithmetic. They are a labelled hypothetical.
+
+If your prompt count is over 272,000, recompute with the long-context rates in Step 1. If `cached_tokens` is above 0, use the Billing row, because this sum treats every prompt token at the input rate.
+
+<PostLink href="/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/">What did the measured GPT-6.3 Astra call return?</PostLink>
+
+## When the strings disagree
+
+- File, response `model`, and `x-vectoree-model` all say `openai/gpt-6-astra`: the call used the September GPT-6 Astra slug.
+- File, response `model`, and `x-vectoree-model` all say `openai/gpt-6.3-astra`: the call used the current flagship slug.
+- The file still says `gpt-6-astra` with no `openai/` prefix: copy the slug from the Vectoree model page and send again.
+- The file says `openai/gpt-6-astra` and you meant the December flagship: change the model string to `openai/gpt-6.3-astra`.
+- The file says `vectoree/auto` and Usage names a catalog slug: the route picked a model. Write down the slug Usage stored.
+- HTTP 401 and `GATEWAY_API_KEY_INVALID`: export an enabled project key and resend.
+- HTTP 402 and `BILLING_PRICE_NOT_CONFIGURED`: the gateway has no catalog price for that slug. Copy the slug from the public page.
+
+On 25 December 2026 the unauthenticated `GET /api/v1/models` returned HTTP 401:
+
+```json
+{
+  "error": {
+    "message": "Missing or invalid API key. Model Gateway requires a scoped sk-ve-v1- key or an employee AI key.",
+    "type": "invalid_request_error",
+    "code": "GATEWAY_API_KEY_INVALID",
+    "param": null
+  }
+}
+```
+
+The comparison tutorial recorded HTTP 402 for an unknown slug on 18 December 2026. Copy the Astra slug from the public page, then send again.
+
+## Which Astra slug did Usage store?
+
+Send `astra.json`, or the 6.2 or 6.3 copy, on one project key. Copy `model` from the response and the model from Usage.
+
+Which Astra slug did Usage store, and did it match the file? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway, Playground, and billing notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
