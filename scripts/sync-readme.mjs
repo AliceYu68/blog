@@ -34,6 +34,7 @@ const TUTORIAL_ORDER = [
   'gpt-6-astra-developers-ai-model',
   'ai-agents-vs-ai-assistants',
   'gemini-3-8-flash-ai-coding-agents',
+  'gemini-3-8-live-real-time-voice-agents',
   'jev',
   'tiered-routing-one-project-key',
   'compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214',
@@ -73,6 +74,10 @@ const TUTORIAL_META = {
   'gemini-3-8-flash-ai-coding-agents': {
     capability: 'Model Gateway',
     outcome: 'The Gemini 3.8 Flash slug checked on the public page, then google/gemini-3.8-flash sent on one project key.',
+  },
+  'gemini-3-8-live-real-time-voice-agents': {
+    capability: 'Model Gateway',
+    outcome: 'Gemini 3.8 Live checked against the public catalog, then speech-to-text and text-to-speech sent on one project key.',
   },
   jev: {
     capability: 'Model Gateway, Tool Hub, Postgres, Auth',

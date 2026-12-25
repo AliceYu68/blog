@@ -1,112 +1,441 @@
 ---
-title: "Gemini 3.8 Live: Building Multilingual Voice Agents"
-description: "Explore Gemini 3.8 Live, Google's real-time speech-to-speech model for building voice agents in multiple languages."
+title: "Check Gemini 3.8 Live, Then Run Speech on One Vectoree Project Key"
+description: "Gemini 3.8 Live is Google's Live API model. Check whether Vectoree lists it, then run speech-to-text and text-to-speech on one project key at https://vectoree.ai/api/v1."
 cover: /covers/gemini-3-8-live-real-time-voice-agents.svg
-category: evaluate
+category: solution
 tags:
   - models
+  - gateway
+  - integration
+updatedDate: 2026-12-25
 sidebar:
-  order: 90
+  label: "Gemini 3.8 Live and speech"
+  order: 8
+nav:
+  the-short-answer: "Can I call Gemini 3.8 Live on Vectoree?"
+  step-1-read-googles-gemini-38-live-page: "What does Google list for Gemini 3.8 Live?"
+  step-2-check-the-vectoree-catalog-for-that-model: "Does Vectoree list Gemini 3.8 Live?"
+  step-3-open-the-speech-model-pages-vectoree-does-list: "Which speech slugs does Vectoree list?"
+  step-4-sign-in-and-put-one-project-key-in-the-shell: "Where does the key go?"
+  step-5-list-the-catalog-with-that-key: "How do I confirm the speech slugs?"
+  step-6-save-the-speech-request: "What goes in the speech JSON file?"
+  step-7-call-text-to-speech-when-you-mean-to-spend: "How do I write the audio file?"
+  step-8-transcribe-that-file: "How do I turn the audio back into text?"
+  step-9-match-the-speech-calls-in-usage: "Where is the charge?"
+  when-the-strings-disagree: "What if a slug or path is wrong?"
+  which-speech-slugs-did-usage-store: "Which speech slugs did Usage store?"
+  where-to-go-from-here: "Where do I go from here?"
+faq:
+  - question: Can I call Gemini 3.8 Live through Vectoree?
+    answer: On 25 December 2026 the public catalog at https://vectoree.ai/api/public/models listed 145 models and no Gemini Live row. https://vectoree.ai/models/google/gemini-3.8-live and https://vectoree.ai/models/google/gemini-3.8-live-extended-thinking both returned HTTP 404. The gateway OpenAPI listed POST /api/v1/audio/speech and POST /api/v1/audio/transcriptions, and it did not list a Live or realtime websocket path.
+  - question: Which Vectoree slugs does this tutorial send?
+    answer: Text-to-speech uses bytedance-seed/seed-audio-1-5. Speech-to-text uses qwen/qwen3-asr-1.7b, with qwen/qwen3-asr-0.6b as the other transcription row on that day's catalog. Copy the slugs from your own catalog list before you send them.
+  - question: Is a transcription call plus a speech call the same as Gemini 3.8 Live?
+    answer: No. Gemini 3.8 Live is native audio-to-audio on Google's Live API. The Vectoree path in this tutorial is two HTTP calls on one project key. The first writes an audio file. The second returns a transcript.
+  - question: Does this post include a measured speech or transcription call?
+    answer: This post records the public catalog, the speech model pages, the OpenAPI paths, and 401 responses from the gateway with no key. The billed speech and transcription calls are left for the reader. Read Organization Usage on your own account before you quote a charge.
+  - question: Where do I get the project key?
+    answer: Sign in at https://vectoree.ai/dashboard/login, then run npx @vectoree/cli login and npx @vectoree/cli link. The samples use the placeholder sk-ve-v1-your-key. Keep the real key on the server.
+links:
+  - label: How do I call any model through the gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+  - label: How do I get a project key?
+    href: /posts/vectoree-cli-project-key-workflow/
+  - label: How do I call Gemini 3.8 Flash on one key?
+    href: /posts/gemini-3-8-flash-ai-coding-agents/
+  - label: What did the Gemini 4 Live post already cover?
+    href: /posts/gemini-4-live-greeting-is-not-the-ticket/
 ---
 
-Real-time voice agents are becoming a new way to interact with AI.
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
 
-Instead of typing a request and waiting for a response, users can have a continuous conversation with an AI agent that understands speech, processes context, and takes actions through tools.
+## The short answer
 
-[Google’s Gemini 3.8 Live model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live) describes native audio-to-audio interaction, image inputs, and asynchronous function calling for real-time applications.
+Google made [Gemini 3.8 Live generally available on 15 September 2026](https://ai.google.dev/gemini-api/docs/changelog). The API id is [`gemini-3.8-live`](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live). That model is a Live API session: audio in, audio out, on Google's Live endpoint.
 
-For developers building voice agents, Gemini 3.8 Live provides a foundation for creating more interactive AI experiences.
+On [Vectoree](https://vectoree.ai/) you call catalog models with one project key and one base URL, `https://vectoree.ai/api/v1`. On 25 December 2026 that catalog did not list Gemini 3.8 Live. The voice path Vectoree documents is [text to speech](https://docs.vectoree.ai/api-reference/gateway/text-to-speech) at `POST /api/v1/audio/speech` and [speech to text](https://docs.vectoree.ai/api-reference/gateway/speech-to-text) at `POST /api/v1/audio/transcriptions`.
 
-## What Is Gemini 3.8 Live?
+This tutorial walks Google's page, the public catalog, the speech model pages Vectoree does list, one project key, one speech file, one transcript, and the Usage rows. Check the catalog before you send a Live slug.
 
-Gemini 3.8 Live is Google's real-time voice model for applications that need natural, continuous conversations.
+A transcription call plus a speech call is a turn-based cascade. It is a different product from Gemini 3.8 Live native speech-to-speech.
 
-It uses native speech-to-speech interaction through the Gemini Live API, allowing developers to build applications where users communicate with an AI agent directly through voice.
+[Call Models Through the Vectoree Gateway](/posts/call-models-through-vectoree-gateway/) is the endpoint and the key. [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) is `login` and `link`. [Call Gemini 3.8 Flash on One Vectoree Project Key](/posts/gemini-3-8-flash-ai-coding-agents/) is the same slug check on a Gemini chat model that Vectoree does list.
 
-The model can also work with external tools and APIs while maintaining the conversation.
+<CtaRow />
 
-This makes Gemini 3.8 Live suitable for voice assistants, customer support agents, AI tutors, productivity tools, and other conversational AI applications.
+![Google's API id is gemini-3.8-live. On 25 December 2026 Vectoree listed no Gemini Live row. The documented voice path is speech-to-text and text-to-speech on one project key at https://vectoree.ai/api/v1.](/posts/gemini-3-8-live-real-time-voice-agents/01-voice-agent-path.svg)
 
-Google provides access to Gemini 3.8 Live through the Gemini API and Google AI Studio.
+## Step 1. Read Google's Gemini 3.8 Live page
 
-## Testing a multilingual voice agent
+Open [Gemini 3.8 Live](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live). Write down the model code, the inputs, the outputs, and the paid-tier rates before you look at Vectoree.
 
-Test each language with real support requests. Ask the caller to give an order number, correct a name, and interrupt a spoken reply. Check the fields passed to the tool as well as the words the agent speaks. A fluent confirmation can still contain the wrong order number.
+**Gemini 3.8 Live on Google's page, read on 25 December 2026**
 
-For a newer model comparison, see [how Gemini 4 Live handles the conversation and the tool call](/posts/gemini-4-live-greeting-is-not-the-ticket/).
+- Model code: `gemini-3.8-live`
+- Inputs: text, images, audio
+- Outputs: text and audio
+- Input token limit 131,072, output token limit 65,536
+- Live API: supported
+- Function calling: supported
+- Latest update: September 2026
 
-## Building Real-Time Voice Agents
+Google's paid-tier card on that page, per 1 million tokens:
 
-![A live voice agent takes speech, runs Gemini 3.8 Live, calls tools and backend APIs, and answers in speech without a type-and-wait turn.](/posts/gemini-3-8-live-real-time-voice-agents/01-voice-agent-path.svg)
+- Input $0.75 text, $3.00 or $0.005/min audio, $1.00 or $0.002/min image or video
+- Output, including thinking tokens: $4.50 text, $12.00 or $0.018/min audio
 
+Those dollar figures are Google's published card. A Vectoree call uses Vectoree catalog rates.
 
-Gemini 3.8 Live is not only designed for conversations. It can also become part of an AI agent that understands requests, processes information, and uses external tools to complete tasks.
+The same page says `gemini-3.8-live` is the default option for low-latency audio-to-audio voice agents. It also says Gemini Live 1 (`gemini-live-1`) is now the recommended production Live model. [Gemini 3.8 Live Extended Thinking](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking) is the separate id `gemini-3.8-live-extended-thinking`, with configurable thinking levels `low`, `medium`, and `high`.
 
-For example, a customer support agent could receive a spoken request, retrieve information from a database, call an external API, and continue the conversation with the user.
+[Live API capabilities](https://ai.google.dev/gemini-api/docs/live-api/capabilities) says `gemini-live-1`, `gemini-4-live`, and previous turn-based Live API models support 70+ languages, listed as 99 language entries including regional variants. [Don't Treat Gemini 4 Live's 0.39-Second Greeting as a Finished Ticket](/posts/gemini-4-live-greeting-is-not-the-ticket/) is the later Live model.
 
-A simple architecture could look like this:
+**What you should see.** A Google page whose model code is `gemini-3.8-live`, with Live API marked supported. Keep that id on the Google card. Vectoree uses its own catalog slugs.
 
-User
-↓
-Voice Input
-↓
-Gemini 3.8 Live
-↓
-Reasoning and Tool Calls
-↓
-External APIs and Backend
-↓
-Agent Response
+## Step 2. Check the Vectoree catalog for that model
 
-This turns the voice model into the conversational layer of a complete AI agent.
+Open these URLs and write down the HTTP status:
 
-## Voice, Vision, and Tools
+- [Public catalog](https://vectoree.ai/api/public/models)
+- [google/gemini-3.8-live](https://vectoree.ai/models/google/gemini-3.8-live)
+- [google/gemini-3.8-live-extended-thinking](https://vectoree.ai/models/google/gemini-3.8-live-extended-thinking)
+- [Model Plaza](https://vectoree.ai/product/model-plaza)
 
-![Gemini 3.8 Live takes voice, a visual context, and async tool calls in one session. Extended Thinking is the separate model for deeper multi-step work.](/posts/gemini-3-8-live-real-time-voice-agents/02-voice-vision-tools.svg)
+`https://vectoree.ai/models` returned HTTP 301 to `/product/model-plaza` on 25 December 2026.
 
+**What this check returned, on 25 December 2026.** The public catalog returned HTTP 200 and 145 models. No row id contained `gemini-3.8-live`, `gemini-live-1`, or `gemini-4-live`. The Google rows in that payload were `google/gemini-3.7-flash`, `google/gemini-3.8-flash`, `google/gemini-4-argon`, `google/gemini-4-carbon`, `google/gemini-4-hydrogen`, `google/gemini-4-neon`, and `google/gemini-nano-banana-3`. Both Gemini 3.8 Live model pages returned HTTP 404. The plaza HTML listed 145 models and did not link a Gemini Live page.
 
-Gemini 3.8 Live also supports visual context.
+The [gateway OpenAPI](https://docs.vectoree.ai/openapi/gateway-v1.yaml) listed chat, responses, messages, Gemini `generateContent`, embeddings, images, videos, `POST /api/v1/audio/speech`, and `POST /api/v1/audio/transcriptions`. It did not list a realtime or Live websocket path. `GET https://vectoree.ai/api/v1/realtime` returned HTTP 404. `GET https://vectoree.ai/v1beta/models/gemini-3.8-live:bidiGenerateContent` returned HTTP 404.
 
-A real-time interaction does not have to be limited to what the user says. Applications can provide visual information to the model as part of the interaction.
+**What you should see.** If the Live model page still returns HTTP 404, leave `gemini-3.8-live` unsent on Vectoree. Keep the Google Live session on Google. Continue with the speech slugs in Step 3.
 
-For example, a user could show an object, document, or interface while talking with the agent.
+If a later catalog check prints a Gemini Live slug, open that model page, copy the slug, and stop using the cascade in this tutorial for that Live job.
 
-Tool calling adds another important capability.
+## Step 3. Open the speech model pages Vectoree does list
 
-Gemini 3.8 Live supports asynchronous function calling, allowing API or tool operations to run while the conversation continues.
+Open [Qwen: Qwen3 ASR 1.7B](https://vectoree.ai/models/qwen/qwen3-asr-1.7b), [Qwen: Qwen3 ASR 0.6B](https://vectoree.ai/models/qwen/qwen3-asr-0.6b), and [ByteDance Seed: Seed Audio 1.5](https://vectoree.ai/models/bytedance-seed/seed-audio-1-5). Write down the slug, the modalities, and the per-minute rate.
 
-This can be useful for agents that need to retrieve information or perform actions without stopping the entire voice interaction.
+**What this check returned, on 25 December 2026.** All three URLs returned HTTP 200. The public catalog listed only these speech rows:
 
-Together, voice, visual context, reasoning, and tools allow developers to build more capable real-time AI agents.
+**Qwen3 ASR 1.7B**
 
-## Gemini 3.8 Live Extended Thinking
+- Slug: `qwen/qwen3-asr-1.7b`
+- showOnPublic: false
+- Input modality: audio
+- Output modality: transcription
+- Price: $0.000008 / min
+- Page text: multilingual language identification and transcription across 30 languages and 22 Chinese dialects
 
-Google [made Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking generally available on September 15, 2026](https://ai.google.dev/gemini-api/docs/changelog#09-15-2026).
+**Qwen3 ASR 0.6B**
 
-The two models are designed for different workflows.
+- Slug: `qwen/qwen3-asr-0.6b`
+- showOnPublic: false
+- Input modality: audio
+- Output modality: transcription
+- Price: $0.000004 / min
 
-Gemini 3.8 Live focuses on real-time voice interaction, while Gemini 3.8 Live Extended Thinking is designed for more complex reasoning and multi-step tasks.
+**Seed Audio 1.5**
 
-For AI agents, developers can choose the model based on the task.
+- Slug: `bytedance-seed/seed-audio-1-5`
+- showOnPublic: true
+- Input modalities: text, image, audio, video
+- Output modality: speech
+- Price: $0.15 / min
+- Page text: speech, sound effects, and background music from a natural-language text prompt
 
-A real-time conversation may use Gemini 3.8 Live, while a more complex task may use a model with deeper reasoning capabilities.
+`showOnPublic` false on the ASR rows means the plaza grid that day was built around the rows marked public. The detail pages still returned HTTP 200, and the public catalog payload still included both slugs. The plaza HTML also linked all three speech pages. Confirm the slugs with your project key in Step 5 before you send them.
 
-## Build AI Agents with Vectoree
+[CLI setup](https://docs.vectoree.ai/quickstart) still prints `qwen/qwen-audio-3.0-tts-flash` in the speech example. That slug was absent from the 25 December 2026 public catalog. Copy the speech slug from the catalog list, not from that example.
 
-Gemini 3.8 Live brings real-time voice interaction, multilingual support, visual context, and tool calling together in one model.
+[Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak. The same docs page still describes plaza prices as per million tokens. These three speech rows are priced per minute. Keep the unit on the model page.
 
-These capabilities make it possible to build voice agents that do more than simply answer questions.
+**What you should see.** Three pages whose slugs are `qwen/qwen3-asr-1.7b`, `qwen/qwen3-asr-0.6b`, and `bytedance-seed/seed-audio-1-5`. If the rates differ from this list, keep the numbers on the screen. The list is the page data from 25 December 2026.
 
-However, building a production AI agent requires more than choosing a model.
+## Step 4. Sign in and put one project key in the shell
 
-The agent also needs a backend, authentication, data storage, model access, and a reliable way to connect these components.
+[Sign in](https://vectoree.ai/dashboard/login), then create the key the way [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) describes. [CLI setup](https://docs.vectoree.ai/quickstart) is `login` and `link`. Link writes a scoped key under `.vectoree/`. [Changelog 1.0.6](https://docs.vectoree.ai/changelog) splits the $5 welcome credit into three claim steps. An empty wallet cannot call the gateway. Top up under Organization > Billing.
 
-A model gateway can provide a simpler way to connect an agent with different AI models, while an agent-focused backend can handle the infrastructure around the application.
+```bash
+npx skills add VectoreeAI/vectoree-skills
+npx @vectoree/cli login
+npx @vectoree/cli link
+```
 
-If you are building a real-time voice agent, Gemini 3.8 Live is a model worth exploring.
+Export the key in the shell you use for the curls. `sk-ve-v1-your-key` is a placeholder. Keep the real key out of the command line, out of the browser bundle, and off any `NEXT_PUBLIC_` name. [Project key](https://docs.vectoree.ai/project-key) is the server-only rule.
 
-With [Explore Vectoree](https://vectoree.ai/), you can connect your agent to the models and backend services it needs through one platform.
+```bash
+export VECTOREE_API_KEY="sk-ve-v1-your-key"
+test -n "$VECTOREE_API_KEY" && echo "key is set"
+```
 
-Build the agent with the model you want. Give it the backend it needs.
+**What you should see.** The shell prints `key is set`.
 
-[Explore Vectoree](https://vectoree.ai/)
+[Model Gateway](https://docs.vectoree.ai/models) is one OpenAI-compatible endpoint, `https://vectoree.ai/api/v1`, and one project key. Speech and transcription use that same key. Do not send a speech slug to `ai chat`.
+
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">How do I mint that project key with the CLI?</PostLink>
+
+## Step 5. List the catalog with that key
+
+[List models](https://docs.vectoree.ai/api-reference/gateway/list-models) is `GET https://vectoree.ai/api/v1/models`. The docs require a scoped project key.
+
+```bash
+curl -sS -o models.json \
+  -w "http_code=%{http_code}\n" \
+  "https://vectoree.ai/api/v1/models" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY"
+python3 -c '
+import json
+body = json.load(open("models.json"))
+rows = body.get("data") or []
+ids = [item["id"] for item in rows]
+wanted = [
+  "google/gemini-3.8-live",
+  "google/gemini-3.8-live-extended-thinking",
+  "qwen/qwen3-asr-1.7b",
+  "qwen/qwen3-asr-0.6b",
+  "bytedance-seed/seed-audio-1-5",
+]
+print("count", body.get("count", len(ids)))
+for slug in wanted:
+    print(slug, "present" if slug in ids else "missing")
+    item = next((row for row in rows if row.get("id") == slug), None)
+    if item:
+        print(" pricing", item.get("pricing"))
+        print(" inputModality", item.get("inputModality") or item.get("architecture"))
+'
+```
+
+**What you should see.** `http_code=200`. `google/gemini-3.8-live` prints `missing` unless a later catalog added it. The ASR slug you plan to send and `bytedance-seed/seed-audio-1-5` print `present`.
+
+**What this check returned, on 25 December 2026.** A request with no key returned HTTP 401 and `GATEWAY_API_KEY_INVALID`. This post leaves the keyed list for you to send. Run the curl with your own key. If a speech slug is missing, leave that slug unsent. Copy a transcription slug and a speech slug from your list.
+
+```bash
+npx @vectoree/cli ai models search gemini-3.8-live
+npx @vectoree/cli ai models list --output-modality transcription
+npx @vectoree/cli ai models list --output-modality speech
+```
+
+Copy the slugs those commands print. [Model Gateway](https://docs.vectoree.ai/models) also shows `ai models search --input-modality speech`. The 25 December 2026 ASR rows listed input modality `audio`. If the speech filter prints an empty list, run the transcription and speech output filters.
+
+On the same day, `npx @vectoree/cli ai snippet --model bytedance-seed/seed-audio-1-5` and the same command for `qwen/qwen3-asr-1.7b` printed a chat-completions snippet. Do not send those slugs to `/api/v1/chat/completions`. Use the speech and transcription commands in Steps 7 and 8.
+
+## Step 6. Save the speech request
+
+Save this as `speech.json`. The model string is the Seed Audio slug from Step 3. `input` is the sentence the speech call should speak. `voice` is `Stokie`, the first name on that day's `supportedVoices` list. Drop `voice` if your catalog row omits that name.
+
+```json
+{
+  "model": "bytedance-seed/seed-audio-1-5",
+  "input": "The Vectoree gateway base URL is https://vectoree.ai/api/v1.",
+  "voice": "Stokie"
+}
+```
+
+**What you should see.** The file has one `model` line, one `input` line, and no chat `messages` array.
+
+Print the model before you send:
+
+```bash
+python3 -c 'import json; print(json.load(open("speech.json"))["model"])'
+```
+
+**What this run printed, from the file above.**
+
+```text
+bytedance-seed/seed-audio-1-5
+```
+
+If the line is `gemini-3.8-live`, `qwen/qwen-audio-3.0-tts-flash`, or `vectoree/auto`, you are sending a different string from the Seed Audio slug.
+
+![Check the public catalog for Gemini 3.8 Live, put one project key in the shell, send a speech slug and a transcription slug to https://vectoree.ai/api/v1, then match those slugs in Usage.](/posts/gemini-3-8-live-real-time-voice-agents/02-voice-vision-tools.svg)
+
+## Step 7. Call text to speech when you mean to spend
+
+This call spends from the organization wallet when it succeeds. This post leaves the billed call for you to send. [Text to speech](https://docs.vectoree.ai/api-reference/gateway/text-to-speech) is `POST /api/v1/audio/speech`. A 200 response is binary audio.
+
+```bash
+curl -sS -D speech.headers -o speech.mp3 \
+  -w "http_code=%{http_code}\n" \
+  -X POST "https://vectoree.ai/api/v1/audio/speech" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @speech.json
+file speech.mp3
+grep -i "^x-vectoree-model:" speech.headers
+grep -i "^content-type:" speech.headers
+```
+
+**What you should see.** `http_code=200` when the call is accepted, a non-empty `speech.mp3`, an audio content type, and `x-vectoree-model` naming the speech slug you sent.
+
+The CLI probe for the same endpoint is:
+
+```bash
+npx @vectoree/cli ai speech "The Vectoree gateway base URL is https://vectoree.ai/api/v1." \
+  --model bytedance-seed/seed-audio-1-5 \
+  --voice Stokie \
+  --format mp3 \
+  --out speech.mp3
+```
+
+CLI help on 25 December 2026 listed `--model`, `--voice`, `--format`, and `--out` for `ai speech`. Omit `--voice` to use the catalog default.
+
+The OpenAI SDK path for the same endpoint keeps the key in the environment:
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://vectoree.ai/api/v1",
+    api_key=os.environ["VECTOREE_API_KEY"],
+)
+
+speech = client.audio.speech.create(
+    model="bytedance-seed/seed-audio-1-5",
+    voice="Stokie",
+    input="The Vectoree gateway base URL is https://vectoree.ai/api/v1.",
+)
+speech.stream_to_file("speech.mp3")
+print("wrote speech.mp3")
+```
+
+An empty wallet returns an insufficient-balance error. Top up under Organization > Billing. A 401 means the gateway rejected the key. Use the current project key.
+
+**What this check returned, on 25 December 2026.** `POST /api/v1/audio/speech` on `https://vectoree.ai` with no key returned HTTP 401:
+
+```json
+{
+  "error": {
+    "message": "Missing or invalid API key. Model Gateway requires a scoped sk-ve-v1- key or an employee AI key.",
+    "type": "invalid_request_error",
+    "code": "GATEWAY_API_KEY_INVALID",
+    "param": null
+  }
+}
+```
+
+`GET /api/v1/audio/speech` returned HTTP 404. The documented method is POST.
+
+## Step 8. Transcribe that file
+
+This call spends from the organization wallet when it succeeds. This post leaves the billed call for you to send. [Speech to text](https://docs.vectoree.ai/api-reference/gateway/speech-to-text) is `POST /api/v1/audio/transcriptions`. Send the `speech.mp3` from Step 7.
+
+```bash
+curl -sS -D transcribe.headers -o transcribe.json \
+  -w "http_code=%{http_code}\n" \
+  -X POST "https://vectoree.ai/api/v1/audio/transcriptions" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -F "model=qwen/qwen3-asr-1.7b" \
+  -F "file=@speech.mp3"
+python3 -c 'import json; print(json.dumps(json.load(open("transcribe.json")), indent=2)[:2000])'
+grep -i "^x-vectoree-model:" transcribe.headers
+```
+
+**What you should see.** `http_code=200` when the call is accepted, a JSON body with the transcript text, and `x-vectoree-model: qwen/qwen3-asr-1.7b`. Read the transcript against the sentence in `speech.json`. Write down both strings.
+
+The CLI probe for the same endpoint is:
+
+```bash
+npx @vectoree/cli ai transcribe \
+  --model qwen/qwen3-asr-1.7b \
+  --file speech.mp3
+```
+
+CLI help on 25 December 2026 listed `--model` and `--file` for `ai transcribe`. If you omit `--file`, the CLI uses a short silent WAV probe.
+
+To use the smaller ASR row, change the model string to `qwen/qwen3-asr-0.6b`. Keep the file the same.
+
+The OpenAI SDK path keeps the key in the environment:
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://vectoree.ai/api/v1",
+    api_key=os.environ["VECTOREE_API_KEY"],
+)
+
+with open("speech.mp3", "rb") as audio:
+    result = client.audio.transcriptions.create(
+        model="qwen/qwen3-asr-1.7b",
+        file=audio,
+    )
+print(result.text)
+```
+
+This pair of calls is a cascade. Step 7 wrote audio from text. Step 8 wrote text from that audio. Gemini 3.8 Live keeps one Live session and answers in audio. Keep that Live session on Google's Live API when the product is native speech-to-speech.
+
+**What this check returned, on 25 December 2026.** `POST /api/v1/audio/transcriptions` on `https://vectoree.ai` with no key returned HTTP 401:
+
+```json
+{
+  "error": {
+    "message": "Missing or invalid API key. Model Gateway requires a scoped sk-ve-v1- key or an employee AI key.",
+    "type": "invalid_request_error",
+    "code": "GATEWAY_API_KEY_INVALID",
+    "param": null
+  }
+}
+```
+
+`GET /api/v1/audio/transcriptions` returned HTTP 404. The documented method is POST.
+
+<PostLink href="/posts/call-models-through-vectoree-gateway/">How do I point an OpenAI SDK at the gateway?</PostLink>
+
+## Step 9. Match the speech calls in Usage
+
+Open Organization > Usage. Find the row for the speech call and the row for the transcription call. [Billing](https://docs.vectoree.ai/billing) says that view shows the model, the token count, and the cost. Speech rows on 25 December 2026 were priced per minute, so also write down the duration the Usage row stored.
+
+Write four fields into a note for each call: the date, the model string, the duration or token count Usage stored, and the cost on the Usage row. Then compute a list price from the Step 3 rates. For the 25 December 2026 catalog rates:
+
+```text
+seed_audio_minutes * 0.15
+asr_1_7b_minutes * 0.000008
+asr_0_6b_minutes * 0.000004
+```
+
+Use the rates on the page if they have moved. That product is a list-price calculation from your Usage duration. Organization > Billing is the charge. [Changelog 1.0.7](https://docs.vectoree.ai/changelog) adds per-call model bills and a per-model usage export there, including PDF. [Changelog 1.0.6](https://docs.vectoree.ai/changelog) says an organization without a subscription is charged at catalog rates, and a Pro subscription uses member pricing.
+
+**Hypothetical list price, labelled as such.** If a later speech call stored 0.1 minutes on `bytedance-seed/seed-audio-1-5`, and a later transcription call stored 0.1 minutes on `qwen/qwen3-asr-1.7b`, the 25 December 2026 catalog rates would come to $0.015 plus $0.0000008. Those figures are arithmetic. They are a labelled hypothetical. They are not a measured bill from this post.
+
+## When the strings disagree
+
+- Catalog list and model page both omit `google/gemini-3.8-live`: leave that slug unsent on Vectoree.
+- Speech file, CLI `--model`, and Usage all say `bytedance-seed/seed-audio-1-5`: the speech call used the Seed Audio slug.
+- Transcription curl, CLI `--model`, and Usage all say `qwen/qwen3-asr-1.7b`: the transcription call used the 1.7B ASR slug.
+- The speech file still says `gemini-3.8-live` or `qwen/qwen-audio-3.0-tts-flash`: copy the speech slug from the catalog list and send again.
+- `ai snippet` prints `/api/v1/chat/completions` for a speech or transcription slug: ignore that snippet. Send `ai speech` or `ai transcribe`.
+- HTTP 401 and `GATEWAY_API_KEY_INVALID`: export an enabled project key and resend.
+- HTTP 402 and `BILLING_PRICE_NOT_CONFIGURED`: the gateway has no catalog price for that slug. Copy the slug from the public page.
+- HTTP 404 on GET `/api/v1/audio/speech` or GET `/api/v1/audio/transcriptions`: send POST.
+
+On 25 December 2026 the unauthenticated `GET /api/v1/models` returned HTTP 401:
+
+```json
+{
+  "error": {
+    "message": "Missing or invalid API key. Model Gateway requires a scoped sk-ve-v1- key or an employee AI key.",
+    "type": "invalid_request_error",
+    "code": "GATEWAY_API_KEY_INVALID",
+    "param": null
+  }
+}
+```
+
+`POST /api/v1/chat/completions` with no key returned the same 401 body.
+
+## Which speech slugs did Usage store?
+
+Send `speech.json`, then transcribe `speech.mp3`, on one project key. Copy the model from each Usage row.
+
+Which speech slugs did Usage store, and did they match `bytedance-seed/seed-audio-1-5` and `qwen/qwen3-asr-1.7b`? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway, speech, and billing notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
