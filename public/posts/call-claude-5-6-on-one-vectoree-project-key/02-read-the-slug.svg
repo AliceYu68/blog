@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Tell Claude 5.6 from 5.5 by the response slug</title>
+  <desc>A 5.6 call should return model and x-vectoree-model equal to the 5.6 slug. A 5.5 call should return the 5.5 slug. An unknown slug on 25 December 2026 returned HTTP 402, code BILLING_PRICE_NOT_CONFIGURED.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="80" y="78" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2" text-anchor="start">READ THE SLUG ON THE RESPONSE</text>
+  <rect x="80" y="130" width="700" height="520" fill="#d8ff00"/>
+  <text x="116" y="200" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="start">YOU SENT 5.6</text>
+  <text x="116" y="280" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">anthropic/claude-opus-5.6</text>
+  <text x="116" y="330" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">anthropic/claude-sonnet-5.6</text>
+  <text x="116" y="420" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">RESPONSE MODEL</text>
+  <text x="116" y="470" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">the same 5.6 slug</text>
+  <text x="116" y="540" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">HEADER</text>
+  <text x="116" y="590" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">x-vectoree-model matches</text>
+  <rect x="820" y="130" width="700" height="520" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="856" y="200" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="start">YOU LEFT 5.5 IN THE FILE</text>
+  <text x="856" y="280" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">anthropic/claude-opus-5.5</text>
+  <text x="856" y="330" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">anthropic/claude-sonnet-5.5</text>
+  <text x="856" y="420" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">RESPONSE MODEL</text>
+  <text x="856" y="470" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">the same 5.5 slug</text>
+  <text x="856" y="540" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">REPLY TEXT</text>
+  <text x="856" y="590" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">pong, same as 5.6</text>
+  <text x="80" y="720" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">Unknown slug: HTTP 402, BILLING_PRICE_NOT_CONFIGURED.</text>
+  <text x="80" y="780" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">Match the response model with Organization &gt; Usage. Billing is the charge.</text>
+  <text x="80" y="840" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">Public plaza rates on 25 December 2026. List price is catalog arithmetic.</text>
+</svg>

@@ -3,7 +3,7 @@
 The formatted essays are at https://blog.vectoree.ai. Start the product at https://vectoree.ai. Docs: https://docs.vectoree.ai.
 
 <!-- AUTO:POST_COUNT -->
-**57 published posts**, including **15 follow-along tutorials**. Follow new essays with the [RSS feed](https://blog.vectoree.ai/rss.xml). Typo fixes and post proposals: [CONTRIBUTING.md](CONTRIBUTING.md).
+**58 published posts**, including **16 follow-along tutorials**. Follow new essays with the [RSS feed](https://blog.vectoree.ai/rss.xml). Typo fixes and post proposals: [CONTRIBUTING.md](CONTRIBUTING.md).
 <!-- /AUTO:POST_COUNT -->
 
 **Try Inbox Lab in your browser.** [Route a tricky ticket](https://blog.vectoree.ai/posts/ai-support-ticket-router/#try-it), [decide whether to ship a prompt](https://blog.vectoree.ai/posts/llm-prompt-regression-test/#try-it), or [see how retries affect cost](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/#try-it). No signup, install or API call. [Run the same examples in Python](#adopt).
@@ -36,6 +36,7 @@ Jump by the tool or job. The full catalog is below.
 - [Which Model Gets Which Step](https://blog.vectoree.ai/posts/which-model-gets-which-step/) — Triage cheap, escalate hard judgment, use `vectoree/auto` until you measure.
 - [Multi-Model Routing Without Key Sprawl](https://blog.vectoree.ai/posts/tiered-routing-one-project-key/) — Flash 1214 for routine steps, GPT-6.3 Astra for the hard patch, on one key.
 - [Compare GPT-6.3 Astra and DeepSeek V4.1 Flash 1214 on One Project Key](https://blog.vectoree.ai/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/) — Same refund note, two slugs, then time, tokens, and list price.
+- [Call Claude Opus 5.6 and Sonnet 5.6 on One Vectoree Project Key](https://blog.vectoree.ai/posts/call-claude-5-6-on-one-vectoree-project-key/) — One project key, the 5.6 slugs, then a check that the response names the slug you sent.
 
 ### Deploy & Ops
 
@@ -58,13 +59,14 @@ Step-by-step Vectoree walkthroughs. Each row links to the live post.
 | 6 | [Compare GPT-6.3 Astra and DeepSeek V4.1 Flash 1214 on One Project Key](https://blog.vectoree.ai/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/) | Model Gateway | The same refund note sent to two slugs, with time, tokens, list-price math, and a Billing check. |
 | 7 | [Check Which DeepSeek Slug a Request Uses](https://blog.vectoree.ai/posts/check-which-deepseek-slug-a-request-uses/) | Model Gateway | The DeepSeek 1214 slug read on the request, the response, and Usage. |
 | 8 | [Read the Catalog Model a Vectoree Call Charged](https://blog.vectoree.ai/posts/read-the-catalog-model-a-call-charged/) | Model Gateway | A named call and a `vectoree/auto` call, with the catalog model read from the response and Usage. |
-| 9 | [Issue, Cap, and Switch Off a Vectoree Employee Key](https://blog.vectoree.ai/posts/issue-cap-and-switch-off-an-employee-key/) | Employee keys | An employee key with daily and monthly caps, a model allowlist, rotation, and a switched-off seat. |
-| 10 | [Beyond Connecting an MCP Server: Ship a Research App with Tool Hub, Postgres, Auth, and Deploy](https://blog.vectoree.ai/posts/ship-a-research-app-with-tool-hub/) | Tool Hub, Postgres, Auth, Deploy | A research page that stores each search for the signed-in user and deploys to a `vectoree.site` address. |
-| 11 | [Check the TLS Group Your Node Handshake Negotiated](https://blog.vectoree.ai/posts/check-the-tls-group-your-node-handshake-negotiated/) | Deploy | The TLS group from a Node handshake, plus a Deploy check that fails a classical curve list. |
-| 12 | [Frame 210: Can a Vision Model Read the Label or Just Guess?](https://blog.vectoree.ai/posts/threejs-product-animation-vision-review/) | Model Gateway | A two-image quiz score, plus a Python check of whether a vision model reads or guesses hidden text. |
-| 13 | [Build a Support Ticket Router with the Vectoree Model Gateway](https://blog.vectoree.ai/posts/ai-support-ticket-router/) | Model Gateway | A ticket router that validates quotes and separates a deliberate handoff from an API failure. |
-| 14 | [How to Test an LLM Prompt Change When Both Versions Score 5/6](https://blog.vectoree.ai/posts/llm-prompt-regression-test/) | Model Gateway | A six-case prompt comparison that shows when two versions both score 5/6 and which one to keep. |
-| 15 | [How to Calculate LLM Cost per Successful Task, Including Retries](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/) | Model Gateway and billing | A cost-per-successful-task ledger that includes retries and matches Vectoree Organization Usage. |
+| 9 | [Call Claude Opus 5.6 and Sonnet 5.6 on One Vectoree Project Key](https://blog.vectoree.ai/posts/call-claude-5-6-on-one-vectoree-project-key/) | Model Gateway | Claude Opus 5.6 and Sonnet 5.6 called on one project key, with the response slug checked against the request. The 5.5 slugs still answer on that key. |
+| 10 | [Issue, Cap, and Switch Off a Vectoree Employee Key](https://blog.vectoree.ai/posts/issue-cap-and-switch-off-an-employee-key/) | Employee keys | An employee key with daily and monthly caps, a model allowlist, rotation, and a switched-off seat. |
+| 11 | [Beyond Connecting an MCP Server: Ship a Research App with Tool Hub, Postgres, Auth, and Deploy](https://blog.vectoree.ai/posts/ship-a-research-app-with-tool-hub/) | Tool Hub, Postgres, Auth, Deploy | A research page that stores each search for the signed-in user and deploys to a `vectoree.site` address. |
+| 12 | [Check the TLS Group Your Node Handshake Negotiated](https://blog.vectoree.ai/posts/check-the-tls-group-your-node-handshake-negotiated/) | Deploy | The TLS group from a Node handshake, plus a Deploy check that fails a classical curve list. |
+| 13 | [Frame 210: Can a Vision Model Read the Label or Just Guess?](https://blog.vectoree.ai/posts/threejs-product-animation-vision-review/) | Model Gateway | A two-image quiz score, plus a Python check of whether a vision model reads or guesses hidden text. |
+| 14 | [Build a Support Ticket Router with the Vectoree Model Gateway](https://blog.vectoree.ai/posts/ai-support-ticket-router/) | Model Gateway | A ticket router that validates quotes and separates a deliberate handoff from an API failure. |
+| 15 | [How to Test an LLM Prompt Change When Both Versions Score 5/6](https://blog.vectoree.ai/posts/llm-prompt-regression-test/) | Model Gateway | A six-case prompt comparison that shows when two versions both score 5/6 and which one to keep. |
+| 16 | [How to Calculate LLM Cost per Successful Task, Including Retries](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/) | Model Gateway and billing | A cost-per-successful-task ledger that includes retries and matches Vectoree Organization Usage. |
 <!-- AUTO:TUTORIALS_TABLE:END -->
 
 ## Start here
@@ -155,6 +157,7 @@ What Vectoree provides, and why that is worth using.
 - [Issue, Cap, and Switch Off a Vectoree Employee Key](https://blog.vectoree.ai/posts/issue-cap-and-switch-off-an-employee-key/) — Create an `ek-ve-v1-` employee key, set a monthly and daily cap, limit models, rotate the key, and turn the seat off. The clicks are the ones on the Employee AI docs.
 - [Check Which DeepSeek Slug a Request Uses](https://blog.vectoree.ai/posts/check-which-deepseek-slug-a-request-uses/) — On 18 December 2026 the public page listed `deepseek/deepseek-v4.1-flash-1214` at $0.225 input and $0.9 output per million tokens. Read that slug on the request, the response, and Usage.
 - [Read the Catalog Model a Vectoree Call Charged](https://blog.vectoree.ai/posts/read-the-catalog-model-a-call-charged/) — Save one named body and one `vectoree/auto` body. Usage names the catalog model. Fugu was not on the plaza page that day.
+- [Call Claude Opus 5.6 and Sonnet 5.6 on One Vectoree Project Key](https://blog.vectoree.ai/posts/call-claude-5-6-on-one-vectoree-project-key/) — On 25 December 2026 one project key called the 5.6 slugs. The response model matched the slug. The 5.5 slugs still answered on the same key.
 - [Check the TLS Group Your Node Handshake Negotiated](https://blog.vectoree.ai/posts/check-the-tls-group-your-node-handshake-negotiated/) — On Node v24.23.0 and v24.24.0, `getEphemeralKeyInfo()` named `X25519MLKEM768` for the default and `X25519` for `ecdhCurve: "X25519:prime256v1:secp384r1"`. The image Deploy builds reads that server-file setting and fails on the classical name.
 - [Frame 210: Can a Vision Model Read the Label or Just Guess?](https://blog.vectoree.ai/posts/threejs-product-animation-vision-review/) — Try the two-image quiz in your browser, then use the Python example to check whether a model reads or guesses obscured text.
 - [Call Models Through the Vectoree Gateway](https://blog.vectoree.ai/posts/call-models-through-vectoree-gateway/) — One OpenAI-compatible endpoint and one project key for multiple models. Point any OpenAI SDK at Vectoree and ship.

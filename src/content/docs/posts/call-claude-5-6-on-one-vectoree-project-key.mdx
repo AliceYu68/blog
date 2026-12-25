@@ -1,0 +1,418 @@
+---
+title: "Call Claude Opus 5.6 and Sonnet 5.6 on One Vectoree Project Key"
+description: "On 25 December 2026 one Vectoree project key called anthropic/claude-opus-5.6 and anthropic/claude-sonnet-5.6. The response model matched the slug. The 5.5 slugs still answered on the same key."
+cover: /covers/call-claude-5-6-on-one-vectoree-project-key.svg
+category: solution
+tags:
+  - models
+  - gateway
+pubDate: 2026-12-25
+sidebar:
+  label: "Call Claude 5.6"
+  order: 3
+nav:
+  "The short answer": "How do I call Claude 5.6?"
+  "Step 1. Open the 5.6 model pages": "What do the 5.6 pages list?"
+  "Step 2. Confirm the 5.5 pages still list the old slugs": "Do the 5.5 slugs still list?"
+  "Step 3. List the catalog with the project key": "How do I list the catalog?"
+  "Step 4. Save the four request bodies": "What goes in the JSON files?"
+  "Step 5. Print each model before you send": "How do I read the files?"
+  "Step 6. Put one project key in the shell": "Where does the key go?"
+  "Step 7. Call Claude Opus 5.6": "What should Opus 5.6 return?"
+  "Step 8. Call Claude Sonnet 5.6": "What should Sonnet 5.6 return?"
+  "Step 9. Call the 5.5 slugs on the same key": "Do the 5.5 slugs still answer?"
+  "Step 10. Match the response model with Usage": "Where do I match Usage?"
+  "When the slug is wrong or still names 5.5": "What if the slug is wrong?"
+  "Dated record from 25 December 2026": "What did this run record?"
+  "Which slug did the response name?": "Which slug did the response name?"
+  "Where to go from here": "Where do I go from here?"
+faq:
+  - question: Which Claude 5.6 slugs does this tutorial send?
+    answer: anthropic/claude-opus-5.6 and anthropic/claude-sonnet-5.6. On 25 December 2026 both public model pages returned HTTP 200, and the plaza payload marked both showOnPublic true.
+  - question: Do the Claude 5.5 slugs still work on the same key?
+    answer: Yes, on the recorded run. anthropic/claude-opus-5.5 and anthropic/claude-sonnet-5.5 both returned HTTP 200, and each response model matched the slug that was sent.
+  - question: How do I tell 5.6 from 5.5 after a call?
+    answer: Read model on the JSON body and x-vectoree-model on the response headers. On 25 December 2026 both fields matched the slug in the request. The reply text pong was the same on all four named calls.
+  - question: Where do I confirm the charge?
+    answer: Match the response model with Organization > Usage on your own account. This post records the chat responses. Read the Usage row and the billed amount there.
+links:
+  - label: How do I call any model through the gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+  - label: How do I get a project key?
+    href: /posts/vectoree-cli-project-key-workflow/
+  - label: Which DeepSeek slug should a request use?
+    href: /posts/check-which-deepseek-slug-a-request-uses/
+  - label: What should developers know about Opus 5.5?
+    href: /posts/claude-opus-5-5-what-developers-need-to-know/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+## The short answer
+
+One Vectoree project key can call Claude Opus 5.6 and Claude Sonnet 5.6. The same key still calls Claude Opus 5.5 and Claude Sonnet 5.5. Moving a request to 5.6 is a change of the `model` string, then a check that the response names the slug you sent.
+
+On 25 December 2026 the public pages listed:
+
+| Slug | Input | Output | Cache read |
+| --- | --- | --- | --- |
+| `anthropic/claude-opus-5.6` | $3.6 / M tokens | $18 / M tokens | $0.18 / M tokens |
+| `anthropic/claude-sonnet-5.6` | $1.8 / M tokens | $9 / M tokens | $0.09 / M tokens |
+| `anthropic/claude-opus-5.5` | $3.4 / M tokens | $17 / M tokens | $0.17 / M tokens |
+| `anthropic/claude-sonnet-5.5` | $1.7 / M tokens | $8.5 / M tokens | $0.085 / M tokens |
+
+A recorded run that day sent the short prompt `Reply with the single word pong.` to all four slugs on one project key. Each call returned HTTP 200. On each response, `model` and the header `x-vectoree-model` matched the requested slug, and `content` was `pong`. Tell 5.6 from 5.5 by that slug. The reply word is the same.
+
+[Call Models Through the Vectoree Gateway](/posts/call-models-through-vectoree-gateway/) is the endpoint and the key. This post is the 5.6 slug check.
+
+<CtaRow />
+
+![One Vectoree project key posts four Claude slugs to chat completions. On 25 December 2026 each successful response named the slug that was sent, and each reply was pong.](/posts/call-claude-5-6-on-one-vectoree-project-key/01-one-key-four-slugs.svg)
+
+## Step 1. Open the 5.6 model pages
+
+Open [Anthropic: Claude Opus 5.6](https://vectoree.ai/models/anthropic/claude-opus-5.6) and [Anthropic: Claude Sonnet 5.6](https://vectoree.ai/models/anthropic/claude-sonnet-5.6). Write down the slug, the input rate, the output rate, and the cache-read rate before you send anything.
+
+**What this check returned, on 25 December 2026.** Both dotted URLs returned HTTP 200. `https://vectoree.ai/models` returned HTTP 200 after a redirect to `/product/model-plaza`. The plaza payload marked both 5.6 slugs `showOnPublic` true:
+
+| Field | Opus 5.6 | Sonnet 5.6 |
+| --- | --- | --- |
+| Slug | `anthropic/claude-opus-5.6` | `anthropic/claude-sonnet-5.6` |
+| showOnPublic | true | true |
+| Input | $3.6 / M tokens | $1.8 / M tokens |
+| Output | $18 / M tokens | $9 / M tokens |
+| Cache read | $0.18 / M tokens | $0.09 / M tokens |
+| Official input | $4 / M tokens | $2 / M tokens |
+| Official output | $20 / M tokens | $10 / M tokens |
+| Official cache read | $0.2 / M tokens | $0.1 / M tokens |
+| Context | 1,000,000 | 1,000,000 |
+| Default reasoning | MEDIUM | MEDIUM |
+
+The public [changelog](https://docs.vectoree.ai/changelog) still listed 1.0.7 — 2026-12-08 as the latest entry that day. Use the model pages and the catalog list for the 5.6 slugs.
+
+**What you should see.** Two pages whose slugs are `anthropic/claude-opus-5.6` and `anthropic/claude-sonnet-5.6`. If the rates differ from the table, keep the numbers on the screen. The table is the page data from 25 December 2026.
+
+[Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak. [Changelog 1.0.6](https://docs.vectoree.ai/changelog) says an organization without a subscription is charged at catalog rates, and a Pro subscription uses member pricing. The Billing row can differ from the catalog arithmetic.
+
+## Step 2. Confirm the 5.5 pages still list the old slugs
+
+Open [Anthropic: Claude Opus 5.5](https://vectoree.ai/models/anthropic/claude-opus-5.5) and [Anthropic: Claude Sonnet 5.5](https://vectoree.ai/models/anthropic/claude-sonnet-5.5). A project that still sends a 5.5 slug needs those pages to stay listed.
+
+**What this check returned, on 25 December 2026.** Both URLs returned HTTP 200. The plaza payload marked both 5.5 slugs `showOnPublic` true:
+
+| Field | Opus 5.5 | Sonnet 5.5 |
+| --- | --- | --- |
+| Slug | `anthropic/claude-opus-5.5` | `anthropic/claude-sonnet-5.5` |
+| showOnPublic | true | true |
+| Input | $3.4 / M tokens | $1.7 / M tokens |
+| Output | $17 / M tokens | $8.5 / M tokens |
+| Cache read | $0.17 / M tokens | $0.085 / M tokens |
+| Official input | $4 / M tokens | $2 / M tokens |
+| Official output | $20 / M tokens | $10 / M tokens |
+| Context | 1,000,000 | 1,000,000 |
+| Default reasoning | HIGH | HIGH |
+
+The 5.6 catalog rates sit above the 5.5 catalog rates. Official input and output match across 5.5 and 5.6 on these four pages. Write the Vectoree amounts when you recompute a list price.
+
+The 5.5 launch notes are [Claude Sonnet 5.5](/posts/claude-sonnet-5-5-ai-agents/) and [Claude Opus 5.5: What Developers Need to Know](/posts/claude-opus-5-5-what-developers-need-to-know/). Those posts cover the 5.5 models. This tutorial keeps the 5.5 slugs as the comparison calls.
+
+**What you should see.** Two pages whose slugs still end in `5.5`. Leave a 5.5 slug in a request when you mean to keep 5.5. Change the string when you mean to call 5.6.
+
+## Step 3. List the catalog with the project key
+
+[List models](https://docs.vectoree.ai/api-reference/gateway/list-models) is `GET https://vectoree.ai/api/v1/models`. The docs require a scoped project key.
+
+```bash
+export VECTOREE_API_KEY="sk-ve-v1-your-key"
+curl -sS -o models.json \
+  -w "http_code=%{http_code}\n" \
+  "https://vectoree.ai/api/v1/models" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY"
+python3 -c '
+import json
+body = json.load(open("models.json"))
+rows = body.get("data") or []
+ids = [item["id"] for item in rows]
+wanted = [
+  "anthropic/claude-opus-5.6",
+  "anthropic/claude-sonnet-5.6",
+  "anthropic/claude-opus-5.5",
+  "anthropic/claude-sonnet-5.5",
+]
+print("count", body.get("count", len(ids)))
+for slug in wanted:
+    print(slug, "present" if slug in ids else "missing")
+    item = next((row for row in rows if row.get("id") == slug), None)
+    if item:
+        print(" pricing", item.get("pricing"))
+'
+```
+
+**What you should see.** `http_code=200`, then each of the four slugs printed as `present`, plus a `pricing` object with `prompt` and `completion`.
+
+**Recorded list, 25 December 2026, `11:44:05` Asia/Shanghai.** `GET https://vectoree.ai/api/v1/models` with a project key returned HTTP 200 and `count` 147. The four Claude ids above were in that list. The `pricing` fields are per token:
+
+| Slug | prompt | completion |
+| --- | --- | --- |
+| `anthropic/claude-opus-5.6` | `0.0000036000000000000003` | `0.000018` |
+| `anthropic/claude-sonnet-5.6` | `0.0000018000000000000001` | `0.000009` |
+| `anthropic/claude-opus-5.5` | `0.0000034` | `0.000017` |
+| `anthropic/claude-sonnet-5.5` | `0.0000017` | `0.0000085` |
+
+Those per-token figures match the plaza per-million amounts in Steps 1 and 2. A request with no key, sent the same day, returned HTTP 401 and `GATEWAY_API_KEY_INVALID`.
+
+The recorded list also showed `canonical_slug` equal to `id` on all four rows, context length 1,000,000, and default reasoning `medium` on the 5.6 rows and `high` on the 5.5 rows.
+
+## Step 4. Save the four request bodies
+
+In an empty directory, save `opus-56.json`.
+
+```json
+{
+  "model": "anthropic/claude-opus-5.6",
+  "max_tokens": 32,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Reply with the single word pong."
+    }
+  ]
+}
+```
+
+Save `sonnet-56.json` with one change: `"model": "anthropic/claude-sonnet-5.6"`.
+
+Save `opus-55.json` with `"model": "anthropic/claude-opus-5.5"`.
+
+Save `sonnet-55.json` with `"model": "anthropic/claude-sonnet-5.5"`.
+
+**What you should see.** Four files. Each has one `model` line, `max_tokens` 32, and the same user content. None of the files has a `seed`. The reply text is only there so the call is small. The slug check is the `model` field on the response.
+
+To test your own task, replace the user content and keep the model line.
+
+## Step 5. Print each model before you send
+
+This print stays on the local files.
+
+```bash
+python3 -c '
+import json
+for name in ["opus-56.json", "sonnet-56.json", "opus-55.json", "sonnet-55.json"]:
+    print(name, json.load(open(name))["model"])
+'
+```
+
+**What this print should show, from the files above.**
+
+```text
+opus-56.json anthropic/claude-opus-5.6
+sonnet-56.json anthropic/claude-sonnet-5.6
+opus-55.json anthropic/claude-opus-5.5
+sonnet-55.json anthropic/claude-sonnet-5.5
+```
+
+If `opus-56.json` still says `anthropic/claude-opus-5.5`, the next call stays on 5.5. The 5.5 slug still answers. After HTTP 200, read the response model.
+
+## Step 6. Put one project key in the shell
+
+[Sign in](https://vectoree.ai/dashboard/login) and create a project key the way [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) describes. Export it in the shell. `sk-ve-v1-your-key` is a placeholder. Keep the real key out of the command line history and out of the JSON files.
+
+```bash
+export VECTOREE_API_KEY="sk-ve-v1-your-key"
+test -n "$VECTOREE_API_KEY" && echo "key is set"
+```
+
+**What you should see.** The shell prints `key is set`.
+
+[Model Gateway](https://docs.vectoree.ai/models) is one OpenAI-compatible endpoint, `https://vectoree.ai/api/v1`, and one project key. The plaza page says switching models means changing the model line. The four files in Step 4 share that key.
+
+## Step 7. Call Claude Opus 5.6
+
+This call spends from the organization wallet when it succeeds.
+
+```bash
+curl -sS -D opus-56.headers -o opus-56-response.json \
+  -w "http_code=%{http_code}\n" \
+  -X POST "https://vectoree.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @opus-56.json
+python3 -c '
+import json
+r = json.load(open("opus-56-response.json"))
+print("model=" + str(r.get("model")))
+print("id=" + str(r.get("id")))
+print("content=" + str(r["choices"][0]["message"].get("content")))
+print("usage=" + str(r.get("usage")))
+'
+grep -i "^x-vectoree-model:" opus-56.headers
+```
+
+**What you should see.** `http_code=200`, then `model=anthropic/claude-opus-5.6`, a Vectoree request id, a `usage` object, and `x-vectoree-model: anthropic/claude-opus-5.6`.
+
+**Recorded response, 25 December 2026, `11:44:09` Asia/Shanghai.**
+
+```text
+http_code=200
+id: chatcmpl_d192672b-55a6-497b-801f-59931263b691
+model: anthropic/claude-opus-5.6
+x-vectoree-model: anthropic/claude-opus-5.6
+content: pong
+finish_reason: stop
+usage: {"prompt_tokens": 18, "completion_tokens": 4, "total_tokens": 22, "prompt_tokens_details": {"cached_tokens": 0}}
+```
+
+Compare your `model` line with `anthropic/claude-opus-5.6`. Your `id` and `usage` belong to your call. The 18 and 4 token counts belong to this recorded prompt.
+
+The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says `id` is a Vectoree request id, separate from the upstream generation id, and that `usage` is Vectoree's meter. Upstream cost is omitted.
+
+At the 25 December 2026 catalog rates, 18 prompt tokens and 4 completion tokens come to $0.0001368 for this Opus 5.6 call. That figure is list-price arithmetic. Organization → Billing is the charge.
+
+## Step 8. Call Claude Sonnet 5.6
+
+Keep the same key. Change only the body file.
+
+```bash
+curl -sS -D sonnet-56.headers -o sonnet-56-response.json \
+  -w "http_code=%{http_code}\n" \
+  -X POST "https://vectoree.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @sonnet-56.json
+python3 -c '
+import json
+r = json.load(open("sonnet-56-response.json"))
+print("model=" + str(r.get("model")))
+print("id=" + str(r.get("id")))
+print("content=" + str(r["choices"][0]["message"].get("content")))
+print("usage=" + str(r.get("usage")))
+'
+grep -i "^x-vectoree-model:" sonnet-56.headers
+```
+
+**What you should see.** `http_code=200`, then `model=anthropic/claude-sonnet-5.6`, and `x-vectoree-model: anthropic/claude-sonnet-5.6`.
+
+**Recorded response, 25 December 2026, `11:44:12` Asia/Shanghai.**
+
+```text
+http_code=200
+id: chatcmpl_e2ee6d59-19d7-41d1-a5d5-e71c70218a44
+model: anthropic/claude-sonnet-5.6
+x-vectoree-model: anthropic/claude-sonnet-5.6
+content: pong
+finish_reason: stop
+usage: {"prompt_tokens": 18, "completion_tokens": 4, "total_tokens": 22, "prompt_tokens_details": {"cached_tokens": 0}}
+```
+
+At the 25 December 2026 catalog rates, those token counts come to $0.0000684 for this Sonnet 5.6 call. Recompute from your own `usage` if the counts differ.
+
+## Step 9. Call the 5.5 slugs on the same key
+
+Send `opus-55.json` and `sonnet-55.json` with the same curl pattern. Keep the key. Change the body file and the output names.
+
+**What you should see.** HTTP 200 on both calls. Opus 5.5 should print `model=anthropic/claude-opus-5.5`. Sonnet 5.5 should print `model=anthropic/claude-sonnet-5.5`. The matching `x-vectoree-model` header should name the same slug.
+
+**Recorded Opus 5.5 response, 25 December 2026, `11:44:15` Asia/Shanghai.**
+
+```text
+http_code=200
+id: chatcmpl_a8223b5c-510a-4010-b299-253e134b5173
+model: anthropic/claude-opus-5.5
+x-vectoree-model: anthropic/claude-opus-5.5
+content: pong
+finish_reason: stop
+usage: {"prompt_tokens": 18, "completion_tokens": 4, "total_tokens": 22, "prompt_tokens_details": {"cached_tokens": 0}}
+```
+
+**Recorded Sonnet 5.5 response, 25 December 2026, `11:44:17` Asia/Shanghai.**
+
+```text
+http_code=200
+id: chatcmpl_801a74fd-e39e-43b2-9aae-480fd6ba35be
+model: anthropic/claude-sonnet-5.5
+x-vectoree-model: anthropic/claude-sonnet-5.5
+content: pong
+finish_reason: stop
+usage: {"prompt_tokens": 18, "completion_tokens": 4, "total_tokens": 22, "prompt_tokens_details": {"cached_tokens": 0}}
+```
+
+All four named calls used one project key. All four returned `pong`. The slug on the response is what separates 5.6 from 5.5.
+
+![A 5.6 request should return the 5.6 slug on model and x-vectoree-model. A 5.5 request should return the 5.5 slug. The reply word pong was the same on the recorded calls. An unknown slug returned HTTP 402.](/posts/call-claude-5-6-on-one-vectoree-project-key/02-read-the-slug.svg)
+
+At the 25 December 2026 catalog rates, the recorded 5.5 token counts come to $0.0001292 for Opus 5.5 and $0.0000646 for Sonnet 5.5. Those figures are list-price arithmetic for this prompt.
+
+## Step 10. Match the response model with Usage
+
+Open Organization > Usage. Find the row for each request id you printed. [Billing](https://docs.vectoree.ai/billing) says that view shows the model, the token count, and the cost.
+
+Write four fields into a note for each call: the date, the model string, the prompt and completion counts from `usage`, and the cost on the Usage row. Then compute a list price from the Step 1 or Step 2 rates and your counts. For Opus 5.6, using the 25 December 2026 rates:
+
+```text
+prompt_tokens / 1000000 * 3.6 + completion_tokens / 1000000 * 18
+```
+
+Use the rates on the page if they have moved. That product is a list-price calculation from your `usage`. Organization → Billing is the charge. [Changelog 1.0.7](https://docs.vectoree.ai/changelog) adds per-call model bills and a per-model usage export there, including PDF.
+
+Match your own Usage rows. Read the billed amount from that view. The list-price figures above are catalog arithmetic from the recorded token counts.
+
+An empty wallet returns an insufficient-balance error. Top up under Organization → Billing. A 401 means the key was not accepted. Use the current project key.
+
+<PostLink href="/posts/check-which-deepseek-slug-a-request-uses/">How does the DeepSeek slug check read the same three strings?</PostLink>
+
+## When the slug is wrong or still names 5.5
+
+| What you see | What it means |
+| --- | --- |
+| File, response `model`, and `x-vectoree-model` all say `anthropic/claude-opus-5.6` | The call used the public Opus 5.6 slug. |
+| File, response `model`, and `x-vectoree-model` all say `anthropic/claude-sonnet-5.6` | The call used the public Sonnet 5.6 slug. |
+| The file still says a 5.5 slug, HTTP 200, and the response names that 5.5 slug | The request stayed on 5.5. Change the model string when you mean to call 5.6. |
+| The reply is `pong` and you have not read `model` | Read `model`. The recorded 5.5 and 5.6 calls all returned `pong`. |
+| HTTP 402 and `BILLING_PRICE_NOT_CONFIGURED` | The gateway has no catalog price for that slug. Copy the slug from the public page. |
+
+**Recorded unknown slug, 25 December 2026, `11:44:18` Asia/Shanghai.** The body named `anthropic/claude-opus-5.6-does-not-exist`. The gateway returned HTTP 402:
+
+```json
+{
+  "error": {
+    "message": "This model is not available right now. Try vectoree/auto or another catalog model.",
+    "type": "rate_limit_error",
+    "code": "BILLING_PRICE_NOT_CONFIGURED",
+    "param": null
+  }
+}
+```
+
+The response headers on that call had no `x-vectoree-model`. Copy `anthropic/claude-opus-5.6` or `anthropic/claude-sonnet-5.6` from the public pages, then send again.
+
+A 5.6 page that lists default reasoning MEDIUM is a catalog field. The recorded pong bodies omitted `reasoning_effort`. Read the page you open if you need a specific effort.
+
+## Dated record from 25 December 2026
+
+The named calls ran from `11:44:05` to `11:44:17` Asia/Shanghai on one project key. The unknown-slug call followed at `11:44:18`.
+
+| Call | HTTP | Response `model` | `x-vectoree-model` | Content | prompt / completion / total |
+| --- | --- | --- | --- | --- | --- |
+| List models | 200 | 147 models, four Claude slugs present | — | — | — |
+| Opus 5.6 | 200 | `anthropic/claude-opus-5.6` | `anthropic/claude-opus-5.6` | `pong` | 18 / 4 / 22 |
+| Sonnet 5.6 | 200 | `anthropic/claude-sonnet-5.6` | `anthropic/claude-sonnet-5.6` | `pong` | 18 / 4 / 22 |
+| Opus 5.5 | 200 | `anthropic/claude-opus-5.5` | `anthropic/claude-opus-5.5` | `pong` | 18 / 4 / 22 |
+| Sonnet 5.5 | 200 | `anthropic/claude-sonnet-5.5` | `anthropic/claude-sonnet-5.5` | `pong` | 18 / 4 / 22 |
+| Unknown slug | 402 | — | header absent | — | — |
+
+`cached_tokens` was 0 on each of the four named chat calls. When you repeat the calls, match your own request ids with Organization > Usage.
+
+## Which slug did the response name?
+
+Send `opus-56.json` and `sonnet-56.json` on one project key. Copy `model` from each response. Then send the 5.5 files on that same key and copy those `model` values.
+
+Which slug did the response name, and did it match the file? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway, Playground, and billing notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
