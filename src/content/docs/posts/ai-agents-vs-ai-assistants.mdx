@@ -1,222 +1,492 @@
 ---
-title: "AI Agents vs AI Assistants: What's the Difference?"
-description: "AI agents and AI assistants are often used interchangeably, but they are built for different jobs. Learn the key differences between AI agents and AI assistants, how agentic AI works, and why infrastructure matters."
+title: "Run an Assistant Call and an Agent Search on One Vectoree Project Key"
+description: "Send one chat completion that returns text, then run a tool call, a Tool Hub search, and a second completion on the same Vectoree project key at https://vectoree.ai/api/v1."
 cover: /covers/ai-agents-vs-ai-assistants.svg
-category: challenge
+category: solution
 tags:
   - agents
+  - gateway
+  - integration
+updatedDate: 2026-12-25
 sidebar:
-  label: "AI Agents vs AI Assistants"
-  order: 90
+  label: "Assistant call and agent search"
+  order: 6
+nav:
+  the-short-answer: "What can I run on one key?"
+  step-1-open-the-haiku-model-page: "What does the Haiku page list?"
+  step-2-sign-in-and-put-one-project-key-in-the-shell: "Where does the key go?"
+  step-3-list-the-catalog-with-that-key: "How do I confirm tools on the slug?"
+  step-4-save-the-assistant-body: "What goes in the assistant file?"
+  step-5-send-the-assistant-call-when-you-mean-to-spend: "What should the assistant call return?"
+  step-6-save-the-agent-body-with-a-search-tool: "What goes in the agent file?"
+  step-7-send-the-first-agent-call: "What should the first agent call return?"
+  step-8-run-the-tool-hub-search: "How do I run the search?"
+  step-9-send-the-search-result-back: "How does the agent finish the reply?"
+  step-10-match-the-request-ids-in-usage: "Where is the charge?"
+  when-the-fields-disagree: "What if a field is wrong?"
+  did-the-second-call-finish-with-stop: "Did the second call finish with stop?"
+  where-to-go-from-here: "Where do I go from here?"
+faq:
+  - question: What is the difference between an AI assistant and an AI agent on this page?
+    answer: An assistant call sends a prompt and returns text. The reader copies that text and decides the next action. An agent flow sends a goal plus a tool schema, runs Tool Hub search when the model asks for it, and sends the search result back so the model can finish the reply.
+  - question: Which Vectoree slug does this tutorial send?
+    answer: anthropic/claude-haiku-5.5. On 25 December 2026 that public model page returned HTTP 200. The public catalog marked showOnPublic true and listed tools and tool_choice on supportedParameters.
+  - question: Does this post include a measured chat completion or search?
+    answer: This post records the public model page, the public catalog payload, and 401 responses from the gateway and Tool Hub with no key. The billed chat calls and the billed search are left for the reader to send. Read Organization Usage on your own account before you quote a charge.
+  - question: Where do I get the project key?
+    answer: Sign in at https://vectoree.ai/dashboard/login, then run npx @vectoree/cli login and npx @vectoree/cli link. The samples use the placeholder sk-ve-v1-your-key. Keep the real key on the server. A key that will call Tool Hub needs tools:* scope.
+links:
+  - label: How do I call any model through the gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+  - label: How do I get a project key?
+    href: /posts/vectoree-cli-project-key-workflow/
+  - label: How do I ship a research app with Tool Hub?
+    href: /posts/ship-a-research-app-with-tool-hub/
+  - label: How do I call Claude 5.6 on one key?
+    href: /posts/call-claude-5-6-on-one-vectoree-project-key/
 ---
 
-AI assistants and AI agents are becoming an important part of modern software development. While the two terms are often used interchangeably, they describe different approaches to working with artificial intelligence.
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
 
-An AI assistant typically responds to a user's request. An AI agent goes a step further by planning tasks, using tools, taking actions, and working toward a specific goal.
+## The short answer
 
-Understanding the difference between AI agents and AI assistants is important for developers building the next generation of AI-powered applications.
+An AI assistant takes a prompt and returns text. You read that text and decide the next action. An AI agent takes a goal, asks for a tool, reads the tool result, and continues until it can write the reply.
+
+On [Vectoree](https://vectoree.ai/) both jobs use one project key and one base URL, `https://vectoree.ai/api/v1`. The assistant job is one `POST /chat/completions` with no `tools` field. The agent job is the same endpoint with a `tools` schema, then [Tool Hub](https://docs.vectoree.ai/tools) search on `/api/tools/v1/vectoree.search/run`, then a second chat completion that carries the search result.
+
+This tutorial pins `anthropic/claude-haiku-5.5`. On 25 December 2026 that public page listed the slug, and the public catalog listed `tools` on that slug. Check the page and the catalog list before you send the string.
+
+[Call Models Through the Vectoree Gateway](/posts/call-models-through-vectoree-gateway/) is the endpoint and the key. [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) is `login` and `link`. [Ship a Research App with Tool Hub](/posts/ship-a-research-app-with-tool-hub/) is the longer Tool Hub, Postgres, Auth, and Deploy path.
+
+<CtaRow />
 
 ![Assistant workflow stops after a reply so the user acts. Agent workflow continues from a goal through planning, tools, action, and observation.](/posts/ai-agents-vs-ai-assistants/01-two-workflows.svg)
 
-
-## What Is an AI Assistant?
-
-An AI assistant is an AI system designed to help users complete tasks through conversation or direct instructions.
-
-A typical interaction looks like this:
-
-User prompt → AI response → User takes action
-
-For example, a user might ask an AI assistant to:
-
-- Write an email
-- Summarize a document
-- Explain a piece of code
-- Generate a product description
-- Answer a question
-
-The assistant receives the request, generates a response, and usually waits for the user to decide what to do next.
-
-AI assistants are especially useful when the user wants information, content, suggestions, or help completing a specific task.
-
-## What Is an AI Agent?
-
-An AI agent is a system designed to achieve a goal by taking multiple steps and interacting with tools or external systems.
-
-Instead of simply answering a question, an AI agent can decide what actions are needed to complete a task.
-
-A typical agent workflow looks like this:
-
-Goal → Planning → Tool use → Action → Observation → Next action
-
-For example, a coding agent could receive the goal of fixing a bug in a software project. It might inspect the codebase, identify the relevant files, modify the code, run tests, analyze the results, and make additional changes if necessary.
-
-The developer does not need to manually specify every individual step.
-
-This ability to plan and execute multi-step tasks is one of the main differences between AI agents and AI assistants.
-
-## AI Agents vs AI Assistants: The Key Difference
-
-The simplest way to understand the difference is to look at how each system handles a task.
-
-An AI assistant is generally response-oriented.
-
-The user asks a question or gives an instruction, and the AI provides an answer or recommendation.
-
-An AI agent is goal-oriented.
-
-The user provides a goal, and the agent determines which steps and tools are required to reach that goal.
-
-For example, imagine a developer says:
-
-"Find the cause of this API error and fix it."
-
-An AI assistant might explain possible causes and suggest a solution.
-
-An AI agent could inspect the project, find the relevant API code, identify the problem, update the implementation, run tests, and verify whether the error has been resolved.
-
-The difference is not simply intelligence. It is the ability of the system to execute actions as part of a larger workflow.
-
-## Why AI Agents Need Tools
+The useful split is the stopping point. After an assistant call, the next action sits with you. After the first agent call, the next action is the tool the model named. You run that tool, paste the result back, and send the second call.
 
 ![A model alone returns text. An agent connects that model to a database, APIs, files, a repo, search, cloud, auth, and deploy.](/posts/ai-agents-vs-ai-assistants/02-agent-needs-tools.svg)
 
+## Step 1. Open the Haiku model page
 
-AI agents become significantly more useful when they can interact with external tools.
+Open [Anthropic: Claude Haiku 5.5](https://vectoree.ai/models/anthropic/claude-haiku-5.5). Write down the slug, the input rate, the output rate, and the cache-read rate before you send anything.
 
-An AI model by itself mainly generates information. An agent combines the model with tools and execution capabilities.
+**What this check returned, on 25 December 2026.** The URL returned HTTP 200. `https://vectoree.ai/models` returned HTTP 301 to `/product/model-plaza`. The public catalog path `/api/public/models` returned HTTP 200 and 145 models, including `anthropic/claude-haiku-5.5`. The page and the catalog row:
 
-Depending on the application, an AI agent might need access to:
+- Slug: `anthropic/claude-haiku-5.5`
+- showOnPublic: true
+- Input $0.085 / M tokens, output $0.425 / M tokens
+- Cache read $0.0085 / M tokens
+- Official input $0.1 / M tokens, official output $0.5 / M tokens
+- Context 1,000,000, max output 128,000
+- Input modalities: text, image, file
+- Default reasoning on the page: MEDIUM
+- supportedParameters included `tools` and `tool_choice`
 
-- Databases
-- APIs
-- File systems
-- Code repositories
-- Search tools
-- Cloud services
-- Authentication systems
-- Deployment environments
+The page also listed a higher card when input exceeds 100,000 tokens: $0.425 input and $2.125 output per million tokens. The samples below stay far under that line.
 
-For example, an AI coding agent needs more than an LLM. It may need to read and modify files, execute commands, run tests, inspect logs, and interact with development environments.
+**What you should see.** A page whose slug is `anthropic/claude-haiku-5.5`. If the rates differ from this list, keep the numbers on the screen. The list is the page data from 25 December 2026.
 
-This is why building an AI agent is different from simply integrating an AI model into an application.
+[Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak. [Changelog 1.0.6](https://docs.vectoree.ai/changelog) says an organization without a subscription is charged at catalog rates, and a Pro subscription uses member pricing. The Billing row can differ from the catalog arithmetic.
 
-## AI Agents for Coding and Software Development
+`vectoree/auto` is a routing slug. The same public catalog left `supportedParameters` empty on that row. Pin `anthropic/claude-haiku-5.5` for the tool call in Step 6. [Read the catalog model a call charged](/posts/read-the-catalog-model-a-call-charged/) is the `vectoree/auto` case.
 
-AI coding agents are one of the clearest examples of agentic AI.
+## Step 2. Sign in and put one project key in the shell
 
-Traditional AI coding assistants typically help developers generate or modify code based on a prompt.
+[Sign in](https://vectoree.ai/dashboard/login), then create the key the way [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) describes. [CLI setup](https://docs.vectoree.ai/quickstart) is `login` and `link`. Link writes a scoped key under `.vectoree/`. [Changelog 1.0.6](https://docs.vectoree.ai/changelog) splits the $5 welcome credit into three claim steps. An empty wallet cannot call the gateway or Tool Hub. Top up under Organization > Billing.
 
-For example:
+```bash
+npx skills add VectoreeAI/vectoree-skills
+npx @vectoree/cli login
+npx @vectoree/cli link
+```
+
+Export the key in the shell you use for the curls. `sk-ve-v1-your-key` is a placeholder. Keep the real key out of the command line history, out of the browser bundle, and off any `NEXT_PUBLIC_` name. [Project key](https://docs.vectoree.ai/project-key) is the server-only rule. Tool Hub also requires `tools:*` on that key. A key created before Tool Hub needs a fresh `link`.
+
+```bash
+export VECTOREE_API_KEY="sk-ve-v1-your-key"
+test -n "$VECTOREE_API_KEY" && echo "key is set"
+```
 
-"Write a function that validates an email address."
+**What you should see.** The shell prints `key is set`.
 
-The AI generates the code, and the developer decides what to do with it.
+[Model Gateway](https://docs.vectoree.ai/models) is one OpenAI-compatible endpoint, `https://vectoree.ai/api/v1`, and one project key. The same key calls Tool Hub when it has `tools:*`.
 
-A coding agent can work at a higher level.
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">How do I mint that project key with the CLI?</PostLink>
 
-For example:
+## Step 3. List the catalog with that key
 
-"Add email authentication to this application."
+[List models](https://docs.vectoree.ai/api-reference/gateway/list-models) is `GET /api/v1/models` on `https://vectoree.ai`. The docs require a scoped project key.
 
-The agent may need to understand the existing codebase, determine which components need to change, create new files, connect APIs, update the database, run tests, and debug errors.
+```bash
+curl -sS -o models.json \
+  -w "http_code=%{http_code}\n" \
+  "https://vectoree.ai/api/v1/models" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY"
+python3 -c '
+import json
+body = json.load(open("models.json"))
+rows = body.get("data") or []
+ids = [item["id"] for item in rows]
+slug = "anthropic/claude-haiku-5.5"
+print("count", body.get("count", len(ids)))
+print(slug, "present" if slug in ids else "missing")
+item = next((row for row in rows if row.get("id") == slug), None)
+if item:
+    print(" pricing", item.get("pricing"))
+    print(" supported_parameters", item.get("supported_parameters"))
+'
+```
+
+**What you should see.** `http_code=200`, then `anthropic/claude-haiku-5.5 present`, a `pricing` object, and a `supported_parameters` list that includes `tools`.
+
+**What this check returned, on 25 December 2026.** A request with no key returned HTTP 401 and `GATEWAY_API_KEY_INVALID`. This post leaves the keyed list for you to send. Run the curl with your own key. If `anthropic/claude-haiku-5.5` is missing, or `tools` is absent from `supported_parameters`, leave the agent body unsent. Copy a chat slug from your list that includes `tools`.
+
+`npx @vectoree/cli ai models search haiku` is the same catalog from the terminal. Copy the slug the search prints.
+
+## Step 4. Save the assistant body
+
+Save this as `assistant.json`. There is no `tools` field. The model is asked for one URL and then the call stops.
 
-This changes the role of AI from a code generation tool into an active software development system.
-
-As AI coding agents become more capable, the infrastructure behind them becomes increasingly important.
-
-## Why AI Agent Infrastructure Matters
-
-An AI agent is more than an LLM.
-
-A production-ready agent typically needs several components working together, including the model, tools, authentication, databases, storage, execution environments, and deployment infrastructure.
-
-This creates a new challenge for developers.
-
-Building a prototype agent can be relatively simple. Turning that prototype into a reliable production application is much harder.
-
-Developers need to think about questions such as:
-
-How should the agent access data?
-
-How should tools be authenticated?
-
-Where should agent-generated files be stored?
-
-How should multiple models be connected?
-
-How should the application be deployed?
-
-How should agents interact with production services?
-
-These infrastructure requirements are becoming an important part of the AI agent stack.
-
-## Building and Shipping AI Agents with Vectoree
-
-Vectoree is designed to help developers move from AI agent prototypes to production-ready applications.
-
-Instead of building every backend service from scratch, developers can use Vectoree infrastructure for core application capabilities such as models, authentication, databases, storage, and deployment.
-
-This is particularly useful for AI agents because agents often need to interact with multiple services while executing a task.
-
-Vectoree also provides agent-oriented tools and skills that allow coding agents to interact with Vectoree during development.
-
-The goal is simple: developers should be able to focus on what their AI agent does instead of rebuilding the infrastructure required to run it.
-
-## AI Assistants and AI Agents Can Work Together
-
-AI assistants and AI agents do not necessarily replace each other.
-
-In many applications, they can work together.
-
-An assistant can act as the interface between the user and the system.
-
-The user explains what they want, asks questions, or changes the requirements.
-
-An agent can then execute the underlying workflow.
-
-For example:
-
-User → AI Assistant → AI Agent → Tools → Application
-
-The assistant handles communication and user interaction, while the agent handles planning and execution.
-
-This combination can create AI applications that are both easy to use and capable of completing complex tasks.
-
-## The Future of AI: From Conversation to Action
-
-The evolution from AI assistants to AI agents represents a broader shift in how people interact with software.
-
-Earlier AI applications focused primarily on generating content and answering questions.
-
-Modern agentic AI systems are increasingly focused on completing tasks.
-
-Instead of asking:
-
-"How do I fix this problem?"
-
-Users can increasingly ask:
-
-"Fix this problem."
-
-The AI system can then reason about the task, use the required tools, execute multiple steps, and return the result.
-
-This shift from conversation to action is one of the most important developments in AI application development.
-
-## Conclusion
-
-AI assistants and AI agents are related, but they are designed for different purposes.
-
-AI assistants primarily help users by providing information, generating content, and responding to instructions.
-
-AI agents are designed to achieve goals by planning tasks, using tools, taking actions, and iterating based on results.
-
-For developers, this distinction matters because building an AI agent requires more than choosing a powerful model. It also requires reliable infrastructure for data, authentication, tools, execution, and deployment.
-
-As AI moves from answering questions to completing real-world tasks, the infrastructure behind AI agents will become increasingly important.
-
-Vectoree helps developers build and ship these agent-powered applications with the infrastructure they need to move from prototype to production.
-
-Build with modern AI models. Ship with Vectoree.
-
-Learn more at [Vectoree](https://vectoree.ai/).
+```json
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "max_tokens": 64,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Reply with the Vectoree Model Gateway base URL only."
+    }
+  ]
+}
+```
+
+**What you should see.** The file has one `model` line, `max_tokens` 64, and no `tools` key.
+
+Print the model before you send:
+
+```bash
+python3 -c 'import json; print(json.load(open("assistant.json"))["model"])'
+```
+
+**What this run printed, from the file above.**
+
+```text
+anthropic/claude-haiku-5.5
+```
+
+## Step 5. Send the assistant call when you mean to spend
+
+This call spends from the organization wallet when it succeeds. This post leaves the billed call for you to send.
+
+```bash
+curl -sS -D assistant.headers -o assistant-response.json \
+  -w "http_code=%{http_code}\n" \
+  -X POST "https://vectoree.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @assistant.json
+python3 -c '
+import json
+r = json.load(open("assistant-response.json"))
+choice = r["choices"][0]
+msg = choice.get("message") or {}
+print("model=" + str(r.get("model")))
+print("id=" + str(r.get("id")))
+print("finish_reason=" + str(choice.get("finish_reason")))
+print("tool_calls=" + str(msg.get("tool_calls")))
+print("content=" + str(msg.get("content")))
+print("usage=" + str(r.get("usage")))
+'
+grep -i "^x-vectoree-model:" assistant.headers
+```
+
+**What you should see.** `http_code=200` when the call is accepted, then `model=anthropic/claude-haiku-5.5`, a Vectoree request id, `finish_reason=stop`, `tool_calls=None`, a `content` string, a `usage` object, and `x-vectoree-model: anthropic/claude-haiku-5.5`.
+
+The reply text is whatever the model wrote. Copy `content`. That string is the assistant result. You decide whether to open the URL, ignore it, or ask a follow-up. The call itself stops at the text.
+
+The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says `id` is a Vectoree request id, separate from the upstream generation id, and that `usage` is Vectoree's meter. Upstream cost is omitted.
+
+The same call from an OpenAI SDK keeps the key in the environment:
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://vectoree.ai/api/v1",
+    api_key=os.environ["VECTOREE_API_KEY"],
+)
+
+resp = client.chat.completions.create(
+    model="anthropic/claude-haiku-5.5",
+    messages=[{"role": "user", "content": "Reply with the Vectoree Model Gateway base URL only."}],
+    max_tokens=64,
+)
+print(resp.model)
+print(resp.choices[0].finish_reason)
+print(resp.choices[0].message.content)
+```
+
+An empty wallet returns an insufficient-balance error. Top up under Organization > Billing. A 401 means the gateway rejected the key. Use the current project key.
+
+**What this check returned, on 25 December 2026.** `POST /api/v1/chat/completions` on `https://vectoree.ai` with no key returned HTTP 401:
+
+```json
+{
+  "error": {
+    "message": "Missing or invalid API key. Model Gateway requires a scoped sk-ve-v1- key or an employee AI key.",
+    "type": "invalid_request_error",
+    "code": "GATEWAY_API_KEY_INVALID",
+    "param": null
+  }
+}
+```
+
+## Step 6. Save the agent body with a search tool
+
+Save this as `agent.json`. The user message is a goal. The `tools` array names one function, `web_search`. `tool_choice` is `required`, so the first reply is a tool call when the slug accepts that field.
+
+```json
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "max_tokens": 256,
+  "tool_choice": "required",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "web_search",
+        "description": "Search the public web. Pass a short query.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Search query"
+            }
+          },
+          "required": ["query"]
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Find the current Vectoree Model Gateway base URL from a public page. Call web_search. After the search result arrives, reply with the URL only."
+    }
+  ]
+}
+```
+
+**What you should see.** The file names `anthropic/claude-haiku-5.5`, includes `tools`, and sets `tool_choice` to `required`.
+
+The function name `web_search` is the name in this file. Tool Hub's hosted search is a separate HTTP call in Step 8. Your code is the piece that connects the two.
+
+## Step 7. Send the first agent call
+
+This call spends from the organization wallet when it succeeds. This post leaves the billed call for you to send.
+
+```bash
+curl -sS -D agent-1.headers -o agent-1-response.json \
+  -w "http_code=%{http_code}\n" \
+  -X POST "https://vectoree.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @agent.json
+python3 -c '
+import json
+r = json.load(open("agent-1-response.json"))
+choice = r["choices"][0]
+msg = choice.get("message") or {}
+print("model=" + str(r.get("model")))
+print("id=" + str(r.get("id")))
+print("finish_reason=" + str(choice.get("finish_reason")))
+print("content=" + str(msg.get("content")))
+calls = msg.get("tool_calls") or []
+print("tool_calls=" + str(len(calls)))
+for call in calls:
+    fn = call.get("function") or {}
+    print("tool_call_id=" + str(call.get("id")))
+    print("name=" + str(fn.get("name")))
+    print("arguments=" + str(fn.get("arguments")))
+print("usage=" + str(r.get("usage")))
+'
+grep -i "^x-vectoree-model:" agent-1.headers
+```
+
+**What you should see.** `http_code=200`, `model=anthropic/claude-haiku-5.5`, `finish_reason=tool_calls`, at least one `tool_call_id`, `name=web_search`, and an `arguments` JSON string that contains `query`.
+
+Copy three values into a note: `tool_call_id`, the `query` inside `arguments`, and the request `id`. Leave `agent-1-response.json` on disk. Step 9 sends that assistant message back with the tool result.
+
+If `finish_reason` is `stop` and `content` holds a URL, the model skipped the tool. Send `agent.json` again. Keep `tool_choice` at `required`. If the slug on your catalog list omitted `tool_choice`, drop that field and read `tool_calls` on the response.
+
+## Step 8. Run the Tool Hub search
+
+[Vectoree Search](https://docs.vectoree.ai/api-reference/vectoree-search-unified) is `POST /api/tools/v1/vectoree.search/run` on `https://vectoree.ai`. The body needs `action` set to `search` and the `query` you copied in Step 7. `max_results` is an integer from 1 to 20.
+
+This call spends from the organization wallet when it succeeds. This post leaves the billed search for you to send. Put your copied query in `QUERY`.
+
+```bash
+export QUERY='paste-the-query-from-step-7'
+python3 -c '
+import json, os
+json.dump({"action": "search", "query": os.environ["QUERY"], "max_results": 5}, open("search.json", "w"))
+'
+curl -sS -o search-response.json \
+  -w "http_code=%{http_code}\n" \
+  -X POST "https://vectoree.ai/api/tools/v1/vectoree.search/run" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @search.json
+python3 -c 'import json; print(json.dumps(json.load(open("search-response.json")), indent=2)[:2000])'
+```
+
+Replace the `QUERY` value with the query string from Step 7 before you run the block.
+
+**What you should see.** `http_code=200` and a JSON body with search hits. Copy the titles, URLs, and snippets into the note. Those strings are the observation the second model call will read.
+
+`npx @vectoree/cli tools search "$QUERY" --max-results 5` is the same search from the terminal. The live catalog, including Try, is [Dashboard Tool Hub](https://vectoree.ai/dashboard/tools). [Tool Hub](https://docs.vectoree.ai/tools) says a successful tool call bills per use from the organization wallet. Publishable keys (`pk_...`) and master keys are rejected.
+
+**What this check returned, on 25 December 2026.** `POST /api/tools/v1/vectoree.search/run` on `https://vectoree.ai` with no key returned HTTP 401:
+
+```json
+{
+  "error": "GATEWAY_API_KEY_INVALID",
+  "message": "Missing or invalid API key. Tool Hub requires a scoped sk-ve-v1- key with tools:* scope or an employee AI key.",
+  "statusCode": 401
+}
+```
+
+The older path `/api/tools/v1/search` returned the same 401 with no key. [Web search (deprecated alias)](https://docs.vectoree.ai/api-reference/web-search-deprecated-alias) says to prefer `/api/tools/v1/vectoree.search/run` with `action=search`.
+
+## Step 9. Send the search result back
+
+Build `agent-2.json` from the first agent response and the search body. Confirm both JSON files exist, then run the block.
+
+```bash
+python3 -c '
+import json
+first = json.load(open("agent-1-response.json"))
+search = json.load(open("search-response.json"))
+msg = first["choices"][0]["message"]
+call = (msg.get("tool_calls") or [None])[0]
+if not call:
+    raise SystemExit("agent-1-response.json has no tool_calls")
+body = {
+    "model": "anthropic/claude-haiku-5.5",
+    "max_tokens": 128,
+    "messages": [
+        {
+            "role": "user",
+            "content": "Find the current Vectoree Model Gateway base URL from a public page. Call web_search. After the search result arrives, reply with the URL only.",
+        },
+        {
+            "role": "assistant",
+            "content": msg.get("content"),
+            "tool_calls": msg.get("tool_calls"),
+        },
+        {
+            "role": "tool",
+            "tool_call_id": call.get("id"),
+            "content": json.dumps(search),
+        },
+    ],
+}
+json.dump(body, open("agent-2.json", "w"), indent=2)
+print("wrote agent-2.json")
+print("tool_call_id", call.get("id"))
+'
+```
+
+**What you should see.** The shell prints `wrote agent-2.json` and the same `tool_call_id` you copied in Step 7.
+
+Send the second chat completion. This call spends from the organization wallet when it succeeds. This post leaves the billed call for you to send.
+
+```bash
+curl -sS -D agent-2.headers -o agent-2-response.json \
+  -w "http_code=%{http_code}\n" \
+  -X POST "https://vectoree.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @agent-2.json
+python3 -c '
+import json
+r = json.load(open("agent-2-response.json"))
+choice = r["choices"][0]
+msg = choice.get("message") or {}
+print("model=" + str(r.get("model")))
+print("id=" + str(r.get("id")))
+print("finish_reason=" + str(choice.get("finish_reason")))
+print("tool_calls=" + str(msg.get("tool_calls")))
+print("content=" + str(msg.get("content")))
+print("usage=" + str(r.get("usage")))
+'
+grep -i "^x-vectoree-model:" agent-2.headers
+```
+
+**What you should see.** `http_code=200`, `model=anthropic/claude-haiku-5.5`, `finish_reason=stop`, and a `content` string. Read that string against the URLs in `search-response.json`. The gateway base URL on the docs is `https://vectoree.ai/api/v1`.
+
+That second response is the finished agent reply. The first call asked for the tool. Tool Hub ran the search. The second call wrote the text from that observation.
+
+Open the [Haiku model page](https://vectoree.ai/models/anthropic/claude-haiku-5.5) again if you want to change the slug. Keep `tools` on the catalog row for the new slug. [Dashboard login](https://vectoree.ai/dashboard/login) is where the project and the wallet live. [Chat completions](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) and [Vectoree Search](https://docs.vectoree.ai/api-reference/vectoree-search-unified) are the two HTTP contracts this loop uses.
+
+Postgres, Auth, and Storage sit on the same project. [Database](https://docs.vectoree.ai/database) is the project Postgres. [Authentication](https://docs.vectoree.ai/auth) is login for the people who use your app. [Storage](https://docs.vectoree.ai/storage) is the bucket for a saved extract. This tutorial stops at the gateway and Tool Hub. [Ship a Research App with Tool Hub](/posts/ship-a-research-app-with-tool-hub/) is the walkthrough that stores a search for a signed-in user.
+
+<PostLink href="/posts/ship-a-research-app-with-tool-hub/">How do I store a Tool Hub search for a signed-in user?</PostLink>
+
+## Step 10. Match the request ids in Usage
+
+Open Organization > Usage. Find the row for each request id you printed: the assistant call, the first agent call, and the second agent call. Find the Tool Hub search on the same Usage view if the row is listed there. [Billing](https://docs.vectoree.ai/billing) says Usage shows the model, the token count, and the cost for gateway calls, and that Tool Hub bills per use.
+
+Write four fields into a note for each chat call: the date, the model string, the prompt and completion counts from `usage`, and the cost on the Usage row. Then compute a list price from the Step 1 rates and your counts. For `anthropic/claude-haiku-5.5`, using the 25 December 2026 rates:
+
+```text
+prompt_tokens / 1000000 * 0.085 + completion_tokens / 1000000 * 0.425
+```
+
+Use the rates on the page if they have moved. That product is a list-price calculation from your `usage`. Organization > Billing is the charge. [Changelog 1.0.7](https://docs.vectoree.ai/changelog) adds per-call model bills and a per-model usage export there, including PDF.
+
+**Hypothetical list price, labelled as such.** If a later assistant call reported 40 prompt tokens and 20 completion tokens, with 0 cached tokens and fewer than 100,000 prompt tokens, the 25 December 2026 Haiku rates would come to $0.0000119. That figure is arithmetic. It is a labelled hypothetical.
+
+If your prompt count is over 100,000, recompute with the long-context rates on the model page. If `cached_tokens` is above 0, use the Billing row, because this sum treats every prompt token at the input rate.
+
+## When the fields disagree
+
+- Assistant file has no `tools`, response `finish_reason` is `stop`, and `content` is a string: the assistant call finished.
+- Agent file has `tools`, first response `finish_reason` is `tool_calls`, and `name` is `web_search`: run Step 8 with the `query` in `arguments`.
+- First agent response `finish_reason` is `stop`: the model skipped the tool. Send `agent.json` again with `tool_choice` set to `required`.
+- Search returns HTTP 401 and the Tool Hub message about `tools:*`: run `npx @vectoree/cli link` again and export the new key.
+- Second agent call returns HTTP 400: confirm `tool_call_id` matches the first response, and that `agent-2.json` includes the assistant `tool_calls` from that first response.
+- File, response `model`, and `x-vectoree-model` all say `anthropic/claude-haiku-5.5`: the chat call used the slug from Step 1.
+- HTTP 400 that names `tool_choice`: set `tool_choice` to `auto` in `agent.json` and send again. Read `tool_calls` on the response.
+- HTTP 401 and `GATEWAY_API_KEY_INVALID`: export an enabled project key and resend.
+- HTTP 402 and `BILLING_PRICE_NOT_CONFIGURED`: the gateway has no catalog price for that slug. Copy the slug from the public page.
+
+On 25 December 2026 the unauthenticated `GET /api/v1/models` returned HTTP 401:
+
+```json
+{
+  "error": {
+    "message": "Missing or invalid API key. Model Gateway requires a scoped sk-ve-v1- key or an employee AI key.",
+    "type": "invalid_request_error",
+    "code": "GATEWAY_API_KEY_INVALID",
+    "param": null
+  }
+}
+```
+
+## Did the second call finish with stop?
+
+Send `assistant.json`, then `agent.json`, then the Tool Hub search, then `agent-2.json`, on one project key. Copy `finish_reason` from the assistant response, from the first agent response, and from the second agent response.
+
+Did the assistant call finish with `stop`, the first agent call finish with `tool_calls`, and the second agent call finish with `stop`? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway, Tool Hub, and billing notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
