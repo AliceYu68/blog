@@ -33,6 +33,7 @@ const TUTORIAL_ORDER = [
   'call-gpt-6-2-through-vectoree-gateway',
   'gpt-6-astra-developers-ai-model',
   'ai-agents-vs-ai-assistants',
+  'gemini-3-8-flash-ai-coding-agents',
   'jev',
   'tiered-routing-one-project-key',
   'compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214',
@@ -68,6 +69,10 @@ const TUTORIAL_META = {
   'ai-agents-vs-ai-assistants': {
     capability: 'Model Gateway and Tool Hub',
     outcome: 'One assistant chat completion that returns text, then a tool call, a Tool Hub search, and a second completion on the same project key.',
+  },
+  'gemini-3-8-flash-ai-coding-agents': {
+    capability: 'Model Gateway',
+    outcome: 'The Gemini 3.8 Flash slug checked on the public page, then google/gemini-3.8-flash sent on one project key.',
   },
   jev: {
     capability: 'Model Gateway, Tool Hub, Postgres, Auth',

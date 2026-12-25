@@ -1,164 +1,324 @@
 ---
-title: "Gemini 3.8 Flash: Google’s New Push Into AI Coding and Autonomous Agents"
-description: "Google’s Gemini 3.8 Flash brings stronger coding, reasoning, and agentic capabilities at the same introductory price as Gemini 3.7 Flash. Here’s what it means for AI developers and agent builders."
+title: "Call Gemini 3.8 Flash on One Vectoree Project Key"
+description: "Gemini 3.8 Flash is google/gemini-3.8-flash on Vectoree. Check the public model page, put one project key in the shell, and send a call to https://vectoree.ai/api/v1."
 cover: /covers/gemini-3-8-flash-ai-coding-agents.svg
-category: evaluate
+category: solution
 tags:
   - models
+  - gateway
+  - integration
+updatedDate: 2026-12-25
 sidebar:
-  order: 91
+  label: "Call Gemini 3.8 Flash"
+  order: 7
+nav:
+  the-short-answer: "How do I call Gemini 3.8 Flash?"
+  step-1-open-the-gemini-38-flash-model-page: "What does the Gemini 3.8 Flash page list?"
+  step-2-keep-googles-api-id-on-the-google-card: "What name does Google's API use?"
+  step-3-sign-in-and-put-one-project-key-in-the-shell: "Where does the key go?"
+  step-4-list-the-catalog-with-that-key: "How do I confirm the slug?"
+  step-5-save-the-request-body: "What goes in the JSON file?"
+  step-6-print-the-model-before-you-send: "How do I read the file?"
+  step-7-call-the-gateway-when-you-mean-to-spend: "What do I look for on the response?"
+  step-8-match-the-slug-in-usage: "Where is the charge?"
+  when-the-strings-disagree: "What if the slug is wrong?"
+  which-slug-did-usage-store: "Which slug did Usage store?"
+  where-to-go-from-here: "Where do I go from here?"
+faq:
+  - question: Which Vectoree slug is Gemini 3.8 Flash?
+    answer: google/gemini-3.8-flash. On 25 December 2026 that public model page returned HTTP 200. The page data marked showOnPublic false. Google's API id is gemini-3.8-flash.
+  - question: What rates did Vectoree list for Gemini 3.8 Flash?
+    answer: On 25 December 2026 the public page listed $0.6375 input, $3.1875 output, and $0.0638 cache per million tokens. The same payload listed official rates of $0.75 input and $3.75 output. Keep the numbers on the screen if they have moved.
+  - question: Does this post include a measured chat completion?
+    answer: This post records the public model page, the public catalog payload, and 401 responses from GET /api/v1/models and POST /api/v1/chat/completions with no key. The billed chat call is left for the reader. Read Organization Usage on your own account before you quote a charge.
+  - question: Where do I get the project key?
+    answer: Sign in at https://vectoree.ai/dashboard/login, then run npx @vectoree/cli login and npx @vectoree/cli link. The samples use the placeholder sk-ve-v1-your-key. Keep the real key on the server.
+links:
+  - label: How do I call any model through the gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+  - label: How do I get a project key?
+    href: /posts/vectoree-cli-project-key-workflow/
+  - label: How do I call GPT-6 Astra on one key?
+    href: /posts/gpt-6-astra-developers-ai-model/
+  - label: How do I call Claude 5.6 on one key?
+    href: /posts/call-claude-5-6-on-one-vectoree-project-key/
 ---
 
-Google [released Gemini 3.8 Flash on September 2, 2026](https://ai.google.dev/gemini-api/docs/changelog#09-02-2026) for software engineering, autonomous agents, and complex multi-step workflows.
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
 
-The release comes only a few weeks after Gemini 3.7 Flash, but the direction is clear: Google is putting more emphasis on **AI coding and agentic workflows**, where models are expected to do more than simply generate text or answer questions.
+## The short answer
 
-For developers building AI applications, the interesting part is not only the performance improvement. It is the combination of **coding capability, agentic reasoning, speed, and cost efficiency**.
+Google released [Gemini 3.8 Flash on 2 September 2026](https://ai.google.dev/gemini-api/docs/changelog). The API id is [`gemini-3.8-flash`](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash). On [Vectoree](https://vectoree.ai/) you call that model with one project key and one base URL, `https://vectoree.ai/api/v1`. The slug to send is `google/gemini-3.8-flash`.
 
-## Gemini 3.8 Flash at a Glance
+This tutorial walks the public model page, the catalog list, one project key, one chat completion, and the Usage row. Check the page and the catalog list before you send the string.
 
-[Google’s Gemini 3.8 Flash guide](https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.8) lists these specifications and introductory rates:
+[Call Models Through the Vectoree Gateway](/posts/call-models-through-vectoree-gateway/) is the endpoint and the key. [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) is `login` and `link`. [Call GPT-6 Astra on One Vectoree Project Key](/posts/gpt-6-astra-developers-ai-model/) is the same slug check on another family.
 
-- **Model:** Gemini 3.8 Flash
-- **Context window:** 1 million tokens
-- **Maximum output:** 64K tokens
-- **Thinking levels:** Low, Medium (default), High
-- **Introductory input price:** $0.75 per 1M tokens
-- **Introductory output price:** $3.75 per 1M tokens
-- **Primary focus:** Coding, AI agents, reasoning, and complex workflows
+<CtaRow />
 
-Google says Gemini 3.8 Flash is designed for long-horizon software engineering and autonomous agents, rather than being optimized only for short conversational interactions.
+![Google's API id is gemini-3.8-flash. Vectoree's slug is google/gemini-3.8-flash. One project key posts the Vectoree slug to https://vectoree.ai/api/v1.](/posts/gemini-3-8-flash-ai-coding-agents/01-same-price-taller-bars.svg)
 
-## Same Price, More Intelligence
+## Step 1. Open the Gemini 3.8 Flash model page
 
-![Gemini 3.8 Flash keeps the 3.7 Flash introductory price of $0.75 in and $3.75 out, with stronger coding, agent, and reasoning results.](/posts/gemini-3-8-flash-ai-coding-agents/01-same-price-taller-bars.svg)
+Open [Google: Gemini 3.8 Flash](https://vectoree.ai/models/google/gemini-3.8-flash). Write down the slug, the input rate, the output rate, and the cache-read rate before you send anything.
 
+**What this check returned, on 25 December 2026.** The URL returned HTTP 200. `https://vectoree.ai/models` returned HTTP 301 to `/product/model-plaza`. The public catalog path `/api/public/models` returned HTTP 200 and 145 models, including `google/gemini-3.8-flash`. The visible page listed:
 
-[Google’s standard pricing schedule](https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.8#pricing) lists **$0.75 per million input tokens and $3.75 per million output tokens** through December 31, 2026. Starting January 1, 2027, the listed rates rise to **$1.50 and $7.50**, respectively. Output pricing includes thinking tokens.
+- Model ID: `google/gemini-3.8-flash`
+- Input $0.6375 / M tokens, output $3.1875 / M tokens, cache $0.0638 / M tokens
+- Context length 1,048,576
 
-This is important for developers running AI coding tools and autonomous agents, because agentic applications can consume significantly more tokens than traditional chat applications.
+The page data for the same slug:
 
-However, there is an important nuance.
+- Slug: `google/gemini-3.8-flash`
+- showOnPublic: false
+- Input $0.6375 / M tokens, output $3.1875 / M tokens
+- Cache read $0.06375 / M tokens, labelled $0.0638 / M tokens
+- Official input $0.75 / M tokens, official output $3.75 / M tokens
+- Official cache read $0.075 / M tokens
+- Context 1,048,576, max completion tokens 65,535
+- Input modalities: text
+- Output modalities: text
+- Default reasoning: medium
+- Supported reasoning efforts: high, medium, low
+- supportedParameters: `include_reasoning`, `max_tokens`, `reasoning`, `reasoning_effort`, `response_format`, `seed`, `stop`, `structured_outputs`, `temperature`, `tool_choice`, `tools`, `top_p`
 
-Gemini 3.8 Flash is designed to "work harder" on difficult tasks. Google says the model may perform additional reasoning steps and make iterative tool calls when solving complex problems.
+`showOnPublic` false means the plaza grid that day was built around the rows marked public. The detail page still returned HTTP 200, and the public catalog payload still included the slug. Confirm the slug with your project key in Step 4 before you send it.
 
-That means the **price per token may remain the same, while the total cost per task can vary depending on how much reasoning and tool usage the application requires**.
+The same catalog also listed `google/gemini-3.7-flash`. [Google's changelog for 8 October 2026](https://ai.google.dev/gemini-api/docs/changelog) says `gemini-3.7-flash` is deprecated and that API requests to that id route to `gemini-3.8-flash`. On Vectoree those two strings are two catalog rows. Send `google/gemini-3.8-flash` when you mean Gemini 3.8 Flash.
 
-For production AI applications, cost should therefore be evaluated at the workflow level—not only by comparing the headline token price.
+**What you should see.** A page whose model id is `google/gemini-3.8-flash`. If the rates differ from this list, keep the numbers on the screen. The list is the page data from 25 December 2026.
 
-## Built for AI Coding
+[Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak. [Changelog 1.0.6](https://docs.vectoree.ai/changelog) says an organization without a subscription is charged at catalog rates, and a Pro subscription uses member pricing. The Billing row can differ from the catalog arithmetic.
 
-AI coding is one of the clearest priorities behind Gemini 3.8 Flash.
+## Step 2. Keep Google's API id on the Google card
 
-The model is designed to handle engineering problems that require multiple steps, tool calls, debugging, and iterative refinement.
+Google's model page, read the same day, uses the bare id `gemini-3.8-flash`. Vectoree's page uses the `google/` prefix.
 
-This represents an important shift in AI coding.
+**Gemini 3.8 Flash on Google's page:** id `gemini-3.8-flash`, input token limit 1,048,576, output token limit 65,536, default thinking level `medium`, thinking levels `low`, `medium`, and `high`. Google says `minimal` is not supported and returns an error. Inputs listed on that page: text, image, video, audio, and PDF. Output: text.
 
-Early coding assistants primarily focused on:
+Google's paid-tier card, still in the introductory window on 25 December 2026:
 
-> Generate a function → explain the code → fix a small bug.
+- Input $0.75 / M tokens through 31 December 2026, then $1.50 starting 1 January 2027
+- Output $3.75 / M tokens through 31 December 2026, then $7.50 starting 1 January 2027
+- Context caching $0.075 / M tokens through 31 December 2026, then $0.15 starting 1 January 2027
 
-Modern coding agents are expected to do much more:
+Output pricing includes thinking tokens. Those dollar figures are Google's published card. A Vectoree call uses the catalog rates in Step 1.
 
-> Understand the repository → plan the task → modify multiple files → run tools → test the changes → diagnose failures → iterate → deliver a working result.
+Google's migration checklist says to replace `thinking_budget` with `thinking_level`, and to remove `temperature`, `top_p`, `top_k`, `candidate_count`, and prefilled model turns. The Vectoree catalog row still listed `temperature` and `top_p` on `supportedParameters`. The sample in Step 5 stays on `model`, `max_tokens`, and `messages`. Add `reasoning_effort` only after that first call returns, and only with `low`, `medium`, or `high`.
 
-Gemini 3.8 Flash is designed for this second category.
+Vectoree's page data listed input modality `text` for this slug. Google's page lists more input types. Keep this first call as text.
 
-For developers, the real value of a coding model increasingly comes from its ability to maintain context and make reliable decisions across an entire development workflow.
+Google also says Gemini 3.8 Flash can use more tokens on longer tasks, because it takes smaller reasoning steps and calls tools along the way. A short `pong` check keeps that first bill small. Read `usage` after the call.
 
-## The Agentic AI Opportunity
+[Model Gateway](https://docs.vectoree.ai/models) also documents a Google GenAI path: set the Google SDK base URL to `https://vectoree.ai` and send `gemini-3.8-flash`. A bare name with no `/` resolves to `google/{model}`. This tutorial stays on Chat Completions at `https://vectoree.ai/api/v1`.
 
-The Gemini 3.8 Flash launch also reflects a broader change in the AI market: **AI agents are becoming a major application layer.**
+## Step 3. Sign in and put one project key in the shell
 
-An agent does not simply respond to a prompt.
+[Sign in](https://vectoree.ai/dashboard/login), then create the key the way [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) describes. [CLI setup](https://docs.vectoree.ai/quickstart) is `login` and `link`. Link writes a scoped key under `.vectoree/`. [Changelog 1.0.6](https://docs.vectoree.ai/changelog) splits the $5 welcome credit into three claim steps. An empty wallet cannot call the gateway. Top up under Organization > Billing.
 
-It can:
+```bash
+npx skills add VectoreeAI/vectoree-skills
+npx @vectoree/cli login
+npx @vectoree/cli link
+```
 
-- Break a complex task into smaller steps
-- Call external tools
-- Read and modify files
-- Execute code
-- Analyze results
-- Recover from errors
-- Continue working toward a final objective
+Export the key in the shell you use for the curls. `sk-ve-v1-your-key` is a placeholder. Keep the real key out of the command line, out of the browser bundle, and off any `NEXT_PUBLIC_` name. [Project key](https://docs.vectoree.ai/project-key) is the server-only rule.
 
-This makes reasoning quality and tool-use reliability increasingly important.
+```bash
+export VECTOREE_API_KEY="sk-ve-v1-your-key"
+test -n "$VECTOREE_API_KEY" && echo "key is set"
+```
 
-Gemini 3.8 Flash is specifically optimized for these longer-running workflows, making it relevant for coding agents, research agents, enterprise automation, and other applications where the model needs to operate over multiple steps.
+**What you should see.** The shell prints `key is set`.
 
-## Why Cost Efficiency Matters for Agents
+[Model Gateway](https://docs.vectoree.ai/models) is one OpenAI-compatible endpoint, `https://vectoree.ai/api/v1`, and one project key. Switching from another catalog model to Gemini 3.8 Flash is a change of the `model` string.
 
-![A coding agent calls the model on many steps. Flash pricing is what keeps that loop affordable.](/posts/gemini-3-8-flash-ai-coding-agents/02-cheap-agent-loop.svg)
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">How do I mint that project key with the CLI?</PostLink>
 
+## Step 4. List the catalog with that key
 
-Agentic applications change the economics of AI inference.
+[List models](https://docs.vectoree.ai/api-reference/gateway/list-models) is `GET https://vectoree.ai/api/v1/models`. The docs require a scoped project key.
 
-A simple chatbot request may require one model call. An agent can make dozens of model calls while planning, using tools, checking results, and retrying failed operations.
+```bash
+curl -sS -o models.json \
+  -w "http_code=%{http_code}\n" \
+  "https://vectoree.ai/api/v1/models" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY"
+python3 -c '
+import json
+body = json.load(open("models.json"))
+rows = body.get("data") or []
+ids = [item["id"] for item in rows]
+slug = "google/gemini-3.8-flash"
+print("count", body.get("count", len(ids)))
+print(slug, "present" if slug in ids else "missing")
+item = next((row for row in rows if row.get("id") == slug), None)
+if item:
+    print(" pricing", item.get("pricing"))
+    print(" supported_parameters", item.get("supported_parameters"))
+    print(" context_length", item.get("context_length"))
+'
+```
+
+**What you should see.** `http_code=200`, then `google/gemini-3.8-flash present`, a `pricing` object, a `supported_parameters` list, and a `context_length`.
+
+**What this check returned, on 25 December 2026.** A request with no key returned HTTP 401 and `GATEWAY_API_KEY_INVALID`. This post leaves the keyed list for you to send. Run the curl with your own key. If `google/gemini-3.8-flash` is missing, leave that slug unsent. Copy a chat slug from your list, or use `vectoree/auto`.
+
+`npx @vectoree/cli ai models search gemini-3.8` is the same catalog from the terminal. Copy the slug the search prints.
+
+## Step 5. Save the request body
+
+Save this as `gemini.json`. The model string is the Vectoree slug from Step 1.
+
+```json
+{
+  "model": "google/gemini-3.8-flash",
+  "max_tokens": 32,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Reply with the single word pong."
+    }
+  ]
+}
+```
 
-As a result, developers increasingly need models that provide a strong balance between:
+**What you should see.** The file has one `model` line, `max_tokens` 32, and no `temperature`. The reply text is only there so the call stays small. The slug check is the `model` field on the response.
 
-**Intelligence × Speed × Reliability × Cost**
+Google's default thinking level is `medium`. If you later want a shorter reasoning pass, copy the file to `gemini-low.json` and add `"reasoning_effort": "low"`. Keep the model string the same.
 
-Gemini 3.8 Flash is interesting because Google is trying to improve all four dimensions at the same time.
+## Step 6. Print the model before you send
 
-Its positioning as a high-performance Flash model at a relatively low introductory price makes it particularly attractive for applications that need to run AI reasoning at scale.
+This prints the model from the file.
 
-## What Gemini 3.8 Flash Means for Developers
+```bash
+python3 -c 'import json; print(json.load(open("gemini.json"))["model"])'
+```
 
-The release suggests that the competition between frontier AI models is moving beyond raw benchmark scores.
+**What this run printed, from the file above.**
 
-The next battleground is increasingly **useful intelligence per dollar**.
+```text
+google/gemini-3.8-flash
+```
+
+If the line is `gemini-3.8-flash`, `google/gemini-3.7-flash`, or `vectoree/auto`, you are sending a different string from the Gemini 3.8 Flash slug. `vectoree/auto` lets the gateway pick a catalog model by cost and availability. [Read the catalog model a call charged](/posts/read-the-catalog-model-a-call-charged/) is that case.
+
+![Check the public model page, put one project key in the shell, send google/gemini-3.8-flash to https://vectoree.ai/api/v1, then match the slug in Usage.](/posts/gemini-3-8-flash-ai-coding-agents/02-cheap-agent-loop.svg)
+
+## Step 7. Call the gateway when you mean to spend
+
+This call spends from the organization wallet when it succeeds. This post leaves the billed call for you to send.
+
+```bash
+curl -sS -D gemini.headers -o gemini-response.json \
+  -w "http_code=%{http_code}\n" \
+  -X POST "https://vectoree.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @gemini.json
+python3 -c '
+import json
+r = json.load(open("gemini-response.json"))
+print("model=" + str(r.get("model")))
+print("id=" + str(r.get("id")))
+print("content=" + str(r["choices"][0]["message"].get("content")))
+print("usage=" + str(r.get("usage")))
+'
+grep -i "^x-vectoree-model:" gemini.headers
+```
 
-For developers, a model that can solve a complicated engineering task with fewer failures may be more valuable than a model that performs slightly better on a traditional benchmark but requires substantially more inference cost.
+**What you should see.** `http_code=200` when the call is accepted, then `model=google/gemini-3.8-flash`, a Vectoree request id, a `usage` object, and `x-vectoree-model: google/gemini-3.8-flash`.
 
-This is especially relevant for:
+The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says `id` is a Vectoree request id, separate from the upstream generation id, and that `usage` is Vectoree's meter. Upstream cost is omitted.
 
-- AI coding assistants
-- Autonomous coding agents
-- Developer tools
-- SaaS applications with AI workflows
-- Enterprise automation
-- Multi-step research agents
-- Tool-using AI systems
+The same call from an OpenAI SDK keeps the key in the environment:
 
-The rise of models such as Gemini 3.8 Flash also makes model selection more dynamic. Different tasks may benefit from different models, depending on latency, reasoning requirements, context size, and cost.
+```python
+import os
+from openai import OpenAI
 
-## Building the Next Generation of AI Agents
+client = OpenAI(
+    base_url="https://vectoree.ai/api/v1",
+    api_key=os.environ["VECTOREE_API_KEY"],
+)
 
-As AI models become more capable, the infrastructure around them becomes increasingly important.
+resp = client.chat.completions.create(
+    model="google/gemini-3.8-flash",
+    messages=[{"role": "user", "content": "Reply with the single word pong."}],
+    max_tokens=32,
+)
+print(resp.model)
+print(resp.choices[0].message.content)
+```
 
-Developers should not have to redesign their entire application every time a better model is released.
+An empty wallet returns an insufficient-balance error. Top up under Organization > Billing. A 401 means the gateway rejected the key. Use the current project key.
 
-This is where platforms such as **Vectoree** can play an important role.
+**What this check returned, on 25 December 2026.** `POST /api/v1/chat/completions` on `https://vectoree.ai` with no key returned HTTP 401:
 
-Vectoree is built around the idea of helping developers **ship AI agents**, providing an infrastructure layer that makes it easier to connect AI applications with modern models and agent workflows.
+```json
+{
+  "error": {
+    "message": "Missing or invalid API key. Model Gateway requires a scoped sk-ve-v1- key or an employee AI key.",
+    "type": "invalid_request_error",
+    "code": "GATEWAY_API_KEY_INVALID",
+    "param": null
+  }
+}
+```
 
-Instead of treating every model as an isolated API, developers can build their application around a flexible model infrastructure and adapt as new models become available.
+## Step 8. Match the slug in Usage
 
-That becomes particularly valuable in a rapidly evolving market where new models can arrive every few weeks.
+Open Organization > Usage. Find the row for the request id you printed. [Billing](https://docs.vectoree.ai/billing) says that view shows the model, the token count, and the cost.
 
-## Gemini 3.8 Flash and the Future of AI Development
+Write four fields into a note: the date, the model string, the prompt and completion counts from `usage`, and the cost on the Usage row. Then compute a list price from the Step 1 rates and your counts. For `google/gemini-3.8-flash`, using the 25 December 2026 catalog rates:
 
-Gemini 3.8 Flash is more than another incremental model update.
+```text
+prompt_tokens / 1000000 * 0.6375 + completion_tokens / 1000000 * 3.1875
+```
 
-Its launch highlights where the AI industry is heading:
+Use the rates on the page if they have moved. That product is a list-price calculation from your `usage`. Organization > Billing is the charge. [Changelog 1.0.7](https://docs.vectoree.ai/changelog) adds per-call model bills and a per-model usage export there, including PDF.
 
-**from AI that generates code to AI that can independently work on software.**
+**Hypothetical list price, labelled as such.** If a later call reported 1,000 prompt tokens and 100 completion tokens, with 0 cached tokens, the 25 December 2026 Vectoree catalog rates would come to $0.00095625. The same token counts at Google's introductory official rates of $0.75 and $3.75 would come to $0.001125. Those figures are arithmetic. They are a labelled hypothetical.
 
-The combination of stronger reasoning, coding capabilities, long context, tool usage, and competitive pricing makes Flash-class models increasingly suitable for real production workloads.
+If `cached_tokens` is above 0, use the Billing row, because this sum treats every prompt token at the input rate. Google's output card includes thinking tokens. Read the completion count Vectoree stored, then compare it with the Usage cost.
 
-For developers, the question is no longer simply:
+<PostLink href="/posts/call-models-through-vectoree-gateway/">How do I point an OpenAI SDK at the gateway?</PostLink>
 
-> "Which model is the smartest?"
+## When the strings disagree
 
-It is becoming:
+- File, response `model`, and `x-vectoree-model` all say `google/gemini-3.8-flash`: the call used the Gemini 3.8 Flash slug.
+- The file still says `gemini-3.8-flash` with no `google/` prefix: copy the slug from the Vectoree model page and send again.
+- The file says `google/gemini-3.7-flash` and you meant Gemini 3.8 Flash: change the model string to `google/gemini-3.8-flash`.
+- The file says `vectoree/auto` and Usage names a catalog slug: the route picked a model. Write down the slug Usage stored.
+- HTTP 400 that names `temperature`, `top_p`, or `thinking_level`: drop those fields and send the Step 5 body again. Add `reasoning_effort` only with `low`, `medium`, or `high`.
+- HTTP 401 and `GATEWAY_API_KEY_INVALID`: export an enabled project key and resend.
+- HTTP 402 and `BILLING_PRICE_NOT_CONFIGURED`: the gateway has no catalog price for that slug. Copy the slug from the public page.
 
-> "Which model can complete my workflow most effectively at the right cost?"
+On 25 December 2026 the unauthenticated `GET /api/v1/models` returned HTTP 401:
 
-That shift will likely accelerate the development of AI coding agents and autonomous software systems.
+```json
+{
+  "error": {
+    "message": "Missing or invalid API key. Model Gateway requires a scoped sk-ve-v1- key or an employee AI key.",
+    "type": "invalid_request_error",
+    "code": "GATEWAY_API_KEY_INVALID",
+    "param": null
+  }
+}
+```
 
-With models such as Gemini 3.8 Flash pushing the frontier forward, the next generation of AI applications will increasingly be built around agents—not just chat.
+## Which slug did Usage store?
 
-**Build with new models. Ship with Vectoree.**
+Send `gemini.json` on one project key. Copy `model` from the response and the model from Usage.
 
-[Explore Vectoree](https://vectoree.ai/)
+Which slug did Usage store, and did it match `google/gemini-3.8-flash`? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway, Playground, and billing notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
