@@ -36,6 +36,7 @@ const TUTORIAL_ORDER = [
   'compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214',
   'check-which-deepseek-slug-a-request-uses',
   'read-the-catalog-model-a-call-charged',
+  'call-claude-5-6-on-one-vectoree-project-key',
   'issue-cap-and-switch-off-an-employee-key',
   'ship-a-research-app-with-tool-hub',
   'check-the-tls-group-your-node-handshake-negotiated',
@@ -77,6 +78,10 @@ const TUTORIAL_META = {
   'read-the-catalog-model-a-call-charged': {
     capability: 'Model Gateway',
     outcome: 'A named call and a `vectoree/auto` call, with the catalog model read from the response and Usage.',
+  },
+  'call-claude-5-6-on-one-vectoree-project-key': {
+    capability: 'Model Gateway',
+    outcome: 'Claude Opus 5.6 and Sonnet 5.6 called on one project key, with the response slug checked against the request. The 5.5 slugs still answer on that key.',
   },
   'issue-cap-and-switch-off-an-employee-key': {
     capability: 'Employee keys',

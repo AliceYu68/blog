@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Call Claude 5.6 on one Vectoree project key</title>
+  <desc>Cover. On 25 December 2026 one Vectoree project key called anthropic/claude-opus-5.6 and anthropic/claude-sonnet-5.6. The response model matched the slug. The 5.5 slugs still answered on the same key.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="80" y="88" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3" text-anchor="start">VECTOREE MODEL GATEWAY</text>
+  <text x="1520" y="88" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="end">25 DEC 2026</text>
+  <text x="80" y="200" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="60" font-weight="700" text-anchor="start">Change the slug.</text>
+  <text x="80" y="280" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="700" text-anchor="start">Read it on the response.</text>
+  <text x="80" y="350" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="500" text-anchor="start">One project key. Claude 5.6 and Claude 5.5.</text>
+  <rect x="80" y="420" width="700" height="300" fill="#d8ff00"/>
+  <text x="116" y="490" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" text-anchor="start">OPUS 5.6</text>
+  <text x="116" y="560" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" text-anchor="start">anthropic/claude-opus-5.6</text>
+  <text x="116" y="630" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" text-anchor="start">$3.6    $18</text>
+  <text x="116" y="680" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" text-anchor="start">input and output, per million tokens</text>
+  <rect x="820" y="420" width="700" height="300" fill="#161616" stroke="#d8ff00" stroke-width="4"/>
+  <text x="856" y="490" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" text-anchor="start">SONNET 5.6</text>
+  <text x="856" y="560" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">anthropic/claude-sonnet-5.6</text>
+  <text x="856" y="630" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" text-anchor="start">$1.8    $9</text>
+  <text x="856" y="680" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">input and output, per million tokens</text>
+  <text x="80" y="790" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">Recorded responses named the slug that was sent. 5.5 still answered.</text>
+  <text x="80" y="834" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">https://vectoree.ai/api/v1/chat/completions</text>
+</svg>
