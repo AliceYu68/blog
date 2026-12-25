@@ -77,7 +77,7 @@ const TUTORIAL_META = {
   },
   'gemini-3-8-live-real-time-voice-agents': {
     capability: 'Model Gateway',
-    outcome: 'Gemini 3.8 Live checked against the public catalog, then speech-to-text and text-to-speech sent on one project key.',
+    outcome: 'One voice-agent turn on one project key: transcribe speech, send the text to google/gemini-3.8-flash, then speak the reply.',
   },
   jev: {
     capability: 'Model Gateway, Tool Hub, Postgres, Auth',

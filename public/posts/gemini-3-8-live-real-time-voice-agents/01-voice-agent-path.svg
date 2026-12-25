@@ -1,23 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
-  <title>Gemini 3.8 Live on Google, speech path on Vectoree</title>
-  <desc>Google's API id is gemini-3.8-live. On 25 December 2026 Vectoree listed no Gemini Live row. The documented voice path is speech-to-text and text-to-speech on one project key at https://vectoree.ai/api/v1.</desc>
+  <title>Voice-agent turn on one Vectoree project key</title>
+  <desc>One voice-agent turn on Vectoree: a spoken clip goes to Qwen3 ASR, the transcript goes to Gemini 3.8 Flash, and Seed Audio speaks the reply. One project key. Base URL https://vectoree.ai/api/v1.</desc>
   <rect width="1600" height="900" fill="#101010"/>
-  <text x="80" y="78" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2" text-anchor="start">TWO CARDS, ONE CATALOG CHECK</text>
-  <rect x="80" y="140" width="680" height="520" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
-  <text x="116" y="210" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6" text-anchor="start">GOOGLE API ID</text>
-  <text x="116" y="320" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start">gemini-3.8-live</text>
-  <text x="116" y="410" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">Live API session on Google.</text>
-  <text x="116" y="460" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">Audio in, audio out.</text>
-  <text x="116" y="530" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">Keep this id on the Google card.</text>
-  <text x="116" y="580" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">GA 15 September 2026</text>
-  <rect x="840" y="140" width="680" height="520" fill="#d8ff00"/>
-  <text x="876" y="210" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6" text-anchor="start">VECTOREE CATALOG</text>
-  <text x="876" y="310" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" text-anchor="start">No Gemini Live row</text>
-  <text x="876" y="390" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">25 December 2026: 145 models.</text>
-  <text x="876" y="440" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">Live model pages returned 404.</text>
-  <text x="876" y="510" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">Documented voice path:</text>
-  <text x="876" y="560" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start">/audio/speech and /audio/transcriptions</text>
+  <text x="80" y="78" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2" text-anchor="start">ONE VOICE-AGENT TURN</text>
+  <rect x="80" y="160" width="320" height="480" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="108" y="230" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6" text-anchor="start">1  SPEAK</text>
+  <text x="108" y="320" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">Save clip.wav</text>
+  <text x="108" y="400" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">Ask one support</text>
+  <text x="108" y="445" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">question out loud.</text>
+  <rect x="440" y="160" width="320" height="480" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="468" y="230" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6" text-anchor="start">2  TRANSCRIBE</text>
+  <text x="468" y="320" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">Qwen3 ASR 1.7B</text>
+  <text x="468" y="400" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">qwen/qwen3-asr-1.7b</text>
+  <text x="468" y="445" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">Speech becomes text.</text>
+  <rect x="800" y="160" width="320" height="480" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="828" y="230" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6" text-anchor="start">3  REPLY</text>
+  <text x="828" y="320" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">Gemini 3.8 Flash</text>
+  <text x="828" y="400" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">google/gemini-3.8-flash</text>
+  <text x="828" y="445" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">Writes the spoken reply.</text>
+  <rect x="1160" y="160" width="360" height="480" fill="#d8ff00"/>
+  <text x="1188" y="230" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6" text-anchor="start">4  SPEAK BACK</text>
+  <text x="1188" y="320" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">Seed Audio 1.5</text>
+  <text x="1188" y="400" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" text-anchor="start">bytedance-seed/</text>
+  <text x="1188" y="440" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" text-anchor="start">seed-audio-1-5</text>
+  <text x="1188" y="500" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" text-anchor="start">Writes reply.mp3</text>
   <text x="80" y="740" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">One project key. Base URL https://vectoree.ai/api/v1</text>
-  <text x="80" y="800" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">Check the catalog first. A speech cascade is not Gemini 3.8 Live native speech-to-speech.</text>
+  <text x="80" y="800" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">Gemini 3.8 Live stays the search entry. This turn uses listed Vectoree speech and chat models.</text>
 </svg>

@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
-  <title>Check Gemini 3.8 Live, then run speech on Vectoree</title>
-  <desc>Gemini 3.8 Live stays the search entry. The follow-along path checks the Vectoree catalog, then runs speech-to-text and text-to-speech on one project key.</desc>
+  <title>Gemini 3.8 Live voice-agent turn on Vectoree</title>
+  <desc>Gemini 3.8 Live stays the search entry. The follow-along path runs one voice-agent turn on one Vectoree project key.</desc>
   <rect width="1600" height="900" fill="#101010"/>
   <polygon points="0,620 1600,760 1600,900 0,900" fill="#1e1e1e"/>
   <polygon points="0,0 480,0 200,320 0,320" fill="#d8ff00"/>
   <text x="80" y="150" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="42" font-weight="800" text-anchor="start">LIVE</text>
-  <text x="80" y="250" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="start">SPEECH CHECK</text>
+  <text x="80" y="250" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" text-anchor="start">VOICE TURN</text>
   <text x="80" y="430" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" text-anchor="start">Gemini 3.8 Live</text>
-  <text x="80" y="510" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" text-anchor="start">Check the catalog. Then run speech.</text>
-  <text x="80" y="580" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" text-anchor="start">One Vectoree project key. https://vectoree.ai/api/v1</text>
-  <rect x="80" y="700" width="420" height="90" fill="#2a2a2a"/>
-  <text x="110" y="755" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">STT + TTS on one key</text>
-  <text x="80" y="850" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">A speech cascade is not native Live speech-to-speech.</text>
+  <text x="80" y="510" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" text-anchor="start">Run a voice-agent turn on Vectoree.</text>
+  <text x="80" y="580" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" text-anchor="start">Transcribe, reply, speak. One project key.</text>
+  <rect x="80" y="700" width="520" height="90" fill="#2a2a2a"/>
+  <text x="110" y="755" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">ASR, Flash, then speech</text>
+  <text x="80" y="850" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">https://vectoree.ai/api/v1</text>
 </svg>
