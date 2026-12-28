@@ -65,11 +65,11 @@ const TUTORIAL_META = {
   },
   'gpt-6-astra-developers-ai-model': {
     capability: 'Model Gateway',
-    outcome: 'The GPT-6 Astra, GPT-6.2 Astra, and GPT-6.3 Astra slugs checked on the public pages, then one slug sent on one project key.',
+    outcome: 'GPT-6 Astra pricing and ids checked, then a first chat completion sent to openai/gpt-6-astra on one project key.',
   },
   'ai-agents-vs-ai-assistants': {
     capability: 'Model Gateway and Tool Hub',
-    outcome: 'One assistant chat completion that returns text, then a tool call, a Tool Hub search, and a second completion on the same project key.',
+    outcome: 'A side-by-side assistant body and agent body, then both jobs run against one chat-completions endpoint.',
   },
   'gemini-3-8-flash-ai-coding-agents': {
     capability: 'Model Gateway',
