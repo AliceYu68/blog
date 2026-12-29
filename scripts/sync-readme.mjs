@@ -48,6 +48,7 @@ const TUTORIAL_ORDER = [
   'ai-support-ticket-router',
   'llm-prompt-regression-test',
   'llm-cost-per-successful-task',
+  'ai-animation-pipeline-claude-seedream-seedance',
 ];
 
 const TUTORIAL_META = {
@@ -130,6 +131,10 @@ const TUTORIAL_META = {
   'llm-cost-per-successful-task': {
     capability: 'Model Gateway and billing',
     outcome: 'A cost-per-successful-task ledger that includes retries and matches Vectoree Organization Usage.',
+  },
+  'ai-animation-pipeline-claude-seedream-seedance': {
+    capability: 'Model Gateway',
+    outcome: 'A storyboard, keyframes, clips, voiceover, and one ffmpeg MP4, with Claude, Seedream, Seedance, and Seed Audio on one project key.',
   },
 };
 
