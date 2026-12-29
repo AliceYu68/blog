@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>AI animation pipeline on one Vectoree project key</title>
+  <desc>Claude writes storyboard JSON. Seedream draws keyframes. Seedance renders clips. Seed Audio records voiceover. ffmpeg joins the scenes. One project key. Base URL https://vectoree.ai/api/v1.</desc>
+  <rect width="1600" height="900" fill="#101010"/>
+  <text x="80" y="78" fill="#9a9a92" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2.2" text-anchor="start">SCRIPT TO FINISHED CLIP</text>
+  <rect x="60" y="150" width="280" height="520" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="84" y="220" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1.4" text-anchor="start">1  STORYBOARD</text>
+  <text x="84" y="300" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Claude 5.6</text>
+  <text x="84" y="370" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start">POST /chat/completions</text>
+  <text x="84" y="420" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start">storyboard.json</text>
+  <rect x="370" y="150" width="280" height="520" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="394" y="220" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1.4" text-anchor="start">2  KEYFRAMES</text>
+  <text x="394" y="300" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Seedream 5.0</text>
+  <text x="394" y="370" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start">POST /images</text>
+  <text x="394" y="420" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start">sceneN-key-0.png</text>
+  <rect x="680" y="150" width="280" height="520" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="704" y="220" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1.4" text-anchor="start">3  CLIPS</text>
+  <text x="704" y="300" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Seedance 2.6</text>
+  <text x="704" y="370" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start">POST /videos</text>
+  <text x="704" y="420" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start">sceneN.mp4</text>
+  <rect x="990" y="150" width="280" height="520" fill="#161616" stroke="#d8ff00" stroke-width="3"/>
+  <text x="1014" y="220" fill="#d8ff00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1.4" text-anchor="start">4  VOICEOVER</text>
+  <text x="1014" y="300" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Seed Audio 1.5</text>
+  <text x="1014" y="370" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start">POST /audio/speech</text>
+  <text x="1014" y="420" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" text-anchor="start">sceneN-voice.mp3</text>
+  <rect x="1300" y="150" width="240" height="520" fill="#d8ff00"/>
+  <text x="1324" y="220" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1.4" text-anchor="start">5  JOIN</text>
+  <text x="1324" y="300" fill="#101010" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">ffmpeg</text>
+  <text x="1324" y="370" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" text-anchor="start">local mux</text>
+  <text x="1324" y="420" fill="#3d4d00" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" text-anchor="start">animation.mp4</text>
+  <text x="80" y="760" fill="#f3f3ec" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="start">One project key. Base URL https://vectoree.ai/api/v1</text>
+  <text x="80" y="820" fill="#c8c8be" font-family="Inter, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="start">Each billed step writes a file the next step can read.</text>
+</svg>

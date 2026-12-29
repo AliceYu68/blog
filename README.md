@@ -3,7 +3,7 @@
 The formatted essays are at https://blog.vectoree.ai. Start the product at https://vectoree.ai. Docs: https://docs.vectoree.ai.
 
 <!-- AUTO:POST_COUNT -->
-**59 published posts**, including **21 follow-along tutorials**. Follow new essays with the [RSS feed](https://blog.vectoree.ai/rss.xml). Typo fixes and post proposals: [CONTRIBUTING.md](CONTRIBUTING.md).
+**60 published posts**, including **22 follow-along tutorials**. Follow new essays with the [RSS feed](https://blog.vectoree.ai/rss.xml). Typo fixes and post proposals: [CONTRIBUTING.md](CONTRIBUTING.md).
 <!-- /AUTO:POST_COUNT -->
 
 **Try Inbox Lab in your browser.** [Route a tricky ticket](https://blog.vectoree.ai/posts/ai-support-ticket-router/#try-it), [decide whether to ship a prompt](https://blog.vectoree.ai/posts/llm-prompt-regression-test/#try-it), or [see how retries affect cost](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/#try-it). No signup, install or API call. [Run the same examples in Python](#adopt).
@@ -77,6 +77,7 @@ Step-by-step Vectoree walkthroughs. Each row links to the live post.
 | 19 | [Build a Support Ticket Router with the Vectoree Model Gateway](https://blog.vectoree.ai/posts/ai-support-ticket-router/) | Model Gateway | A ticket router that validates quotes and separates a deliberate handoff from an API failure. |
 | 20 | [How to Test an LLM Prompt Change When Both Versions Score 5/6](https://blog.vectoree.ai/posts/llm-prompt-regression-test/) | Model Gateway | A six-case prompt comparison that shows when two versions both score 5/6 and which one to keep. |
 | 21 | [How to Calculate LLM Cost per Successful Task, Including Retries](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/) | Model Gateway and billing | A cost-per-successful-task ledger that includes retries and matches Vectoree Organization Usage. |
+| 22 | [AI Animation Pipeline with Claude, Seedream, and Seedance: Script to Finished Clip](https://blog.vectoree.ai/posts/ai-animation-pipeline-claude-seedream-seedance/) | Model Gateway | A storyboard, keyframes, clips, voiceover, and one ffmpeg MP4, with Claude, Seedream, Seedance, and Seed Audio on one project key. |
 <!-- AUTO:TUTORIALS_TABLE:END -->
 
 ## Start here

@@ -1,0 +1,472 @@
+---
+title: "AI Animation Pipeline with Claude, Seedream, and Seedance: Script to Finished Clip"
+description: "Build an AI animation pipeline step by step: Claude writes a storyboard JSON, Seedream draws keyframes, Seedance turns scenes into clips, Seed Audio records the voiceover, and ffmpeg joins the finished MP4 on one Vectoree base URL."
+cover: /covers/ai-animation-pipeline-claude-seedream-seedance.svg
+category: solution
+tags:
+  - models
+  - gateway
+  - integration
+pubDate: 2026-12-29
+sidebar:
+  label: "AI animation pipeline"
+  order: 2
+nav:
+  the-short-answer: "Which models and endpoints does this pipeline use?"
+  try-it-in-60-seconds: "How do I try the first call in 60 seconds?"
+  step-1-check-the-model-pages-and-slugs: "Which slugs and prices should I copy?"
+  step-2-sign-in-and-export-the-project-key: "Where does the project key go?"
+  step-3-generate-a-structured-storyboard-json-with-claude: "How does Claude write the storyboard?"
+  step-4-generate-keyframe-stills-with-seedream: "How do I generate keyframe stills?"
+  step-5-generate-scene-video-clips-with-seedance-26: "How do I generate scene clips?"
+  step-6-generate-voiceover-audio-with-seed-audio-15: "How do I record the voiceover?"
+  step-7-assemble-clips-and-voiceover-with-ffmpeg: "How do I join the finished MP4?"
+  step-8-inspect-per-model-spend-in-usage: "Where do I read per-model spend?"
+  when-a-step-fails: "What if a step fails?"
+  did-the-finished-clip-match-the-storyboard: "Did the finished clip match the storyboard?"
+  where-to-go-from-here: "Where do I go from here?"
+faq:
+  - question: What does this AI animation pipeline run?
+    answer: Claude writes a storyboard JSON. Seedream draws a keyframe for each scene. Seedance 2.6 renders a clip from that keyframe. Seed Audio 1.5 records the voiceover. ffmpeg joins the scenes into one MP4. Every billed call uses https://vectoree.ai/api/v1 and one Vectoree project key.
+  - question: Which Vectoree model IDs does this tutorial send?
+    answer: anthropic/claude-sonnet-5.6 for the recorded storyboard, with anthropic/claude-opus-5.6 as the other 5.6 chat slug. Keyframes use bytedance-seed/seedream-5-0-pro. Clips use bytedance/seedance-2.6. Speech uses bytedance-seed/seed-audio-1-5. On 29 December 2026 those public model pages returned HTTP 200.
+  - question: How much do the catalog rates cost?
+    answer: On 29 December 2026 the public catalog listed Claude Opus 5.6 at $3.6 input and $18 output per million tokens, Claude Sonnet 5.6 at $1.8 and $9, Seedream 5.0 Pro at $0.0033 per image, Seedream 5.0 Lite at $0.0385 per image, Seedance 2.6 at $11.7 per million video tokens, and Seed Audio 1.5 at $0.15 per minute. The recorded 5 second 720p Seedance clip reported 108,900 video tokens. Read Organization Usage for the charge on your account.
+  - question: Does this post include a recorded billed generation run?
+    answer: Yes. On 29 December 2026 the five pipeline stages ran end to end on one Vectoree project key and produced a playable MP4. The storyboard call returned two scenes. The recorded image, clip, voiceover, and ffmpeg join used scene 1.
+  - question: Where do I get the project key?
+    answer: Sign in at https://vectoree.ai/dashboard/login and create a project key. Samples use the placeholder sk-ve-v1-your-key. Keep the real key on the server.
+links:
+  - label: How do I call Claude 5.6 on one key?
+    href: /posts/call-claude-5-6-on-one-vectoree-project-key/
+  - label: How do I run a voice-agent turn?
+    href: /posts/gemini-3-8-live-real-time-voice-agents/
+  - label: How do I get a project key?
+    href: /posts/vectoree-cli-project-key-workflow/
+  - label: How do I call any model through the gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+On 28 and 29 December 2026, solo creators posted full anime episodes made inside Claude chat. [Higgsfield announced MCP 3.0](https://x.com/higgsfield_ai/status/2137247790925578361) as a connector for films, games, and music in Claude, including `/anime` for long-form anime. [@thewahkeen](https://x.com/thewahkeen/status/2137567008526942516) gave Claude Opus 5.6 a horror premise and ran the episode through Higgsfield Anime Studio. [@madmadhere](https://x.com/madmadhere/status/2137564391273017602) listed the same path: connect Higgsfield MCP 3.0, let Opus write the script, then run `/anime`. The [X news story](https://x.com/i/trending/2137602470926864722) grouped those posts as solo creators making anime episodes with Claude and Higgsfield tools.
+
+This tutorial is the developer version of that sequence. Claude writes a storyboard. Seedream draws keyframes. Seedance renders clips from those keyframes. Seed Audio records the voiceover. ffmpeg joins the scenes. Each billed call goes to `https://vectoree.ai/api/v1` with one Vectoree project key, and each step writes a file the next step can read.
+
+On 29 December 2026 that five-stage path ran end to end and produced a playable MP4. The samples below use the request bodies, response keys, and ffmpeg filter graph from that run. `sk-ve-v1-your-key` is the only key string in this post.
+
+## The short answer
+
+Run five steps. Four of them are Vectoree gateway calls. The last step is local ffmpeg.
+
+| Step | Vectoree model ID | Endpoint | Catalog price, 29 December 2026 |
+| --- | --- | --- | --- |
+| Storyboard JSON | `anthropic/claude-sonnet-5.6` | `POST /chat/completions` | $1.8 / $9 per M tokens |
+| Keyframe stills | `bytedance-seed/seedream-5-0-pro` | `POST /images` | $0.0033 / image |
+| Scene clips | `bytedance/seedance-2.6` | `POST /videos` | $11.7 / M video tokens |
+| Voiceover | `bytedance-seed/seed-audio-1-5` | `POST /audio/speech` | $0.15 / min |
+| Finished MP4 | local `ffmpeg` | none | no gateway charge |
+
+The recorded storyboard used Sonnet 5.6. Opus 5.6, the Claude slug named in the X posts, is the other 5.6 chat option at $3.6 / $18 per M tokens. Seedance 2.6 is billed per million video tokens. The recorded 5 second 720p clip reported `usage.total_tokens` of 108,900. Read the clip charge from Usage after the job finishes.
+
+![Claude writes storyboard JSON. Seedream draws keyframes. Seedance renders clips. Seed Audio records voiceover. ffmpeg joins the scenes. One project key. Base URL https://vectoree.ai/api/v1.](/posts/ai-animation-pipeline-claude-seedream-seedance/01-pipeline-path.svg)
+
+## Try it in 60 seconds
+
+Open the [Claude Sonnet 5.6 model page](https://vectoree.ai/models/anthropic/claude-sonnet-5.6), then [sign in](https://vectoree.ai/dashboard/login) and copy a project key. Export the placeholder below, then send one chat completion.
+
+```bash
+export VECTOREE_API_KEY="sk-ve-v1-your-key"
+
+curl -sS https://vectoree.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "anthropic/claude-sonnet-5.6",
+    "max_tokens": 400,
+    "messages": [
+      {"role": "system", "content": "Reply with JSON only. No markdown fences."},
+      {"role": "user", "content": "Write a 2-scene anime storyboard about a courier. Return {\"title\": str, \"scenes\": [{\"scene_id\": int, \"narration\": str}]}."}
+    ]
+  }'
+```
+
+Keep the real key out of the browser bundle and off any `NEXT_PUBLIC_` name. [Project key](https://docs.vectoree.ai/project-key) is the server-only rule.
+
+**What you should see.** HTTP 200, then a JSON body whose `model` is `anthropic/claude-sonnet-5.6` and whose `choices[0].message.content` holds the storyboard text. On 29 December 2026 the recorded Sonnet storyboard call returned raw JSON with no markdown fences. Strip fences anyway before you parse. Step 3 does that in Python.
+
+<CtaRow
+  items={[
+    { label: 'Open Seedance 2.6', href: 'https://vectoree.ai/models/bytedance/seedance-2.6', variant: 'primary' },
+    { label: 'Sign in for a project key', href: 'https://vectoree.ai/dashboard/login', variant: 'secondary' },
+  ]}
+/>
+
+## Step 1. Check the model pages and slugs
+
+Open these pages and write down each slug and the rate on the screen:
+
+- [Anthropic: Claude Opus 5.6](https://vectoree.ai/models/anthropic/claude-opus-5.6)
+- [Anthropic: Claude Sonnet 5.6](https://vectoree.ai/models/anthropic/claude-sonnet-5.6)
+- [ByteDance Seed: Seedream 5.0 Pro](https://vectoree.ai/models/bytedance-seed/seedream-5-0-pro)
+- [ByteDance Seed: Seedream 5.0 Lite](https://vectoree.ai/models/bytedance-seed/seedream-5-0-lite)
+- [ByteDance: Seedance 2.6](https://vectoree.ai/models/bytedance/seedance-2.6)
+- [ByteDance Seed: Seed Audio 1.5](https://vectoree.ai/models/bytedance-seed/seed-audio-1-5)
+
+**What this check returned, on 29 December 2026.** All six URLs returned HTTP 200. `https://vectoree.ai/api/public/models` returned HTTP 200 and 145 models, including these rows:
+
+| Model | Vectoree slug | Catalog price | showOnPublic |
+| --- | --- | --- | --- |
+| Claude Opus 5.6 | `anthropic/claude-opus-5.6` | $3.6 in / $18 out per M tokens | true |
+| Claude Sonnet 5.6 | `anthropic/claude-sonnet-5.6` | $1.8 in / $9 out per M tokens | true |
+| Seedream 5.0 Pro | `bytedance-seed/seedream-5-0-pro` | $0.0033 / image | false |
+| Seedream 5.0 Lite | `bytedance-seed/seedream-5-0-lite` | $0.0385 / image | false |
+| Seedance 2.6 | `bytedance/seedance-2.6` | $11.7 / M video tokens | true |
+| Seed Audio 1.5 | `bytedance-seed/seed-audio-1-5` | $0.15 / min | true |
+
+`showOnPublic` false on the Seedream slugs means the plaza grid that day hid those rows. The detail pages still returned HTTP 200, and the public catalog still included the slugs. If a rate on the page has moved, keep the number on the screen.
+
+The Seedance 2.6 catalog description said the model creates 4 to 30 second clips at 720p, 1080p, or 4K, with optional synchronized audio. Seed Audio 1.5 listed speech output at $0.15 / min and 181 supported voices.
+
+[Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak. Organization Billing is the charge.
+
+**What you should see.** Six pages whose slugs match the table. Copy those strings into the later request bodies.
+
+## Step 2. Sign in and export the project key
+
+[Sign in](https://vectoree.ai/dashboard/login), then create the key the way [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) describes. [CLI setup](https://docs.vectoree.ai/quickstart) is `login` and `link`. Top up the organization wallet under Organization, then Billing, before a paid call.
+
+```bash
+npx @vectoree/cli login
+npx @vectoree/cli link
+```
+
+Export the key in the shell you use for the calls.
+
+```bash
+export VECTOREE_API_KEY="sk-ve-v1-your-key"
+test -n "$VECTOREE_API_KEY" && echo "key is set"
+python3 -c 'import requests; print("requests is ready")'
+```
+
+**What you should see.** The shell prints `key is set`. If the second line fails, run `pip install requests`. The Python samples below import that package.
+
+Send each slug to its own endpoint. Chat, images, videos, and speech are four paths on the same base URL. A speech slug goes to `/audio/speech`.
+
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">How do I mint that project key with the CLI?</PostLink>
+
+## Step 3. Generate a structured storyboard JSON with Claude
+
+The recorded call used `anthropic/claude-sonnet-5.6`. Both 5.6 Claude models list mandatory reasoning, so keep `max_tokens` high enough for the JSON. The [chat completions schema](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) lists `model`, `messages`, `temperature`, and `max_tokens`. Ask for raw JSON in the prompt, then strip optional markdown fences before `json.loads`.
+
+Save this as `storyboard.py`:
+
+```python
+import json, os, re, requests
+
+BASE = "https://vectoree.ai/api/v1"
+KEY = os.environ["VECTOREE_API_KEY"]
+HEADERS = {"Authorization": "Bearer " + KEY, "Content-Type": "application/json"}
+
+resp = requests.post(
+    BASE + "/chat/completions",
+    headers=HEADERS,
+    json={
+        "model": "anthropic/claude-sonnet-5.6",
+        "temperature": 0.7,
+        "max_tokens": 1000,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You are an anime storyboard director. Return ONLY valid JSON with keys: "
+                    "'title' (string) and 'scenes' (array of 2 objects with 'scene_id', "
+                    "'image_prompt', 'video_prompt', and 'narration' of 8-12 words)."
+                ),
+            },
+            {
+                "role": "user",
+                "content": "Create a 2-scene cyberpunk Tokyo rooftop anime storyboard about a courier spotting a glowing paper crane in the rain.",
+            },
+        ],
+    },
+    timeout=90,
+)
+print("http", resp.status_code)
+resp.raise_for_status()
+body = resp.json()
+print("keys", list(body.keys()))
+print("model", body.get("model"))
+print("usage", body.get("usage"))
+raw_text = body["choices"][0]["message"]["content"].strip()
+fence = "`" * 3
+cleaned = re.sub(r"^\s*" + fence + r"(?:json)?\s*|\s*" + fence + r"\s*$", "", raw_text, flags=re.IGNORECASE)
+storyboard = json.loads(cleaned)
+json.dump(storyboard, open("storyboard.json", "w"), indent=2, ensure_ascii=False)
+print("title", storyboard.get("title"))
+for scene in storyboard["scenes"]:
+    print(scene["scene_id"], "|", scene["narration"])
+```
+
+```bash
+python3 storyboard.py
+```
+
+**What this call returned, on 29 December 2026.** HTTP 200 in 6.44 seconds. Top-level keys were `id`, `object`, `created`, `model`, `choices`, and `usage`. Usage was 211 prompt tokens, 839 completion tokens, and 1,050 total tokens, with `cached_tokens` 0. `choices[0].message.content` was raw JSON. The parser still strips optional fences.
+
+**What you should see.** `http 200`, `model` `anthropic/claude-sonnet-5.6`, a `usage` object, and `storyboard.json` with two scenes. Each scene needs `scene_id`, `image_prompt`, `video_prompt`, and `narration`. Steps 4, 5, and 6 read those fields.
+
+The chat reference says `id` is a Vectoree request id and `usage` is Vectoree's meter. [Call Claude Opus 5.6 and Sonnet 5.6](/posts/call-claude-5-6-on-one-vectoree-project-key/) is the same chat path on its own.
+
+## Step 4. Generate keyframe stills with Seedream
+
+The recorded keyframe call was synchronous. Send `model`, `prompt`, `n`, and `size`. Set the client timeout to at least 120 seconds. The recorded `1920x1080` Seedream 5.0 Pro call returned in 75.12 seconds.
+
+[Generate images](https://docs.vectoree.ai/api-reference/gateway/generate-images) is sync by default. If a sync call hits the edge timeout and returns HTML 504, resend with `"async": true` or `Prefer: respond-async`, then poll `GET /api/v1/images/jobs/{jobId}`. Send `Idempotency-Key` on that retry.
+
+Save this as `keyframes.py`. The recorded `data[0]` object contained `b64_json` and `media_type`. The bytes were JPEG, magic `FF D8 FF`, at `1920x1080`. Write `.jpg` when `media_type` is `image/jpeg`.
+
+```python
+import base64, json, os, requests
+
+BASE = "https://vectoree.ai/api/v1"
+KEY = os.environ["VECTOREE_API_KEY"]
+HEADERS = {"Authorization": "Bearer " + KEY, "Content-Type": "application/json"}
+
+sb = json.load(open("storyboard.json"))
+for scene in sb["scenes"]:
+    resp = requests.post(
+        BASE + "/images",
+        headers=HEADERS,
+        json={
+            "model": "bytedance-seed/seedream-5-0-pro",
+            "prompt": scene["image_prompt"],
+            "n": 1,
+            "size": "1920x1080",
+        },
+        timeout=120,
+    )
+    print("scene", scene["scene_id"], "http", resp.status_code)
+    resp.raise_for_status()
+    body = resp.json()
+    print("keys", list(body.keys()))
+    item = body["data"][0]
+    print("data[0] keys", list(item.keys()), "media_type", item.get("media_type"))
+    img_bytes = base64.b64decode(item["b64_json"])
+    media_type = item.get("media_type") or (
+        "image/jpeg" if img_bytes[:3] == b"\xff\xd8\xff" else "image/png"
+    )
+    ext = ".jpg" if "jpeg" in media_type else ".png"
+    path = "scene_" + str(scene["scene_id"]).zfill(2) + ext
+    open(path, "wb").write(img_bytes)
+    print("saved", path, len(img_bytes), media_type)
+```
+
+```bash
+python3 keyframes.py
+ls -l scene_*.jpg scene_*.png
+```
+
+**What this call returned, on 29 December 2026.** HTTP 200 in 75.12 seconds for scene 1. Top-level keys were `data`, `model`, `usage`, `created`, `id`, and `request_id`. `data[0]` keys were `b64_json` and `media_type`. The file was JPEG, `1920x1080`, 481,518 bytes. No `url` field was present, so the sample decodes `b64_json` directly.
+
+**What you should see.** One still per scene, named `scene_01.jpg` and `scene_02.jpg` when Seedream returns JPEG. Open both files. Keep the bytes. Step 5 sends the same JPEG as a `data:image/jpeg;base64,...` URI in `frame_images`.
+
+## Step 5. Generate scene video clips with Seedance 2.6
+
+[Submit video generation job](https://docs.vectoree.ai/api-reference/gateway/submit-video-generation-job) is asynchronous. The recorded image-to-video body sent `model`, `prompt`, `duration`, `resolution`, `aspect_ratio`, and `frame_images`. Each `frame_images` item used `input_image` as a data URI and `frame` set to `first`. That is how the Seedream JPEG entered Seedance 2.6 on 29 December 2026.
+
+The recorded submit response was HTTP 200 in 5.14 seconds, with keys `id`, `model`, `status`, and `polling_url`. `id` looked like `op_vid_...`. `status` was `in_progress`. `polling_url` was a relative path, `/api/v1/videos/<id>`. Prepend `https://vectoree.ai`. Do not prepend `https://vectoree.ai/api/v1`, or the path doubles.
+
+Poll [`GET /api/v1/videos/{id}`](https://docs.vectoree.ai/api-reference/gateway/poll-video-generation-job) until `status` is `completed`. Then [download the bytes](https://docs.vectoree.ai/api-reference/gateway/download-generated-video-bytes) from `GET /api/v1/videos/{id}/content?index=0`.
+
+Save this as `clips.py`:
+
+```python
+import base64, json, os, time, requests
+
+HOST = "https://vectoree.ai"
+BASE = HOST + "/api/v1"
+KEY = os.environ["VECTOREE_API_KEY"]
+HEADERS = {"Authorization": "Bearer " + KEY, "Content-Type": "application/json"}
+
+def abs_url(url):
+    if url.startswith("/"):
+        return HOST + url
+    return url
+
+sb = json.load(open("storyboard.json"))
+for scene in sb["scenes"]:
+    sid = str(scene["scene_id"]).zfill(2)
+    jpg = "scene_" + sid + ".jpg"
+    png = "scene_" + sid + ".png"
+    path = jpg if os.path.exists(jpg) else png
+    img_bytes = open(path, "rb").read()
+    media_type = "image/jpeg" if path.endswith(".jpg") else "image/png"
+    data_uri = "data:" + media_type + ";base64," + base64.b64encode(img_bytes).decode("ascii")
+    submit = requests.post(
+        BASE + "/videos",
+        headers=HEADERS,
+        json={
+            "model": "bytedance/seedance-2.6",
+            "prompt": scene["video_prompt"],
+            "duration": 5,
+            "resolution": "720p",
+            "aspect_ratio": "16:9",
+            "frame_images": [{"input_image": data_uri, "frame": "first"}],
+        },
+        timeout=90,
+    )
+    print("submit", scene["scene_id"], submit.status_code, submit.text[:500])
+    submit.raise_for_status()
+    job = submit.json()
+    print("submit keys", list(job.keys()))
+    job_id = job["id"]
+    poll_url = abs_url(job["polling_url"])
+    print("polling", poll_url, "status", job.get("status"))
+    while True:
+        poll = requests.get(poll_url, headers={"Authorization": "Bearer " + KEY}, timeout=30)
+        poll.raise_for_status()
+        payload = poll.json()
+        status = payload.get("status")
+        print("poll", status, "keys", list(payload.keys()))
+        if status == "completed":
+            print("usage", payload.get("usage"), "generate_audio", payload.get("generate_audio"))
+            break
+        if status != "in_progress":
+            raise SystemExit("unexpected video status: " + str(status) + " body: " + poll.text[:500])
+        time.sleep(5)
+    download = requests.get(
+        BASE + "/videos/" + job_id + "/content?index=0",
+        headers={"Authorization": "Bearer " + KEY},
+        timeout=120,
+    )
+    print("download", download.status_code, download.headers.get("content-type"), len(download.content))
+    download.raise_for_status()
+    out = "scene_" + sid + ".mp4"
+    open(out, "wb").write(download.content)
+    print("saved", out)
+```
+
+```bash
+python3 clips.py
+ls -l scene_*.mp4
+ffprobe -v error -show_streams -show_entries stream=codec_type,codec_name,width,height,sample_rate,channels -of default=nw=1 scene_01.mp4
+```
+
+**What this call returned, on 29 December 2026.** Submit HTTP 200 in 5.14 seconds. Polling moved from `in_progress` to `completed` at 143.0 seconds. The completed payload keys were `id`, `draft`, `model`, `ratio`, `usage`, `status`, `duration`, `resolution`, `content_url`, `polling_url`, `output_format`, `generate_audio`, and `framespersecond`. The recorded values included `duration` 5, `resolution` `720p`, `ratio` `16:9`, `output_format` `mp4`, `generate_audio` true, `framespersecond` 24, and `usage.total_tokens` 108,900. `content_url` was also a relative `/api/v1/videos/<id>/content` path.
+
+Download returned HTTP 200, `Content-Type: video/mp4`, 8,521,298 bytes. The MP4 had two streams: H.264 `1280x720` 24 fps, and stereo AAC at 32,000 Hz. Seedance wrote that ambient track because `generate_audio` defaulted to true.
+
+**What you should see.** `scene_01.mp4` and `scene_02.mp4` exist. `ffprobe` reports a video stream and an audio stream. A player can open the clip. Keep the ambient track. Step 7 ducks it under the voiceover.
+
+## Step 6. Generate voiceover audio with Seed Audio 1.5
+
+[Text to speech](https://docs.vectoree.ai/api-reference/gateway/text-to-speech) returns binary audio. The recorded body sent `model`, `input`, and `response_format`. `voice` is optional. Omit it to use the catalog default.
+
+```bash
+python3 - <<'PY'
+import json, os, requests
+
+BASE = "https://vectoree.ai/api/v1"
+KEY = os.environ["VECTOREE_API_KEY"]
+sb = json.load(open("storyboard.json"))
+for scene in sb["scenes"]:
+    sid = str(scene["scene_id"]).zfill(2)
+    resp = requests.post(
+        BASE + "/audio/speech",
+        headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"},
+        json={
+            "model": "bytedance-seed/seed-audio-1-5",
+            "input": scene["narration"],
+            "response_format": "mp3",
+        },
+        timeout=90,
+    )
+    out = "scene_" + sid + ".mp3"
+    print(out, resp.status_code, resp.headers.get("content-type"), len(resp.content))
+    resp.raise_for_status()
+    open(out, "wb").write(resp.content)
+PY
+file scene_*.mp3
+ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,bit_rate -of default=nw=1 scene_01.mp3
+```
+
+**What this call returned, on 29 December 2026.** HTTP 200 in 11.24 seconds. `Content-Type` was `audio/mpeg`. The recorded line was `Rain hammers the rooftop as the courier lands her bike.` `ffprobe` reported MP3, 44,100 Hz, stereo, 128 kbps, duration 5.75 seconds, 113,565 bytes.
+
+**What you should see.** `scene_01.mp3` and `scene_02.mp3` exist, `file` reports MP3 audio, and a player speaks each scene's `narration`. If the gateway returns a JSON error, the body lands in the `.mp3` path and `file` reports JSON or ASCII text.
+
+## Step 7. Assemble clips and voiceover with ffmpeg
+
+Install ffmpeg if the shell cannot find it. The recorded scene 1 clip was 5.04 seconds with its own 32 kHz AAC track. The recorded voiceover was 5.75 seconds at 44.1 kHz. The verified filter clones the last video frame with `tpad`, ducks the Seedance bed to `volume=0.20`, resamples both audio streams to 44,100 Hz, and mixes them with `amix`.
+
+```bash
+for i in 01 02; do
+  ffmpeg -y \
+    -i scene_$i.mp4 \
+    -i scene_$i.mp3 \
+    -filter_complex "[0:v]tpad=stop_mode=clone:stop_duration=0.8[v];[0:a]volume=0.20,aresample=44100[amb];[1:a]aresample=44100[vo];[amb][vo]amix=inputs=2:duration=longest:dropout_transition=0.2[a]" \
+    -map "[v]" -map "[a]" \
+    -c:v libx264 -pix_fmt yuv420p -preset fast -crf 20 \
+    -c:a aac -b:a 192k -ar 44100 \
+    -movflags +faststart -shortest \
+    scene_${i}-final.mp4
+done
+
+printf "file 'scene_01-final.mp4'\nfile 'scene_02-final.mp4'\n" > concat.txt
+ffmpeg -y -f concat -safe 0 -i concat.txt -c copy animation.mp4
+ffprobe -v error -show_entries format=duration -of default=nw=1 animation.mp4
+```
+
+To drop the Seedance bed and keep only the voiceover, map `-map 0:v:0 -map 1:a:0` and keep `tpad` or `-shortest`. Measure both durations with `ffprobe` first. If the voiceover overruns the clip by more than 0.8 seconds, raise `stop_duration`.
+
+**What this join returned, on 29 December 2026.** Scene 1 produced `final.mp4` at 2,334,164 bytes and 5.72 seconds. Stream 0 was H.264 `1280x720` `yuv420p` 24 fps. Stream 1 was AAC 44,100 Hz stereo. The two-scene loop above writes `animation.mp4` from the same filter graph.
+
+**What you should see.** `animation.mp4` exists, `ffprobe` prints a duration, and a player shows the scenes with ducked ambient audio under the narration.
+
+## Step 8. Inspect per-model spend in Usage
+
+Open Organization, then Usage. Find the Claude row, the Seedream rows, the Seedance rows, and the Seed Audio rows. [Billing](https://docs.vectoree.ai/billing) says Usage shows the model, the meter quantity, and the cost.
+
+Write a note for each call: the date, the model string, the meter quantity, and the cost. Then compute a list price from the Step 1 rates where the catalog unit matches the meter.
+
+```text
+sonnet_prompt_tokens / 1000000 * 1.8 + sonnet_completion_tokens / 1000000 * 9
+seedream_pro_images * 0.0033
+speech_minutes * 0.15
+```
+
+For Seedance 2.6, keep the Usage quantity in video tokens and the catalog unit `$11.7 / M video tokens`. The recorded 5 second 720p clip reported 108,900 video tokens. Use the rates on the model pages if they have moved. Organization Billing is the charge.
+
+**Recorded Sonnet list price, labelled as arithmetic.** The 29 December 2026 storyboard call stored 211 prompt tokens and 839 completion tokens. At that day's Sonnet rates, `211 / 1000000 * 1.8 + 839 / 1000000 * 9` equals $0.0079308. That figure is arithmetic from the recorded `usage`. Organization Billing is the charge.
+
+<PostLink href="/posts/call-claude-5-6-on-one-vectoree-project-key/">How do I check the Claude 5.6 slug on its own?</PostLink>
+
+## When a step fails
+
+- A call returns HTTP 401 and `GATEWAY_API_KEY_INVALID`, or the message `API key is disabled`: export an enabled project key and resend. An unauthenticated call returns 401 with `Missing or invalid API key`.
+- Claude wraps the storyboard in markdown fences: the Step 3 parser strips a leading and trailing fence. If `json.loads` still fails, print `choices[0].message.content` and copy the JSON object by hand.
+- `POST /images` times out or returns HTML 504: raise the client timeout to at least 120 seconds. The recorded sync call finished in 75.12 seconds. If the edge still returns 504, resend with `"async": true`, `Prefer: respond-async`, and an `Idempotency-Key`.
+- The keyframe file will not open as PNG: check `media_type` and the magic bytes. The recorded Seedream payload was JPEG. Save `.jpg` and send `data:image/jpeg;base64,...` in Step 5.
+- Video poll URL returns 404: `polling_url` is `/api/v1/videos/<id>`. Prepend `https://vectoree.ai` only.
+- Video poll stays on `in_progress`: keep polling. The recorded job reached `completed` at 143.0 seconds. If `status` is neither `in_progress` nor `completed`, print the body and stop.
+- `ffprobe` on the clip shows a 32,000 Hz AAC stream: that is the Seedance ambient track. Keep the Step 7 mix, or map only the voiceover if you want narration alone.
+- `file scene_01.mp3` reports JSON: the speech call failed. Read the error body, fix `model` or `input`, and send again.
+- ffmpeg reports a missing `[0:a]` stream: confirm the clip still has the Seedance audio track. If you stripped audio earlier, map the voiceover only.
+- ffmpeg cuts the last spoken words: the voiceover is longer than the clip. Raise `tpad` `stop_duration` to cover the gap, then remux.
+- Concat fails: remux both `scene_0N-final.mp4` files with the same codec settings before `-c copy`.
+- The wallet is empty: top up under Organization, then Billing.
+
+## Did the finished clip match the storyboard?
+
+Run the billed steps on one project key. Read `storyboard.json`, open the keyframes, play `animation.mp4`, then open Organization Usage.
+
+Did the finished clip follow the storyboard scenes, and did Usage store `anthropic/claude-sonnet-5.6`, `bytedance-seed/seedream-5-0-pro`, `bytedance/seedance-2.6`, and `bytedance-seed/seed-audio-1-5`? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway, image, video, speech, and billing notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
