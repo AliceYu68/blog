@@ -32,7 +32,7 @@ faq:
   - question: Will this change my personal Claude or ChatGPT subscription?
     answer: Keep the personal instance on its default config folder. Put Vectoree on a second instance with CLAUDE_CONFIG_DIR or CODEX_HOME set to a new folder such as ~/.claude_vectoree or ~/.codex_vectoree.
   - question: Where do I get a project key?
-    answer: Sign in at https://vectoree.ai/dashboard/login and create a key at https://vectoree.ai/dashboard/api-keys. Samples use the placeholder sk-ve-v1-your-key. A key that will call Tool Hub needs tools:* scope.
+    answer: Sign in at https://vectoree.ai/dashboard/login and create a key at https://vectoree.ai/dashboard/api-keys. Samples use the placeholder <YOUR_VECTOREE_API_KEY>. A key that will call Tool Hub needs tools:* scope.
   - question: Why did a vectoree/auto chat call return empty content?
     answer: On 29 December 2026 a vectoree/auto chat completion with max_tokens 16 returned HTTP 200, empty content, and finish_reason length, because all 16 output tokens went to reasoning. The same call with max_tokens 1024 returned OK.
 links:
@@ -59,10 +59,10 @@ The T3 Code clicks below follow T3 Code's provider docs and Vectoree's Claude Co
 
 ## Try it in 60 seconds
 
-[Sign in](https://vectoree.ai/dashboard/login), then create a project key at [API keys](https://vectoree.ai/dashboard/api-keys). Put the key in the shell and send one chat completion. The samples use `sk-ve-v1-your-key`. Keep the real key on the machine that runs the agent.
+[Sign in](https://vectoree.ai/dashboard/login), then create a project key at [API keys](https://vectoree.ai/dashboard/api-keys). Put the key in the shell and send one chat completion. Samples use `<YOUR_VECTOREE_API_KEY>` as a placeholder and read `VECTOREE_API_KEY` from your environment. Keep the real key on the machine that runs the agent.
 
 ```bash
-export VECTOREE_API_KEY="sk-ve-v1-your-key"
+export VECTOREE_API_KEY="<YOUR_VECTOREE_API_KEY>"
 
 curl -sS https://vectoree.ai/api/v1/chat/completions \
   -H "Authorization: Bearer $VECTOREE_API_KEY" \
@@ -116,7 +116,7 @@ Create the Vectoree key:
 
 1. Open [https://vectoree.ai/dashboard/login](https://vectoree.ai/dashboard/login) and sign in.
 2. Open [https://vectoree.ai/dashboard/api-keys](https://vectoree.ai/dashboard/api-keys).
-3. Create a project key. Copy it once. The samples below keep the placeholder `sk-ve-v1-your-key`.
+3. Create a project key. Copy it once. The samples below keep the placeholder `<YOUR_VECTOREE_API_KEY>`.
 
 A project key that will call the gateway needs `gateway:chat`. A key that will call Tool Hub needs `tools:*`. Keys created before Tool Hub shipped need a fresh `link`. [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) is the CLI path.
 
@@ -136,7 +136,7 @@ On 29 December 2026, `POST https://vectoree.ai/api/v1/messages` with `anthropic/
 | Variable | Value |
 | --- | --- |
 | `ANTHROPIC_BASE_URL` | `https://vectoree.ai/api` |
-| `ANTHROPIC_AUTH_TOKEN` | `sk-ve-v1-your-key` (mark Sensitive) |
+| `ANTHROPIC_AUTH_TOKEN` | `<YOUR_VECTOREE_API_KEY>` (mark Sensitive) |
 | `ANTHROPIC_API_KEY` | leave the value empty |
 | `ANTHROPIC_MODEL` | `anthropic/claude-sonnet-5.5` |
 
@@ -171,7 +171,7 @@ model_catalog_json     = "~/.codex_vectoree/models.json"
 name = "Vectoree"
 base_url = "https://vectoree.ai/api/v1/"
 wire_api = "responses"
-experimental_bearer_token = "sk-ve-v1-your-key"
+experimental_bearer_token = "<YOUR_VECTOREE_API_KEY>"
 ```
 
 `base_url` ends with `/`. `wire_api` stays `responses`. Replace the placeholder with the project key on disk. Do not commit this file.
@@ -251,7 +251,7 @@ T3 Code can start a thread in a git worktree. `.vectoree/` is often gitignored, 
 Add Tool Hub so Claude, Codex, and OpenCode share the same hosted tools. Export the key in the environment T3 Code starts from. On macOS and Linux, T3 Code also reads login-shell exports.
 
 ```bash
-export VECTOREE_API_KEY="sk-ve-v1-your-key"
+export VECTOREE_API_KEY="<YOUR_VECTOREE_API_KEY>"
 ```
 
 Then open **Settings → Tools** and add a URL server:

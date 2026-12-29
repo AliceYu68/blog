@@ -35,7 +35,7 @@ faq:
   - question: Does this post include a recorded billed generation run?
     answer: Yes. On 29 December 2026 the five pipeline stages ran end to end on one Vectoree project key and produced a playable MP4. The storyboard call returned two scenes. The recorded image, clip, voiceover, and ffmpeg join used scene 1.
   - question: Where do I get the project key?
-    answer: Sign in at https://vectoree.ai/dashboard/login and create a project key. Samples use the placeholder sk-ve-v1-your-key. Keep the real key on the server.
+    answer: Sign in at https://vectoree.ai/dashboard/login and create a project key. Samples use the placeholder <YOUR_VECTOREE_API_KEY>. Keep the real key on the server.
 links:
   - label: How do I call Claude 5.6 on one key?
     href: /posts/call-claude-5-6-on-one-vectoree-project-key/
@@ -54,7 +54,7 @@ On 28 and 29 December 2026, solo creators posted full anime episodes made inside
 
 This tutorial is the developer version of that sequence. Claude writes a storyboard. Seedream draws keyframes. Seedance renders clips from those keyframes. Seed Audio records the voiceover. ffmpeg joins the scenes. Each billed call goes to `https://vectoree.ai/api/v1` with one Vectoree project key, and each step writes a file the next step can read.
 
-On 29 December 2026 that five-stage path ran end to end and produced a playable MP4. The samples below use the request bodies, response keys, and ffmpeg filter graph from that run. `sk-ve-v1-your-key` is the only key string in this post.
+On 29 December 2026 that five-stage path ran end to end and produced a playable MP4. The samples below use the request bodies, response keys, and ffmpeg filter graph from that run. They use `<YOUR_VECTOREE_API_KEY>` as a placeholder and read `VECTOREE_API_KEY` from your environment.
 
 ## The short answer
 
@@ -77,7 +77,7 @@ The recorded storyboard used Sonnet 5.6. Opus 5.6, the Claude slug named in the 
 Open the [Claude Sonnet 5.6 model page](https://vectoree.ai/models/anthropic/claude-sonnet-5.6), then [sign in](https://vectoree.ai/dashboard/login) and copy a project key. Export the placeholder below, then send one chat completion.
 
 ```bash
-export VECTOREE_API_KEY="sk-ve-v1-your-key"
+export VECTOREE_API_KEY="<YOUR_VECTOREE_API_KEY>"
 
 curl -sS https://vectoree.ai/api/v1/chat/completions \
   -H "Authorization: Bearer $VECTOREE_API_KEY" \
@@ -145,7 +145,7 @@ npx @vectoree/cli link
 Export the key in the shell you use for the calls.
 
 ```bash
-export VECTOREE_API_KEY="sk-ve-v1-your-key"
+export VECTOREE_API_KEY="<YOUR_VECTOREE_API_KEY>"
 test -n "$VECTOREE_API_KEY" && echo "key is set"
 python3 -c 'import requests; print("requests is ready")'
 ```
