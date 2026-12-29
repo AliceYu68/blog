@@ -1,0 +1,342 @@
+---
+title: "T3 Code Setup: Use Vectoree Models in Claude Code and Codex"
+description: "T3 Code setup for Claude Code and Codex on Vectoree models. Add isolated agent instances, point them at the gateway, and share one project backend."
+cover: /covers/t3-code-vectoree-claude-code-codex.svg
+category: solution
+tags:
+  - agents
+  - gateway
+  - integration
+  - cli
+pubDate: 2026-12-29
+sidebar:
+  label: "T3 Code setup"
+  order: 1
+nav:
+  the-short-answer: "What is T3 Code, and how does it pair with Vectoree?"
+  try-it-in-60-seconds: "How do I try Vectoree in 60 seconds?"
+  what-does-t3-code-run: "What does T3 Code run?"
+  step-1-install-t3-code-and-create-a-vectoree-project-key: "How do I install T3 Code and get a project key?"
+  step-2-add-an-isolated-claude-code-instance: "How do I point Claude Code at Vectoree?"
+  step-3-add-an-isolated-codex-cli-instance: "How do I point Codex at Vectoree?"
+  step-4-share-one-backend-across-every-agent: "How do the agents share one backend?"
+  what-do-the-catalog-rates-list: "What do the catalog rates list?"
+  what-if-a-step-fails: "What if a step fails?"
+  did-both-threads-bill-the-vectoree-project: "Did both threads bill the Vectoree project?"
+  where-to-go-from-here: "Where do I go from here?"
+faq:
+  - question: What is T3 Code?
+    answer: T3 Code is an open-source control plane for coding agents. It drives Claude Code, Codex, and other agents you already installed. It does not resell tokens and it has no model gateway of its own.
+  - question: How do I use Vectoree models in T3 Code?
+    answer: Add a separate Claude Code or Codex instance in T3 Code, give it its own config folder, and point that instance at Vectoree. Claude Code uses https://vectoree.ai/api. Codex uses https://vectoree.ai/api/v1/.
+  - question: Will this change my personal Claude or ChatGPT subscription?
+    answer: Keep the personal instance on its default config folder. Put Vectoree on a second instance with CLAUDE_CONFIG_DIR or CODEX_HOME set to a new folder such as ~/.claude_vectoree or ~/.codex_vectoree.
+  - question: Where do I get a project key?
+    answer: Sign in at https://vectoree.ai/dashboard/login and create a key at https://vectoree.ai/dashboard/api-keys. Samples use the placeholder sk-ve-v1-your-key. A key that will call Tool Hub needs tools:* scope.
+  - question: Why did a vectoree/auto chat call return empty content?
+    answer: On 29 December 2026 a vectoree/auto chat completion with max_tokens 16 returned HTTP 200, empty content, and finish_reason length, because all 16 output tokens went to reasoning. The same call with max_tokens 1024 returned OK.
+links:
+  - label: How do I get a project key?
+    href: /posts/vectoree-cli-project-key-workflow/
+  - label: How do I call models through the gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+  - label: How do I ship a research app with Tool Hub?
+    href: /posts/ship-a-research-app-with-tool-hub/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+## The short answer
+
+[T3 Code](https://t3.codes) is an open-source control plane for coding agents. It runs Claude Code, Codex, and other agents you already installed, from a desktop app, a browser, or a phone. The [T3 Code README](https://github.com/pingdotgg/t3code) says it does not resell tokens. It drives the agents you are already signed in to.
+
+T3 Code has no model gateway of its own. You point each agent instance at [Vectoree](https://vectoree.ai) through that agent's own settings or config files. T3 Code then starts the agent. Claude Code and Codex keep their personal subscriptions on the default config folders. The Vectoree instances use separate folders, `~/.claude_vectoree` and `~/.codex_vectoree`.
+
+On 28 December 2026 at 16:00 UTC, Theo posted that T3 Code had [broken one million users](https://x.com/theo/status/2137579480575099305). The [t3.codes](https://t3.codes) homepage still said "Tolerated by over 500,000 devs" when this post was checked on 29 December 2026. Treat the one-million figure as Theo's announcement.
+
+The T3 Code clicks below follow T3 Code's provider docs and Vectoree's Claude Code and Codex docs. This post does not record a click-through of the T3 Code desktop UI. On 29 December 2026 four direct Vectoree endpoints did answer a live project key: chat completions, Anthropic Messages, Responses, and Tool Hub MCP. Those checks are recorded in the sections they affect.
+
+## Try it in 60 seconds
+
+[Sign in](https://vectoree.ai/dashboard/login), then create a project key at [API keys](https://vectoree.ai/dashboard/api-keys). Put the key in the shell and send one chat completion. The samples use `sk-ve-v1-your-key`. Keep the real key on the machine that runs the agent.
+
+```bash
+export VECTOREE_API_KEY="sk-ve-v1-your-key"
+
+curl -sS https://vectoree.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vectoree/auto",
+    "max_tokens": 1024,
+    "messages": [{"role": "user", "content": "Reply with OK only"}]
+  }'
+```
+
+`vectoree/auto` is the default routing slug. Keep `max_tokens` at 1024 for this check. On 29 December 2026 the same `vectoree/auto` body with `max_tokens` 16 returned HTTP 200, empty `content`, and `finish_reason` `length`, because all 16 completion tokens were reasoning tokens. The retry with `max_tokens` 1024 returned HTTP 200 and `content` `OK`. Read the answer from `choices[0].message.content`.
+
+[CLI setup](https://docs.vectoree.ai/quickstart) is `login` and `link` if you want the same key written under `.vectoree/` in a repo. An empty wallet cannot call the gateway. Top up under Organization, then Billing.
+
+<CtaRow
+  items={[
+    { label: 'Sign in for a project key', href: 'https://vectoree.ai/dashboard/login', variant: 'primary' },
+    { label: 'Read the CLI setup', href: 'https://docs.vectoree.ai/quickstart', variant: 'secondary' },
+  ]}
+/>
+
+## What does T3 Code run?
+
+T3 Code's README lists Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, GitHub Copilot, and any ACP agent. Source is MIT on [pingdotgg/t3code](https://github.com/pingdotgg/t3code). Download is [t3.codes/download](https://t3.codes/download). The web app is [app.t3.codes](https://app.t3.codes).
+
+Custom endpoints live on each provider instance. Claude Code takes environment variables on that instance. Codex reads its own `config.toml`. OpenCode can take a custom provider too. T3 Code's OpenCode 1.x support is limited, so this post keeps OpenCode optional.
+
+The personal Claude Code or Codex install stays on its default folder. The Vectoree instances get new folders. Threads on the personal instance keep using the subscription you already signed in.
+
+## Step 1. Install T3 Code and create a Vectoree project key
+
+Install T3 Code with one of the README paths:
+
+```bash
+# macOS
+brew install --cask t3-code
+
+# Windows
+winget install T3Tools.T3Code
+
+# CLI, then run t3
+curl -fsSL https://t3.codes/install.sh | sh
+```
+
+You can also download the desktop app from [t3.codes/download](https://t3.codes/download), or try `npx t3@latest`.
+
+T3 Code needs the agent binary on the same machine. Install [Claude Code](https://docs.vectoree.ai/claude-code) and [Codex CLI](https://docs.vectoree.ai/codex) if they are missing. T3 Code can install a missing agent from **Settings → Providers**.
+
+Create the Vectoree key:
+
+1. Open [https://vectoree.ai/dashboard/login](https://vectoree.ai/dashboard/login) and sign in.
+2. Open [https://vectoree.ai/dashboard/api-keys](https://vectoree.ai/dashboard/api-keys).
+3. Create a project key. Copy it once. The samples below keep the placeholder `sk-ve-v1-your-key`.
+
+A project key that will call the gateway needs `gateway:chat`. A key that will call Tool Hub needs `tools:*`. Keys created before Tool Hub shipped need a fresh `link`. [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) is the CLI path.
+
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">How do I mint that project key with the CLI?</PostLink>
+
+## Step 2. Add an isolated Claude Code instance
+
+T3 Code's [Claude provider doc](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-claude.md) says to isolate a router with its own config directory, and to put API keys and endpoint overrides in **Environment variables**. Vectoree's [Claude Code page](https://docs.vectoree.ai/claude-code) sets `ANTHROPIC_BASE_URL` to `https://vectoree.ai/api`, with no `/v1`.
+
+On 29 December 2026, `POST https://vectoree.ai/api/v1/messages` with `anthropic/claude-sonnet-5.5` returned HTTP 200 for both `Authorization: Bearer` and `x-api-key`. Claude Code appends `/v1/messages` to the base URL, so `https://vectoree.ai/api` lands on that working path. The doubled path `POST https://vectoree.ai/api/v1/v1/messages` returned HTTP 404 and the HTML body `Cannot POST /api/v1/v1/messages`. That is why the Claude instance must use `https://vectoree.ai/api`.
+
+1. Create the folder: `mkdir -p ~/.claude_vectoree`.
+2. In T3 Code, open **Settings → Providers → Add provider → Claude**.
+3. Set **Config folder** to `~/.claude_vectoree`. That value is `CLAUDE_CONFIG_DIR` for this instance.
+4. Add these **Environment variables**:
+
+| Variable | Value |
+| --- | --- |
+| `ANTHROPIC_BASE_URL` | `https://vectoree.ai/api` |
+| `ANTHROPIC_AUTH_TOKEN` | `sk-ve-v1-your-key` (mark Sensitive) |
+| `ANTHROPIC_API_KEY` | leave the value empty |
+| `ANTHROPIC_MODEL` | `anthropic/claude-sonnet-5.5` |
+
+5. On the same instance, open **Models** and use **Add custom model** if `anthropic/claude-sonnet-5.5` is missing from the list. Vectoree's Claude Code page says to use `anthropic/` model names.
+6. Start a new thread and pick this Claude instance.
+
+Leave the original Claude instance on its default config folder. That instance keeps the personal Claude login. If the new folder still has a cached Anthropic login, T3 Code's router notes say to run `/logout` in that isolated config before you rely on the Vectoree variables.
+
+The mapping above is assembled from the two docs. Field labels can move between T3 Code builds. If a label differs on your machine, keep the same four variables and the separate config folder.
+
+## Step 3. Add an isolated Codex CLI instance
+
+Use a Codex CLI instance. T3 Code's [Codex provider doc](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-codex.md) also offers **Connect a ChatGPT account**. That managed runtime drops `OPENAI_API_KEY` and `OPENAI_BASE_URL`, so it cannot carry the Vectoree endpoint. Add **Codex** and keep the CLI path.
+
+Give this instance its own `CODEX_HOME`. Running Vectoree's Codex setup against the default `~/.codex` switches the Codex install you already use.
+
+```bash
+mkdir -p ~/.codex_vectoree
+```
+
+Write `~/.codex_vectoree/config.toml` from Vectoree's [Codex manual config](https://docs.vectoree.ai/codex):
+
+```toml
+model                  = "vectoree/auto"
+model_provider         = "vectoree"
+preferred_auth_method  = "apikey"
+forced_login_method    = "api"
+model_reasoning_effort = "high"
+model_catalog_json     = "~/.codex_vectoree/models.json"
+
+[model_providers.vectoree]
+name = "Vectoree"
+base_url = "https://vectoree.ai/api/v1/"
+wire_api = "responses"
+experimental_bearer_token = "sk-ve-v1-your-key"
+```
+
+`base_url` ends with `/`. `wire_api` stays `responses`. Replace the placeholder with the project key on disk. Do not commit this file.
+
+Create `~/.codex_vectoree/models.json` with at least the slug in `model`:
+
+```json
+{
+  "models": [
+    {
+      "slug": "vectoree/auto",
+      "display_name": "Vectoree Auto",
+      "context_window": 200000,
+      "max_context_window": 200000,
+      "supports_reasoning_summaries": true,
+      "default_reasoning_level": "high",
+      "supported_reasoning_levels": [
+        { "effort": "low", "description": "Fast responses with lighter reasoning" },
+        { "effort": "high", "description": "Extra high reasoning depth" },
+        { "effort": "max", "description": "Maximum reasoning depth" }
+      ],
+      "supports_search_tool": true,
+      "apply_patch_tool_type": "freeform",
+      "supports_parallel_tool_calls": true,
+      "visibility": "list",
+      "minimal_client_version": "0.144.0",
+      "supported_in_api": true
+    }
+  ]
+}
+```
+
+Add one catalog entry per slug you plan to pick. The `slug` must match the Vectoree catalog exactly.
+
+Vectoree's one-click script honors `CODEX_HOME`:
+
+```bash
+CODEX_HOME=~/.codex_vectoree VECTOREE_API_KEY="$VECTOREE_API_KEY" \
+  bash <(curl -fsSL https://vectoree.ai/scripts/codex-vectoree-setup.sh)
+```
+
+Then in T3 Code, open **Settings → Providers → Add provider → Codex**. Set **Config folder** to `~/.codex_vectoree`. Leave **Account folder** empty so this instance stays isolated.
+
+T3 Code reads `model_provider` and `model_providers.<id>.base_url` from that Codex config. If the instance shows a sign-in prompt, or marks itself not signed in, that status depends on your local T3 Code and Codex versions. Choose **Use API key** on that instance and paste the same project key. Keep **Connect a ChatGPT account** unused for this Vectoree instance.
+
+On 29 December 2026, `POST https://vectoree.ai/api/v1/responses` with `openai/gpt-6.3-astra` returned HTTP 200, `status` `completed`, and `output_text` `OK`. Codex uses that Responses path. The isolated instance in this walkthrough still defaults to `vectoree/auto`, which is the slug in Vectoree's Codex config sample.
+
+Vectoree's `/api/v1/responses` path keeps Codex custom tools such as `apply_patch`. Hosted `web_search` can be dropped when search is unavailable. If a Codex thread reports that search is missing, set `web_search = "disabled"` in that `config.toml`.
+
+Start a new thread on this Codex instance. The startup banner should show `model: vectoree/auto` when Codex CLI is reading the isolated home.
+
+## Step 4. Share one backend across every agent
+
+Model calls go through each agent's Vectoree config. Tools and project data sit on the Vectoree project. Link the repo once, then give T3 Code the Tool Hub MCP server.
+
+From the project folder:
+
+```bash
+npx skills add VectoreeAI/vectoree-skills
+npx @vectoree/cli login
+npx @vectoree/cli link
+```
+
+`link` writes a scoped key under `.vectoree/`. After that, either agent in that folder can run:
+
+```bash
+npx @vectoree/cli db list
+npx @vectoree/cli db schema
+npx @vectoree/cli storage buckets list
+npx @vectoree/cli auth status
+```
+
+[Database](https://docs.vectoree.ai/database), [Storage](https://docs.vectoree.ai/storage), and [Auth](https://docs.vectoree.ai/auth) are CLI and API surfaces. They are not MCP servers.
+
+T3 Code can start a thread in a git worktree. `.vectoree/` is often gitignored, so a new worktree may not contain that folder. Check `ls .vectoree` in the worktree before you ask an agent to list tables. If the folder is missing, run `npx @vectoree/cli link` in that worktree, or copy the linked config your team already uses.
+
+Add Tool Hub so Claude, Codex, and OpenCode share the same hosted tools. Export the key in the environment T3 Code starts from. On macOS and Linux, T3 Code also reads login-shell exports.
+
+```bash
+export VECTOREE_API_KEY="sk-ve-v1-your-key"
+```
+
+Then open **Settings → Tools** and add a URL server:
+
+- URL: `https://vectoree.ai/mcp`
+- Header: `Authorization: Bearer ${VECTOREE_API_KEY}`
+
+Or edit `~/.t3/userdata/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "vectoree": {
+      "url": "https://vectoree.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${VECTOREE_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+T3 Code's [tools doc](https://github.com/pingdotgg/t3code/blob/main/docs/user/tools.md) says never to write a key into that file. Use `${VECTOREE_API_KEY}`. A server whose variable is unset is left out of the session. Claude, Codex, OpenCode, Grok Build, Copilot, and ACP agents receive these servers. Muse Code and Pi are not supported yet.
+
+The project key on the MCP header needs `tools:*`. [Tool Hub](https://docs.vectoree.ai/tools) is the catalog.
+
+On 29 December 2026, `POST https://vectoree.ai/mcp` returned HTTP 200 on `initialize` and `tools/list`. The server named itself `vectoree-tool-hub` version `1.0.0`. `tools/list` returned 49 tools, including search, extract, and data lookups. No database or storage tools were in that list. Postgres, Storage, and Auth stay on `npx @vectoree/cli link` and the CLI commands above. This check listed tools. It did not run `tools/call`.
+
+Ask either Vectoree thread to list tables or buckets after the link step.
+
+<PostLink href="/posts/ship-a-research-app-with-tool-hub/">How do I use Tool Hub after the server is connected?</PostLink>
+
+## What do the catalog rates list?
+
+These Vectoree list prices are the public catalog figures checked on 29 December 2026, in dollars per million tokens. If the live page has moved, keep the numbers on the screen. [Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak.
+
+| Vectoree slug | Input | Output |
+| --- | --- | --- |
+| `vectoree/auto` | $0.05 | $0.05 |
+| `anthropic/claude-haiku-5.5` | $0.085 | $0.425 |
+| `anthropic/claude-sonnet-5.5` | $1.7 | $8.5 |
+| `anthropic/claude-sonnet-5.6` | $1.8 | $9 |
+| `anthropic/claude-opus-5.5` | $3.4 | $17 |
+| `anthropic/claude-opus-5.6` | $3.6 | $18 |
+| `openai/gpt-6-luna` | $0.08 | $0.4 |
+| `openai/gpt-6.1-sol` | $1.6 | $8 |
+| `openai/gpt-6.2-astra` | $6.4 | $32 |
+| `openai/gpt-6.3-astra` | $6.4 | $32 |
+| `openai/gpt-6-astra` | $8 | $40 |
+| `google/gemini-3.8-flash` | $0.6375 | $3.1875 |
+| `deepseek/deepseek-v4-pro` | $1.056 | $3.168 |
+| `qwen/qwen3-coder-flash` | $0.1584 | $0.6314 |
+| `z-ai/glm-5.3` | $0.08 | $1.6 |
+
+`deepseek/deepseek-v4-pro` is the peak card. `vectoree/auto` is listed at $0.05 input and $0.05 output. Organization Usage is the charge for a call you send.
+
+Claude Code on Vectoree should send `anthropic/` slugs. Codex can stay on `vectoree/auto` or a slug you added to `models.json`.
+
+## What if a step fails?
+
+- HTTP 401 and `GATEWAY_API_KEY_INVALID`: the project key is missing, disabled, or mistyped. Create a current key and paste it again.
+- HTTP 403 on a chat call: the project key needs `gateway:chat`.
+- Chat completions returns HTTP 200, empty `content`, and `finish_reason` `length`: raise `max_tokens`. On 29 December 2026, `vectoree/auto` spent a 16-token budget on reasoning and returned no visible text. The 60-second curl uses `max_tokens` 1024.
+- Claude Code still talks to Anthropic: confirm the thread is on the `~/.claude_vectoree` instance, `ANTHROPIC_BASE_URL` is `https://vectoree.ai/api`, `ANTHROPIC_AUTH_TOKEN` is set, and `ANTHROPIC_API_KEY` is empty. Restart the agent session after you change those variables.
+- Claude Code was given `https://vectoree.ai/api/v1`: change the Claude instance back to `https://vectoree.ai/api`. That doubled path returned HTTP 404 and `Cannot POST /api/v1/v1/messages` on 29 December 2026. Codex keeps `https://vectoree.ai/api/v1/`.
+- Codex requests miss Vectoree: confirm the T3 Code instance **Config folder** is `~/.codex_vectoree`, `model_provider` is `vectoree`, and `base_url` is `https://vectoree.ai/api/v1/`.
+- You used **Connect a ChatGPT account**: that runtime strips `OPENAI_BASE_URL`. Switch this Vectoree work to a Codex CLI instance.
+- Codex says the model is unknown: the `model` string must exist in that instance's `models.json`.
+- Codex shows a sign-in prompt: use **Use API key** on that isolated instance. The prompt itself depends on your local T3 Code and Codex versions.
+- Tool Hub is missing from the agent: confirm `VECTOREE_API_KEY` is set in the environment T3 Code started from, and that `settings.json` uses `${VECTOREE_API_KEY}` rather than a pasted key. Restart the agent session after you save Tools.
+- Tool Hub returns a scope error: the key needs `tools:*`. Run `npx @vectoree/cli link` again, or create a new project key with that scope.
+- `db list` fails in a worktree: check whether `.vectoree/` exists in that worktree. Gitignore can leave the folder behind.
+
+## Did both threads bill the Vectoree project?
+
+Send a short prompt on the isolated Claude instance, then a short prompt on the isolated Codex instance. Open Organization, then Usage, and look for those two calls.
+
+This post does not include a recorded T3 Code desktop session. The instance clicks come from the official docs named above. The live checks on 29 December 2026 covered the four direct endpoints: chat completions, Messages, Responses, and Tool Hub MCP.
+
+Did the Claude thread and the Codex thread both land on the Vectoree project, with the personal instances still on their own logins? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway, Claude Code, Codex, Tool Hub, and CLI notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
