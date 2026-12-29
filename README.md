@@ -3,7 +3,7 @@
 The formatted essays are at https://blog.vectoree.ai. Start the product at https://vectoree.ai. Docs: https://docs.vectoree.ai.
 
 <!-- AUTO:POST_COUNT -->
-**58 published posts**, including **20 follow-along tutorials**. Follow new essays with the [RSS feed](https://blog.vectoree.ai/rss.xml). Typo fixes and post proposals: [CONTRIBUTING.md](CONTRIBUTING.md).
+**59 published posts**, including **21 follow-along tutorials**. Follow new essays with the [RSS feed](https://blog.vectoree.ai/rss.xml). Typo fixes and post proposals: [CONTRIBUTING.md](CONTRIBUTING.md).
 <!-- /AUTO:POST_COUNT -->
 
 **Try Inbox Lab in your browser.** [Route a tricky ticket](https://blog.vectoree.ai/posts/ai-support-ticket-router/#try-it), [decide whether to ship a prompt](https://blog.vectoree.ai/posts/llm-prompt-regression-test/#try-it), or [see how retries affect cost](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/#try-it). No signup, install or API call. [Run the same examples in Python](#adopt).
@@ -14,6 +14,7 @@ Jump by the tool or job. The full catalog is below.
 
 ### Claude Code
 
+- [T3 Code Setup: Use Vectoree Models in Claude Code and Codex](https://blog.vectoree.ai/posts/t3-code-vectoree-claude-code-codex/) — Add isolated Claude Code and Codex instances in T3 Code and point them at Vectoree.
 - [Claude Ship: Keep Merge Approval Off the Default Path](https://blog.vectoree.ai/posts/claude-ship-keep-approval-off-the-default-path/) — Keep pull-request approval off the default agent path.
 - [Skills over MCP: Pin the Playbook Before the Server Updates It](https://blog.vectoree.ai/posts/skills-over-mcp-pin-the-playbook/) — Review a skill the way you review production code.
 - [Your Team's Coding Agent Is Signed In With Someone's Personal Ultra Plan](https://blog.vectoree.ai/posts/your-teams-coding-agent-is-signed-in-with-someones-personal-ultra-plan/) — Keep personal Google AI Ultra plans off work and commercial code.
@@ -56,25 +57,26 @@ Step-by-step Vectoree walkthroughs. Each row links to the live post.
 | # | Tutorial | Vectoree capability | After you finish |
 | --- | --- | --- | --- |
 | 1 | [From Zero to a Project Key with the Vectoree CLI](https://blog.vectoree.ai/posts/vectoree-cli-project-key-workflow/) | CLI and project key | A linked project and one scoped key under `.vectoree/` that chat, tools, db, and storage share. |
-| 2 | [Call Models Through the Vectoree Gateway](https://blog.vectoree.ai/posts/call-models-through-vectoree-gateway/) | Model Gateway | An OpenAI SDK pointed at `https://vectoree.ai/api/v1` with one project key and `vectoree/auto`. |
-| 3 | [Call GPT-6.2 Astra and Sol Through the Vectoree Gateway](https://blog.vectoree.ai/posts/call-gpt-6-2-through-vectoree-gateway/) | Model Gateway | GPT-6.2 Astra and Sol called on one Vectoree endpoint, using the slug search prints or `vectoree/auto`. |
-| 4 | [GPT-6 Astra API Pricing and How to Call It](https://blog.vectoree.ai/posts/gpt-6-astra-developers-ai-model/) | Model Gateway | GPT-6 Astra pricing and ids checked, then a first chat completion sent to openai/gpt-6-astra on one project key. |
-| 5 | [AI Agents vs AI Assistants: Side-by-Side Code Comparison](https://blog.vectoree.ai/posts/ai-agents-vs-ai-assistants/) | Model Gateway and Tool Hub | A side-by-side assistant body and agent body, then both jobs run against one chat-completions endpoint. |
-| 6 | [Call Gemini 3.8 Flash on One Vectoree Project Key](https://blog.vectoree.ai/posts/gemini-3-8-flash-ai-coding-agents/) | Model Gateway | The Gemini 3.8 Flash slug checked on the public page, then google/gemini-3.8-flash sent on one project key. |
-| 7 | [Gemini 3.8 Live: Run a Voice-Agent Turn on One Vectoree Project Key](https://blog.vectoree.ai/posts/gemini-3-8-live-real-time-voice-agents/) | Model Gateway | One voice-agent turn on one project key: transcribe speech, send the text to google/gemini-3.8-flash, then speak the reply. |
-| 8 | [Jev makes the call. Vectoree does the rest.](https://blog.vectoree.ai/posts/jev/) | Model Gateway, Tool Hub, Postgres, Auth | A typed Jev decision on the project key, then a draft, search, or stored result on that same key. |
-| 9 | [Multi-Model Routing Without Key Sprawl](https://blog.vectoree.ai/posts/tiered-routing-one-project-key/) | Model Gateway and routing | Six billed calls on one key: Flash 1214 for routine steps, GPT-6.3 Astra for the hard patch, plus a ledger. |
-| 10 | [Compare GPT-6.3 Astra and DeepSeek V4.1 Flash 1214 on One Project Key](https://blog.vectoree.ai/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/) | Model Gateway | The same refund note sent to two slugs, with time, tokens, list-price math, and a Billing check. |
-| 11 | [Check Which DeepSeek Slug a Request Uses](https://blog.vectoree.ai/posts/check-which-deepseek-slug-a-request-uses/) | Model Gateway | The DeepSeek 1214 slug read on the request, the response, and Usage. |
-| 12 | [Read the Catalog Model a Vectoree Call Charged](https://blog.vectoree.ai/posts/read-the-catalog-model-a-call-charged/) | Model Gateway | A named call and a `vectoree/auto` call, with the catalog model read from the response and Usage. |
-| 13 | [Call Claude Opus 5.6 and Sonnet 5.6 on One Vectoree Project Key](https://blog.vectoree.ai/posts/call-claude-5-6-on-one-vectoree-project-key/) | Model Gateway | Claude Opus 5.6 and Sonnet 5.6 called on one project key, with the response slug checked against the request. The 5.5 slugs still answer on that key. |
-| 14 | [Issue, Cap, and Switch Off a Vectoree Employee Key](https://blog.vectoree.ai/posts/issue-cap-and-switch-off-an-employee-key/) | Employee keys | An employee key with daily and monthly caps, a model allowlist, rotation, and a switched-off seat. |
-| 15 | [Beyond Connecting an MCP Server: Ship a Research App with Tool Hub, Postgres, Auth, and Deploy](https://blog.vectoree.ai/posts/ship-a-research-app-with-tool-hub/) | Tool Hub, Postgres, Auth, Deploy | A research page that stores each search for the signed-in user and deploys to a `vectoree.site` address. |
-| 16 | [Check the TLS Group Your Node Handshake Negotiated](https://blog.vectoree.ai/posts/check-the-tls-group-your-node-handshake-negotiated/) | Deploy | The TLS group from a Node handshake, plus a Deploy check that fails a classical curve list. |
-| 17 | [Frame 210: Can a Vision Model Read the Label or Just Guess?](https://blog.vectoree.ai/posts/threejs-product-animation-vision-review/) | Model Gateway | A two-image quiz score, plus a Python check of whether a vision model reads or guesses hidden text. |
-| 18 | [Build a Support Ticket Router with the Vectoree Model Gateway](https://blog.vectoree.ai/posts/ai-support-ticket-router/) | Model Gateway | A ticket router that validates quotes and separates a deliberate handoff from an API failure. |
-| 19 | [How to Test an LLM Prompt Change When Both Versions Score 5/6](https://blog.vectoree.ai/posts/llm-prompt-regression-test/) | Model Gateway | A six-case prompt comparison that shows when two versions both score 5/6 and which one to keep. |
-| 20 | [How to Calculate LLM Cost per Successful Task, Including Retries](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/) | Model Gateway and billing | A cost-per-successful-task ledger that includes retries and matches Vectoree Organization Usage. |
+| 2 | [T3 Code Setup: Use Vectoree Models in Claude Code and Codex](https://blog.vectoree.ai/posts/t3-code-vectoree-claude-code-codex/) | Model Gateway, Tool Hub, and CLI | Isolated Claude Code and Codex instances in T3 Code pointed at Vectoree, with Tool Hub MCP and a linked project backend. |
+| 3 | [Call Models Through the Vectoree Gateway](https://blog.vectoree.ai/posts/call-models-through-vectoree-gateway/) | Model Gateway | An OpenAI SDK pointed at `https://vectoree.ai/api/v1` with one project key and `vectoree/auto`. |
+| 4 | [Call GPT-6.2 Astra and Sol Through the Vectoree Gateway](https://blog.vectoree.ai/posts/call-gpt-6-2-through-vectoree-gateway/) | Model Gateway | GPT-6.2 Astra and Sol called on one Vectoree endpoint, using the slug search prints or `vectoree/auto`. |
+| 5 | [GPT-6 Astra API Pricing and How to Call It](https://blog.vectoree.ai/posts/gpt-6-astra-developers-ai-model/) | Model Gateway | GPT-6 Astra pricing and ids checked, then a first chat completion sent to openai/gpt-6-astra on one project key. |
+| 6 | [AI Agents vs AI Assistants: Side-by-Side Code Comparison](https://blog.vectoree.ai/posts/ai-agents-vs-ai-assistants/) | Model Gateway and Tool Hub | A side-by-side assistant body and agent body, then both jobs run against one chat-completions endpoint. |
+| 7 | [Call Gemini 3.8 Flash on One Vectoree Project Key](https://blog.vectoree.ai/posts/gemini-3-8-flash-ai-coding-agents/) | Model Gateway | The Gemini 3.8 Flash slug checked on the public page, then google/gemini-3.8-flash sent on one project key. |
+| 8 | [Gemini 3.8 Live: Run a Voice-Agent Turn on One Vectoree Project Key](https://blog.vectoree.ai/posts/gemini-3-8-live-real-time-voice-agents/) | Model Gateway | One voice-agent turn on one project key: transcribe speech, send the text to google/gemini-3.8-flash, then speak the reply. |
+| 9 | [Jev makes the call. Vectoree does the rest.](https://blog.vectoree.ai/posts/jev/) | Model Gateway, Tool Hub, Postgres, Auth | A typed Jev decision on the project key, then a draft, search, or stored result on that same key. |
+| 10 | [Multi-Model Routing Without Key Sprawl](https://blog.vectoree.ai/posts/tiered-routing-one-project-key/) | Model Gateway and routing | Six billed calls on one key: Flash 1214 for routine steps, GPT-6.3 Astra for the hard patch, plus a ledger. |
+| 11 | [Compare GPT-6.3 Astra and DeepSeek V4.1 Flash 1214 on One Project Key](https://blog.vectoree.ai/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/) | Model Gateway | The same refund note sent to two slugs, with time, tokens, list-price math, and a Billing check. |
+| 12 | [Check Which DeepSeek Slug a Request Uses](https://blog.vectoree.ai/posts/check-which-deepseek-slug-a-request-uses/) | Model Gateway | The DeepSeek 1214 slug read on the request, the response, and Usage. |
+| 13 | [Read the Catalog Model a Vectoree Call Charged](https://blog.vectoree.ai/posts/read-the-catalog-model-a-call-charged/) | Model Gateway | A named call and a `vectoree/auto` call, with the catalog model read from the response and Usage. |
+| 14 | [Call Claude Opus 5.6 and Sonnet 5.6 on One Vectoree Project Key](https://blog.vectoree.ai/posts/call-claude-5-6-on-one-vectoree-project-key/) | Model Gateway | Claude Opus 5.6 and Sonnet 5.6 called on one project key, with the response slug checked against the request. The 5.5 slugs still answer on that key. |
+| 15 | [Issue, Cap, and Switch Off a Vectoree Employee Key](https://blog.vectoree.ai/posts/issue-cap-and-switch-off-an-employee-key/) | Employee keys | An employee key with daily and monthly caps, a model allowlist, rotation, and a switched-off seat. |
+| 16 | [Beyond Connecting an MCP Server: Ship a Research App with Tool Hub, Postgres, Auth, and Deploy](https://blog.vectoree.ai/posts/ship-a-research-app-with-tool-hub/) | Tool Hub, Postgres, Auth, Deploy | A research page that stores each search for the signed-in user and deploys to a `vectoree.site` address. |
+| 17 | [Check the TLS Group Your Node Handshake Negotiated](https://blog.vectoree.ai/posts/check-the-tls-group-your-node-handshake-negotiated/) | Deploy | The TLS group from a Node handshake, plus a Deploy check that fails a classical curve list. |
+| 18 | [Frame 210: Can a Vision Model Read the Label or Just Guess?](https://blog.vectoree.ai/posts/threejs-product-animation-vision-review/) | Model Gateway | A two-image quiz score, plus a Python check of whether a vision model reads or guesses hidden text. |
+| 19 | [Build a Support Ticket Router with the Vectoree Model Gateway](https://blog.vectoree.ai/posts/ai-support-ticket-router/) | Model Gateway | A ticket router that validates quotes and separates a deliberate handoff from an API failure. |
+| 20 | [How to Test an LLM Prompt Change When Both Versions Score 5/6](https://blog.vectoree.ai/posts/llm-prompt-regression-test/) | Model Gateway | A six-case prompt comparison that shows when two versions both score 5/6 and which one to keep. |
+| 21 | [How to Calculate LLM Cost per Successful Task, Including Retries](https://blog.vectoree.ai/posts/llm-cost-per-successful-task/) | Model Gateway and billing | A cost-per-successful-task ledger that includes retries and matches Vectoree Organization Usage. |
 <!-- AUTO:TUTORIALS_TABLE:END -->
 
 ## Start here
@@ -158,6 +160,7 @@ Selection and integration notes for models and APIs.
 
 What Vectoree provides, and why that is worth using.
 
+- [T3 Code Setup: Use Vectoree Models in Claude Code and Codex](https://blog.vectoree.ai/posts/t3-code-vectoree-claude-code-codex/) — T3 Code setup for Claude Code and Codex on Vectoree models. Add isolated agent instances, point them at the gateway, and share one project backend.
 - [Issue, Cap, and Switch Off a Vectoree Employee Key](https://blog.vectoree.ai/posts/issue-cap-and-switch-off-an-employee-key/) — Create an `ek-ve-v1-` employee key, set a monthly and daily cap, limit models, rotate the key, and turn the seat off. The clicks are the ones on the Employee AI docs.
 - [Check Which DeepSeek Slug a Request Uses](https://blog.vectoree.ai/posts/check-which-deepseek-slug-a-request-uses/) — On 18 December 2026 the public page listed `deepseek/deepseek-v4.1-flash-1214` at $0.225 input and $0.9 output per million tokens. Read that slug on the request, the response, and Usage.
 - [Read the Catalog Model a Vectoree Call Charged](https://blog.vectoree.ai/posts/read-the-catalog-model-a-call-charged/) — Save one named body and one `vectoree/auto` body. Usage names the catalog model. Fugu was not on the plaza page that day.
