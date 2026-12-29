@@ -29,6 +29,7 @@ const EXCLUDED_SOLUTION_SLUGS = new Set([
 
 const TUTORIAL_ORDER = [
   'vectoree-cli-project-key-workflow',
+  't3-code-vectoree-claude-code-codex',
   'call-models-through-vectoree-gateway',
   'call-gpt-6-2-through-vectoree-gateway',
   'gpt-6-astra-developers-ai-model',
@@ -54,6 +55,10 @@ const TUTORIAL_META = {
   'vectoree-cli-project-key-workflow': {
     capability: 'CLI and project key',
     outcome: 'A linked project and one scoped key under `.vectoree/` that chat, tools, db, and storage share.',
+  },
+  't3-code-vectoree-claude-code-codex': {
+    capability: 'Model Gateway, Tool Hub, and CLI',
+    outcome: 'Isolated Claude Code and Codex instances in T3 Code pointed at Vectoree, with Tool Hub MCP and a linked project backend.',
   },
   'call-models-through-vectoree-gateway': {
     capability: 'Model Gateway',
