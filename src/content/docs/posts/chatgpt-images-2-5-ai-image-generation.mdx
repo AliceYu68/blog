@@ -1,108 +1,299 @@
 ---
-title: "ChatGPT Images 2.5: A New Step Forward for AI Image Generation"
-description: "ChatGPT Images 2.5 brings faster image generation, better visual fidelity, and more precise editing. See what the new model means for AI developers and agents."
+title: "ChatGPT Images 2.5 API: Generate an Image with GPT Image 2.5 Flare"
+description: "ChatGPT Images 2.5 brought GPT Image 2.5 Flare and Sunburst. Compare them, then generate an image with the GPT Image 2.5 Flare API and read the usage it returns."
 cover: /covers/chatgpt-images-2-5-ai-image-generation.svg
-category: evaluate
+category: solution
 tags:
   - models
+  - gateway
+  - integration
+updatedDate: 2026-12-29
 sidebar:
+  label: "ChatGPT Images 2.5 API"
   order: 91
+nav:
+  the-short-answer: "What is ChatGPT Images 2.5, and which slug do I send?"
+  try-it-in-60-seconds: "How do I generate a Flare image in 60 seconds?"
+  flare-or-sunburst: "Should I send Flare or Sunburst?"
+  sign-in-and-set-the-key: "Where does the project key go?"
+  what-does-the-catalog-list: "What does the catalog list for these image models?"
+  post-the-images-request: "How do I POST the images request?"
+  decode-b64_json: "How do I decode b64_json?"
+  read-the-usage: "How do I read usage?"
+  what-did-the-recorded-flare-call-return: "What did the recorded Flare call return?"
+  which-catalog-alternatives-are-listed: "Which catalog alternatives are listed?"
+  what-if-the-call-fails: "What if the call fails?"
+  did-the-png-match-the-prompt: "Did the PNG match the prompt?"
+  where-to-go-from-here: "Where do I go from here?"
+faq:
+  - question: What is ChatGPT Images 2.5 for API developers?
+    answer: On 8 September 2026 OpenAI released GPT Image 2.5 Flare for fast everyday generation and GPT Image 2.5 Sunburst for precise edits. Both support generation and editing through the Image API and the Responses API image generation tool.
+  - question: Which Vectoree slug generates a GPT Image 2.5 Flare image?
+    answer: Send openai/gpt-image-2.5-flare to POST https://vectoree.ai/api/v1/images. On 29 December 2026 the public catalog listed that slug at $4 input, $6.4 output, and $1.6 cache read per million tokens. Check Organization Usage for the charge on your call.
+  - question: How do I save the image from the Vectoree response?
+    answer: The recorded Flare call returned the PNG inline as data[0].b64_json. There was no URL. Decode that field and write a .png file. The format is given by the top-level output_format field.
+  - question: Where do I get a Vectoree project key?
+    answer: Sign in at https://vectoree.ai/dashboard/login and create a project key. Samples read VECTOREE_API_KEY from the environment. Where a placeholder is needed, use <YOUR_VECTOREE_API_KEY>. Keep the real key on the server.
+  - question: What did the 29 December 2026 Flare call use?
+    answer: HTTP 200 in 17.37 seconds, 1024x1024, quality low, output_format png. Usage was 23 input tokens, 196 output image tokens, and 219 total tokens.
+links:
+  - label: How do I run the Claude, Seedream, and Seedance pipeline?
+    href: /posts/ai-animation-pipeline-claude-seedream-seedance/
+  - label: How do I call any model through the gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+  - label: How do I get a project key?
+    href: /posts/vectoree-cli-project-key-workflow/
 ---
 
-In its [September 8, 2026 release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), OpenAI introduced **ChatGPT Images 2.5** with faster generation, sharper details, and more precise editing.
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
 
-For API developers, [OpenAI released two GPT-Image-2.5 models](https://developers.openai.com/api/docs/changelog/) that day: **Sunburst** for precise edits and **Flare** for fast everyday generation. Both support generation and editing through the Image API and the Responses API image generation tool.
+ChatGPT Images 2.5 is OpenAI's 8 September 2026 image release. For API work it shipped as two models: **GPT Image 2.5 Flare** for fast everyday generation, and **GPT Image 2.5 Sunburst** for precise edits. This tutorial picks a slug, sets a Vectoree project key, posts one image request, decodes `b64_json`, and reads `usage`.
 
-For developers building AI-powered applications, the release is another sign that image generation is moving from simple text-to-image tools toward more interactive and agent-driven creative workflows.
+Start at [vectoree.ai](https://vectoree.ai). [Sign in](https://vectoree.ai/dashboard/login), create a project key, and put it in `VECTOREE_API_KEY`. The samples below read that environment variable. Where a placeholder is needed, they use `<YOUR_VECTOREE_API_KEY>`.
 
-## What’s New in ChatGPT Images 2.5?
+## The short answer
 
-ChatGPT Images 2.5 introduces several improvements to the image generation and editing experience.
+In its [September 8, 2026 release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), OpenAI introduced ChatGPT Images 2.5 with faster generation, sharper details, and more precise editing. [OpenAI released two GPT-Image-2.5 models](https://developers.openai.com/api/docs/changelog/) that day. Both support generation and editing through the Image API and the Responses API image generation tool.
 
-![ChatGPT Images 2.5 improves three things: faster generation, higher visual fidelity, and more precise editing.](/posts/chatgpt-images-2-5-ai-image-generation/01-faster-fidelity-edit.svg)
+On Vectoree, Flare is `openai/gpt-image-2.5-flare`. Sunburst is `openai/gpt-image-2.5-sunburst`. Send one of those slugs to `POST https://vectoree.ai/api/v1/images`. The recorded 29 December 2026 Flare call returned the PNG inline as `data[0].b64_json`.
 
+On that day the public catalog listed both 2.5 slugs at $4 input, $6.4 output, and $1.6 cache read per million tokens. Check Organization Usage for the charge on your call.
 
-### Faster Image Generation
+## Try it in 60 seconds
 
-One of the most noticeable improvements is speed.
+Open the live [GPT Image 2.5 Flare model page](https://vectoree.ai/models/openai/gpt-image-2.5-flare), then [sign in](https://vectoree.ai/dashboard/login) and copy a project key. Vectoree uses one base URL, `https://vectoree.ai/api/v1`, for this image slug and the rest of the catalog.
 
-Faster generation makes rapid iteration more practical, especially when users need to generate multiple variations and refine them based on feedback.
+Export the key in the shell you will use for the call.
 
-This is particularly useful for AI agents and creative applications where multiple images may be generated, evaluated, and refined as part of a larger workflow.
+```bash
+export VECTOREE_API_KEY="<YOUR_VECTOREE_API_KEY>"
+test -n "$VECTOREE_API_KEY" && echo "key is set"
+```
 
-### Better Visual Fidelity
+Send one image request. The recorded call used this prompt, `1024x1024`, quality `low`, and `n` 1.
 
-The new model also improves image quality, lighting, textures, and the ability to preserve recognizable details.
+```bash
+curl -sS https://vectoree.ai/api/v1/images \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "openai/gpt-image-2.5-flare",
+    "prompt": "A small flat icon of a clock beside a price tag, simple shapes, plain background",
+    "n": 1,
+    "size": "1024x1024",
+    "quality": "low"
+  }' \
+  -o flare-response.json
+```
 
-This is particularly important when users want to maintain the appearance of a specific person, character, product, or object across multiple generations and edits.
+Keep the real key out of the browser bundle and off any `NEXT_PUBLIC_` name. [Project key](https://docs.vectoree.ai/project-key) is the server-only rule. Set the client timeout high enough for a 17 second image call. The Python sample below uses 60 seconds.
 
-Better consistency can make AI image generation more useful for real-world applications such as product design, marketing, content creation, and visual storytelling.
+**What you should see.** HTTP 200, a JSON body whose `model` is `openai/gpt-image-2.5-flare`, `data[0].b64_json` holding the PNG, and a `usage` object. Decode the base64 in the next steps. The raw JSON file is large because the image is inline.
 
-### More Precise Image Editing
+<CtaRow
+  items={[
+    { label: 'Open GPT Image 2.5 Flare', href: 'https://vectoree.ai/models/openai/gpt-image-2.5-flare', variant: 'primary' },
+    { label: 'Sign in for a project key', href: 'https://vectoree.ai/dashboard/login', variant: 'secondary' },
+  ]}
+/>
 
-Images 2.5 goes beyond traditional text-to-image generation.
+## Flare or Sunburst?
 
-Users can make more targeted changes through natural-language instructions, visual annotations, and sketches. This makes the interaction closer to working with a creative assistant rather than simply entering a prompt and waiting for an image.
+Pick the slug from the job.
 
-These improvements point toward a broader shift:
+| Job | Vectoree slug | Catalog description, 29 December 2026 |
+| --- | --- | --- |
+| Fast everyday generation | `openai/gpt-image-2.5-flare` | Speed-oriented tier |
+| Precise edits | `openai/gpt-image-2.5-sunburst` | Precision-oriented tier |
 
-**AI image generation is becoming an iterative creative workflow.**
+The recorded call used Flare. Sunburst was not sent that day. Change `"model"` to `"openai/gpt-image-2.5-sunburst"` when you mean the precision tier, then read `model` on the response.
 
-![Image generation becomes a loop: prompt, image, annotation, edit, and another image, instead of one shot.](/posts/chatgpt-images-2-5-ai-image-generation/02-iterative-workflow.svg)
+ChatGPT Images 2.5 also improved editing in the product: targeted changes through natural-language instructions, visual annotations, and sketches. This tutorial covers one generation call. Editing stays on the Image API or the Responses API image generation tool after you have a working key and slug.
 
+## Sign in and set the key
 
-## Why This Matters for AI Developers
+[Sign in](https://vectoree.ai/dashboard/login), then create the key the way [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) describes. [CLI setup](https://docs.vectoree.ai/quickstart) is `login` and `link`. Top up the organization wallet under Organization, then Billing, before a paid call.
 
-For developers, the importance of new image models is not only about image quality.
+```bash
+npx @vectoree/cli login
+npx @vectoree/cli link
+```
 
-As models become faster and more capable, developers can build applications where AI models are part of a larger workflow.
+Export the key in the shell you use for the calls.
 
-For example:
+```bash
+export VECTOREE_API_KEY="<YOUR_VECTOREE_API_KEY>"
+test -n "$VECTOREE_API_KEY" && echo "key is set"
+python3 -c 'import requests; print("requests is ready")'
+```
 
-- AI agents can generate and revise marketing images.
-- Design tools can automatically create multiple visual variations.
-- E-commerce applications can generate product imagery.
-- Content agents can create images alongside articles and social posts.
-- Creative workflows can combine text, images, reasoning, and external tools.
+**What you should see.** The shell prints `key is set`. If the second line fails, run `pip install requests`. The Python samples below import that package.
 
-This means the challenge is increasingly moving from:
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">How do I mint that project key with the CLI?</PostLink>
 
-> **Can an AI model generate an image?**
+## What does the catalog list?
 
-to:
+Open these pages and write down each slug and the rate on the screen:
 
-> **How can developers connect these models to useful applications and AI agents?**
+- [OpenAI: GPT Image 2.5 Flare](https://vectoree.ai/models/openai/gpt-image-2.5-flare)
+- [OpenAI: GPT Image 2.5 Sunburst](https://vectoree.ai/models/openai/gpt-image-2.5-sunburst)
 
-## From AI Models to AI Agent Infrastructure
+**What this check returned, on 29 December 2026.** Both URLs returned HTTP 200. `https://vectoree.ai/api/public/models` returned HTTP 200 and 145 models. No image-output model in that catalog had `showOnPublic` true. The Flare and Sunburst detail pages still returned HTTP 200.
 
-The rapid development of models such as ChatGPT Images 2.5 also creates a new infrastructure challenge.
+| Model | Vectoree slug | Catalog price | Official fields listed | showOnPublic |
+| --- | --- | --- | --- | --- |
+| GPT Image 2.5 Flare | `openai/gpt-image-2.5-flare` | $4 input / $6.4 output / $1.6 cache read per M tokens | $5 / $8 / $2 | false |
+| GPT Image 2.5 Sunburst | `openai/gpt-image-2.5-sunburst` | $4 input / $6.4 output / $1.6 cache read per M tokens | $5 / $8 / $2 | false |
 
-New AI models are released frequently, while developers still need to manage APIs, authentication, model selection, pricing, databases, storage, and application infrastructure.
+`showOnPublic` false means the plaza grid that day hid those rows. The detail pages and the public catalog still included the slugs. If a rate on the page has moved, keep the number on the screen.
 
-This is where **[Vectoree](https://vectoree.ai/)** comes in.
+[Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak. Organization Usage is the charge.
 
-Vectoree is a backend platform for AI agents, providing a unified environment for models, authentication, database, and storage.
+## POST the images request
 
-Its Model Gateway allows developers to connect AI models through a unified interface, making it easier to build and manage AI-powered applications without rebuilding the entire backend whenever a new model becomes available.
+[Generate images](https://docs.vectoree.ai/api-reference/gateway/generate-images) is sync by default. Send `model`, `prompt`, `n`, `size`, and `quality`. The recorded Flare call finished in 17.37 seconds. If a sync call hits the edge timeout and returns HTML 504, resend with `"async": true` or `Prefer: respond-async`, then poll `GET /api/v1/images/jobs/{jobId}`. Send `Idempotency-Key` on that retry.
 
-The basic workflow is simple:
+Save this as `flare_image.py`:
 
-**Choose a model → Connect your agent → Build your workflow → Ship**
+```python
+import os
+import requests
 
-Instead of spending most of the development effort on infrastructure, developers can focus on what their AI agent actually does.
+resp = requests.post(
+    "https://vectoree.ai/api/v1/images",
+    headers={
+        "Authorization": "Bearer " + os.environ["VECTOREE_API_KEY"],
+        "Content-Type": "application/json",
+    },
+    json={
+        "model": "openai/gpt-image-2.5-flare",
+        "prompt": "A small flat icon of a clock beside a price tag, simple shapes, plain background",
+        "n": 1,
+        "size": "1024x1024",
+        "quality": "low",
+    },
+    timeout=60,
+)
+print("http", resp.status_code)
+resp.raise_for_status()
+body = resp.json()
+print("keys", list(body.keys()))
+print("model", body.get("model"))
+print("size", body.get("size"))
+print("quality", body.get("quality"))
+print("output_format", body.get("output_format"))
+print("usage", body.get("usage"))
+print("data length", len(body.get("data") or []))
+item = body["data"][0]
+print("data[0] keys", list(item.keys()))
+```
 
-## Build with New Models, Ship with Vectoree
+```bash
+python3 flare_image.py
+```
 
-ChatGPT Images 2.5 is another example of how quickly AI capabilities are evolving.
+**What you should see.** `http 200`, `model` `openai/gpt-image-2.5-flare`, `data` length 1, and `data[0]` keys that include `b64_json`. Keep the JSON in memory or write it to a file. The next step decodes the image.
 
-Faster generation, better visual consistency, and more controllable editing make advanced image models increasingly useful inside real applications—not just standalone AI tools.
+## Decode b64_json
 
-As more powerful AI models arrive, the infrastructure connecting **models, agents, APIs, and applications** becomes increasingly important.
+The recorded Flare payload stored the image inline. `data[0]` had `b64_json` and `generation_id`. There was no `url`. `data[0]` had no `media_type` field. The format came from top-level `output_format`, which was `png`. Other image models can put `media_type` inside `data[0]`, so read both places before you pick a file extension.
 
-With **[Vectoree](https://vectoree.ai/)**, developers can give their AI agents a backend and connect them to the models and services they need to move from prototype to production.
+Add the decode to the same script, or save this as `decode_flare.py` after you have `flare-response.json` from the curl:
 
-Whether you are building an AI image application, a creative agent, or a broader AI-powered workflow, the combination of capable models and flexible infrastructure can make it easier to turn an idea into a working product.
+```python
+import base64
+import json
 
-**Explore Vectoree and start building your next AI agent:**
+body = json.load(open("flare-response.json"))
+item = body["data"][0]
+img_bytes = base64.b64decode(item["b64_json"])
+output_format = (body.get("output_format") or "png").lower()
+path = "flare." + ("jpg" if output_format in ("jpeg", "jpg") else output_format)
+open(path, "wb").write(img_bytes)
+print("saved", path, len(img_bytes), "bytes")
+print("magic", img_bytes[:8])
+```
 
-[https://vectoree.ai/](https://vectoree.ai/)
+```bash
+python3 decode_flare.py
+file flare.png
+```
+
+**What you should see.** `flare.png` exists. PNG magic bytes start with `\x89PNG`. Open the file and check that it matches the prompt.
+
+## Read the usage
+
+Print `usage` from the same response. The recorded Flare call returned:
+
+| Field | Value |
+| --- | --- |
+| `usage.input_tokens` | 23 |
+| `usage.input_tokens_details` text / image | 23 / 0 |
+| `usage.output_tokens` | 196 |
+| `usage.output_tokens_details` image | 196 |
+| `usage.total_tokens` | 219 |
+
+Open Organization, then Usage. Find the row for the request id. [Billing](https://docs.vectoree.ai/billing) says that view shows the model, the meter quantity, and the cost.
+
+Write four fields into a note: the date, the model string, the input and output token counts from `usage`, and the cost on the Usage row. Then compute a list price from the catalog rates and your counts. For `openai/gpt-image-2.5-flare`, using the 29 December 2026 catalog listing:
+
+```text
+input_tokens / 1000000 * 4 + output_tokens / 1000000 * 6.4
+```
+
+Use the rates on the page if they have moved. That product is a list-price calculation from your `usage`. It assumes the output line applies to image output tokens. Organization Usage is the charge.
+
+**Recorded catalog arithmetic, labelled as such.** The 29 December 2026 Flare call stored 23 input tokens and 196 output image tokens. At that day's catalog listing, `23 / 1000000 * 4 + 196 / 1000000 * 6.4` equals about $0.00135. That figure is arithmetic from the recorded `usage` and the catalog rates. Read Organization Usage for the charge on your account.
+
+## What did the recorded Flare call return?
+
+On 29 December 2026, `POST https://vectoree.ai/api/v1/images` with `openai/gpt-image-2.5-flare`, one image, `size` `1024x1024`, `quality` `low`, `n` 1, and the clock-and-price-tag prompt returned **HTTP 200** in 17.37 seconds.
+
+Response headers included `x-vectoree-model: openai/gpt-image-2.5-flare`. Top-level keys were `data`, `size`, `model`, `usage`, `created`, `quality`, `background`, `output_format`, `safety_identifier`, `id`, and `request_id`. Returned `model` was `openai/gpt-image-2.5-flare`. `size` was `1024x1024`. `quality` was `low`. `background` was `opaque`. `output_format` was `png`.
+
+`data` length was 1. `data[0]` keys were `b64_json` and `generation_id`. The image was inline base64.
+
+![Live GPT Image 2.5 Flare result from 29 December 2026: a navy clock beside a yellow price tag with a dollar sign, on an off-white background. The call used openai/gpt-image-2.5-flare, 1024x1024, quality low, and returned a PNG.](/posts/chatgpt-images-2-5-ai-image-generation/gpt-image-2.5-flare-test.png)
+
+The saved PNG was 1024 by 1024 and 210,665 bytes. It shows a navy clock beside a yellow price tag with a dollar sign on an off-white background, matching the prompt.
+
+## Which catalog alternatives are listed?
+
+These rows are catalog alternatives, checked on 29 December 2026. They were not sent in the recorded Flare call. Copy the slug and the listed price from the model page before you switch.
+
+| Model | Vectoree slug | Catalog price listed 29 December 2026 | showOnPublic |
+| --- | --- | --- | --- |
+| GPT Image 2.6 Flare | `openai/gpt-image-2.6-flare` | $25.5 / M image tokens | false |
+| GPT Image 2.6 Sunburst | `openai/gpt-image-2.6-sunburst` | $25.5 / M image tokens | false |
+| Seedream 4.5 | `bytedance-seed/seedream-4.5` | $0.044 / image | false |
+| Seedream 5.0 Lite | `bytedance-seed/seedream-5-0-lite` | $0.0385 / image | false |
+| Seedream 5.0 Pro | `bytedance-seed/seedream-5-0-pro` | $0.0033 / image | false |
+
+The catalog described 2.6 Flare as about 50% faster than GPT Image 2.5, and 2.6 Sunburst as optimized for detail. Detail pages for 2.6 Flare and Seedream 5.0 Pro returned HTTP 200 that day. If a rate on the page has moved, keep the number on the screen.
+
+[AI Animation Pipeline with Claude, Seedream, and Seedance](/posts/ai-animation-pipeline-claude-seedream-seedance/) is a recorded Seedream 5.0 Pro still on the same `/images` path.
+
+## What if the call fails?
+
+- Request, response `model`, and Usage all say `openai/gpt-image-2.5-flare`: the call used the Flare slug.
+- The request still says `gpt-image-2.5-flare` with no `openai/` prefix: copy the slug from the Vectoree model page and send again.
+- HTTP 401 and `GATEWAY_API_KEY_INVALID`: export an enabled project key and resend.
+- The JSON has `b64_json` and no `url`: decode the base64. The recorded Flare call did not return a URL.
+- The saved file will not open as PNG: read top-level `output_format`, then `data[0].media_type` if that field is present, then the magic bytes.
+- `POST /images` times out or returns HTML 504: raise the client timeout. The recorded sync call finished in 17.37 seconds. If the edge still returns 504, resend with `"async": true`, `Prefer: respond-async`, and an `Idempotency-Key`.
+- The wallet is empty: top up under Organization, then Billing.
+
+## Did the PNG match the prompt?
+
+Send the Flare request on one project key. Decode `data[0].b64_json`, open the PNG, then open Organization Usage.
+
+Did the PNG match the prompt, and did Usage store `openai/gpt-image-2.5-flare`? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway, image, and billing notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
