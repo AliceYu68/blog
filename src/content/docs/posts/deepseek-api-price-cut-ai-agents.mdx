@@ -1,21 +1,107 @@
 ---
-title: "DeepSeek Flash API Pricing: What Off-Peak Calls Save"
-description: "Compare peak and off-peak DeepSeek Flash rates, see how cache hits affect the bill, and calculate what you can save by moving a batch job."
+title: "DeepSeek Flash API Pricing: Peak vs Off-Peak Rates and a First API Call"
+description: "DeepSeek Flash API pricing is $0.15 input and $0.60 output per million tokens off-peak, double at peak. See the hours, cache-hit rates, and a first call through Vectoree."
 cover: /covers/deepseek-api-price-cut-ai-agents.svg
-category: evaluate
+category: solution
 tags:
   - models
+  - gateway
+  - integration
+updatedDate: 2026-12-29
 sidebar:
+  label: "DeepSeek Flash pricing"
   order: 90
+nav:
+  the-short-answer: "What does DeepSeek Flash cost, and which slug do I send?"
+  try-it-in-60-seconds: "How do I try DeepSeek Flash in 60 seconds?"
+  what-does-a-million-tokens-cost: "What does a million DeepSeek Flash tokens cost?"
+  what-would-an-evaluation-cost: "What would a batch evaluation cost?"
+  when-are-peak-hours: "When are DeepSeek peak hours?"
+  what-does-the-vectoree-catalog-list: "What does the Vectoree catalog list?"
+  how-do-i-send-the-first-request: "How do I send the first request?"
+  what-did-the-recorded-call-return: "What did the recorded call return?"
+  why-was-the-model-answer-about-off-peak-hours-wrong: "Why was the model answer about off-peak hours wrong?"
+  how-do-i-read-the-charge: "How do I read the charge?"
+  what-if-the-call-fails: "What if the call fails?"
+  which-slug-did-the-response-name: "Which slug did the response name?"
+  where-to-go-from-here: "Where do I go from here?"
+faq:
+  - question: What is DeepSeek Flash API pricing?
+    answer: On 29 December 2026 DeepSeek listed deepseek-flash at $0.15 input cache miss and $0.60 output per million tokens off-peak, and $0.30 / $1.20 at peak. Cache-hit input is $0.003 off-peak and $0.006 at peak. Off-peak rates are half of peak rates.
+  - question: When are DeepSeek Flash peak hours?
+    answer: Peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC, Monday through Friday, excluding Chinese public holidays. That is 09:00 to 12:00 and 14:00 to 18:00 Beijing time. All other hours are off-peak, including weekends and Chinese public holidays in full.
+  - question: Which Vectoree slug calls DeepSeek V4.1 Flash?
+    answer: Send deepseek/deepseek-v4.1-flash-1214 to https://vectoree.ai/api/v1/chat/completions. On 29 December 2026 the public catalog listed that slug at $0.225 input, $0.9 output, and $0.0045 cache read per million tokens. Check Organization Usage for the charge on your call.
+  - question: Where do I get a Vectoree project key?
+    answer: Sign in at https://vectoree.ai/dashboard/login and create a project key. Samples read VECTOREE_API_KEY from the environment. Where a placeholder is needed, use <YOUR_VECTOREE_API_KEY>. Keep the real key on the server.
+  - question: Can I trust the model to tell me the off-peak hours?
+    answer: No. On 29 December 2026 a live call to deepseek/deepseek-v4.1-flash-1214 answered the off-peak question with the wrong hours. Take pricing and peak windows from the official DeepSeek pricing page.
+links:
+  - label: How do I check which DeepSeek slug a request uses?
+    href: /posts/check-which-deepseek-slug-a-request-uses/
+  - label: How do I call any model through the gateway?
+    href: /posts/call-models-through-vectoree-gateway/
+  - label: How do I get a project key?
+    href: /posts/vectoree-cli-project-key-workflow/
+  - label: What did the Flash 1214 comparison return?
+    href: /posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/
 ---
 
-An evaluation that can wait until the weekend costs half as much in DeepSeek Flash token charges as the same run during peak hours. The comparison assumes the same token counts and cache behavior.
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
 
-DeepSeek introduced V4.1 Flash in its [10 September 2026 announcement](https://api-docs.deepseek.com/news/news260910). The older V4-Flash names now route to a newer model. Use `deepseek-flash` on the direct DeepSeek API.
+DeepSeek Flash API pricing is a peak and off-peak card. Off-peak, `deepseek-flash` costs $0.15 per million uncached input tokens and $0.60 per million output tokens. Peak rates are double. This tutorial keeps that official table, then sends one billed call through Vectoree so you can read the slug, the usage, and the charge.
+
+Start at [vectoree.ai](https://vectoree.ai). [Sign in](https://vectoree.ai/dashboard/login), create a project key, and put it in `VECTOREE_API_KEY`. The samples below read that environment variable. Where a placeholder is needed, they use `<YOUR_VECTOREE_API_KEY>`.
+
+## The short answer
+
+On the direct DeepSeek API, send `deepseek-flash`. That name is served by DeepSeek-V4.1-Flash-1214. On Vectoree, send `deepseek/deepseek-v4.1-flash-1214` to `https://vectoree.ai/api/v1/chat/completions`.
+
+The official Flash card on 29 December 2026 still matches the 16 December 2026 rates in the earlier version of this post. Off-peak uncached input is $0.15 per million tokens. Peak uncached input is $0.30. Output is $0.60 off-peak and $1.20 at peak.
+
+On the same day the Vectoree public catalog listed `deepseek/deepseek-v4.1-flash-1214` at $0.225 input, $0.9 output, and $0.0045 cache read per million tokens. Those catalog numbers are the rates on the listing. Check Organization Usage for the charge on your call.
+
+Keep `max_tokens` generous on the first call. The recorded 29 December 2026 request spent 306 of 354 completion tokens on reasoning.
+
+## Try it in 60 seconds
+
+Open the live [DeepSeek V4.1 Flash 1214 model page](https://vectoree.ai/models/deepseek/deepseek-v4.1-flash-1214), then [sign in](https://vectoree.ai/dashboard/login) and copy a project key. Vectoree uses one base URL, `https://vectoree.ai/api/v1`, for this slug and the rest of the catalog.
+
+Export the key in the shell you will use for the call. Replace the placeholder with your key, then confirm the variable is set.
+
+```bash
+export VECTOREE_API_KEY="<YOUR_VECTOREE_API_KEY>"
+test -n "$VECTOREE_API_KEY" && echo "key is set"
+```
+
+Send one chat completion. The recorded call used this prompt and `max_tokens` 800.
+
+```bash
+curl -sS https://vectoree.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "max_tokens": 800,
+    "messages": [{"role": "user", "content": "In one sentence, what is a DeepSeek off-peak hour?"}]
+  }'
+```
+
+Keep the real key out of the browser bundle and off any `NEXT_PUBLIC_` name. [Project key](https://docs.vectoree.ai/project-key) is the server-only rule.
+
+**What you should see.** HTTP 200, a JSON body whose `model` is `deepseek/deepseek-v4.1-flash-1214`, a `usage` object, and reply text in `choices[0].message.content`. Copy the hours from the [official pricing page](https://api-docs.deepseek.com/quick_start/pricing/) after you read the reply. The recorded answer named the wrong window.
+
+<CtaRow
+  items={[
+    { label: 'Open DeepSeek V4.1 Flash', href: 'https://vectoree.ai/models/deepseek/deepseek-v4.1-flash-1214', variant: 'primary' },
+    { label: 'Sign in for a project key', href: 'https://vectoree.ai/dashboard/login', variant: 'secondary' },
+  ]}
+/>
 
 ## What does a million tokens cost?
 
-These are the [DeepSeek API rates](https://api-docs.deepseek.com/quick_start/pricing) for `deepseek-flash` on 16 December 2026, in USD per million tokens.
+These are the [DeepSeek API rates](https://api-docs.deepseek.com/quick_start/pricing/) for `deepseek-flash` on 29 December 2026, in USD per million tokens. The same card was in force on 16 December 2026.
 
 | Token type | Off-peak | Peak |
 | --- | --- | --- |
@@ -23,23 +109,154 @@ These are the [DeepSeek API rates](https://api-docs.deepseek.com/quick_start/pri
 | Input, cache miss | $0.15 | $0.30 |
 | Output | $0.60 | $1.20 |
 
-The earlier headline referred to a change in the cache-hit rate. That percentage did not apply to the entire bill.
+Off-peak rates are half of peak rates. The earlier headline referred to a change in the cache-hit rate. That percentage did not apply to the entire bill.
+
+DeepSeek's footnote says to use `deepseek-flash` as the model name. Legacy names `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` are still accepted, and those requests are billed at the Flash price. Context is 1M tokens. Max output is 384K. Vision is supported. The concurrency limit is 2500.
 
 ## What would an evaluation cost?
 
-Suppose a batch uses 1 million cached input tokens, 1 million uncached input tokens, and 100,000 output tokens. Off-peak, that costs $0.003 + $0.15 + $0.06 = **$0.213**. At peak rates, the same token counts cost **$0.426**. This example excludes separately billed tools.
+Suppose a batch uses 1 million cached input tokens, 1 million uncached input tokens, and 100,000 output tokens. Off-peak, that costs $0.003 + $0.15 + $0.06 = **$0.213**. At peak rates, the same token counts cost **$0.426**. This example uses the official DeepSeek Flash card. It excludes separately billed tools.
 
-A lower cache-hit price helps most when a workflow sends the same long prefix repeatedly. In this example, uncached input accounts for most of the cost. Check the usage breakdown before redesigning the prompt.
+A lower cache-hit price helps most when a workflow sends the same long prefix repeatedly. In this example, uncached input accounts for most of the cost. Check the usage breakdown before you redesign the prompt.
 
-## Peak and Off-Peak Pricing
+## When are peak hours?
 
 ![On weekdays Beijing time, 9 to 12 and 2 to 6 are peak and cost twice the off-peak rate. Other hours are off-peak.](/posts/deepseek-api-price-cut-ai-agents/02-peak-and-off-peak.svg)
 
-
-Peak hours are **09:00–12:00 and 14:00–18:00 Beijing time**, Monday through Friday, excluding Chinese public holidays. The [pricing schedule](https://api-docs.deepseek.com/quick_start/pricing) lists the same windows as 01:00–04:00 and 06:00–10:00 UTC. Weekends and Chinese public holidays are off-peak all day.
+Peak hours are **09:00 to 12:00 and 14:00 to 18:00 Beijing time**, Monday through Friday, excluding Chinese public holidays. The [pricing schedule](https://api-docs.deepseek.com/quick_start/pricing/) lists the same windows as 01:00 to 04:00 and 06:00 to 10:00 UTC. Weekends and Chinese public holidays are off-peak all day.
 
 Move flexible jobs such as nightly evaluations first. A customer waiting for a reply usually needs it now.
 
-## What if I use Vectoree?
+## What does the Vectoree catalog list?
 
-The table covers direct DeepSeek API calls. For a [Vectoree gateway request](/posts/call-models-through-vectoree-gateway/), look up the model in [Model Plaza](https://vectoree.ai/models) and compare the charge in Organization → Usage. Use that rate to decide whether to reschedule a job.
+Open [DeepSeek V4.1 Flash 1214](https://vectoree.ai/models/deepseek/deepseek-v4.1-flash-1214) and write down the slug and the rates before you send a billed call.
+
+**What this check returned, on 29 December 2026.** The model page returned HTTP 200. `https://vectoree.ai/api/public/models` returned HTTP 200 and 145 models. `deepseek/deepseek-v4.1-flash-1214` was the only DeepSeek row with `showOnPublic` true.
+
+| Model | Vectoree slug | Catalog input / output / cache read | Official input / output listed | showOnPublic |
+| --- | --- | --- | --- | --- |
+| DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` | $0.225 / $0.9 / $0.0045 per M tokens | $0.15 / $0.6 per M tokens | true |
+
+The catalog row also had `hasPeakPricing` true. The listing showed `activeWindow` as `flat` and did not include peak or off-peak amount fields. [Model Gateway](https://docs.vectoree.ai/models) says the displayed price can vary by call type, region, and peak or off-peak. Treat the table as the catalog listing for that day. Check Organization Usage for the charge on your call. If the rates on the page have moved, keep the numbers on the screen.
+
+The catalog's official input and output fields for this slug equal DeepSeek's off-peak Flash rates. Direct DeepSeek billing still follows the peak and off-peak table above.
+
+<PostLink href="/posts/check-which-deepseek-slug-a-request-uses/">How do I confirm this DeepSeek slug on the request, the response, and Usage?</PostLink>
+
+## How do I send the first request?
+
+If the key is not in the shell yet, [sign in](https://vectoree.ai/dashboard/login) and create it. [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) is the CLI path. [CLI setup](https://docs.vectoree.ai/quickstart) is `login` and `link`. An empty wallet cannot call the gateway. Top up under Organization, then Billing.
+
+The same call from Python keeps the key in the environment:
+
+```python
+import os
+import requests
+
+resp = requests.post(
+    "https://vectoree.ai/api/v1/chat/completions",
+    headers={
+        "Authorization": "Bearer " + os.environ["VECTOREE_API_KEY"],
+        "Content-Type": "application/json",
+    },
+    json={
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "max_tokens": 800,
+        "messages": [
+            {
+                "role": "user",
+                "content": "In one sentence, what is a DeepSeek off-peak hour?",
+            }
+        ],
+    },
+    timeout=60,
+)
+print("http", resp.status_code)
+resp.raise_for_status()
+body = resp.json()
+print("model", body.get("model"))
+print("usage", body.get("usage"))
+print("content", body["choices"][0]["message"]["content"])
+```
+
+```bash
+python3 flash_call.py
+```
+
+Save the script as `flash_call.py` if you want to rerun it. `pip install requests` if the import fails.
+
+**What you should see.** HTTP 200 when the call is accepted, then `model` equal to the slug you sent, a `usage` object, and reply text. The [chat completions reference](https://docs.vectoree.ai/api-reference/gateway/chat-completions-text-+-multimodal-input) says `id` is a Vectoree request id and that `usage` is Vectoree's meter.
+
+A 401 means the gateway rejected the key. Use the current project key. An empty wallet returns an insufficient-balance error.
+
+`npx @vectoree/cli ai models search deepseek` is the same catalog from the terminal. Copy the slug the search prints.
+
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">How do I mint that project key with the CLI?</PostLink>
+
+## What did the recorded call return?
+
+On 29 December 2026 at 07:34 UTC, inside the official peak window, `POST https://vectoree.ai/api/v1/chat/completions` with `deepseek/deepseek-v4.1-flash-1214`, the prompt above, and `max_tokens` 800 returned **HTTP 200** in 3.29 seconds.
+
+The returned `model` was `deepseek/deepseek-v4.1-flash-1214`. Response headers included `x-vectoree-model: deepseek/deepseek-v4.1-flash-1214`. Top-level keys were `id`, `object`, `created`, `model`, `choices`, and `usage`. The message keys were `role`, `content`, and `reasoning`. `finish_reason` was `stop`. Content was non-empty.
+
+Usage was:
+
+| Field | Value |
+| --- | --- |
+| `prompt_tokens` | 45 |
+| `completion_tokens` | 354 |
+| `total_tokens` | 399 |
+| `prompt_tokens_details.cached_tokens` | 0 |
+| `completion_tokens_details.reasoning_tokens` | 306 |
+
+Reasoning used 306 of 354 completion tokens. A small `max_tokens` could have emptied the visible answer. Keep 800, or another generous cap, on the first call.
+
+The response had no cost field. Organization Usage was left unchecked for that recorded call. Read Usage on your account for the billed amount.
+
+## Why was the model answer about off-peak hours wrong?
+
+The recorded prompt asked: "In one sentence, what is a DeepSeek off-peak hour?" The model answered that off-peak is "00:30 to 08:30 Beijing time (UTC 16:30 to 00:30)". The official page says peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC, Monday through Friday, excluding Chinese public holidays. All other hours are off-peak.
+
+Pricing, cache-hit rates, and peak windows come from the [official DeepSeek pricing page](https://api-docs.deepseek.com/quick_start/pricing/). Use the model for the task you are paying it to do. Recheck any schedule it writes against that page before you move a batch.
+
+## How do I read the charge?
+
+Open Organization, then Usage. Find the row for the request id. [Billing](https://docs.vectoree.ai/billing) says that view shows the model, the token count, and the cost.
+
+Write four fields into a note: the date, the model string, the prompt and completion counts from `usage`, and the cost on the Usage row. Then compute a list price from the catalog rates and your counts. For `deepseek/deepseek-v4.1-flash-1214`, using the 29 December 2026 catalog listing:
+
+```text
+prompt_tokens / 1000000 * 0.225 + completion_tokens / 1000000 * 0.9
+```
+
+If `cached_tokens` is above 0, use the Usage row. This sum treats every prompt token at the input rate. Use the rates on the page if they have moved. That product is a list-price calculation from your `usage`. Organization Usage is the charge.
+
+**Recorded catalog arithmetic, labelled as such.** The 29 December 2026 call stored 45 prompt tokens and 354 completion tokens, with 0 cached tokens. At that day's catalog listing, `45 / 1000000 * 0.225 + 354 / 1000000 * 0.9` equals about $0.000329. That figure is arithmetic from the recorded `usage` and the catalog rates. Read Organization Usage for the charge on your account.
+
+The same token counts on the official DeepSeek Flash card would use the peak or off-peak column that matches the clock at send time. Direct DeepSeek billing and a Vectoree Usage row are two different ledgers.
+
+<PostLink href="/posts/compare-gpt-6-3-astra-and-deepseek-v4-1-flash-1214/">What did the measured GPT-6.3 Astra and Flash 1214 pair return?</PostLink>
+
+## What if the call fails?
+
+- Request, response `model`, and Usage all say `deepseek/deepseek-v4.1-flash-1214`: the call used the catalog slug.
+- The request still says `deepseek-flash` with no `deepseek/` prefix: copy `deepseek/deepseek-v4.1-flash-1214` from the Vectoree model page and send again.
+- HTTP 401 and `GATEWAY_API_KEY_INVALID`: export an enabled project key and resend.
+- The reply is empty and `completion_tokens` is close to `max_tokens`: raise `max_tokens`. The recorded call used 306 reasoning tokens.
+- The model names a peak or off-peak window: ignore that sentence for billing. Open the official pricing page.
+
+On 25 December 2026 an unauthenticated `GET /api/v1/models` returned HTTP 401 and `GATEWAY_API_KEY_INVALID`. The public catalog at `/api/public/models` is open without a key. The gateway list requires one.
+
+## Which slug did the response name?
+
+Send the 60-second request on one project key. Copy `model` from the response and the model from Usage. Then open the official pricing page and write down whether your send time was peak or off-peak.
+
+Which slug did the response name, and did Usage match `deepseek/deepseek-v4.1-flash-1214`? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway, Playground, and billing notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
