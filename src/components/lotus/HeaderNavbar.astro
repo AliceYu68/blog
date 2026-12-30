@@ -1,0 +1,25 @@
+---
+import { NavbarLinks } from '@prosefly/astro-theme-lotus/components';
+import HeaderCta from '../HeaderCta.astro';
+
+interface Props {
+  currentPath?: string;
+  mobile?: boolean;
+}
+
+const { currentPath, mobile = false } = Astro.props;
+---
+
+{
+  mobile ? (
+    <div class="vt-header-nav vt-header-nav--mobile">
+      <NavbarLinks currentPath={currentPath} mobile />
+      <HeaderCta mobileMenu />
+    </div>
+  ) : (
+    <div class="vt-header-nav">
+      <NavbarLinks currentPath={currentPath} />
+      <HeaderCta />
+    </div>
+  )
+}

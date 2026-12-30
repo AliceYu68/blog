@@ -15,6 +15,7 @@ export default defineConfig({
     lotus({
       components: {
         Assistant: './src/components/lotus/Analytics.astro',
+        HeaderNavbar: './src/components/lotus/HeaderNavbar.astro',
         PageAside: './src/components/lotus/PageAside.astro',
         PageMeta: './src/components/lotus/PageMeta.astro',
       },

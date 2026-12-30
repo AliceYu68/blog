@@ -1,7 +1,7 @@
 ---
 import type { ComponentProps } from 'astro/types';
 import { EditThisPage, PageAside as LotusPageAside } from '@prosefly/astro-theme-lotus/components';
-import CtaRow from '../post/CtaRow.astro';
+import RailCta from '../post/RailCta.astro';
 import { getPostPage } from '../../lib/post-page';
 import { labelForHeading } from '../../lib/questions';
 
@@ -78,10 +78,7 @@ const tocPayload = JSON.stringify({ labels, appendFaq }).replace(/</g, '\\u003c'
         </nav>
       )}
 
-      <div class="vt-rail__block">
-        <p class="vt-rail__label">Try it</p>
-        <CtaRow />
-      </div>
+      <RailCta />
 
       {railLinks.length > 0 && (
         <nav aria-label="Related" class="vt-rail__block">

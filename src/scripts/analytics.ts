@@ -142,6 +142,10 @@ function setupPostReadTracker(meta: PageMetaPayload): void {
 function inferCtaPosition(anchor: HTMLAnchorElement): string {
   const explicit = anchor.getAttribute('data-vt-cta-position');
   if (explicit) return explicit;
+  if (anchor.classList.contains('vt-header-cta') || anchor.closest('.vt-header-cta, .vt-header-nav')) {
+    return 'header';
+  }
+  if (anchor.closest('.vt-rail-cta')) return 'post_rail';
   if (anchor.closest('header, nav[aria-label*="site" i], .lotus-header')) return 'header';
   if (anchor.closest('footer, .lotus-footer')) return 'footer';
   if (anchor.closest('.vt-home')) return 'home_resources';

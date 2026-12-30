@@ -4,9 +4,10 @@ import { isVectoreeMainHost } from '../../lib/seo';
 interface Props {
   href: string;
   variant?: 'primary' | 'secondary';
+  position?: string;
 }
 
-const { href, variant = 'primary' } = Astro.props;
+const { href, variant = 'primary', position } = Astro.props;
 const external = /^https?:\/\//i.test(href);
 const rel = external
   ? isVectoreeMainHost(href)
@@ -17,6 +18,7 @@ const rel = external
 
 <a
   class:list={['vt-cta', variant === 'secondary' && 'vt-cta--secondary']}
+  {...(position ? { 'data-vt-cta-position': position } : {})}
   href={href}
   rel={rel}
   target={external ? '_blank' : undefined}

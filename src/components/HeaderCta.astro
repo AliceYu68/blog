@@ -1,0 +1,25 @@
+---
+import { HEADER_CTA_LABEL, VECTOREE_LOGIN_HREF } from '../lib/conversion';
+
+interface Props {
+  compact?: boolean;
+  mobileMenu?: boolean;
+}
+
+const { compact = false, mobileMenu = false } = Astro.props;
+---
+
+<a
+  class:list={[
+    'vt-header-cta',
+    compact && 'vt-header-cta--compact',
+    mobileMenu && 'vt-header-cta--menu',
+  ]}
+  data-lotus-dropdown-close={mobileMenu ? true : undefined}
+  data-vt-cta-position="header"
+  href={VECTOREE_LOGIN_HREF}
+  rel="noopener"
+  target="_blank"
+>
+  {HEADER_CTA_LABEL}
+</a>

@@ -330,6 +330,68 @@ article:has(.vt-post-footer) .lotus-prose :where(pre) {
   width: 100%;
 }
 
+.vt-rail-cta {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.9rem 0.95rem 1rem;
+  border: 1px solid var(--lotus-border-muted, #e7e5e4);
+  border-top: 3px solid #d8ff00;
+  background: var(--lotus-background, #fff);
+}
+
+.vt-rail-cta__heading {
+  margin: 0;
+  color: var(--lotus-text-strong, #101010);
+  font-size: 0.95rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.vt-rail-cta__copy {
+  margin: 0;
+  color: var(--lotus-text-muted, #57534e);
+  font-size: 0.8125rem;
+  font-weight: 450;
+  line-height: 1.4;
+}
+
+.vt-rail-cta .vt-cta,
+.vt-rail-cta__primary {
+  width: 100%;
+}
+
+.vt-rail-cta__docs {
+  align-self: flex-start;
+  color: var(--lotus-text-muted, #57534e);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-color: #d8ff00;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.18em;
+}
+
+.vt-rail-cta__docs:hover {
+  color: #101010;
+  background: #d8ff00;
+  text-decoration-color: #101010;
+}
+
+html[data-theme="dark"] .vt-rail-cta {
+  border-color: #44403c;
+  background: var(--lotus-background, #1c1917);
+}
+
+html[data-theme="dark"] .vt-rail-cta__docs:hover {
+  color: #101010;
+}
+
 /*
   Clickable acid buttons. Prose link rules are stronger than a single class,
   so the selectors below match that specificity.
@@ -337,8 +399,18 @@ article:has(.vt-post-footer) .lotus-prose :where(pre) {
 .vt-cta-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
-  margin: 1.5rem 0;
+  margin: 1.65rem 0;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--lotus-border-muted, #d6d3d1);
+  border-left: 3px solid #d8ff00;
+  background: color-mix(in oklab, #d8ff00 8%, var(--lotus-background, #fff));
+}
+
+html[data-theme="dark"] .vt-cta-row {
+  border-color: #44403c;
+  background: color-mix(in oklab, #d8ff00 10%, var(--lotus-background, #1c1917));
 }
 
 a.vt-cta,
@@ -357,13 +429,13 @@ html[data-theme="dark"] .lotus-prose a.vt-cta:focus-visible {
   justify-content: center;
   gap: 0.35rem;
   margin: 0;
-  padding: 0.72rem 1.05rem;
+  padding: 0.78rem 1.15rem;
   border: 2px solid #101010;
   background: #d8ff00;
   box-shadow: 3px 3px 0 #101010;
   color: #101010;
-  font-size: 0.95rem;
-  font-weight: 750;
+  font-size: 0.98rem;
+  font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-align: center;
@@ -378,6 +450,8 @@ html:not([data-theme="dark"]) .lotus-prose a.vt-cta--secondary,
 html[data-theme="dark"] .lotus-prose a.vt-cta--secondary {
   background: transparent;
   box-shadow: none;
+  font-weight: 700;
+  color: var(--lotus-text-muted, #57534e);
 }
 
 html[data-theme="dark"] a.vt-cta--secondary,
@@ -722,6 +796,83 @@ main:has(.vt-home) > section:first-child a {
   border-radius: 0;
   background: #101010;
   object-fit: cover;
+}
+
+/* Persistent header conversion CTA */
+.vt-header-nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1rem;
+}
+
+.vt-header-nav--mobile {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.vt-header-cta,
+html[data-theme="light"] a.vt-header-cta,
+html:not([data-theme="dark"]) a.vt-header-cta,
+html[data-theme="dark"] a.vt-header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.48rem 0.8rem;
+  border: 2px solid #101010;
+  background: #d8ff00;
+  box-shadow: 2px 2px 0 #101010;
+  color: #101010;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.vt-header-cta:hover,
+html[data-theme="light"] a.vt-header-cta:hover,
+html:not([data-theme="dark"]) a.vt-header-cta:hover,
+html[data-theme="dark"] a.vt-header-cta:hover {
+  background: #e4ff4a;
+  color: #101010;
+  text-decoration: none;
+}
+
+.vt-header-cta:focus-visible {
+  outline: 2px solid #101010;
+  outline-offset: 3px;
+}
+
+.vt-header-cta--menu {
+  width: 100%;
+  padding-block: 0.65rem;
+}
+
+.vt-header-cta--compact {
+  display: none;
+}
+
+@media (max-width: 63.99rem) {
+  .vt-header-cta--compact {
+    display: inline-flex;
+    position: fixed;
+    top: 0.72rem;
+    right: 6.85rem;
+    z-index: 50;
+    padding: 0.42rem 0.62rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .vt-header-cta--compact {
+    padding-inline: 0.45rem;
+    font-size: 0.6875rem;
+  }
 }
 
 /* In-article figures. Topic diagrams, not decoration. */

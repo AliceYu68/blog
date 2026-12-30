@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import HeaderCta from '../HeaderCta.astro';
 import { classifyPathname } from '../../lib/seo';
 
 const pathname = Astro.url.pathname;
@@ -27,6 +28,7 @@ const payload = {
 ---
 
 <script is:inline id="vt-analytics-meta" type="application/json" set:html={JSON.stringify(payload)} />
+<HeaderCta compact />
 <script>
   import '../../scripts/analytics';
 </script>

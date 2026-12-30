@@ -10,15 +10,17 @@ interface Item {
 
 interface Props {
   items?: Item[];
+  position?: string;
 }
 
 const items = Astro.props.items ?? defaultCtas;
+const position = Astro.props.position;
 ---
 
 <div class="vt-cta-row not-prose">
   {
     items.map((item) => (
-      <Cta href={item.href} variant={item.variant}>
+      <Cta href={item.href} position={position} variant={item.variant}>
         {item.label}
       </Cta>
     ))

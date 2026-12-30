@@ -18,7 +18,7 @@ const props = Astro.props;
   page && (
     <div class="vt-post-footer">
       <div class="vt-footer-ctas">
-        <CtaRow />
+        <CtaRow position="post_bottom_cta" />
       </div>
       {page.faq.length > 0 && <Faq items={page.faq} />}
       <Share category={page.category} slug={page.slug} title={page.title} url={page.pageUrl} />
