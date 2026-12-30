@@ -378,6 +378,7 @@ Save this as `closed_loop_agent.py`. The sample keeps Tool Hub on `tavily`, `bra
 ```python
 import json
 import os
+import urllib.error
 import urllib.request
 
 LOCAL_MCP = "http://127.0.0.1:8765/mcp"
@@ -401,6 +402,7 @@ def mcp_post(url, payload, auth=False):
     headers = {
         "Content-Type": "application/json",
         "Accept": ACCEPT,
+        "User-Agent": "vectoree-mcp-agent/1.0",
     }
     if auth:
         headers["Authorization"] = "Bearer " + KEY
@@ -410,10 +412,21 @@ def mcp_post(url, payload, auth=False):
         headers=headers,
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        body = resp.read()
-        parsed = parse_mcp_body(resp.headers.get("content-type"), body) if body else {}
-        return resp.status, parsed
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            body = resp.read()
+            parsed = parse_mcp_body(resp.headers.get("content-type"), body) if body else {}
+            return resp.status, parsed
+    except urllib.error.HTTPError as exc:
+        raw = exc.read()
+        raw_text = raw.decode() if isinstance(raw, (bytes, bytearray)) else (raw or "")
+        try:
+            parsed = parse_mcp_body(exc.headers.get("content-type") if exc.headers else "", raw) if raw else {}
+        except (json.JSONDecodeError, RuntimeError, ValueError, TypeError):
+            parsed = {"error": {"status": exc.code, "message": raw_text}}
+        if not parsed:
+            parsed = {"error": {"status": exc.code, "message": raw_text}}
+        return exc.code, parsed
 
 
 def mcp_initialize(url, auth=False):
@@ -493,6 +506,7 @@ def chat(messages, tools):
         headers={
             "Authorization": "Bearer " + KEY,
             "Content-Type": "application/json",
+            "User-Agent": "vectoree-mcp-agent/1.0",
         },
         method="POST",
     )
@@ -594,6 +608,7 @@ Tool Hub already requires a project key with `tools:*`. [Don't treat an MCP gate
 - HTTP 307 from `/mcp/`: drop the trailing slash. `POST /mcp/` redirected to `/mcp`.
 - HTTP 405 on `GET /mcp`: that is the normal stateless Streamable HTTP response. There is no SSE listening stream on GET.
 - HTTP 401 and `GATEWAY_API_KEY_INVALID`: `VECTOREE_API_KEY` is missing, disabled, or mistyped. Export a current project key and resend. `tools/list` on Tool Hub without auth returned 401 on 30 December 2026.
+- HTTP 403 and `error code: 1010` from `https://vectoree.ai/mcp`: Python `urllib` sent the default `Python-urllib/3.x` User-Agent, and Cloudflare blocked it. Send `"User-Agent": "vectoree-mcp-agent/1.0"` on the Tool Hub and chat requests.
 - Tool Hub `search` or `extract` returns HTTP 400 `Action "search" is not available`: those two names were listed and not callable that day. Call `tavily` with `action` `post_tavily_search` and a `query`, or call `brave`. Recheck `search` before you hand it to an agent.
 - `tavily` returns HTTP 400 with no query: the schema marks `action` required and leaves `query` optional. Put `query` in the prompt. The recorded loop recovered after two empty calls.
 - Claude Code shows 48 of 49 Tool Hub tools: `extract` has a top-level `anyOf` in `inputSchema`. Claude Code hid that tool. `vectoree/auto` closed the recorded loop without it.
