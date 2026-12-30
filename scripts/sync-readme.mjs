@@ -28,6 +28,7 @@ const EXCLUDED_SOLUTION_SLUGS = new Set([
 ]);
 
 const TUTORIAL_ORDER = [
+  'fastapi-native-mcp-server-vectoree-tool-hub',
   'vectoree-cli-project-key-workflow',
   't3-code-vectoree-claude-code-codex',
   'call-models-through-vectoree-gateway',
@@ -53,6 +54,10 @@ const TUTORIAL_ORDER = [
 ];
 
 const TUTORIAL_META = {
+  'fastapi-native-mcp-server-vectoree-tool-hub': {
+    capability: 'Tool Hub and Model Gateway',
+    outcome: 'A FastAPI MCP server with three Support Desk tools, loaded beside Vectoree Tool Hub, then a closed-loop agent reply on one project key.',
+  },
   'vectoree-cli-project-key-workflow': {
     capability: 'CLI and project key',
     outcome: 'A linked project and one scoped key under `.vectoree/` that chat, tools, db, and storage share.',
