@@ -1,0 +1,621 @@
+---
+title: "FastAPI MCP Tutorial: Turn Your API into an MCP Server and Use It with Vectoree Tool Hub"
+description: "FastAPI 0.169 adds native MCP with app.mcp() and @mcp.tool. Build a FastAPI MCP server, then connect a coding agent or Python loop to that server and Vectoree Tool Hub at https://vectoree.ai/mcp."
+cover: /covers/fastapi-native-mcp-server-vectoree-tool-hub.svg
+category: solution
+tags:
+  - agents
+  - integration
+  - cli
+pubDate: 2026-12-30
+sidebar:
+  label: "FastAPI MCP tutorial"
+  order: 1
+nav:
+  the-short-answer: "What does FastAPI MCP add, and how does Tool Hub fit?"
+  try-it-in-60-seconds: "How do I try Tool Hub in 60 seconds?"
+  step-1-install-fastapi-with-mcp-support: "How do I install FastAPI with MCP support?"
+  step-2-build-the-support-desk-app: "How do I turn Support Desk routes into MCP tools?"
+  step-3-call-the-local-mcp-server: "How do I call /mcp with JSON-RPC?"
+  step-4-connect-both-mcp-servers-to-a-coding-agent: "How do I load both MCP servers in a coding agent?"
+  step-5-run-the-closed-loop-python-agent: "How does the Python agent close the loop?"
+  protect-the-mcp-server-before-you-expose-it: "How do I protect MCP tools before I leave localhost?"
+  what-if-a-step-fails: "What if a step fails?"
+  did-the-agent-use-both-servers: "Did the agent use both MCP servers?"
+  where-to-go-from-here: "Where do I go from here?"
+faq:
+  - question: What did FastAPI 0.169 add for MCP?
+    answer: FastAPI 0.169.0 added native MCP support through app.mcp() and FastMCP. Install fastapi[standard,mcp], call mcp = app.mcp(), and decorate functions with @mcp.tool. The server mounts at /mcp and speaks stateless Streamable HTTP.
+  - question: How do I connect Vectoree Tool Hub?
+    answer: Point the MCP client at https://vectoree.ai/mcp and send Authorization Bearer with a project key that has tools:* scope. Samples read VECTOREE_API_KEY from the environment. Sign in at https://vectoree.ai/dashboard/login to create the key.
+  - question: Do FastAPI route dependencies protect MCP tools?
+    answer: FastAPI dependencies, including global ones, leave MCP tools open. Anyone who can reach the MCP server can call its tools until you pass a FastMCP auth provider with app.mcp(auth=...).
+  - question: Which Tool Hub tools should an agent loop call?
+    answer: On 30 December 2026, tavily, brave, and openmeteo returned HTTP 200. search and extract were listed and returned HTTP 400. Keep the agent on tools that answer, and pass query when you call tavily.
+  - question: Where do I get a project key?
+    answer: "Sign in at https://vectoree.ai/dashboard/login and create a project key. Samples use the placeholder `<YOUR_VECTOREE_API_KEY>`. Keep the real key on the machine that runs the agent."
+links:
+  - label: How do I ship a research app with Tool Hub?
+    href: /posts/ship-a-research-app-with-tool-hub/
+  - label: How do I point T3 Code at Vectoree?
+    href: /posts/t3-code-vectoree-claude-code-codex/
+  - label: How do I get a project key?
+    href: /posts/vectoree-cli-project-key-workflow/
+---
+
+import CtaRow from '../../../components/post/CtaRow.astro';
+import PostLink from '../../../components/post/PostLink.astro';
+
+## The short answer
+
+FastAPI 0.169.0, shipped on 27 December 2026 in [PR #17036](https://github.com/fastapi/fastapi/pull/17036) by [@tiangolo](https://github.com/tiangolo), can serve MCP from the same app that already serves your REST routes. Install `fastapi[standard,mcp]`, call `mcp = app.mcp()`, and stack `@mcp.tool` on the functions you want agents to discover. FastAPI 0.170.4 is the version this walkthrough ran. The `mcp` extra pulls `fastmcp-slim[server]>=4.2.11`.
+
+Pair that local server with [Vectoree Tool Hub](https://vectoree.ai/mcp) at `https://vectoree.ai/mcp`. A coding agent then has your internal API tools and hosted web or data tools on one Vectoree project key. The local Support Desk answers ticket and release questions. Tool Hub answers the public web lookup. `vectoree/auto` writes the customer reply.
+
+This post uses native `app.mcp()`. The PyPI package `fastapi-mcp` is a separate project.
+
+On 30 December 2026 the Support Desk ran on FastAPI 0.170.4. Raw JSON-RPC, the FastMCP CLI, Claude Code 2.1.329, Codex CLI 0.171.0, and a Python agent loop on `vectoree/auto` all reached the servers named below. Cursor and T3 Code configs follow each product's documented format. Those two clients were not started in that run. Claude model slugs returned HTTP 503 that morning, so the closed loop stayed on `vectoree/auto`.
+
+## Try it in 60 seconds
+
+[Sign in](https://vectoree.ai/dashboard/login), create a project key with `tools:*` scope, and put the key in the shell. Samples use `<YOUR_VECTOREE_API_KEY>` as a placeholder and read `VECTOREE_API_KEY` from your environment. Keep the real key on the machine that runs the agent.
+
+```bash
+export VECTOREE_API_KEY="<YOUR_VECTOREE_API_KEY>"
+
+curl -sS https://vectoree.ai/mcp \
+  -H "Authorization: Bearer $VECTOREE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {},
+      "clientInfo": {"name": "curl", "version": "1.0"}
+    }
+  }'
+```
+
+**What you should see.** HTTP 200 and a JSON body whose `result.serverInfo.name` is `vectoree-tool-hub`. On 30 December 2026 that initialize call returned protocol version `2024-11-05` in about 350 to 900 ms, with no session header. A follow-up `tools/list` on the same URL returned 49 tools.
+
+A missing or disabled key returns HTTP 401 and `GATEWAY_API_KEY_INVALID`. Publishable keys and master keys are rejected. [Tool Hub](https://docs.vectoree.ai/tools) is the catalog. [CLI setup](https://docs.vectoree.ai/quickstart) is `login` and `link` if you want the same key written under `.vectoree/`.
+
+<CtaRow
+  items={[
+    { label: 'Sign in for a project key', href: 'https://vectoree.ai/dashboard/login', variant: 'primary' },
+    { label: 'Read the Tool Hub docs', href: 'https://docs.vectoree.ai/tools', variant: 'secondary' },
+  ]}
+/>
+
+![A coding agent reads Support Desk tickets from a local FastAPI MCP server and web results from Vectoree Tool Hub, then writes the customer reply on vectoree/auto.](/posts/fastapi-native-mcp-server-vectoree-tool-hub/01-two-mcp-servers.svg)
+
+## Step 1. Install FastAPI with MCP support
+
+Work in a fresh virtualenv. Python 3.12 or 3.13 is enough. This walkthrough used Python 3.13.5 and FastAPI 0.170.4.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install "fastapi[standard,mcp]"
+python3 -c 'import fastapi; print(fastapi.__version__)'
+```
+
+The version print should be `0.169.0` or newer. `fastapi[mcp]` is the extra that installs FastMCP. Without it, `app.mcp()` raises `RuntimeError: To use app.mcp(), install "fastapi[mcp]"`. The FastAPI docs also show `uv add "fastapi[standard,mcp]"`.
+
+Export the project key in the same shell you will use for Tool Hub and the agent loop:
+
+```bash
+export VECTOREE_API_KEY="<YOUR_VECTOREE_API_KEY>"
+test -n "$VECTOREE_API_KEY" && echo "key is set"
+```
+
+**What you should see.** The shell prints a FastAPI version of `0.169.0` or newer, then `key is set`. Create the key after you [sign in](https://vectoree.ai/dashboard/login). [From Zero to a Project Key](/posts/vectoree-cli-project-key-workflow/) is the CLI path.
+
+<PostLink href="/posts/vectoree-cli-project-key-workflow/">How do I mint that project key with the CLI?</PostLink>
+
+## Step 2. Build the Support Desk app
+
+Save this as `app.py`. Each function is both a REST route and an MCP tool. `@mcp.tool` sits above `@app.get(...)`. `mcp = app.mcp()` mounts the MCP server at `/mcp`. Docstrings and type hints become the tool description and input schema.
+
+The fixture data is small on purpose. Ticket `T-1042` is Acme Labs, CSV export times out, open, high. Ticket `T-1044` is the other open ticket. `exports` 2.4.1, released 22 December 2026, is the release that fixes the CSV timeout on large projects.
+
+```python
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+app = FastAPI(title="Support Desk", version="1.0.0")
+mcp = app.mcp()
+
+
+class Ticket(BaseModel):
+    ticket_id: str
+    customer: str
+    subject: str
+    status: str
+    priority: str
+
+
+class ReleaseNote(BaseModel):
+    component: str
+    version: str
+    released: str
+    summary: str
+
+
+TICKETS = {
+    "T-1042": Ticket(
+        ticket_id="T-1042",
+        customer="Acme Labs",
+        subject="CSV export times out",
+        status="open",
+        priority="high",
+    ),
+    "T-1043": Ticket(
+        ticket_id="T-1043",
+        customer="Northwind",
+        subject="SSO login loop after password reset",
+        status="closed",
+        priority="medium",
+    ),
+    "T-1044": Ticket(
+        ticket_id="T-1044",
+        customer="Harbor Analytics",
+        subject="Webhook retries stop after the first 502",
+        status="open",
+        priority="medium",
+    ),
+}
+
+RELEASES = {
+    "exports": ReleaseNote(
+        component="exports",
+        version="2.4.1",
+        released="2026-12-22",
+        summary="CSV export times out on large projects",
+    ),
+}
+
+
+@mcp.tool
+@app.get("/tickets/{ticket_id}")
+def get_ticket(ticket_id: str) -> Ticket:
+    """Return one support ticket by id."""
+    ticket = TICKETS.get(ticket_id)
+    if ticket is None:
+        raise HTTPException(status_code=404, detail="ticket not found")
+    return ticket
+
+
+@mcp.tool
+@app.get("/tickets")
+def list_tickets(status: str | None = None) -> list[Ticket]:
+    """List support tickets, optionally filtered by status."""
+    tickets = list(TICKETS.values())
+    if status is None:
+        return tickets
+    return [ticket for ticket in tickets if ticket.status == status]
+
+
+@mcp.tool
+@app.get("/releases/{component}")
+def get_release_notes(component: str) -> ReleaseNote:
+    """Return the latest release notes for a product component."""
+    note = RELEASES.get(component)
+    if note is None:
+        raise HTTPException(status_code=404, detail="release notes not found")
+    return note
+```
+
+Start the app on localhost:
+
+```bash
+uvicorn app:app --host 127.0.0.1 --port 8765
+```
+
+In a second terminal, check the REST routes:
+
+```bash
+curl -sS http://127.0.0.1:8765/tickets/T-1042
+curl -sS "http://127.0.0.1:8765/tickets?status=open"
+curl -sS http://127.0.0.1:8765/releases/exports
+```
+
+**What you should see.** Three HTTP 200 bodies. `T-1042` is the Acme Labs ticket. `status=open` returns `T-1042` and `T-1044`. `exports` returns version `2.4.1`. The [FastAPI MCP tutorial](https://fastapi.tiangolo.com/tutorial/mcp/) uses port 8000. This walkthrough uses 8765 so the recorded URLs stay the same.
+
+## Step 3. Call the local MCP server
+
+The local server speaks stateless Streamable HTTP. Send `Accept: application/json, text/event-stream`. Use `/mcp` with no trailing slash. Responses come back as SSE `data:` lines. There is no `Mcp-Session-Id` header.
+
+Initialize:
+
+```bash
+curl -sS http://127.0.0.1:8765/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {},
+      "clientInfo": {"name": "curl", "version": "1.0"}
+    }
+  }'
+```
+
+**What this call returned, on 30 December 2026.** HTTP 200, `content-type: text/event-stream`, protocol version `2025-06-18`, and `serverInfo` `{"name":"Support Desk","version":"1.0.0"}` in 2 to 4 ms.
+
+Send `notifications/initialized`, then list tools:
+
+```bash
+curl -sS -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8765/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+
+curl -sS http://127.0.0.1:8765/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+```
+
+**What you should see.** `notifications/initialized` returns HTTP 202. `tools/list` returns HTTP 200 and three tools: `get_ticket`, `list_tickets`, and `get_release_notes`.
+
+Call `get_ticket`:
+
+```bash
+curl -sS http://127.0.0.1:8765/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {"name": "get_ticket", "arguments": {"ticket_id": "T-1042"}}
+  }'
+```
+
+**What this call returned, on 30 December 2026.** HTTP 200, `isError` false, and the `T-1042` ticket in 3 to 5 ms. The same pattern works for `list_tickets` with `{"status":"open"}` and `get_release_notes` with `{"component":"exports"}`.
+
+The FastAPI docs also show the FastMCP CLI:
+
+```bash
+fastmcp list http://127.0.0.1:8765/mcp
+fastmcp call http://127.0.0.1:8765/mcp get_ticket ticket_id=T-1042
+```
+
+**What you should see.** `Tools (3)`, then the `T-1042` JSON.
+
+## Step 4. Connect both MCP servers to a coding agent
+
+Keep the Support Desk running. Export `VECTOREE_API_KEY` in the environment the agent starts from. Claude Code 2.1.329 and Codex CLI 0.171.0 were verified connecting and listing tools on 30 December 2026. Cursor and T3 Code configs below follow each product's documented format.
+
+Claude Code needs `"type": "http"`. A `url` entry with no `type` is treated as stdio and skipped. `${VECTOREE_API_KEY}` expands in `headers`.
+
+Save `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "support-desk": {
+      "type": "http",
+      "url": "http://127.0.0.1:8765/mcp"
+    },
+    "vectoree": {
+      "type": "http",
+      "url": "https://vectoree.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${VECTOREE_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+```bash
+claude --mcp-config .mcp.json --strict-mcp-config
+```
+
+On 30 December 2026 the Claude Code init event showed `support-desk` connected and `vectoree` connected, with 51 MCP tools visible: 3 local tools plus 48 Tool Hub tools. Claude Code hid `extract`. The Claude Code session in that check was not signed in to Anthropic, so the verified result is connection and tool discovery. A project `.mcp.json` stays pending in `claude mcp list` until you approve it in an interactive session.
+
+Codex CLI reads `config.toml`. `bearer_token_env_var` names the environment variable. It does not take the key itself.
+
+```toml
+[mcp_servers.support-desk]
+url = "http://127.0.0.1:8765/mcp"
+
+[mcp_servers.vectoree]
+url = "https://vectoree.ai/mcp"
+bearer_token_env_var = "VECTOREE_API_KEY"
+```
+
+On 30 December 2026, `codex mcp list` showed both servers enabled. `vectoree` used Bearer token auth from `VECTOREE_API_KEY`. That check listed servers. It did not run a model turn.
+
+Cursor uses `.cursor/mcp.json`. `${env:VECTOREE_API_KEY}` is the Cursor form of the same environment variable.
+
+```json
+{
+  "mcpServers": {
+    "support-desk": { "url": "http://127.0.0.1:8765/mcp" },
+    "vectoree": {
+      "url": "https://vectoree.ai/mcp",
+      "headers": { "Authorization": "Bearer ${env:VECTOREE_API_KEY}" }
+    }
+  }
+}
+```
+
+`npx @vectoree/cli tools snippet --write` writes the Cursor file for Tool Hub. Add the `support-desk` block beside it.
+
+T3 Code reads `~/.t3/userdata/settings.json`. [T3 Code setup](/posts/t3-code-vectoree-claude-code-codex/) is the isolated Claude Code and Codex path.
+
+```json
+{
+  "mcpServers": {
+    "support-desk": { "url": "http://127.0.0.1:8765/mcp" },
+    "vectoree": {
+      "url": "https://vectoree.ai/mcp",
+      "headers": { "Authorization": "Bearer ${VECTOREE_API_KEY}" }
+    }
+  }
+}
+```
+
+Ask the agent one question that needs both servers: ticket `T-1042`, the other open tickets, the `exports` release notes, and a web lookup for the FastAPI MCP docs page.
+
+<PostLink href="/posts/t3-code-vectoree-claude-code-codex/">How do I load Tool Hub from T3 Code?</PostLink>
+
+## Step 5. Run the closed-loop Python agent
+
+The recorded loop is a small MCP client plus an OpenAI-style tool loop. It connects to both servers, turns tool lists into chat-completions `tools`, lets `vectoree/auto` choose calls, routes each call to the right MCP server, and repeats until the model writes a final answer.
+
+Save this as `closed_loop_agent.py`. The sample keeps Tool Hub on `tavily`, `brave`, and `openmeteo`, the tools that returned HTTP 200 on 30 December 2026. The recorded run offered the full Tool Hub list and still closed on `tavily`.
+
+```python
+import json
+import os
+import urllib.request
+
+LOCAL_MCP = "http://127.0.0.1:8765/mcp"
+HUB_MCP = "https://vectoree.ai/mcp"
+CHAT_URL = "https://vectoree.ai/api/v1/chat/completions"
+KEY = os.environ["VECTOREE_API_KEY"]
+ACCEPT = "application/json, text/event-stream"
+
+
+def parse_mcp_body(content_type, raw):
+    text = raw.decode() if isinstance(raw, (bytes, bytearray)) else raw
+    if "text/event-stream" in (content_type or ""):
+        for line in text.splitlines():
+            if line.startswith("data:"):
+                return json.loads(line[5:].strip())
+        raise RuntimeError("SSE body had no data line")
+    return json.loads(text) if text else {}
+
+
+def mcp_post(url, payload, auth=False):
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": ACCEPT,
+    }
+    if auth:
+        headers["Authorization"] = "Bearer " + KEY
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode(),
+        headers=headers,
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        body = resp.read()
+        parsed = parse_mcp_body(resp.headers.get("content-type"), body) if body else {}
+        return resp.status, parsed
+
+
+def mcp_initialize(url, auth=False):
+    status, body = mcp_post(
+        url,
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2025-06-18",
+                "capabilities": {},
+                "clientInfo": {"name": "closed-loop-agent", "version": "1.0"},
+            },
+        },
+        auth=auth,
+    )
+    print("initialize", url, status, body.get("result", {}).get("serverInfo"))
+    mcp_post(url, {"jsonrpc": "2.0", "method": "notifications/initialized"}, auth=auth)
+    status, listed = mcp_post(
+        url, {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, auth=auth
+    )
+    tools = listed.get("result", {}).get("tools", [])
+    print("tools/list", url, status, [tool["name"] for tool in tools])
+    return tools
+
+
+def openai_tools(tools, prefix):
+    converted = []
+    for tool in tools:
+        converted.append(
+            {
+                "type": "function",
+                "function": {
+                    "name": prefix + tool["name"],
+                    "description": tool.get("description") or tool["name"],
+                    "parameters": tool.get("inputSchema")
+                    or {"type": "object", "properties": {}},
+                },
+            }
+        )
+    return converted
+
+
+def call_tool(url, name, arguments, auth=False):
+    status, body = mcp_post(
+        url,
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {"name": name, "arguments": arguments},
+        },
+        auth=auth,
+    )
+    print("tools/call", name, status)
+    if "error" in body:
+        return json.dumps(body["error"])
+    result = body.get("result") or {}
+    if result.get("structuredContent") is not None:
+        return json.dumps(result["structuredContent"])
+    chunks = result.get("content") or []
+    texts = [chunk.get("text", "") for chunk in chunks if isinstance(chunk, dict)]
+    return "\n".join(texts) or json.dumps(result)
+
+
+def chat(messages, tools):
+    payload = {
+        "model": "vectoree/auto",
+        "max_tokens": 1024,
+        "messages": messages,
+        "tools": tools,
+    }
+    req = urllib.request.Request(
+        CHAT_URL,
+        data=json.dumps(payload).encode(),
+        headers={
+            "Authorization": "Bearer " + KEY,
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        body = json.loads(resp.read().decode())
+        print("chat", resp.status, body.get("usage"))
+        return body
+
+
+local_tools = mcp_initialize(LOCAL_MCP, auth=False)
+hub_tools = mcp_initialize(HUB_MCP, auth=True)
+hub_tools = [tool for tool in hub_tools if tool["name"] in {"tavily", "brave", "openmeteo"}]
+
+tools = openai_tools(local_tools, "local__") + openai_tools(hub_tools, "hub__")
+messages = [
+    {
+        "role": "system",
+        "content": (
+            "You are a support agent. Use local__ tools for tickets and release notes. "
+            "Use hub__tavily for web search and always pass query. "
+            "Write a customer reply when you have the facts."
+        ),
+    },
+    {
+        "role": "user",
+        "content": (
+            "Look up ticket T-1042, list the other open tickets, read the exports "
+            "release notes, find the official FastAPI MCP docs page, and write a "
+            "customer reply for Acme Labs."
+        ),
+    },
+]
+
+total_prompt = 0
+total_completion = 0
+for turn in range(8):
+    body = chat(messages, tools)
+    usage = body.get("usage") or {}
+    total_prompt += usage.get("prompt_tokens") or 0
+    total_completion += usage.get("completion_tokens") or 0
+    choice = body["choices"][0]
+    message = choice["message"]
+    messages.append(message)
+    tool_calls = message.get("tool_calls") or []
+    if choice.get("finish_reason") == "stop" or not tool_calls:
+        print("final", message.get("content"))
+        break
+    for call in tool_calls:
+        fn = call["function"]["name"]
+        args = json.loads(call["function"].get("arguments") or "{}")
+        if fn.startswith("local__"):
+            output = call_tool(LOCAL_MCP, fn[len("local__") :], args, auth=False)
+        elif fn.startswith("hub__"):
+            output = call_tool(HUB_MCP, fn[len("hub__") :], args, auth=True)
+        else:
+            output = json.dumps({"error": "unknown tool " + fn})
+        messages.append(
+            {
+                "role": "tool",
+                "tool_call_id": call["id"],
+                "content": output,
+            }
+        )
+
+print("tokens", total_prompt, total_completion, total_prompt + total_completion)
+```
+
+```bash
+python3 closed_loop_agent.py
+```
+
+**What this loop returned, on 30 December 2026.** Local initialize and `tools/list` returned HTTP 200 in 4 ms each, as SSE. Tool Hub initialize and `tools/list` returned HTTP 200 in 351 ms and 929 ms, as JSON. Seven chat turns on `vectoree/auto` each returned HTTP 200. The model called `get_ticket` for `T-1042`, `list_tickets` for open tickets, and `get_release_notes` for `exports`. Two `tavily` calls without `query` returned HTTP 400. The next `tavily` calls passed a query and returned HTTP 200, including the docs URL `https://fastapi.tiangolo.com/tutorial/mcp`. Turn 6 finished with `stop`. Usage across the seven turns was 11,862 prompt tokens plus 1,341 completion tokens, 13,203 tokens total.
+
+The finished answer named `T-1042` (Acme Labs, CSV export times out, open, high), the other open ticket `T-1044`, `exports` 2.4.1 from 22 December 2026 as the fix, and the FastAPI MCP docs URL. It then wrote a customer reply that told Acme Labs to upgrade to 2.4.1.
+
+Local FastAPI MCP answered protocol `2025-06-18`. Tool Hub answered `2024-11-05`. The clients in this walkthrough handled both.
+
+Claude slugs `anthropic/claude-sonnet-5.6`, `anthropic/claude-opus-5.6`, `anthropic/claude-sonnet-5.5`, and `anthropic/claude-haiku-5.5` returned HTTP 503 `GATEWAY_NO_AVAILABLE_CHANNEL` around 10:00 to 10:10 UTC+8 that morning. Recheck a named Claude slug before you pin one in the agent. `vectoree/auto` is the slug that closed this loop.
+
+## Protect the MCP server before you expose it
+
+[FastAPI's MCP docs](https://fastapi.tiangolo.com/tutorial/mcp/) say that anyone who can reach the MCP server can call its tools. FastAPI route dependencies, including global ones, leave MCP tools open. A dependency that protects `GET /tickets/{ticket_id}` still leaves the `get_ticket` tool callable over MCP.
+
+Keep the Support Desk on `127.0.0.1` while you follow this tutorial. Before you expose `/mcp` beyond localhost, pass a FastMCP authentication provider:
+
+```python
+mcp = app.mcp(auth=...)
+```
+
+If a function needs the same dependency on the REST route and the MCP tool, stack FastAPI `Depends` with FastMCP `Depends`, imported as `MCPDepends`. Shared dependencies use `Annotated[T, Depends(f), MCPDepends(f)]`.
+
+A public host also needs `FASTAPI_PUBLIC_URL`, or `FASTMCP_HTTP_ALLOWED_HOSTS`, so FastMCP accepts that host. FastAPI Cloud sets `FASTAPI_PUBLIC_URL` automatically.
+
+Tool Hub already requires a project key with `tools:*`. [Don't treat an MCP gateway as a security boundary](/posts/dont-treat-an-mcp-gateway-as-a-security-boundary/) is the checklist for any other MCP port you publish.
+
+## What if a step fails?
+
+- HTTP 406 and `Client must accept both application/json and text/event-stream`: send `Accept: application/json, text/event-stream`. `Accept: application/json` alone returned 406 on the local FastAPI MCP server on 30 December 2026.
+- HTTP 307 from `/mcp/`: drop the trailing slash. `POST /mcp/` redirected to `/mcp`.
+- HTTP 405 on `GET /mcp`: that is the normal stateless Streamable HTTP response. There is no SSE listening stream on GET.
+- HTTP 401 and `GATEWAY_API_KEY_INVALID`: `VECTOREE_API_KEY` is missing, disabled, or mistyped. Export a current project key and resend. `tools/list` on Tool Hub without auth returned 401 on 30 December 2026.
+- Tool Hub `search` or `extract` returns HTTP 400 `Action "search" is not available`: those two names were listed and not callable that day. Call `tavily` with `action` `post_tavily_search` and a `query`, or call `brave`. Recheck `search` before you hand it to an agent.
+- `tavily` returns HTTP 400 with no query: the schema marks `action` required and leaves `query` optional. Put `query` in the prompt. The recorded loop recovered after two empty calls.
+- Claude Code shows 48 of 49 Tool Hub tools: `extract` has a top-level `anyOf` in `inputSchema`. Claude Code hid that tool. `vectoree/auto` closed the recorded loop without it.
+- A named Claude slug returns HTTP 503 `GATEWAY_NO_AVAILABLE_CHANNEL`: retry later, or stay on `vectoree/auto` as this walkthrough did.
+- The agent retries a listed tool that never answers: call the tool once yourself before you put it in the loop. An earlier run that offered `search` retried it five times and never wrote a final answer.
+- Narrow the Tool Hub list to `tavily`, `brave`, and `openmeteo` when you want a cleaner loop. The sample script already does that.
+- Claude Code skips a server: confirm `"type": "http"` is set. Approve the project `.mcp.json` in an interactive session.
+- Codex cannot see Tool Hub: confirm `bearer_token_env_var = "VECTOREE_API_KEY"` and that the variable is exported in the shell that starts Codex.
+- `app.mcp()` raises `RuntimeError`: install `fastapi[mcp]` or `fastapi[standard,mcp]`.
+
+## Did the agent use both servers?
+
+Run the Support Desk, export the project key, then run `closed_loop_agent.py`. Read the printed tool calls. Local calls should include `get_ticket`, `list_tickets`, and `get_release_notes`. The Tool Hub call should be `tavily` with a query. The last chat turn should write the Acme Labs reply.
+
+Did the finished reply use the local ticket, the `exports` 2.4.1 notes, and a Tool Hub web result on one project key? Tell [@VectoreeAI](https://x.com/VectoreeAI).
+
+## Where to go from here
+
+Open-source agent templates, grouped by the job, are listed in [awesome-ai-agents-templates](https://github.com/VectoreeAI/awesome-ai-agents-templates). Read the upstream repo before you run one. Start a project at [vectoree.ai](https://vectoree.ai). Gateway, Tool Hub, Claude Code, and Codex notes are at [docs.vectoree.ai](https://docs.vectoree.ai).
+
+[Ship a research app with Tool Hub](/posts/ship-a-research-app-with-tool-hub/) is the next Tool Hub walkthrough after the server is connected.
+
+<PostLink href="https://github.com/VectoreeAI/awesome-ai-agents-templates">Where are the agent templates?</PostLink>
+
+<CtaRow />
